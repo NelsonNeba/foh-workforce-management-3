@@ -9,7 +9,6 @@ import {
   SlidersHorizontal,
   ChevronLeft,
   ChevronRight,
-  CalendarCheck2,
   CalendarDays,
   Copy,
   MoreHorizontal,
@@ -160,6 +159,13 @@ type GridNav = {
   startFill: () => void;
   fillHandle: (key: string) => boolean;
 };
+
+/**
+ * Header icons: 18px on a 44px phone target, 16px on the 36px desktop one — a constant ratio, not a
+ * constant size. The Button base sets [&_svg]:size-4 (specificity 0,1,1), which a plain h-[18px] cannot
+ * beat, so the phone step lives in index.css under .touch-icon instead of a Tailwind utility.
+ */
+const TOUCH_ICON = "touch-icon";
 
 const cellKey = (staffId: string, date: string) => `${staffId}|${date}`;
 
@@ -1312,7 +1318,7 @@ function ScheduleBody({
   const dayCol = compact ? "px-0.5 py-0.5" : "px-1 py-1";
 
   return (
-    <div>
+    <div className="schedule-page">
       {compactHeader &&
         headerSlot &&
         createPortal(
@@ -1367,6 +1373,7 @@ function ScheduleBody({
                     title="Jump to a date"
                     className={cn(
                       "h-11 w-11 rounded-full px-0 transition-colors",
+                      TOUCH_ICON,
                       rangeHasToday
                         ? "border-primary bg-primary text-primary-foreground"
                         : "border-border text-muted-foreground",
@@ -1466,6 +1473,7 @@ function ScheduleBody({
               }
               className={cn(
                 "h-11 w-11 shrink-0 rounded-full px-0",
+                TOUCH_ICON,
                 locked
                   ? "border-border text-muted-foreground hover:bg-muted hover:text-foreground"
                   : "border-warning bg-warning text-white hover:bg-warning/90 dark:text-neutral-950",
@@ -1553,7 +1561,7 @@ function ScheduleBody({
                 onClick={handleJumpToday}
                 className="h-11 sm:h-9 rounded-full border-primary bg-card px-3 text-xs font-normal text-primary hover:bg-primary/5 hover:text-primary"
               >
-                <CalendarCheck2 className="mr-1.5 h-3.5 w-3.5" /> Today
+                <CalendarDays className="mr-1.5" /> Today
               </Button>
               {saveBatch.isPending && (
                 <span className="flex h-11 sm:h-9 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-xs text-muted-foreground">
@@ -1574,8 +1582,7 @@ function ScheduleBody({
                   className="h-11 rounded-full border-destructive bg-card px-3 text-xs text-destructive sm:h-9"
                   title="Retry the edits that did not reach the database"
                 >
-                  <RefreshCw className="mr-1.5 h-3.5 w-3.5" /> Save failed —
-                  retry
+                  <RefreshCw className="mr-1.5" /> Save failed — retry
                 </Button>
               )}
               <div className="flex items-center rounded-full border border-border bg-card">
@@ -1754,7 +1761,7 @@ function ScheduleBody({
               aria-label="Dismiss rule warnings"
               className="rounded-full p-1 text-warning/70 hover:text-warning/70"
             >
-              <X className="h-3.5 w-3.5" />
+              <X />
             </button>
           </div>
         </div>
@@ -2190,6 +2197,7 @@ function FilterSheetButton({
           }
           className={cn(
             "relative h-11 w-11 shrink-0 rounded-full px-0",
+            TOUCH_ICON,
             dark
               ? cn(
                   "border-transparent bg-transparent text-white shadow-none hover:bg-white/10 hover:text-white dark:border-transparent dark:bg-transparent",
@@ -2281,6 +2289,7 @@ function IssuesButton({
       aria-label={`Issues only — ${flaggedCount} flagged`}
       className={cn(
         "relative h-11 w-11 shrink-0 rounded-full px-0 text-xs font-normal sm:h-9 sm:w-auto sm:px-3.5",
+        TOUCH_ICON,
         dark
           ? cn(
               "border-transparent bg-transparent shadow-none dark:border-transparent dark:bg-transparent",
@@ -2432,7 +2441,10 @@ function ScheduleMenu({
           variant="outline"
           aria-label="Schedule options"
           title="Undo, copy week, shift-code format, warnings"
-          className="h-11 sm:h-9 w-11 sm:w-9 rounded-full border-border px-0 text-muted-foreground"
+          className={cn(
+            "h-11 sm:h-9 w-11 sm:w-9 rounded-full border-border px-0 text-muted-foreground",
+            TOUCH_ICON,
+          )}
         >
           <MoreHorizontal className="h-4 w-4" />
         </Button>
@@ -2441,20 +2453,20 @@ function ScheduleMenu({
         {onSearch && (
           <>
             <DropdownMenuItem onSelect={onSearch}>
-              <Search className="mr-2 h-3.5 w-3.5" /> Search staff
+              <Search className="mr-2" /> Search staff
             </DropdownMenuItem>
             <DropdownMenuSeparator />
           </>
         )}
         <DropdownMenuItem disabled={undoDepth === 0} onSelect={onUndo}>
-          <Undo2 className="mr-2 h-3.5 w-3.5" /> Undo last change
+          <Undo2 className="mr-2" /> Undo last change
         </DropdownMenuItem>
         <DropdownMenuItem disabled={redoDepth === 0} onSelect={onRedo}>
-          <Redo2 className="mr-2 h-3.5 w-3.5" /> Redo
+          <Redo2 className="mr-2" /> Redo
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={onCopyWeek}>
-          <Copy className="mr-2 h-3.5 w-3.5" /> Copy week into…
+          <Copy className="mr-2" /> Copy week into…
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={onFormat}>
           {codeFormat === "short"
@@ -2534,7 +2546,7 @@ function RangeNav({
         onClick={onPrev}
         aria-label="Previous"
       >
-        <ChevronLeft className="h-3.5 w-3.5" />
+        <ChevronLeft />
       </Button>
       <span
         className={cn(
@@ -2551,7 +2563,7 @@ function RangeNav({
         onClick={onNext}
         aria-label="Next"
       >
-        <ChevronRight className="h-3.5 w-3.5" />
+        <ChevronRight />
       </Button>
     </div>
   );

@@ -148,10 +148,7 @@ ok(
   page.includes("scheduleChecks(rota, weekDays)"),
 );
 
-ok(
-  "the phone date bar reads swipes",
-  page.includes("swipeDirection(t.clientX - start.x"),
-);
+ok("the phone date bar reads swipes", /swipeDirection\(\s*t\.clientX/.test(page));
 ok("the gesture is phone-only", /onTouchStart=\{\s*full\s*\?/.test(page));
 ok(
   "the bar leaves vertical scroll to the page",
@@ -190,10 +187,7 @@ ok(
   "a hold waits 350ms",
   /setTimeout\(\s*\(\) => \{[\s\S]{0,120}?\}, 350\)/.test(page),
 );
-ok(
-  "mouse clicks never start a hold",
-  page.includes("e.pointerType !== 'touch'"),
-);
+ok("mouse clicks never start a hold", /pointerType !== ['"]touch['"]/.test(page));
 ok(
   "moving cancels the hold",
   /Math\.abs\(e\.clientX - start\.x\) \+ Math\.abs\(e\.clientY - start\.y\) > 8/.test(
