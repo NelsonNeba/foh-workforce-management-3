@@ -302,7 +302,6 @@ function ScheduleBody({
   const rotaRef = useRef(rota);
   rotaRef.current = rota;
   const [showFlags, setShowFlags] = useState(true);
-  const [pickerOpen, setPickerOpen] = useState(false);
   const [warnings, setWarnings] = useState<RotaWarning[]>([]);
   const [copyWeekOpen, setCopyWeekOpen] = useState(false);
 
@@ -1365,53 +1364,13 @@ function ScheduleBody({
               </div>
             </div>
             <div className="flex shrink-0 items-center gap-1.5">
-              <Sheet open={pickerOpen} onOpenChange={setPickerOpen}>
-                <SheetTrigger asChild>
-                  <Button
-                    variant="outline"
-                    aria-label="Jump to a date"
-                    title="Jump to a date"
-                    className={cn(
-                      "h-11 w-11 rounded-full px-0 transition-colors",
-                      TOUCH_ICON,
-                      rangeHasToday
-                        ? "border-primary bg-primary text-primary-foreground"
-                        : "border-border text-muted-foreground",
-                    )}
-                  >
-                    <CalendarDays className="h-4 w-4" />
-                  </Button>
-                </SheetTrigger>
-                <SheetContent side="bottom" className="rounded-t-2xl pb-safe">
-                  <SheetHeader className="text-left">
-                    <SheetTitle className="text-sm font-semibold">
-                      Jump to a date
-                    </SheetTitle>
-                  </SheetHeader>
-                  <div className="flex justify-center">
-                    <Calendar
-                      mode="single"
-                      selected={dateOfIso(days[0])}
-                      defaultMonth={dateOfIso(days[0])}
-                      onSelect={(d) => {
-                        if (!d) return;
-                        handleJumpDate(d);
-                        setPickerOpen(false);
-                      }}
-                    />
-                  </div>
-                  <Button
-                    variant="ghost"
-                    onClick={() => {
-                      handleJumpToday();
-                      setPickerOpen(false);
-                    }}
-                    className="h-11 w-full rounded-full text-xs font-normal text-primary"
-                  >
-                    Jump to today
-                  </Button>
-                </SheetContent>
-              </Sheet>
+              <DateJump
+                active={rangeHasToday}
+                current={days[0]}
+                onPick={handleJumpDate}
+                onToday={handleJumpToday}
+                className="h-11 w-11 rounded-full px-0"
+              />
               <Segmented
                 options={[
                   { value: "week", label: "Week" },
@@ -1460,7 +1419,7 @@ function ScheduleBody({
             <Button
               variant="outline"
               onClick={() => setLocked(!locked)}
-              aria-pressed={!locked}
+              aria-pressed={locked}
               aria-label={
                 locked
                   ? "Roster locked — tap to start editing"
@@ -1496,6 +1455,7 @@ function ScheduleBody({
                 ? `${freshLabel.charAt(0).toUpperCase()}${freshLabel.slice(1)}.`
                 : "",
               stale ? "Data may be stale — reload to confirm." : "",
+              saveBatch.isPending ? "Saving…" : isUpdating ? "Refreshing…" : "",
             ]
               .filter(Boolean)
               .join(" ") || undefined
@@ -1532,7 +1492,7 @@ function ScheduleBody({
               <Button
                 variant="outline"
                 onClick={() => setLocked(!locked)}
-                aria-pressed={!locked}
+                aria-pressed={locked}
                 aria-label={
                   locked
                     ? "Roster locked — tap to start editing"
@@ -1556,25 +1516,13 @@ function ScheduleBody({
                   <LockOpen className="h-4 w-4" />
                 )}
               </Button>
-              <Button
-                variant="outline"
-                onClick={handleJumpToday}
-                className="h-11 sm:h-9 rounded-full border-primary bg-card px-3 text-xs font-normal text-primary hover:bg-primary/5 hover:text-primary"
-              >
-                <CalendarDays className="mr-1.5" /> Today
-              </Button>
-              {saveBatch.isPending && (
-                <span className="flex h-11 sm:h-9 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-xs text-muted-foreground">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-warning" />{" "}
-                  Saving
-                </span>
-              )}
-              {!saveBatch.isPending && isUpdating && (
-                <span className="flex h-11 sm:h-9 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-xs text-muted-foreground">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" />{" "}
-                  Refreshing
-                </span>
-              )}
+              <DateJump
+                active={rangeHasToday}
+                current={days[0]}
+                onPick={handleJumpDate}
+                onToday={handleJumpToday}
+                className="h-11 w-11 rounded-full px-0 sm:h-9 sm:w-9"
+              />
               {saveFailed && (
                 <Button
                   variant="outline"
@@ -1638,6 +1586,7 @@ function ScheduleBody({
                 onToggleFlags={setShowFlags}
                 onToggleFull={() => setFull((v) => !v)}
                 full={full}
+                inlineHistory
               />
             </>
           }
@@ -2420,6 +2369,7 @@ function ScheduleMenu({
   onSearch,
   onToggleFull,
   full,
+  inlineHistory,
 }: {
   undoDepth: number;
   onUndo: () => void;
@@ -2432,6 +2382,8 @@ function ScheduleMenu({
   onToggleFlags: (v: boolean) => void;
   onSearch?: () => void;
   onToggleFull?: () => void;
+  /** The action row already carries undo/redo and full screen, so the menu omits them there. */
+  inlineHistory?: boolean;
   full?: boolean;
 }) {
   return (
@@ -2458,13 +2410,17 @@ function ScheduleMenu({
             <DropdownMenuSeparator />
           </>
         )}
-        <DropdownMenuItem disabled={undoDepth === 0} onSelect={onUndo}>
-          <Undo2 className="mr-2" /> Undo last change
-        </DropdownMenuItem>
-        <DropdownMenuItem disabled={redoDepth === 0} onSelect={onRedo}>
-          <Redo2 className="mr-2" /> Redo
-        </DropdownMenuItem>
-        <DropdownMenuSeparator />
+        {!inlineHistory && (
+          <>
+            <DropdownMenuItem disabled={undoDepth === 0} onSelect={onUndo}>
+              <Undo2 className="mr-2" /> Undo last change
+            </DropdownMenuItem>
+            <DropdownMenuItem disabled={redoDepth === 0} onSelect={onRedo}>
+              <Redo2 className="mr-2" /> Redo
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+          </>
+        )}
         <DropdownMenuItem onSelect={onCopyWeek}>
           <Copy className="mr-2" /> Copy week into…
         </DropdownMenuItem>
@@ -2480,13 +2436,84 @@ function ScheduleMenu({
         >
           Warnings
         </DropdownMenuCheckboxItem>
-        {onToggleFull && (
+        {onToggleFull && !inlineHistory && (
           <DropdownMenuItem onSelect={onToggleFull}>
             {full ? "Exit full screen" : "Full screen"}
           </DropdownMenuItem>
         )}
       </DropdownMenuContent>
     </DropdownMenu>
+  );
+}
+
+/**
+ * One calendar control for both header shapes: a 44px circle on a phone, 36px on the desktop, the same
+ * sheet inside with "Jump to today" as its first action. Two separate controls had drifted into two
+ * different date behaviours for one job.
+ */
+function DateJump({
+  active,
+  current,
+  onPick,
+  onToday,
+  className,
+}: {
+  /** The range on screen already contains today. */
+  active: boolean;
+  current: string;
+  onPick: (date: Date) => void;
+  onToday: () => void;
+  className?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  return (
+    <Sheet open={open} onOpenChange={setOpen}>
+      <SheetTrigger asChild>
+        <Button
+          variant="outline"
+          aria-label="Jump to a date"
+          title="Jump to a date"
+          className={cn(
+            className,
+            TOUCH_ICON,
+            active
+              ? "border-primary bg-primary text-primary-foreground"
+              : "border-border text-muted-foreground",
+          )}
+        >
+          <CalendarDays />
+        </Button>
+      </SheetTrigger>
+      <SheetContent side="bottom" className="rounded-t-2xl pb-safe">
+        <SheetHeader className="text-left">
+          <SheetTitle className="text-sm font-semibold">
+            Jump to a date
+          </SheetTitle>
+        </SheetHeader>
+        <div className="flex justify-center">
+          <Calendar
+            mode="single"
+            selected={dateOfIso(current)}
+            defaultMonth={dateOfIso(current)}
+            onSelect={(d) => {
+              if (!d) return;
+              onPick(d);
+              setOpen(false);
+            }}
+          />
+        </div>
+        <Button
+          variant="ghost"
+          onClick={() => {
+            onToday();
+            setOpen(false);
+          }}
+          className="h-11 w-full rounded-full text-xs font-normal text-primary"
+        >
+          Jump to today
+        </Button>
+      </SheetContent>
+    </Sheet>
   );
 }
 
