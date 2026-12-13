@@ -1435,7 +1435,7 @@ function ScheduleBody({
                 TOUCH_ICON,
                 locked
                   ? "border-border text-muted-foreground hover:bg-muted hover:text-foreground"
-                  : "border-warning bg-warning text-white hover:bg-warning/90 dark:text-neutral-950",
+                  : "border-warning/60 bg-card text-warning hover:bg-warning/10",
               )}
             >
               {locked ? (
@@ -1507,7 +1507,7 @@ function ScheduleBody({
                   "h-11 w-11 rounded-full px-0 sm:h-9 sm:w-9",
                   locked
                     ? "border-border text-muted-foreground hover:bg-muted hover:text-foreground"
-                    : "border-warning bg-warning text-white hover:bg-warning/90 dark:text-neutral-950",
+                    : "border-warning/60 bg-card text-warning hover:bg-warning/10",
                 )}
               >
                 {locked ? (
@@ -2159,7 +2159,7 @@ function FilterSheetButton({
           {active.length > 0 && (
             <span
               aria-hidden
-              className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-primary ring-1 ring-black/30"
+              className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-[hsl(var(--warning-on-chrome))] ring-1 ring-black/40"
             />
           )}
         </Button>
@@ -2243,7 +2243,7 @@ function IssuesButton({
           ? cn(
               "border-transparent bg-transparent shadow-none dark:border-transparent dark:bg-transparent",
               flaggedCount > 0
-                ? "text-warning hover:bg-warning/10 hover:text-warning"
+                ? "text-[hsl(var(--warning-on-chrome))] hover:bg-white/10"
                 : "text-white/70 hover:bg-white/10 hover:text-white",
               issuesOnly && "bg-white/10",
             )
@@ -2477,7 +2477,7 @@ function DateJump({
             className,
             TOUCH_ICON,
             active
-              ? "border-primary bg-primary text-primary-foreground"
+              ? "border-primary bg-card text-primary"
               : "border-border text-muted-foreground",
           )}
         >
@@ -2569,7 +2569,7 @@ function RangeNav({
       <Button
         variant="ghost"
         size="icon"
-        className="h-10 w-10 rounded-full sm:h-9 sm:w-9"
+        className="h-10 w-10 rounded-full text-muted-foreground sm:h-9 sm:w-9"
         onClick={onPrev}
         aria-label="Previous"
       >
@@ -2586,7 +2586,7 @@ function RangeNav({
       <Button
         variant="ghost"
         size="icon"
-        className="h-10 w-10 rounded-full sm:h-9 sm:w-9"
+        className="h-10 w-10 rounded-full text-muted-foreground sm:h-9 sm:w-9"
         onClick={onNext}
         aria-label="Next"
       >

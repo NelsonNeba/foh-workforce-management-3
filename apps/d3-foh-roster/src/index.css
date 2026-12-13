@@ -28,6 +28,8 @@
        reaches for bg-black and another "sometimes dark" band appears. */
     --chrome: 0 0% 0%;
     --chrome-foreground: 0 0% 100%;
+    /* Amber for the black app bar. --warning is tuned for white surfaces; on black it is 3.06:1. */
+    --warning-on-chrome: 48 96% 62%;
 
     --muted: 49 47% 81%;
     /* was identical to --foreground, so secondary text had no hierarchy: 5.87:1 on white */
