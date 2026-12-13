@@ -1,9 +1,9 @@
-import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
-import { z } from 'zod';
-import { toast } from 'sonner';
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { z } from "zod";
+import { toast } from "sonner";
 import {
   AlertTriangle,
   SlidersHorizontal,
@@ -23,8 +23,12 @@ import {
   Minimize2,
   RefreshCw,
   ChevronDown,
-} from 'lucide-react';
-import { Popover, PopoverContent, PopoverTrigger } from '@project/components/ui/popover';
+} from "lucide-react";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@project/components/ui/popover";
 import {
   Dialog,
   DialogContent,
@@ -32,8 +36,14 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '@project/components/ui/dialog';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@project/components/ui/select';
+} from "@project/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@project/components/ui/select";
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -41,13 +51,19 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@project/components/ui/dropdown-menu';
-import { Switch } from '@project/components/ui/switch';
-import { Label } from '@project/components/ui/label';
-import { Button } from '@project/components/ui/button';
-import { cn } from '@project/components/lib/utils';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@project/components/ui/sheet';
-import { Calendar } from '@project/components/ui/calendar';
+} from "@project/components/ui/dropdown-menu";
+import { Switch } from "@project/components/ui/switch";
+import { Label } from "@project/components/ui/label";
+import { Button } from "@project/components/ui/button";
+import { cn } from "@project/components/lib/utils";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@project/components/ui/sheet";
+import { Calendar } from "@project/components/ui/calendar";
 import {
   DeptGroupTabs,
   OptionTiles,
@@ -57,9 +73,15 @@ import {
   SearchInput,
   SectionFilter,
   Segmented,
-} from '../../components/bits';
-import type { DeptGroupFilter } from '../../lib/types';
-import { monthRange, scheduleQuery, useRosterMutation, useScheduleData, type SchedulePayload } from '../../lib/queries';
+} from "../../components/bits";
+import type { DeptGroupFilter } from "../../lib/types";
+import {
+  monthRange,
+  scheduleQuery,
+  useRosterMutation,
+  useScheduleData,
+  type SchedulePayload,
+} from "../../lib/queries";
 import {
   absenceOn,
   addDays,
@@ -80,35 +102,50 @@ import {
   sortBySection,
   rosterSegments,
   sectionedDepartments,
-} from '../../lib/rota';
-import { collectWarnings, type RotaWarning } from '../../lib/warnings';
-import { scheduleChecks, type CheckKind, type ScheduleCheck } from '../../lib/schedule-checks';
-import { SaveQueue } from '../../lib/save-queue';
-import { swipeDirection } from '../../lib/swipe';
-import { ScheduleHealth, IssueNavigator, CoveragePanel, PersonPanel } from '../../components/schedule-health';
-import { SchedulePublish } from '../../components/schedule-publish';
-import { ShiftChoices } from '../../components/shift-choices';
-import { saveEntries, publishRoster } from '../../lib/roster.functions';
-import { DEPARTMENTS, DEPT_GROUP_FILTERS, type Entry, type RosterData, type Staff } from '../../lib/types';
+} from "../../lib/rota";
+import { collectWarnings, type RotaWarning } from "../../lib/warnings";
+import {
+  scheduleChecks,
+  type CheckKind,
+  type ScheduleCheck,
+} from "../../lib/schedule-checks";
+import { SaveQueue } from "../../lib/save-queue";
+import { swipeDirection } from "../../lib/swipe";
+import {
+  ScheduleHealth,
+  IssueNavigator,
+  CoveragePanel,
+  PersonPanel,
+} from "../../components/schedule-health";
+import { SchedulePublish } from "../../components/schedule-publish";
+import { ShiftChoices } from "../../components/shift-choices";
+import { saveEntries, publishRoster } from "../../lib/roster.functions";
+import {
+  DEPARTMENTS,
+  DEPT_GROUP_FILTERS,
+  type Entry,
+  type RosterData,
+  type Staff,
+} from "../../lib/types";
 
-export const Route = createFileRoute('/_app/schedule')({
+export const Route = createFileRoute("/_app/schedule")({
   validateSearch: z.object({
     month: z.string().optional(),
     filter: z.enum(DEPT_GROUP_FILTERS).optional(),
-    section: z.enum(['Opening', 'Closing']).optional(),
+    section: z.enum(["Opening", "Closing"]).optional(),
     q: z.string().optional(),
     issuesOnly: z.boolean().optional(),
-    view: z.enum(['month', 'week']).optional(),
+    view: z.enum(["month", "week"]).optional(),
     review: z.boolean().optional(),
     week: z.string().optional(),
   }),
-  head: () => ({ meta: [{ title: 'Schedule · D3 FOH' }] }),
+  head: () => ({ meta: [{ title: "Schedule · D3 FOH" }] }),
   pendingComponent: PageSkeleton,
   errorComponent: RouteError,
   component: SchedulePage,
 });
 
-type CodeFormat = 'short' | 'full';
+type CodeFormat = "short" | "full";
 
 /** Roving-tabindex navigation for the schedule grid, shared with each cell. */
 type GridNav = {
@@ -131,11 +168,20 @@ const cellKey = (staffId: string, date: string) => `${staffId}|${date}`;
  * someone on a tablet (where `title` never appears) can read, so every rule break gets a
  * distinct shape as well.
  */
-function flagGlyph(f: { longRun: boolean; shortRest: boolean; overCap: boolean; missing: boolean }) {
-  if (f.missing) return { char: '?', tone: 'text-orange-700', label: 'unassigned' };
-  if (f.shortRest) return { char: '!', tone: 'text-red-700', label: 'short rest' };
-  if (f.overCap) return { char: '▲', tone: 'text-red-700', label: 'over weekly cap' };
-  if (f.longRun) return { char: '→', tone: 'text-violet-700', label: 'long run' };
+function flagGlyph(f: {
+  longRun: boolean;
+  shortRest: boolean;
+  overCap: boolean;
+  missing: boolean;
+}) {
+  if (f.missing)
+    return { char: "?", tone: "text-orange-700", label: "unassigned" };
+  if (f.shortRest)
+    return { char: "!", tone: "text-red-700", label: "short rest" };
+  if (f.overCap)
+    return { char: "▲", tone: "text-red-700", label: "over weekly cap" };
+  if (f.longRun)
+    return { char: "→", tone: "text-violet-700", label: "long run" };
   return null;
 }
 
@@ -151,30 +197,32 @@ const isWeekend = (iso: string) => {
  */
 /** Date ⇄ local ISO. Midnight-safe: toISOString would shift a local evening back a day. */
 function isoOfDate(d: Date): string {
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 function dateOfIso(iso: string): Date {
-  const [y, m, d] = iso.split('-').map(Number);
+  const [y, m, d] = iso.split("-").map(Number);
   return new Date(y, (m ?? 1) - 1, d ?? 1);
 }
 
 function formatShiftText(code: string, format: CodeFormat) {
-  if (!code) return '';
-  if (format === 'full') return code;
-  return isPendingOff(code) ? 'Pend.' : code.replace(/:00/g, '');
+  if (!code) return "";
+  if (format === "full") return code;
+  return isPendingOff(code) ? "Pend." : code.replace(/:00/g, "");
 }
 
 /** The header row needs ~1024px for title + actions; the grid itself is usable from 768px. */
 function useIsDesktop() {
   const [desktop, setDesktop] = useState(() =>
-    typeof window === 'undefined' ? true : window.matchMedia('(min-width: 1024px)').matches,
+    typeof window === "undefined"
+      ? true
+      : window.matchMedia("(min-width: 1024px)").matches,
   );
   useEffect(() => {
-    const mq = window.matchMedia('(min-width: 1024px)');
+    const mq = window.matchMedia("(min-width: 1024px)");
     const onChange = () => setDesktop(mq.matches);
     onChange();
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
   }, []);
   return desktop;
 }
@@ -190,7 +238,15 @@ function SchedulePage() {
   const { data, isUpdating, updatedAt } = useScheduleData(ym);
   // Only the first visit of a month gets here with nothing saved; a reload paints the saved copy instead.
   if (!data) return <PageSkeleton />;
-  return <ScheduleBody search={search} ym={ym} data={data} isUpdating={isUpdating} updatedAt={updatedAt} />;
+  return (
+    <ScheduleBody
+      search={search}
+      ym={ym}
+      data={data}
+      isUpdating={isUpdating}
+      updatedAt={updatedAt}
+    />
+  );
 }
 
 type ScheduleSearch = ReturnType<typeof Route.useSearch>;
@@ -216,19 +272,20 @@ function ScheduleBody({
     const t = setInterval(() => setClock(Date.now()), 60_000);
     return () => clearInterval(t);
   }, []);
-  const age = typeof updatedAt === 'number' ? Math.max(0, clock - updatedAt) : null;
+  const age =
+    typeof updatedAt === "number" ? Math.max(0, clock - updatedAt) : null;
   const freshLabel =
     age === null
-      ? ''
+      ? ""
       : age < 60_000
-        ? 'updated just now'
+        ? "updated just now"
         : age < 3_600_000
           ? `updated ${Math.floor(age / 60_000)} min ago`
           : `updated ${Math.floor(age / 3_600_000)} h ago`;
   const stale = age !== null && age > 5 * 60_000;
-  const filter = search.filter ?? 'All';
+  const filter = search.filter ?? "All";
   const section = search.section;
-  const q = search.q ?? '';
+  const q = search.q ?? "";
   const issuesOnly = search.issuesOnly ?? false;
 
   const qc = useQueryClient();
@@ -247,14 +304,24 @@ function ScheduleBody({
   // Two views, one grid. The week runs Monday to Sunday and always belongs to the month in the URL, so the
   // payload, the selection, the picker and the undo stack are identical in both. A phone opens on the week —
   // 31 columns of sideways scrolling is not a first screen.
-  const view = search.view ?? (isDesktop ? 'month' : 'week');
-  const weekStart = mondayOf(search.week ?? (ym === today.slice(0, 7) ? today : `${ym}-01`));
+  const view = search.view ?? (isDesktop ? "month" : "week");
+  const weekStart = mondayOf(
+    search.week ?? (ym === today.slice(0, 7) ? today : `${ym}-01`),
+  );
   const days = useMemo(
-    () => (view === 'week' ? Array.from({ length: 7 }, (_, i) => addDays(weekStart, i)) : monthDays(ym)),
+    () =>
+      view === "week"
+        ? Array.from({ length: 7 }, (_, i) => addDays(weekStart, i))
+        : monthDays(ym),
     [view, weekStart, ym],
   );
   const clearOverride = useCallback((entries: Entry[]) => {
-    setOverrides(prev => prev.filter(x => !entries.some(e => e.staffId === x.staffId && e.date === x.date)));
+    setOverrides((prev) =>
+      prev.filter(
+        (x) =>
+          !entries.some((e) => e.staffId === x.staffId && e.date === x.date),
+      ),
+    );
   }, []);
 
   /**
@@ -262,25 +329,32 @@ function ScheduleBody({
    * month plus four other pages' queries; now the month is patched in place and the other pages are
    * marked stale so they refresh when someone opens them.
    */
-  type MonthPatch = { key: ReturnType<typeof scheduleQuery>['queryKey']; entries: Entry[] };
+  type MonthPatch = {
+    key: ReturnType<typeof scheduleQuery>["queryKey"];
+    entries: Entry[];
+  };
   type SaveVars = { entries: Entry[]; patches: MonthPatch[] };
 
   const saveBatch = useMutation({
-    mutationFn: (vars: SaveVars) => saveEntries({ data: { entries: vars.entries } }),
+    mutationFn: (vars: SaveVars) =>
+      saveEntries({ data: { entries: vars.entries } }),
     onSuccess: (res, vars) => {
       for (const patch of vars.patches) {
         qc.setQueryData(patch.key, (prev: SchedulePayload | undefined) =>
           prev
             ? {
                 ...prev,
-                grid: { ...prev.grid, entries: mergeEntries(prev.grid.entries, patch.entries) },
+                grid: {
+                  ...prev.grid,
+                  entries: mergeEntries(prev.grid.entries, patch.entries),
+                },
                 side: { ...prev.side, unpublished: res.unpublished },
               }
             : prev,
         );
       }
-      for (const key of ['portal', 'swaps', 'leave-plan', 'team-overview']) {
-        qc.invalidateQueries({ queryKey: [key], refetchType: 'none' });
+      for (const key of ["portal", "swaps", "leave-plan", "team-overview"]) {
+        qc.invalidateQueries({ queryKey: [key], refetchType: "none" });
       }
       // The same pure warning pass the server used to run, against the month this page already holds.
       setWarnings(collectWarnings(data, vars.entries));
@@ -316,7 +390,7 @@ function ScheduleBody({
     for (const e of pending) {
       const r = monthRange(e.date.slice(0, 7));
       const key = scheduleQuery(r.from, r.to).queryKey;
-      const id = String(key[1]) + '|' + String(key[2]);
+      const id = String(key[1]) + "|" + String(key[2]);
       const bucket = byMonth.get(id) ?? { key, entries: [] };
       bucket.entries.push(e);
       byMonth.set(id, bucket);
@@ -338,43 +412,39 @@ function ScheduleBody({
 
   // Two formats, one 24px row height. Short by default; the choice sticks per device.
   const [codeFormat, setCodeFormat] = useState<CodeFormat>(() => {
-    if (typeof window === 'undefined') return 'short';
-    return window.localStorage.getItem('d3-schedule-format') === 'full' ? 'full' : 'short';
+    if (typeof window === "undefined") return "short";
+    return window.localStorage.getItem("d3-schedule-format") === "full"
+      ? "full"
+      : "short";
   });
   const applyFormat = (next: CodeFormat) => {
     setCodeFormat(next);
     try {
-      window.localStorage.setItem('d3-schedule-format', next);
-    } catch {
-      /* private mode: the change still applies to this page */
-    }
-  };
-  // Weekly working-day counts beside each name. Off by default: the phone's name column is 80px.
-  const [showWeekCount, setShowWeekCount] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    return window.localStorage.getItem('d3-schedule-weekcount') === 'on';
-  });
-  const applyWeekCount = (next: boolean) => {
-    setShowWeekCount(next);
-    try {
-      window.localStorage.setItem('d3-schedule-weekcount', next ? 'on' : 'off');
+      window.localStorage.setItem("d3-schedule-format", next);
     } catch {
       /* private mode: the change still applies to this page */
     }
   };
   // Spreadsheet selection: anchor is where a selection started, focus is where it ended.
-  const [selAnchor, setSelAnchor] = useState<{ r: number; c: number } | null>(null);
-  const [selFocus, setSelFocus] = useState<{ r: number; c: number } | null>(null);
+  const [selAnchor, setSelAnchor] = useState<{ r: number; c: number } | null>(
+    null,
+  );
+  const [selFocus, setSelFocus] = useState<{ r: number; c: number } | null>(
+    null,
+  );
   const lastDragEnd = useRef(0);
   const dragRef = useRef<{
-    kind: 'select' | 'fill';
+    kind: "select" | "fill";
     ar: number;
     ac: number;
     focus: { r: number; c: number } | null;
   } | null>(null);
   const pointerRef = useRef<{ x: number; y: number } | null>(null);
   const rafRef = useRef(0);
-  const visualRef = useRef<{ keys: Set<string>; mode: 'select' | 'fill' }>({ keys: new Set(), mode: 'select' });
+  const visualRef = useRef<{ keys: Set<string>; mode: "select" | "fill" }>({
+    keys: new Set(),
+    mode: "select",
+  });
   const clipboardRef = useRef<string[][] | null>(null);
   const redoRef = useRef<Entry[][]>([]);
   const undoRef = useRef<Entry[][]>([]);
@@ -387,23 +457,25 @@ function ScheduleBody({
   // once the shell has mounted.
   const [headerSlot, setHeaderSlot] = useState<HTMLElement | null>(null);
   useEffect(() => {
-    setHeaderSlot(document.getElementById('foh-header-slot'));
+    setHeaderSlot(document.getElementById("foh-header-slot"));
   }, []);
   // Dismissal is keyed to the date the plan currently stops at: extend the roster and the notice
   // comes back on its own, because the thing it was warning about has changed.
-  const [bannerDismissedFor, setBannerDismissedFor] = useState<string | null>(() => {
-    try {
-      return window.localStorage.getItem('d3-schedule-banner-dismissed');
-    } catch {
-      return null;
-    }
-  });
+  const [bannerDismissedFor, setBannerDismissedFor] = useState<string | null>(
+    () => {
+      try {
+        return window.localStorage.getItem("d3-schedule-banner-dismissed");
+      } catch {
+        return null;
+      }
+    },
+  );
   const [phoneSearch, setPhoneSearch] = useState(false);
   // Health strip state: which check is filtering the grid, and where the navigator is standing.
   const [checkFilter, setCheckFilter] = useState<CheckKind | null>(null);
   const [issueIndex, setIssueIndex] = useState(0);
   // One panel at a time: 'date:YYYY-MM-DD' for coverage, 'person:<id>' for an employee.
-  const [panel, setPanel] = useState('');
+  const [panel, setPanel] = useState("");
   const [collapsedDepts, setCollapsedDepts] = useState<Set<string>>(new Set());
   const [full, setFull] = useState(false);
   const [saveFailed, setSaveFailed] = useState(false);
@@ -419,7 +491,8 @@ function ScheduleBody({
       syncRaf.current = 0;
       const body = tableScrollRef.current;
       const head = headScrollRef.current;
-      if (body && head && head.scrollLeft !== body.scrollLeft) head.scrollLeft = body.scrollLeft;
+      if (body && head && head.scrollLeft !== body.scrollLeft)
+        head.scrollLeft = body.scrollLeft;
     });
   }, []);
   useEffect(
@@ -431,7 +504,11 @@ function ScheduleBody({
   const todayThRef = useRef<HTMLTableCellElement>(null);
 
   const setSearch = (patch: Partial<typeof search>) =>
-    navigate({ to: '.', search: prev => ({ ...prev, ...patch }), replace: true });
+    navigate({
+      to: ".",
+      search: (prev) => ({ ...prev, ...patch }),
+      replace: true,
+    });
 
   // The header is a second table; it has to catch up whenever the body moves for any reason other
   // than a user scroll (a remount, a week change, scrollToToday).
@@ -444,22 +521,31 @@ function ScheduleBody({
     const th = todayThRef.current;
     if (!container || !th) return;
     const stickyOffset = 128;
-    container.scrollTo({ left: Math.max(0, th.offsetLeft - stickyOffset), behavior: 'smooth' });
+    container.scrollTo({
+      left: Math.max(0, th.offsetLeft - stickyOffset),
+      behavior: "smooth",
+    });
   }, []);
 
   const handleJumpDate = (d: Date) => {
     const iso = isoOfDate(d);
-    setSearch({ month: iso.slice(0, 7), week: view === 'week' ? mondayOf(iso) : undefined });
+    setSearch({
+      month: iso.slice(0, 7),
+      week: view === "week" ? mondayOf(iso) : undefined,
+    });
   };
 
   const handleJumpToday = () => {
     const currentYm = today.slice(0, 7);
-    if (view === 'week') {
-      setSearch({ view: 'week', week: mondayOf(today), month: currentYm });
+    if (view === "week") {
+      setSearch({ view: "week", week: mondayOf(today), month: currentYm });
       return;
     }
     if (ym !== currentYm) {
-      navigate({ to: '.', search: prev => ({ ...prev, month: currentYm, week: undefined }) });
+      navigate({
+        to: ".",
+        search: (prev) => ({ ...prev, month: currentYm, week: undefined }),
+      });
     } else {
       scrollToToday();
     }
@@ -467,25 +553,26 @@ function ScheduleBody({
 
   // Always write the view into the URL. Clearing it looked tidy but the default for a missing param
   // is the week on a phone, so choosing Month fell straight back to the week.
-  const setView = (next: 'month' | 'week') => setSearch({ view: next, week: next === 'week' ? weekStart : undefined });
+  const setView = (next: "month" | "week") =>
+    setSearch({ view: next, week: next === "week" ? weekStart : undefined });
 
   // A week step that leaves the month carries the month with it: the month is what the data is keyed on.
   const stepRange = (n: number) => {
-    if (view !== 'week') {
+    if (view !== "week") {
       setSearch({ month: shiftYm(ym, n), week: undefined });
       return;
     }
     const next = addDays(weekStart, 7 * n);
-    setSearch({ week: next, month: next.slice(0, 7), view: 'week' });
+    setSearch({ week: next, month: next.slice(0, 7), view: "week" });
   };
 
   // "7 – 13 Dec" inside one month, "28 Dec – 3 Jan" across two. The old label mixed formats — a bare day on
   // the left, a weekday on the right — which read as a typo and spent 162px of the widest row on a phone.
   const rangeLabel = (() => {
-    if (view !== 'week') return monthLabel(ym);
+    if (view !== "week") return monthLabel(ym);
     const first = days[0];
     const last = days[days.length - 1];
-    const noWeekday = (d: string) => shortDate(d).split(' ').slice(1).join(' ');
+    const noWeekday = (d: string) => shortDate(d).split(" ").slice(1).join(" ");
     return first.slice(0, 7) === last.slice(0, 7)
       ? `${Number(first.slice(8, 10))} – ${noWeekday(last)}`
       : `${noWeekday(first)} – ${noWeekday(last)}`;
@@ -507,22 +594,26 @@ function ScheduleBody({
         undoRef.current = [
           ...undoRef.current.slice(-19),
           opts?.undoTo ??
-            entries.map(e => ({
+            entries.map((e) => ({
               staffId: e.staffId,
               date: e.date,
               code: rotaRef.current.get(e.staffId, e.date),
-              note: '',
+              note: "",
             })),
         ];
         setUndoDepth(undoRef.current.length);
         redoRef.current = [];
         setRedoDepth(0);
       }
-      setOverrides(prev => {
-        const keys = new Set(entries.map(e => cellKey(e.staffId, e.date)));
-        return [...prev.filter(x => !keys.has(cellKey(x.staffId, x.date))), ...entries];
+      setOverrides((prev) => {
+        const keys = new Set(entries.map((e) => cellKey(e.staffId, e.date)));
+        return [
+          ...prev.filter((x) => !keys.has(cellKey(x.staffId, x.date))),
+          ...entries,
+        ];
       });
-      for (const e of entries) pendingRef.current.set(cellKey(e.staffId, e.date), e);
+      for (const e of entries)
+        pendingRef.current.set(cellKey(e.staffId, e.date), e);
       if (flushTimerRef.current) clearTimeout(flushTimerRef.current);
       flushTimerRef.current = window.setTimeout(flushSaves, 400);
     },
@@ -538,7 +629,12 @@ function ScheduleBody({
     // Capture what the cells hold now, so redo can put it back.
     redoRef.current = [
       ...redoRef.current.slice(-19),
-      previous.map(e => ({ staffId: e.staffId, date: e.date, code: rotaRef.current.get(e.staffId, e.date), note: '' })),
+      previous.map((e) => ({
+        staffId: e.staffId,
+        date: e.date,
+        code: rotaRef.current.get(e.staffId, e.date),
+        note: "",
+      })),
     ];
     setRedoDepth(redoRef.current.length);
     applyBatch(previous, { undoable: false });
@@ -548,14 +644,15 @@ function ScheduleBody({
     (staffId: string, date: string, code: string) => {
       if (lockedRef.current) return;
       const before = rotaRef.current.get(staffId, date);
-      applyBatch([{ staffId, date, code, note: '' }]);
+      applyBatch([{ staffId, date, code, note: "" }]);
       // Replacing a shift is the one edit that is easy to do by accident, so the way back is offered where it
       // happened instead of only in the keyboard shortcut nobody was told about.
       if (before && before !== code) {
-        const name = rotaRef.current.allStaff.find(s => s.id === staffId)?.name ?? '';
-        toast(`Replaced ${before} with ${code || 'nothing'}`, {
+        const name =
+          rotaRef.current.allStaff.find((s) => s.id === staffId)?.name ?? "";
+        toast(`Replaced ${before} with ${code || "nothing"}`, {
           description: `${name} · ${shortDate(date)}`,
-          action: { label: 'Undo', onClick: () => undoBatch() },
+          action: { label: "Undo", onClick: () => undoBatch() },
         });
       }
     },
@@ -564,7 +661,7 @@ function ScheduleBody({
 
   const hasMonthlyIssue = useCallback(
     (s: Staff) =>
-      days.some(d => {
+      days.some((d) => {
         const f = rota.flags(s, d);
         return f.longRun || f.shortRest || f.overCap || f.missing;
       }),
@@ -572,18 +669,21 @@ function ScheduleBody({
   );
 
   const allStaff = sortBySection(sortStaff(rota.staff), rota, days);
-  const flaggedCount = useMemo(() => allStaff.filter(hasMonthlyIssue).length, [allStaff, hasMonthlyIssue]);
+  const flaggedCount = useMemo(
+    () => allStaff.filter(hasMonthlyIssue).length,
+    [allStaff, hasMonthlyIssue],
+  );
 
   const visibleStaff = useMemo(() => {
     const query = q.trim().toLowerCase();
-    return allStaff.filter(s => {
+    return allStaff.filter((s) => {
       if (!groupMatches(s, filter)) return false;
       if (section && rota.section(s.id, days) !== section) return false;
       if (
         query &&
         !s.name.toLowerCase().includes(query) &&
         !s.role.toLowerCase().includes(query) &&
-        !s.skills.some(sk => sk.toLowerCase().includes(query))
+        !s.skills.some((sk) => sk.toLowerCase().includes(query))
       ) {
         return false;
       }
@@ -592,56 +692,96 @@ function ScheduleBody({
     });
   }, [allStaff, filter, q, issuesOnly, hasMonthlyIssue]);
 
-  const visibleDepartments = DEPARTMENTS.filter(d => visibleStaff.some(s => s.department === d));
+  const visibleDepartments = DEPARTMENTS.filter((d) =>
+    visibleStaff.some((s) => s.department === d),
+  );
   // Department bands, split by part of day where the team works both halves.
-  const sectioned = useMemo(() => sectionedDepartments(rota.staff, rota, days, DEPARTMENTS), [rota, days]);
+  const sectioned = useMemo(
+    () => sectionedDepartments(rota.staff, rota, days, DEPARTMENTS),
+    [rota, days],
+  );
   // The badge has to answer a tap, not a round trip. The server total is roster-wide; adjust it by what has
   // been edited since the payload arrived, using this month's own starting pending count as the baseline.
   // The server counts it, every save returns it, and the cache patch carries it. No client-side
   // arithmetic means no delta to cancel itself out.
   const unpublished = data.unpublished?.pending ?? 0;
 
-  const publish = useRosterMutation(() => publishRoster(), 'Published — My Shifts is up to date');
+  const publish = useRosterMutation(
+    () => publishRoster(),
+    "Published — My Shifts is up to date",
+  );
 
   // One number per person, read once per roster change rather than once per cell. The week is the one
   // on screen when today is in view (so the badge matches the cap checks), otherwise the first visible day's.
-  const weekMonday = useMemo(() => mondayOf(days.includes(today) ? today : days[0]), [days, today]);
+  const weekMonday = useMemo(
+    () => mondayOf(days.includes(today) ? today : days[0]),
+    [days, today],
+  );
   // The strip reports on that same week, not the whole month: a problem three weeks out is not today's work,
   // and a month-wide count only teaches the manager to ignore the strip.
-  const weekDays = useMemo(() => days.filter(d => d >= weekMonday && d < addDays(weekMonday, 7)), [days, weekMonday]);
-  const checks = useMemo(() => scheduleChecks(rota, weekDays), [rota, weekDays]);
-  const weekCounts = useMemo(
-    () => new Map(rota.staff.map(s => [s.id, rota.weekTotal(s.id, weekMonday)])),
-    [rota, weekMonday],
+  const weekDays = useMemo(
+    () => days.filter((d) => d >= weekMonday && d < addDays(weekMonday, 7)),
+    [days, weekMonday],
+  );
+  const checks = useMemo(
+    () => scheduleChecks(rota, weekDays),
+    [rota, weekDays],
   );
   // Tapping a strip count filters the grid to the people that count names.
   const checkStaffIds = useMemo(
     () =>
-      checkFilter ? new Set(checks.filter(c => c.kind === checkFilter && c.staffId).map(c => c.staffId as string)) : null,
+      checkFilter
+        ? new Set(
+            checks
+              .filter((c) => c.kind === checkFilter && c.staffId)
+              .map((c) => c.staffId as string),
+          )
+        : null,
     [checks, checkFilter],
   );
   const shownStaff = useMemo(
-    () => (checkStaffIds ? visibleStaff.filter(s => checkStaffIds.has(s.id)) : visibleStaff),
+    () =>
+      checkStaffIds
+        ? visibleStaff.filter((s) => checkStaffIds.has(s.id))
+        : visibleStaff,
     [visibleStaff, checkStaffIds],
   );
   const visibleChecks = useMemo(
-    () => (checkFilter ? checks.filter(c => c.kind === checkFilter) : []),
+    () => (checkFilter ? checks.filter((c) => c.kind === checkFilter) : []),
     [checks, checkFilter],
   );
   const segments = useMemo(
-    () => rosterSegments(shownStaff, rota, days, DEPARTMENTS, section, sectioned),
+    () =>
+      rosterSegments(shownStaff, rota, days, DEPARTMENTS, section, sectioned),
     [shownStaff, rota, days, section],
   );
-  const activeFilterCount = [filter !== 'All', q.trim() !== '', issuesOnly, !!section, !!checkFilter].filter(Boolean).length;
+  const activeFilterCount = [
+    filter !== "All",
+    q.trim() !== "",
+    issuesOnly,
+    !!section,
+    !!checkFilter,
+  ].filter(Boolean).length;
   const hasFilters = activeFilterCount > 0;
   const resetFilters = () => {
-    setSearch({ filter: undefined, q: undefined, issuesOnly: undefined, section: undefined });
+    setSearch({
+      filter: undefined,
+      q: undefined,
+      issuesOnly: undefined,
+      section: undefined,
+    });
     setCheckFilter(null);
   };
 
   // Visual row order: department bands, then staff inside each band.
-  const orderedStaff = useMemo(() => segments.flatMap(seg => seg.staff), [visibleDepartments, visibleStaff]);
-  const rowKeys = useMemo(() => orderedStaff.map(s => days.map(d => cellKey(s.id, d))), [orderedStaff, days]);
+  const orderedStaff = useMemo(
+    () => segments.flatMap((seg) => seg.staff),
+    [visibleDepartments, visibleStaff],
+  );
+  const rowKeys = useMemo(
+    () => orderedStaff.map((s) => days.map((d) => cellKey(s.id, d))),
+    [orderedStaff, days],
+  );
 
   /** An issue about a whole day opens its coverage panel; an issue about a person focuses their cell. */
   const jumpToCheck = useCallback(
@@ -655,7 +795,7 @@ function ScheduleBody({
       setActiveCell(key);
       requestAnimationFrame(() => {
         const el = cellRefs.current.get(key);
-        el?.scrollIntoView({ block: 'center', inline: 'center' });
+        el?.scrollIntoView({ block: "center", inline: "center" });
         el?.focus();
       });
     },
@@ -663,7 +803,10 @@ function ScheduleBody({
   );
 
   const panelStaff = useMemo(
-    () => (panel.startsWith('person:') ? rota.staff.find(s => s.id === panel.slice(7)) : undefined),
+    () =>
+      panel.startsWith("person:")
+        ? rota.staff.find((s) => s.id === panel.slice(7))
+        : undefined,
     [panel, rota],
   );
 
@@ -710,7 +853,9 @@ function ScheduleBody({
    */
   const selectWeekFor = useCallback(
     (staffId: string) => {
-      const cols = days.map((d, i) => ({ d, i })).filter(({ d }) => d >= weekMonday && d < addDays(weekMonday, 7));
+      const cols = days
+        .map((d, i) => ({ d, i }))
+        .filter(({ d }) => d >= weekMonday && d < addDays(weekMonday, 7));
       if (!cols.length) return;
       const r = posOf.get(cellKey(staffId, cols[0].d))?.r;
       if (r === undefined) return;
@@ -730,34 +875,43 @@ function ScheduleBody({
         for (let c = selRect.c0; c <= selRect.c1; c++) {
           const key = rowKeys[r]?.[c];
           if (!key) continue;
-          const [staffId, date] = key.split('|');
-          const person = rota.staff.find(x => x.id === staffId);
+          const [staffId, date] = key.split("|");
+          const person = rota.staff.find((x) => x.id === staffId);
           if (!person || absenceOn(person, date)) continue;
-          entries.push({ staffId, date, code, note: '' });
+          entries.push({ staffId, date, code, note: "" });
         }
       }
       if (entries.length) {
         applyBatch(entries);
-        toast.success(`${entries.length} cell${entries.length === 1 ? '' : 's'} updated`);
+        toast.success(
+          `${entries.length} cell${entries.length === 1 ? "" : "s"} updated`,
+        );
       } else {
-        toast('Nothing changed', { description: 'Every cell in the selection is protected by leave or a staff block.' });
+        toast("Nothing changed", {
+          description:
+            "Every cell in the selection is protected by leave or a staff block.",
+        });
       }
     },
     [selRect, rowKeys, rota, applyBatch],
   );
 
   const codeAt = (key: string) => {
-    const [staffId, date] = key.split('|');
+    const [staffId, date] = key.split("|");
     return rota.get(staffId, date);
   };
 
   const copySelection = useCallback(() => {
     if (!selRect) return;
-    const grid = rowKeys.slice(selRect.r0, selRect.r1 + 1).map(row => row.slice(selRect.c0, selRect.c1 + 1).map(codeAt));
+    const grid = rowKeys
+      .slice(selRect.r0, selRect.r1 + 1)
+      .map((row) => row.slice(selRect.c0, selRect.c1 + 1).map(codeAt));
     clipboardRef.current = grid;
     // Also offer it to the OS clipboard as TSV, so a selection can leave the app.
     try {
-      void navigator.clipboard?.writeText(grid.map(r => r.join('\t')).join('\n'));
+      void navigator.clipboard?.writeText(
+        grid.map((r) => r.join("\t")).join("\n"),
+      );
     } catch {
       /* clipboard blocked */
     }
@@ -774,8 +928,8 @@ function ScheduleBody({
       row.forEach((code, c) => {
         const key = rowKeys[selRect.r0 + r]?.[selRect.c0 + c];
         if (!key) return;
-        const [staffId, date] = key.split('|');
-        entries.push({ staffId, date, code, note: '' });
+        const [staffId, date] = key.split("|");
+        entries.push({ staffId, date, code, note: "" });
       }),
     );
     if (!entries.length) return;
@@ -790,8 +944,8 @@ function ScheduleBody({
     const entries: Entry[] = [];
     for (let r = selRect.r0; r <= selRect.r1; r++) {
       for (let c = selRect.c0; c <= selRect.c1; c++) {
-        const [staffId, date] = rowKeys[r][c].split('|');
-        entries.push({ staffId, date, code: '', note: '' });
+        const [staffId, date] = rowKeys[r][c].split("|");
+        entries.push({ staffId, date, code: "", note: "" });
       }
     }
     if (entries.length) applyBatch(entries);
@@ -803,7 +957,10 @@ function ScheduleBody({
     const next = redoRef.current.pop();
     if (!next) return;
     setRedoDepth(redoRef.current.length);
-    undoRef.current = [...undoRef.current.slice(-19), next.map(e => ({ ...e, code: codeAt(`${e.staffId}|${e.date}`) }))];
+    undoRef.current = [
+      ...undoRef.current.slice(-19),
+      next.map((e) => ({ ...e, code: codeAt(`${e.staffId}|${e.date}`) })),
+    ];
     setUndoDepth(undoRef.current.length);
     applyBatch(next, { undoable: false });
   }, [applyBatch, rota]);
@@ -811,48 +968,61 @@ function ScheduleBody({
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement | null;
-      if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable)) return;
+      if (
+        el &&
+        (el.tagName === "INPUT" ||
+          el.tagName === "TEXTAREA" ||
+          el.isContentEditable)
+      )
+        return;
       const mod = e.metaKey || e.ctrlKey;
       const key = e.key.toLowerCase();
-      if (mod && key === 'z') {
+      if (mod && key === "z") {
         e.preventDefault();
         if (e.shiftKey) redoBatch();
         else undoBatch();
         return;
       }
-      if (mod && key === 'y') {
+      if (mod && key === "y") {
         e.preventDefault();
         redoBatch();
         return;
       }
-      if (mod && key === 'c') {
+      if (mod && key === "c") {
         if (selRect) {
           e.preventDefault();
           copySelection();
         }
         return;
       }
-      if (mod && key === 'v') {
+      if (mod && key === "v") {
         if (clipboardRef.current) {
           e.preventDefault();
           pasteSelection();
         }
         return;
       }
-      if (!mod && (e.key === 'Delete' || e.key === 'Backspace') && selRect) {
+      if (!mod && (e.key === "Delete" || e.key === "Backspace") && selRect) {
         e.preventDefault();
         clearSelection();
         return;
       }
-      if (e.key === 'Escape') {
+      if (e.key === "Escape") {
         setSelAnchor(null);
         setSelFocus(null);
         setFull(false);
       }
     };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [undoBatch, redoBatch, copySelection, pasteSelection, clearSelection, selRect]);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [
+    undoBatch,
+    redoBatch,
+    copySelection,
+    pasteSelection,
+    clearSelection,
+    selRect,
+  ]);
 
   /** Repeats the selected block across the dragged area — one batch, one undo step. */
   const applyFillTo = useCallback(
@@ -861,7 +1031,9 @@ function ScheduleBody({
       if (!selRect) return;
       const srcH = selRect.r1 - selRect.r0 + 1;
       const srcW = selRect.c1 - selRect.c0 + 1;
-      const src = rowKeys.slice(selRect.r0, selRect.r1 + 1).map(row => row.slice(selRect.c0, selRect.c1 + 1).map(codeAt));
+      const src = rowKeys
+        .slice(selRect.r0, selRect.r1 + 1)
+        .map((row) => row.slice(selRect.c0, selRect.c1 + 1).map(codeAt));
       const r0 = Math.min(selRect.r0, target.r);
       const r1 = Math.max(selRect.r1, target.r);
       const c0 = Math.min(selRect.c0, target.c);
@@ -871,12 +1043,21 @@ function ScheduleBody({
         const row = rowKeys[r];
         if (!row) continue;
         for (let c = c0; c <= c1; c++) {
-          if (r >= selRect.r0 && r <= selRect.r1 && c >= selRect.c0 && c <= selRect.c1) continue;
+          if (
+            r >= selRect.r0 &&
+            r <= selRect.r1 &&
+            c >= selRect.c0 &&
+            c <= selRect.c1
+          )
+            continue;
           const key = row[c];
           if (!key) continue;
-          const code = src[(((r - selRect.r0) % srcH) + srcH) % srcH][(((c - selRect.c0) % srcW) + srcW) % srcW];
-          const [staffId, date] = key.split('|');
-          entries.push({ staffId, date, code, note: '' });
+          const code =
+            src[(((r - selRect.r0) % srcH) + srcH) % srcH][
+              (((c - selRect.c0) % srcW) + srcW) % srcW
+            ];
+          const [staffId, date] = key.split("|");
+          entries.push({ staffId, date, code, note: "" });
         }
       }
       setSelFocus(target);
@@ -890,23 +1071,36 @@ function ScheduleBody({
    * every pointer sample is what made dragging feel sticky; state is committed once, on release.
    */
   const applyVisual = useCallback(
-    (r0: number, r1: number, c0: number, c1: number, mode: 'select' | 'fill') => {
+    (
+      r0: number,
+      r1: number,
+      c0: number,
+      c1: number,
+      mode: "select" | "fill",
+    ) => {
       const next = new Set<string>();
-      for (let r = Math.max(0, r0); r <= Math.min(rowKeys.length - 1, r1); r++) {
+      for (
+        let r = Math.max(0, r0);
+        r <= Math.min(rowKeys.length - 1, r1);
+        r++
+      ) {
         const row = rowKeys[r];
-        for (let c = Math.max(0, c0); c <= Math.min(row.length - 1, c1); c++) next.add(row[c]);
+        for (let c = Math.max(0, c0); c <= Math.min(row.length - 1, c1); c++)
+          next.add(row[c]);
       }
       const prev = visualRef.current;
-      const cls = mode === 'fill' ? 'cell-fill' : 'cell-sel';
+      const cls = mode === "fill" ? "cell-fill" : "cell-sel";
       if (prev.mode !== mode) {
-        prev.keys.forEach(k => cellRefs.current.get(k)?.classList.remove('cell-sel', 'cell-fill'));
+        prev.keys.forEach((k) =>
+          cellRefs.current.get(k)?.classList.remove("cell-sel", "cell-fill"),
+        );
         prev.keys = new Set();
         prev.mode = mode;
       }
-      prev.keys.forEach(k => {
+      prev.keys.forEach((k) => {
         if (!next.has(k)) cellRefs.current.get(k)?.classList.remove(cls);
       });
-      next.forEach(k => {
+      next.forEach((k) => {
         if (!prev.keys.has(k)) cellRefs.current.get(k)?.classList.add(cls);
       });
       prev.keys = next;
@@ -916,7 +1110,9 @@ function ScheduleBody({
 
   useEffect(() => {
     const clearVisual = () => {
-      visualRef.current.keys.forEach(k => cellRefs.current.get(k)?.classList.remove('cell-sel', 'cell-fill'));
+      visualRef.current.keys.forEach((k) =>
+        cellRefs.current.get(k)?.classList.remove("cell-sel", "cell-fill"),
+      );
       visualRef.current.keys = new Set();
     };
 
@@ -926,12 +1122,17 @@ function ScheduleBody({
       const pt = pointerRef.current;
       if (!drag || !pt) return;
       const hit = document.elementFromPoint(pt.x, pt.y) as HTMLElement | null;
-      const key = (hit?.closest('[data-cell-key]') as HTMLElement | null)?.dataset.cellKey;
+      const key = (hit?.closest("[data-cell-key]") as HTMLElement | null)
+        ?.dataset.cellKey;
       const pos = key ? posOf.get(key) : undefined;
       if (!pos) return;
-      if (drag.focus && drag.focus.r === pos.r && drag.focus.c === pos.c) return;
+      if (drag.focus && drag.focus.r === pos.r && drag.focus.c === pos.c)
+        return;
       drag.focus = pos;
-      const base = drag.kind === 'fill' && selRect ? selRect : { r0: drag.ar, r1: drag.ar, c0: drag.ac, c1: drag.ac };
+      const base =
+        drag.kind === "fill" && selRect
+          ? selRect
+          : { r0: drag.ar, r1: drag.ar, c0: drag.ac, c1: drag.ac };
       applyVisual(
         Math.min(base.r0, pos.r),
         Math.max(base.r1, pos.r),
@@ -956,7 +1157,7 @@ function ScheduleBody({
       lastDragEnd.current = Date.now();
       clearVisual();
       if (!drag.focus) return;
-      if (drag.kind === 'fill') {
+      if (drag.kind === "fill") {
         applyFillTo(drag.focus);
         return;
       }
@@ -964,13 +1165,13 @@ function ScheduleBody({
       setSelFocus(drag.focus);
     };
 
-    window.addEventListener('pointermove', onMove, { passive: true });
-    window.addEventListener('pointerup', finish);
-    window.addEventListener('pointercancel', finish);
+    window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("pointerup", finish);
+    window.addEventListener("pointercancel", finish);
     return () => {
-      window.removeEventListener('pointermove', onMove);
-      window.removeEventListener('pointerup', finish);
-      window.removeEventListener('pointercancel', finish);
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", finish);
+      window.removeEventListener("pointercancel", finish);
     };
   }, [posOf, applyVisual, applyFillTo, selRect]);
 
@@ -994,10 +1195,16 @@ function ScheduleBody({
           return;
         }
       },
-      inSelection: key => {
+      inSelection: (key) => {
         if (!selRect) return false;
         const pos = posOf.get(key);
-        return !!pos && pos.r >= selRect.r0 && pos.r <= selRect.r1 && pos.c >= selRect.c0 && pos.c <= selRect.c1;
+        return (
+          !!pos &&
+          pos.r >= selRect.r0 &&
+          pos.r <= selRect.r1 &&
+          pos.c >= selRect.c0 &&
+          pos.c <= selRect.c1
+        );
       },
       onDown: (key, shift) => {
         const pos = posOf.get(key);
@@ -1006,21 +1213,28 @@ function ScheduleBody({
           setSelFocus(pos);
           return;
         }
-        dragRef.current = { kind: 'select', ar: pos.r, ac: pos.c, focus: pos };
+        dragRef.current = { kind: "select", ar: pos.r, ac: pos.c, focus: pos };
         // No state here on purpose: the highlight is drawn imperatively so the press itself
         // doesn't re-render the grid. Selection state is committed once, on release.
-        applyVisual(pos.r, pos.r, pos.c, pos.c, 'select');
+        applyVisual(pos.r, pos.r, pos.c, pos.c, "select");
       },
       onEnter: () => {
         /* hover is handled by the window pointermove sampler, not per cell */
       },
       suppressClick: () =>
-        Date.now() - lastDragEnd.current < 250 && !!selRect && (selRect.r0 !== selRect.r1 || selRect.c0 !== selRect.c1),
+        Date.now() - lastDragEnd.current < 250 &&
+        !!selRect &&
+        (selRect.r0 !== selRect.r1 || selRect.c0 !== selRect.c1),
       startFill: () => {
         if (!selRect) return;
-        dragRef.current = { kind: 'fill', ar: selRect.r1, ac: selRect.c1, focus: null };
+        dragRef.current = {
+          kind: "fill",
+          ar: selRect.r1,
+          ac: selRect.c1,
+          focus: null,
+        };
       },
-      fillHandle: key => {
+      fillHandle: (key) => {
         if (!selRect) return false;
         const pos = posOf.get(key);
         return !!pos && pos.r === selRect.r1 && pos.c === selRect.c1;
@@ -1034,18 +1248,43 @@ function ScheduleBody({
   // before the picker could open - the click felt like it took a moment to respond.
   const navRef = useRef(nav);
   navRef.current = nav;
-  const onCellDown = useCallback((key: string, shift: boolean) => navRef.current.onDown(key, shift), []);
-  const onCellFocus = useCallback((key: string) => navRef.current.setActive(key), []);
-  const onCellMove = useCallback((key: string, dRow: number, dCol: number) => navRef.current.move(key, dRow, dCol), []);
-  const registerCell = useCallback((key: string, el: HTMLButtonElement | null) => navRef.current.register(key, el), []);
-  const suppressCellClick = useCallback(() => navRef.current.suppressClick(), []);
-  const startFillFromSelection = useCallback(() => navRef.current.startFill(), []);
+  const onCellDown = useCallback(
+    (key: string, shift: boolean) => navRef.current.onDown(key, shift),
+    [],
+  );
+  const onCellFocus = useCallback(
+    (key: string) => navRef.current.setActive(key),
+    [],
+  );
+  const onCellMove = useCallback(
+    (key: string, dRow: number, dCol: number) =>
+      navRef.current.move(key, dRow, dCol),
+    [],
+  );
+  const registerCell = useCallback(
+    (key: string, el: HTMLButtonElement | null) =>
+      navRef.current.register(key, el),
+    [],
+  );
+  const suppressCellClick = useCallback(
+    () => navRef.current.suppressClick(),
+    [],
+  );
+  const startFillFromSelection = useCallback(
+    () => navRef.current.startFill(),
+    [],
+  );
 
   // How far the roster is actually built: a month that stops on the 6th should say so, rather
   // than leaving 25 empty columns to be discovered by scrolling.
-  const planned = useMemo(() => days.map(d => ({ d, on: rota.brief(d).onDuty })), [days, rota]);
-  const lastPlanned = [...planned].reverse().find(x => x.on > 0);
-  const daysAfterPlan = lastPlanned ? planned.filter(x => x.d > lastPlanned.d).length : 0;
+  const planned = useMemo(
+    () => days.map((d) => ({ d, on: rota.brief(d).onDuty })),
+    [days, rota],
+  );
+  const lastPlanned = [...planned].reverse().find((x) => x.on > 0);
+  const daysAfterPlan = lastPlanned
+    ? planned.filter((x) => x.d > lastPlanned.d).length
+    : 0;
 
   // One threshold for both. Two of them meant a tablet in portrait got the narrow header above a
   // full-density grid — the worst of both layouts.
@@ -1058,15 +1297,19 @@ function ScheduleBody({
   const lockedRef = useRef(locked);
   lockedRef.current = locked;
   // Locked is the default: opening the roster to read it must not arm it. `?review=false` unlocks.
-  const setLocked = (next: boolean) => setSearch({ review: next ? undefined : false });
+  const setLocked = (next: boolean) =>
+    setSearch({ review: next ? undefined : false });
   // The design's Today pill reads as pressed while the range on screen actually contains today.
-  const rangeHasToday = days.length > 0 && days[0] <= todayIso() && todayIso() <= days[days.length - 1];
+  const rangeHasToday =
+    days.length > 0 &&
+    days[0] <= todayIso() &&
+    todayIso() <= days[days.length - 1];
 
   // Every day column is the same fixed width, so every pill is the same size. Auto layout let the TODAY
   // header and the widest cell in a column stretch it, which is why some pills looked longer than others.
-  const dayW = codeFormat === 'short' ? (compact ? 42 : 56) : compact ? 64 : 94;
+  const dayW = codeFormat === "short" ? (compact ? 42 : 56) : compact ? 64 : 94;
   const nameW = compact ? 80 : 124;
-  const dayCol = compact ? 'px-0.5 py-0.5' : 'px-1 py-1';
+  const dayCol = compact ? "px-0.5 py-0.5" : "px-1 py-1";
 
   return (
     <div>
@@ -1077,9 +1320,13 @@ function ScheduleBody({
             <FilterSheetButton
               dark
               filter={filter}
-              onFilter={v => setSearch({ filter: v === 'All' ? undefined : v })}
-              section={section ?? 'All'}
-              onSection={v => setSearch({ section: v === 'All' ? undefined : v })}
+              onFilter={(v) =>
+                setSearch({ filter: v === "All" ? undefined : v })
+              }
+              section={section ?? "All"}
+              onSection={(v) =>
+                setSearch({ section: v === "All" ? undefined : v })
+              }
               hasFilters={hasFilters}
               shown={visibleStaff.length}
               total={allStaff.length}
@@ -1088,7 +1335,9 @@ function ScheduleBody({
             <IssuesButton
               dark
               issuesOnly={issuesOnly}
-              onIssues={() => setSearch({ issuesOnly: !issuesOnly ? true : undefined })}
+              onIssues={() =>
+                setSearch({ issuesOnly: !issuesOnly ? true : undefined })
+              }
               flaggedCount={flaggedCount}
             />
           </>,
@@ -1101,10 +1350,12 @@ function ScheduleBody({
               and the date bar gets its own full-width row. */}
           <div className="flex items-center gap-2">
             <div className="min-w-0 flex-1">
-              <div className="truncate text-[15px] font-semibold tracking-[-0.014em] text-foreground">Schedule</div>
+              <div className="truncate text-[15px] font-semibold tracking-[-0.014em] text-foreground">
+                Schedule
+              </div>
               <div className="truncate text-xs text-muted-foreground">
-                {freshLabel ?? 'live'}
-                {saveBatch.isPending ? ' · saving' : ''}
+                {freshLabel ?? "live"}
+                {saveBatch.isPending ? " · saving" : ""}
               </div>
             </div>
             <div className="flex shrink-0 items-center gap-1.5">
@@ -1115,10 +1366,10 @@ function ScheduleBody({
                     aria-label="Jump to a date"
                     title="Jump to a date"
                     className={cn(
-                      'h-11 w-11 rounded-full px-0 transition-colors',
+                      "h-11 w-11 rounded-full px-0 transition-colors",
                       rangeHasToday
-                        ? 'border-primary bg-primary text-primary-foreground'
-                        : 'border-border text-muted-foreground',
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-border text-muted-foreground",
                     )}
                   >
                     <CalendarDays className="h-4 w-4" />
@@ -1126,14 +1377,16 @@ function ScheduleBody({
                 </SheetTrigger>
                 <SheetContent side="bottom" className="rounded-t-2xl pb-safe">
                   <SheetHeader className="text-left">
-                    <SheetTitle className="text-sm font-semibold">Jump to a date</SheetTitle>
+                    <SheetTitle className="text-sm font-semibold">
+                      Jump to a date
+                    </SheetTitle>
                   </SheetHeader>
                   <div className="flex justify-center">
                     <Calendar
                       mode="single"
                       selected={dateOfIso(days[0])}
                       defaultMonth={dateOfIso(days[0])}
-                      onSelect={d => {
+                      onSelect={(d) => {
                         if (!d) return;
                         handleJumpDate(d);
                         setPickerOpen(false);
@@ -1154,8 +1407,8 @@ function ScheduleBody({
               </Sheet>
               <Segmented
                 options={[
-                  { value: 'week', label: 'Week' },
-                  { value: 'month', label: 'Month' },
+                  { value: "week", label: "Week" },
+                  { value: "month", label: "Month" },
                 ]}
                 value={view}
                 onChange={setView}
@@ -1167,21 +1420,26 @@ function ScheduleBody({
                 redoDepth={redoDepth}
                 onRedo={redoBatch}
                 codeFormat={codeFormat}
-                onFormat={() => applyFormat(codeFormat === 'short' ? 'full' : 'short')}
+                onFormat={() =>
+                  applyFormat(codeFormat === "short" ? "full" : "short")
+                }
                 onCopyWeek={() => setCopyWeekOpen(true)}
                 showFlags={showFlags}
                 onToggleFlags={setShowFlags}
-                showWeekCount={showWeekCount}
-                onToggleWeekCount={applyWeekCount}
-                onToggleFull={() => setFull(v => !v)}
+                onToggleFull={() => setFull((v) => !v)}
                 full={full}
-                onSearch={() => setPhoneSearch(v => !v)}
+                onSearch={() => setPhoneSearch((v) => !v)}
               />
             </div>
           </div>
           <div className="mt-2 flex items-center gap-1.5">
             <div className="min-w-0 flex-1">
-              <RangeNav label={rangeLabel} onPrev={() => stepRange(-1)} onNext={() => stepRange(1)} full />
+              <RangeNav
+                label={rangeLabel}
+                onPrev={() => stepRange(-1)}
+                onNext={() => stepRange(1)}
+                full
+              />
             </div>
             <SchedulePublish
               pending={unpublished}
@@ -1196,16 +1454,28 @@ function ScheduleBody({
               variant="outline"
               onClick={() => setLocked(!locked)}
               aria-pressed={!locked}
-              aria-label={locked ? 'Roster locked — tap to start editing' : 'Editing is live — tap to lock'}
-              title={locked ? 'Locked — tap to start editing' : 'Editing is live — tap to lock'}
-              className={cn(
-                'h-11 w-11 shrink-0 rounded-full px-0',
+              aria-label={
                 locked
-                  ? 'border-border text-muted-foreground hover:bg-muted hover:text-foreground'
-                  : 'border-warning bg-warning text-white hover:bg-warning/90 dark:text-neutral-950',
+                  ? "Roster locked — tap to start editing"
+                  : "Editing is live — tap to lock"
+              }
+              title={
+                locked
+                  ? "Locked — tap to start editing"
+                  : "Editing is live — tap to lock"
+              }
+              className={cn(
+                "h-11 w-11 shrink-0 rounded-full px-0",
+                locked
+                  ? "border-border text-muted-foreground hover:bg-muted hover:text-foreground"
+                  : "border-warning bg-warning text-white hover:bg-warning/90 dark:text-neutral-950",
               )}
             >
-              {locked ? <Lock className="h-4 w-4" /> : <LockOpen className="h-4 w-4" />}
+              {locked ? (
+                <Lock className="h-4 w-4" />
+              ) : (
+                <LockOpen className="h-4 w-4" />
+              )}
             </Button>
           </div>
         </div>
@@ -1214,24 +1484,30 @@ function ScheduleBody({
           title="Schedule"
           subtitle={
             [
-              freshLabel ? `${freshLabel.charAt(0).toUpperCase()}${freshLabel.slice(1)}.` : '',
-              stale ? 'Data may be stale — reload to confirm.' : '',
+              freshLabel
+                ? `${freshLabel.charAt(0).toUpperCase()}${freshLabel.slice(1)}.`
+                : "",
+              stale ? "Data may be stale — reload to confirm." : "",
             ]
               .filter(Boolean)
-              .join(' ') || undefined
+              .join(" ") || undefined
           }
           nav={
             <div className="flex items-center gap-1.5">
               <Segmented
                 options={[
-                  { value: 'month', label: 'Month' },
-                  { value: 'week', label: 'Week' },
+                  { value: "month", label: "Month" },
+                  { value: "week", label: "Week" },
                 ]}
                 value={view}
                 onChange={setView}
                 gap
               />
-              <RangeNav label={rangeLabel} onPrev={() => stepRange(-1)} onNext={() => stepRange(1)} />
+              <RangeNav
+                label={rangeLabel}
+                onPrev={() => stepRange(-1)}
+                onNext={() => stepRange(1)}
+              />
             </div>
           }
           actions={
@@ -1249,16 +1525,28 @@ function ScheduleBody({
                 variant="outline"
                 onClick={() => setLocked(!locked)}
                 aria-pressed={!locked}
-                aria-label={locked ? 'Roster locked — tap to start editing' : 'Editing is live — tap to lock'}
-                title={locked ? 'Locked — tap to start editing' : 'Editing is live — tap to lock'}
-                className={cn(
-                  'h-11 w-11 rounded-full px-0 sm:h-9 sm:w-9',
+                aria-label={
                   locked
-                    ? 'border-border text-muted-foreground hover:bg-muted hover:text-foreground'
-                    : 'border-warning bg-warning text-white hover:bg-warning/90 dark:text-neutral-950',
+                    ? "Roster locked — tap to start editing"
+                    : "Editing is live — tap to lock"
+                }
+                title={
+                  locked
+                    ? "Locked — tap to start editing"
+                    : "Editing is live — tap to lock"
+                }
+                className={cn(
+                  "h-11 w-11 rounded-full px-0 sm:h-9 sm:w-9",
+                  locked
+                    ? "border-border text-muted-foreground hover:bg-muted hover:text-foreground"
+                    : "border-warning bg-warning text-white hover:bg-warning/90 dark:text-neutral-950",
                 )}
               >
-                {locked ? <Lock className="h-4 w-4" /> : <LockOpen className="h-4 w-4" />}
+                {locked ? (
+                  <Lock className="h-4 w-4" />
+                ) : (
+                  <LockOpen className="h-4 w-4" />
+                )}
               </Button>
               <Button
                 variant="outline"
@@ -1269,12 +1557,14 @@ function ScheduleBody({
               </Button>
               {saveBatch.isPending && (
                 <span className="flex h-11 sm:h-9 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-xs text-muted-foreground">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-warning" /> Saving
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-warning" />{" "}
+                  Saving
                 </span>
               )}
               {!saveBatch.isPending && isUpdating && (
                 <span className="flex h-11 sm:h-9 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-xs text-muted-foreground">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" /> Refreshing
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" />{" "}
+                  Refreshing
                 </span>
               )}
               {saveFailed && (
@@ -1284,7 +1574,8 @@ function ScheduleBody({
                   className="h-11 rounded-full border-destructive bg-card px-3 text-xs text-destructive sm:h-9"
                   title="Retry the edits that did not reach the database"
                 >
-                  <RefreshCw className="mr-1.5 h-3.5 w-3.5" /> Save failed — retry
+                  <RefreshCw className="mr-1.5 h-3.5 w-3.5" /> Save failed —
+                  retry
                 </Button>
               )}
               <div className="flex items-center rounded-full border border-border bg-card">
@@ -1294,7 +1585,7 @@ function ScheduleBody({
                   onClick={undoBatch}
                   disabled={undoDepth === 0}
                   aria-label="Undo"
-                  title={undoDepth ? `Undo (${undoDepth})` : 'Nothing to undo'}
+                  title={undoDepth ? `Undo (${undoDepth})` : "Nothing to undo"}
                   className="h-9 w-9 rounded-full"
                 >
                   <Undo2 className="h-4 w-4" />
@@ -1305,7 +1596,7 @@ function ScheduleBody({
                   onClick={redoBatch}
                   disabled={redoDepth === 0}
                   aria-label="Redo"
-                  title={redoDepth ? `Redo (${redoDepth})` : 'Nothing to redo'}
+                  title={redoDepth ? `Redo (${redoDepth})` : "Nothing to redo"}
                   className="h-9 w-9 rounded-full"
                 >
                   <Redo2 className="h-4 w-4" />
@@ -1314,13 +1605,17 @@ function ScheduleBody({
               <Button
                 variant="outline"
                 size="icon"
-                onClick={() => setFull(v => !v)}
+                onClick={() => setFull((v) => !v)}
                 aria-pressed={full}
-                aria-label={full ? 'Exit full screen' : 'Full screen'}
-                title={full ? 'Exit full screen (Esc)' : 'Full screen'}
+                aria-label={full ? "Exit full screen" : "Full screen"}
+                title={full ? "Exit full screen (Esc)" : "Full screen"}
                 className="hidden h-9 w-9 rounded-full lg:inline-flex"
               >
-                {full ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
+                {full ? (
+                  <Minimize2 className="h-4 w-4" />
+                ) : (
+                  <Maximize2 className="h-4 w-4" />
+                )}
               </Button>
               <ScheduleMenu
                 undoDepth={undoDepth}
@@ -1328,13 +1623,13 @@ function ScheduleBody({
                 redoDepth={redoDepth}
                 onRedo={redoBatch}
                 codeFormat={codeFormat}
-                onFormat={() => applyFormat(codeFormat === 'short' ? 'full' : 'short')}
+                onFormat={() =>
+                  applyFormat(codeFormat === "short" ? "full" : "short")
+                }
                 onCopyWeek={() => setCopyWeekOpen(true)}
                 showFlags={showFlags}
                 onToggleFlags={setShowFlags}
-                showWeekCount={showWeekCount}
-                onToggleWeekCount={applyWeekCount}
-                onToggleFull={() => setFull(v => !v)}
+                onToggleFull={() => setFull((v) => !v)}
                 full={full}
               />
             </>
@@ -1344,20 +1639,26 @@ function ScheduleBody({
 
       {compact && phoneSearch && (
         <div className="mb-2">
-          <SearchInput value={q} onChange={v => setSearch({ q: v || undefined })} placeholder="Search name, role, skill…" />
+          <SearchInput
+            value={q}
+            onChange={(v) => setSearch({ q: v || undefined })}
+            placeholder="Search name, role, skill…"
+          />
         </div>
       )}
 
       <FilterRow
         compact={compact}
         filter={filter}
-        onFilter={v => setSearch({ filter: v === 'All' ? undefined : v })}
-        section={section ?? 'All'}
-        onSection={v => setSearch({ section: v === 'All' ? undefined : v })}
+        onFilter={(v) => setSearch({ filter: v === "All" ? undefined : v })}
+        section={section ?? "All"}
+        onSection={(v) => setSearch({ section: v === "All" ? undefined : v })}
         q={q}
-        onQ={v => setSearch({ q: v || undefined })}
+        onQ={(v) => setSearch({ q: v || undefined })}
         issuesOnly={issuesOnly}
-        onIssues={() => setSearch({ issuesOnly: !issuesOnly ? true : undefined })}
+        onIssues={() =>
+          setSearch({ issuesOnly: !issuesOnly ? true : undefined })
+        }
         flaggedCount={flaggedCount}
         shown={visibleStaff.length}
         total={allStaff.length}
@@ -1365,37 +1666,44 @@ function ScheduleBody({
         onReset={resetFilters}
       />
 
-      {lastPlanned && daysAfterPlan > 0 && bannerDismissedFor !== lastPlanned.d && (
-        <div className="relative mb-3 rounded-lg border border-warning-border/70 bg-warning-subtle py-2 pl-3 pr-10 text-xs dark:border-warning-border/40 dark:bg-warning/10">
-          <span className="block text-warning">
-            The roster stops at <strong>{shortDate(lastPlanned.d)}</strong> — {daysAfterPlan} day
-            {daysAfterPlan === 1 ? '' : 's'} of {monthLabel(ym)} after that have nobody assigned.
-          </span>
-          <Button
-            asChild
-            variant="outline"
-            className="mt-2 h-9 rounded-full border-warning-border bg-transparent px-3 text-xs font-normal text-warning hover:bg-warning-subtle dark:text-warning dark:hover:bg-warning/20"
-          >
-            <Link to="/auto-schedule">Build the next week</Link>
-          </Button>
-          <button
-            type="button"
-            onClick={() => {
-              try {
-                window.localStorage.setItem('d3-schedule-banner-dismissed', lastPlanned.d);
-              } catch {
-                /* private mode: the notice simply returns next time */
-              }
-              setBannerDismissedFor(lastPlanned.d);
-            }}
-            aria-label="Dismiss this notice"
-            title="Dismiss"
-            className="absolute right-1 top-1 grid h-9 w-9 place-items-center rounded-full text-warning/70 transition-colors hover:bg-warning-border/30 hover:text-warning"
-          >
-            <X className="h-4 w-4" />
-          </button>
-        </div>
-      )}
+      {lastPlanned &&
+        daysAfterPlan > 0 &&
+        bannerDismissedFor !== lastPlanned.d && (
+          <div className="relative mb-3 rounded-lg border border-warning-border/70 bg-warning-subtle py-2 pl-3 pr-10 text-xs dark:border-warning-border/40 dark:bg-warning/10">
+            <span className="block text-warning">
+              The roster stops at <strong>{shortDate(lastPlanned.d)}</strong> —{" "}
+              {daysAfterPlan} day
+              {daysAfterPlan === 1 ? "" : "s"} of {monthLabel(ym)} after that
+              have nobody assigned.
+            </span>
+            <Button
+              asChild
+              variant="outline"
+              className="mt-2 h-9 rounded-full border-warning-border bg-transparent px-3 text-xs font-normal text-warning hover:bg-warning-subtle dark:text-warning dark:hover:bg-warning/20"
+            >
+              <Link to="/auto-schedule">Build the next week</Link>
+            </Button>
+            <button
+              type="button"
+              onClick={() => {
+                try {
+                  window.localStorage.setItem(
+                    "d3-schedule-banner-dismissed",
+                    lastPlanned.d,
+                  );
+                } catch {
+                  /* private mode: the notice simply returns next time */
+                }
+                setBannerDismissedFor(lastPlanned.d);
+              }}
+              aria-label="Dismiss this notice"
+              title="Dismiss"
+              className="absolute right-1 top-1 grid h-9 w-9 place-items-center rounded-full text-warning/70 transition-colors hover:bg-warning-border/30 hover:text-warning"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        )}
 
       {showFlags && !compact && <Legend />}
 
@@ -1407,22 +1715,31 @@ function ScheduleBody({
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
               <p className="font-semibold text-warning">
-                {warnings.length} rule warning{warnings.length === 1 ? '' : 's'} after that change
+                {warnings.length} rule warning{warnings.length === 1 ? "" : "s"}{" "}
+                after that change
               </p>
               <ul className="mt-1 space-y-0.5">
-                {(showAllWarnings ? warnings : warnings.slice(0, 6)).map(w => (
-                  <li key={`${w.kind}|${w.date}|${w.staffName}`} className="text-warning/90 dark:text-warning/90">
-                    <span className="font-mono">{shortDate(w.date)}</span> · {w.message}
-                  </li>
-                ))}
+                {(showAllWarnings ? warnings : warnings.slice(0, 6)).map(
+                  (w) => (
+                    <li
+                      key={`${w.kind}|${w.date}|${w.staffName}`}
+                      className="text-warning/90 dark:text-warning/90"
+                    >
+                      <span className="font-mono">{shortDate(w.date)}</span> ·{" "}
+                      {w.message}
+                    </li>
+                  ),
+                )}
                 {warnings.length > 6 && (
                   <li>
                     <button
                       type="button"
-                      onClick={() => setShowAllWarnings(v => !v)}
+                      onClick={() => setShowAllWarnings((v) => !v)}
                       className="text-warning/80 underline underline-offset-2 dark:text-warning/80"
                     >
-                      {showAllWarnings ? 'Show fewer' : `Show all ${warnings.length}`}
+                      {showAllWarnings
+                        ? "Show fewer"
+                        : `Show all ${warnings.length}`}
                     </button>
                   </li>
                 )}
@@ -1447,7 +1764,7 @@ function ScheduleBody({
         <ScheduleHealth
           checks={checks}
           active={checkFilter}
-          onPick={kind => {
+          onPick={(kind) => {
             setCheckFilter(kind);
             setIssueIndex(0);
           }}
@@ -1456,13 +1773,20 @@ function ScheduleBody({
           <IssueNavigator
             checks={visibleChecks}
             index={Math.min(issueIndex, visibleChecks.length - 1)}
-            onStep={delta => setIssueIndex(i => (i + delta + visibleChecks.length) % visibleChecks.length)}
+            onStep={(delta) =>
+              setIssueIndex(
+                (i) =>
+                  (i + delta + visibleChecks.length) % visibleChecks.length,
+              )
+            }
             onJump={jumpToCheck}
             onClose={() => setCheckFilter(null)}
           />
         )}
         {visibleChecks.length === 0 && checkFilter && (
-          <p className="text-xs text-muted-foreground">No {checkFilter} issues this week.</p>
+          <p className="text-xs text-muted-foreground">
+            No {checkFilter} issues this week.
+          </p>
         )}
       </div>
 
@@ -1471,16 +1795,29 @@ function ScheduleBody({
           box, and that box never scrolls vertically, so the header had nothing to hold on to. */}
       <div
         className={cn(
-          'rounded-lg border border-border bg-card',
-          full && 'fixed inset-0 z-[45] overflow-auto rounded-none bg-background p-2',
+          "rounded-lg border border-border bg-card",
+          full &&
+            "fixed inset-0 z-[45] overflow-auto rounded-none bg-background p-2",
         )}
       >
-        <div className={cn('sticky z-30 will-change-transform', full ? 'top-0' : 'top-14 lg:top-0')} aria-hidden="true">
-          <div ref={headScrollRef} className="overflow-hidden rounded-t-lg border-b border-border bg-card">
-            <table className="table-fixed border-collapse text-xs" style={{ width: nameW + days.length * dayW }}>
+        <div
+          className={cn(
+            "sticky z-30 will-change-transform",
+            full ? "top-0" : "top-14 lg:top-0",
+          )}
+          aria-hidden="true"
+        >
+          <div
+            ref={headScrollRef}
+            className="overflow-hidden rounded-t-lg border-b border-border bg-card"
+          >
+            <table
+              className="table-fixed border-collapse text-xs"
+              style={{ width: nameW + days.length * dayW }}
+            >
               <colgroup>
                 <col style={{ width: nameW }} />
-                {days.map(d => (
+                {days.map((d) => (
                   <col key={d} style={{ width: dayW }} />
                 ))}
               </colgroup>
@@ -1488,43 +1825,48 @@ function ScheduleBody({
                 <tr>
                   <th
                     className={cn(
-                      'sticky left-0 z-30 border-r border-border bg-card text-left font-semibold',
-                      compact ? 'px-1.5 py-1.5' : 'px-2.5 py-2',
+                      "sticky left-0 z-30 border-r border-border bg-card text-left font-semibold",
+                      compact ? "px-1.5 py-1.5" : "px-2.5 py-2",
                     )}
                   >
                     Name
                   </th>
-                  {days.map(d => {
+                  {days.map((d) => {
                     const isToday = d === today;
                     return (
                       <th
                         key={d}
                         ref={isToday ? todayThRef : undefined}
                         className={cn(
-                          'border-border bg-card text-center font-semibold',
+                          "border-border bg-card text-center font-semibold",
                           dayCol,
-                          isWeekend(d) && !isToday && !rota.isHoliday(d) && 'bg-danger-subtle dark:bg-danger/10',
-                          rota.isHoliday(d) && 'bg-warning-subtle text-warning',
-                          isToday && 'bg-primary text-primary-foreground',
+                          isWeekend(d) &&
+                            !isToday &&
+                            !rota.isHoliday(d) &&
+                            "bg-danger-subtle dark:bg-danger/10",
+                          rota.isHoliday(d) && "bg-warning-subtle text-warning",
+                          isToday && "bg-primary text-primary-foreground",
                         )}
                       >
                         <div
                           className={cn(
-                            'whitespace-nowrap font-normal',
-                            compact ? 'text-[10px] tracking-tight' : 'text-xs',
+                            "whitespace-nowrap font-normal",
+                            compact ? "text-[10px] tracking-tight" : "text-xs",
                             isToday
-                              ? 'font-semibold text-primary-foreground/80'
+                              ? "font-semibold text-primary-foreground/80"
                               : isWeekend(d)
-                                ? 'text-neutral-500 dark:text-neutral-400'
-                                : 'text-muted-foreground',
+                                ? "text-neutral-500 dark:text-neutral-400"
+                                : "text-muted-foreground",
                           )}
                         >
-                          {isToday ? 'TODAY' : DOW[dow(d)]}
+                          {isToday ? "TODAY" : DOW[dow(d)]}
                         </div>
                         <div
                           className={cn(
-                            'font-mono text-xs tabular-nums',
-                            isWeekend(d) && !isToday && 'font-bold text-red-600 dark:text-red-400',
+                            "font-mono text-xs tabular-nums",
+                            isWeekend(d) &&
+                              !isToday &&
+                              "font-bold text-red-600 dark:text-red-400",
                           )}
                         >
                           {Number(d.slice(8))}
@@ -1537,18 +1879,25 @@ function ScheduleBody({
             </table>
           </div>
         </div>
-        <div ref={tableScrollRef} onScroll={syncHeadScroll} className="overflow-x-auto rounded-b-lg">
-          <table className="table-fixed border-collapse text-xs" style={{ width: nameW + days.length * dayW }}>
+        <div
+          ref={tableScrollRef}
+          onScroll={syncHeadScroll}
+          className="overflow-x-auto rounded-b-lg"
+        >
+          <table
+            className="table-fixed border-collapse text-xs"
+            style={{ width: nameW + days.length * dayW }}
+          >
             <colgroup>
               <col style={{ width: nameW }} />
-              {days.map(d => (
+              {days.map((d) => (
                 <col key={d} style={{ width: dayW }} />
               ))}
             </colgroup>
             <thead className="sr-only">
               <tr>
                 <th scope="col">Name</th>
-                {days.map(d => (
+                {days.map((d) => (
                   <th key={d} scope="col">
                     {shortDate(d)}
                   </th>
@@ -1560,21 +1909,21 @@ function ScheduleBody({
                 <td className="sticky left-0 z-10 border-b border-r border-border bg-muted px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
                   Cover
                 </td>
-                {days.map(d => {
+                {days.map((d) => {
                   const b = rota.brief(d);
                   return (
                     <td key={d} className="border-b border-border p-0.5">
                       <button
                         type="button"
                         onClick={() => setPanel(`date:${d}`)}
-                        title={`${shortDate(d)} — ${b.onDuty} on duty, ${b.target} needed${b.tooFewManagers ? ', no manager' : ''}`}
+                        title={`${shortDate(d)} — ${b.onDuty} on duty, ${b.target} needed${b.tooFewManagers ? ", no manager" : ""}`}
                         className={cn(
-                          'flex h-[22px] w-full items-center justify-center rounded-md font-mono text-[10px] tabular-nums leading-none',
+                          "flex h-[22px] w-full items-center justify-center rounded-md font-mono text-[10px] tabular-nums leading-none",
                           b.tooFewManagers
-                            ? 'bg-destructive/10 font-semibold text-destructive'
+                            ? "bg-destructive/10 font-semibold text-destructive"
                             : b.belowTarget
-                              ? 'bg-warning-subtle text-warning'
-                              : 'bg-success-subtle text-success',
+                              ? "bg-warning-subtle text-warning"
+                              : "bg-success-subtle text-success",
                         )}
                       >
                         {b.onDuty}/{b.target}
@@ -1585,12 +1934,15 @@ function ScheduleBody({
               </tr>
               {segments.length === 0 ? (
                 <tr>
-                  <td colSpan={days.length + 1} className="px-6 py-8 text-center text-xs text-muted-foreground">
+                  <td
+                    colSpan={days.length + 1}
+                    className="px-6 py-8 text-center text-xs text-muted-foreground"
+                  >
                     No staff match the current filters.
                   </td>
                 </tr>
               ) : (
-                segments.map(seg => (
+                segments.map((seg) => (
                   <DeptRows
                     key={seg.key}
                     dept={seg.label}
@@ -1599,7 +1951,6 @@ function ScheduleBody({
                     today={today}
                     rota={rota}
                     showFlags={showFlags}
-                    weekCount={id => (showWeekCount ? weekCounts.get(id) : undefined)}
                     onSet={setCode}
                     nav={nav}
                     onDownCell={onCellDown}
@@ -1613,14 +1964,14 @@ function ScheduleBody({
                     locked={locked}
                     collapsed={collapsedDepts.has(seg.label)}
                     onToggle={() =>
-                      setCollapsedDepts(prev => {
+                      setCollapsedDepts((prev) => {
                         const next = new Set(prev);
                         if (next.has(seg.label)) next.delete(seg.label);
                         else next.add(seg.label);
                         return next;
                       })
                     }
-                    onOpenPerson={id => setPanel(`person:${id}`)}
+                    onOpenPerson={(id) => setPanel(`person:${id}`)}
                     onSelectWeek={selectWeekFor}
                   />
                 ))
@@ -1634,17 +1985,26 @@ function ScheduleBody({
       {selRect && (selRect.r0 !== selRect.r1 || selRect.c0 !== selRect.c1) && (
         <div className="sticky bottom-2 z-30 mx-auto mt-2 flex w-fit max-w-full items-center gap-1 overflow-x-auto rounded-full border border-border bg-card px-2 py-1 text-xs">
           <span className="shrink-0 font-semibold tabular-nums">
-            {(selRect.r1 - selRect.r0 + 1) * (selRect.c1 - selRect.c0 + 1)} cells
+            {(selRect.r1 - selRect.r0 + 1) * (selRect.c1 - selRect.c0 + 1)}{" "}
+            cells
           </span>
           <Popover>
             <PopoverTrigger asChild>
-              <Button variant="outline" size="sm" className="h-8 shrink-0" disabled={locked}>
+              <Button
+                variant="outline"
+                size="sm"
+                className="h-8 shrink-0"
+                disabled={locked}
+              >
                 Assign
               </Button>
             </PopoverTrigger>
-            <PopoverContent className="w-56 rounded-lg border-border p-1.5" align="start">
+            <PopoverContent
+              className="w-56 rounded-lg border-border p-1.5"
+              align="start"
+            >
               <div className="grid grid-cols-2 gap-1">
-                {rota.data.codes.map(sc => (
+                {rota.data.codes.map((sc) => (
                   <button
                     key={sc.id}
                     type="button"
@@ -1658,7 +2018,12 @@ function ScheduleBody({
               </div>
             </PopoverContent>
           </Popover>
-          <Button variant="ghost" size="sm" className="h-8 shrink-0" onClick={copySelection}>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="h-8 shrink-0"
+            onClick={copySelection}
+          >
             Copy
           </Button>
           <Button
@@ -1670,7 +2035,13 @@ function ScheduleBody({
           >
             Paste
           </Button>
-          <Button variant="ghost" size="sm" className="h-8 shrink-0" onClick={clearSelection} disabled={locked}>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="h-8 shrink-0"
+            onClick={clearSelection}
+            disabled={locked}
+          >
             Clear
           </Button>
           <Button
@@ -1690,10 +2061,22 @@ function ScheduleBody({
 
       <CoverGaps rota={rota} days={days} onFill={setCode} />
 
-      {panel.startsWith('date:') && (
-        <CoveragePanel rota={rota} date={panel.slice(5)} days={days} onClose={() => setPanel('')} />
+      {panel.startsWith("date:") && (
+        <CoveragePanel
+          rota={rota}
+          date={panel.slice(5)}
+          days={days}
+          onClose={() => setPanel("")}
+        />
       )}
-      {panelStaff && <PersonPanel rota={rota} staff={panelStaff} ym={ym} onClose={() => setPanel('')} />}
+      {panelStaff && (
+        <PersonPanel
+          rota={rota}
+          staff={panelStaff}
+          ym={ym}
+          onClose={() => setPanel("")}
+        />
+      )}
 
       <CopyWeekDialog
         open={copyWeekOpen}
@@ -1708,7 +2091,7 @@ function ScheduleBody({
                   rowKeys
                     .slice(selRect.r0, selRect.r1 + 1)
                     .flat()
-                    .map(k => k.split('|')[0]),
+                    .map((k) => k.split("|")[0]),
                 ),
               ]
             : []
@@ -1720,24 +2103,43 @@ function ScheduleBody({
 }
 
 function Legend() {
-  const items: { glyph?: string; tone?: string; swatch?: string; label: string }[] = [
-    { glyph: '!', tone: 'text-red-700', label: 'Rest under the minimum' },
-    { glyph: '▲', tone: 'text-red-700', label: 'Over the weekly cap' },
-    { glyph: '→', tone: 'text-violet-700', label: 'Run too long' },
-    { glyph: '?', tone: 'text-orange-700', label: 'Unassigned on an active day' },
-    { swatch: 'bg-warning-subtle border border-warning-border', label: 'Public holiday' },
-    { swatch: 'bg-primary/15 border border-primary/50', label: 'Today' },
+  const items: {
+    glyph?: string;
+    tone?: string;
+    swatch?: string;
+    label: string;
+  }[] = [
+    { glyph: "!", tone: "text-red-700", label: "Rest under the minimum" },
+    { glyph: "▲", tone: "text-red-700", label: "Over the weekly cap" },
+    { glyph: "→", tone: "text-violet-700", label: "Run too long" },
+    {
+      glyph: "?",
+      tone: "text-orange-700",
+      label: "Unassigned on an active day",
+    },
+    {
+      swatch: "bg-warning-subtle border border-warning-border",
+      label: "Public holiday",
+    },
+    { swatch: "bg-primary/15 border border-primary/50", label: "Today" },
   ];
   return (
     <div className="mb-3 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
-      {items.map(item => (
+      {items.map((item) => (
         <span key={item.label} className="flex items-center gap-1.5">
           {item.glyph ? (
-            <span className={cn('rounded-[3px] bg-white px-1 text-xs font-bold leading-[14px] shadow-sm', item.tone)}>
+            <span
+              className={cn(
+                "rounded-[3px] bg-white px-1 text-xs font-bold leading-[14px] shadow-sm",
+                item.tone,
+              )}
+            >
               {item.glyph}
             </span>
           ) : (
-            <span className={cn('inline-block h-3.5 w-5 rounded-md', item.swatch)} />
+            <span
+              className={cn("inline-block h-3.5 w-5 rounded-md", item.swatch)}
+            />
           )}
           {item.label}
         </span>
@@ -1772,7 +2174,10 @@ function FilterSheetButton({
   onReset: () => void;
 }) {
   const [open, setOpen] = useState(false);
-  const active = [filter === 'All' ? null : filter, section === 'All' ? null : section].filter(Boolean) as string[];
+  const active = [
+    filter === "All" ? null : filter,
+    section === "All" ? null : section,
+  ].filter(Boolean) as string[];
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
@@ -1780,15 +2185,17 @@ function FilterSheetButton({
           type="button"
           variant="outline"
           aria-pressed={active.length > 0}
-          aria-label={active.length ? `Filters: ${active.join(', ')}` : 'Filters'}
+          aria-label={
+            active.length ? `Filters: ${active.join(", ")}` : "Filters"
+          }
           className={cn(
-            'relative h-11 w-11 shrink-0 rounded-full px-0',
+            "relative h-11 w-11 shrink-0 rounded-full px-0",
             dark
               ? cn(
-                  'border-transparent bg-transparent text-white shadow-none hover:bg-white/10 hover:text-white dark:border-transparent dark:bg-transparent',
-                  active.length > 0 && 'bg-white/10',
+                  "border-transparent bg-transparent text-white shadow-none hover:bg-white/10 hover:text-white dark:border-transparent dark:bg-transparent",
+                  active.length > 0 && "bg-white/10",
                 )
-              : 'border-border',
+              : "border-border",
           )}
         >
           <SlidersHorizontal className="h-4 w-4" />
@@ -1813,7 +2220,10 @@ function FilterSheetButton({
               ariaLabel="Filter by department"
               value={filter}
               onChange={onFilter}
-              options={DEPT_GROUP_FILTERS.map(d => ({ value: d, label: d === 'All' ? 'Everyone' : d }))}
+              options={DEPT_GROUP_FILTERS.map((d) => ({
+                value: d,
+                label: d === "All" ? "Everyone" : d,
+              }))}
             />
           </div>
           <div>
@@ -1823,12 +2233,12 @@ function FilterSheetButton({
             <OptionTiles
               ariaLabel="Filter by part of day"
               columns={3}
-              value={section as 'All' | 'Opening' | 'Closing'}
-              onChange={onSection as (v: 'All' | 'Opening' | 'Closing') => void}
+              value={section as "All" | "Opening" | "Closing"}
+              onChange={onSection as (v: "All" | "Opening" | "Closing") => void}
               options={[
-                { value: 'All', label: 'Any' },
-                { value: 'Opening', label: 'Opening' },
-                { value: 'Closing', label: 'Closing' },
+                { value: "All", label: "Any" },
+                { value: "Opening", label: "Opening" },
+                { value: "Closing", label: "Closing" },
               ]}
             />
           </div>
@@ -1870,28 +2280,37 @@ function IssuesButton({
       onClick={onIssues}
       aria-label={`Issues only — ${flaggedCount} flagged`}
       className={cn(
-        'relative h-11 w-11 shrink-0 rounded-full px-0 text-xs font-normal sm:h-9 sm:w-auto sm:px-3.5',
+        "relative h-11 w-11 shrink-0 rounded-full px-0 text-xs font-normal sm:h-9 sm:w-auto sm:px-3.5",
         dark
           ? cn(
-              'border-transparent bg-transparent shadow-none dark:border-transparent dark:bg-transparent',
+              "border-transparent bg-transparent shadow-none dark:border-transparent dark:bg-transparent",
               flaggedCount > 0
-                ? 'text-warning hover:bg-warning/10 hover:text-warning'
-                : 'text-white/70 hover:bg-white/10 hover:text-white',
-              issuesOnly && 'bg-white/10',
+                ? "text-warning hover:bg-warning/10 hover:text-warning"
+                : "text-white/70 hover:bg-white/10 hover:text-white",
+              issuesOnly && "bg-white/10",
             )
           : cn(
               flaggedCount > 0
-                ? 'border-destructive text-destructive hover:bg-destructive/5 hover:text-destructive'
-                : 'border-primary text-primary hover:bg-primary/5',
-              issuesOnly && 'bg-destructive/10 font-semibold',
+                ? "border-destructive text-destructive hover:bg-destructive/5 hover:text-destructive"
+                : "border-primary text-primary hover:bg-primary/5",
+              issuesOnly && "bg-destructive/10 font-semibold",
             ),
       )}
     >
       <AlertTriangle
-        className={cn('h-4 w-4 shrink-0', dark ? (flaggedCount > 0 ? 'text-warning' : 'text-white/70') : 'sm:mr-1')}
+        className={cn(
+          "h-4 w-4 shrink-0",
+          dark
+            ? flaggedCount > 0
+              ? "text-warning"
+              : "text-white/70"
+            : "sm:mr-1",
+        )}
       />
       <span className="hidden sm:inline">Issues only</span>
-      <span className="hidden font-mono tabular-nums sm:inline">({flaggedCount})</span>
+      <span className="hidden font-mono tabular-nums sm:inline">
+        ({flaggedCount})
+      </span>
       {flaggedCount > 0 && (
         <span
           aria-hidden
@@ -1923,8 +2342,8 @@ function FilterRow({
   compact: boolean;
   filter: DeptGroupFilter;
   onFilter: (v: DeptGroupFilter) => void;
-  section: 'All' | 'Opening' | 'Closing';
-  onSection: (v: 'All' | 'Opening' | 'Closing') => void;
+  section: "All" | "Opening" | "Closing";
+  onSection: (v: "All" | "Opening" | "Closing") => void;
   q: string;
   onQ: (v: string) => void;
   issuesOnly: boolean;
@@ -1935,7 +2354,13 @@ function FilterRow({
   hasFilters: boolean;
   onReset: () => void;
 }) {
-  const issues = <IssuesButton issuesOnly={issuesOnly} onIssues={onIssues} flaggedCount={flaggedCount} />;
+  const issues = (
+    <IssuesButton
+      issuesOnly={issuesOnly}
+      onIssues={onIssues}
+      flaggedCount={flaggedCount}
+    />
+  );
 
   const selectors = (
     <>
@@ -1961,7 +2386,11 @@ function FilterRow({
   return (
     <div className="mb-3.5 flex flex-wrap items-center gap-2 rounded-lg border border-border bg-card p-2">
       {selectors}
-      <SearchInput value={q} onChange={onQ} placeholder="Search name, role, skill…" />
+      <SearchInput
+        value={q}
+        onChange={onQ}
+        placeholder="Search name, role, skill…"
+      />
       {issues}
       {reset}
     </div>
@@ -1979,8 +2408,6 @@ function ScheduleMenu({
   onCopyWeek,
   showFlags,
   onToggleFlags,
-  showWeekCount,
-  onToggleWeekCount,
   onSearch,
   onToggleFull,
   full,
@@ -1994,8 +2421,6 @@ function ScheduleMenu({
   onCopyWeek: () => void;
   showFlags: boolean;
   onToggleFlags: (v: boolean) => void;
-  showWeekCount: boolean;
-  onToggleWeekCount: (v: boolean) => void;
   onSearch?: () => void;
   onToggleFull?: () => void;
   full?: boolean;
@@ -2032,17 +2457,21 @@ function ScheduleMenu({
           <Copy className="mr-2 h-3.5 w-3.5" /> Copy week into…
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={onFormat}>
-          {codeFormat === 'short' ? 'Show full shift codes' : 'Show short shift codes'}
+          {codeFormat === "short"
+            ? "Show full shift codes"
+            : "Show short shift codes"}
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuCheckboxItem checked={showFlags} onCheckedChange={v => onToggleFlags(v === true)}>
+        <DropdownMenuCheckboxItem
+          checked={showFlags}
+          onCheckedChange={(v) => onToggleFlags(v === true)}
+        >
           Warnings
         </DropdownMenuCheckboxItem>
-        <DropdownMenuCheckboxItem checked={showWeekCount} onCheckedChange={v => onToggleWeekCount(v === true)}>
-          Week day counts
-        </DropdownMenuCheckboxItem>
         {onToggleFull && (
-          <DropdownMenuItem onSelect={onToggleFull}>{full ? 'Exit full screen' : 'Full screen'}</DropdownMenuItem>
+          <DropdownMenuItem onSelect={onToggleFull}>
+            {full ? "Exit full screen" : "Full screen"}
+          </DropdownMenuItem>
         )}
       </DropdownMenuContent>
     </DropdownMenu>
@@ -2065,25 +2494,33 @@ function RangeNav({
   return (
     <div
       className={cn(
-        'flex h-11 items-center rounded-full border border-border bg-card px-0.5 sm:h-9',
-        full && 'w-full [touch-action:pan-y]',
+        "flex h-11 items-center rounded-full border border-border bg-card px-0.5 sm:h-9",
+        full && "w-full [touch-action:pan-y]",
       )}
       onTouchStart={
         full
-          ? e => {
+          ? (e) => {
               const t = e.touches[0];
-              touchStart.current = { x: t.clientX, y: t.clientY, t: Date.now() };
+              touchStart.current = {
+                x: t.clientX,
+                y: t.clientY,
+                t: Date.now(),
+              };
             }
           : undefined
       }
       onTouchEnd={
         full
-          ? e => {
+          ? (e) => {
               const start = touchStart.current;
               touchStart.current = null;
               if (!start) return;
               const t = e.changedTouches[0];
-              const dir = swipeDirection(t.clientX - start.x, t.clientY - start.y, Date.now() - start.t);
+              const dir = swipeDirection(
+                t.clientX - start.x,
+                t.clientY - start.y,
+                Date.now() - start.t,
+              );
               if (dir === -1) onPrev();
               else if (dir === 1) onNext();
             }
@@ -2101,8 +2538,8 @@ function RangeNav({
       </Button>
       <span
         className={cn(
-          'whitespace-nowrap px-1 text-center text-xs font-semibold tracking-[-0.014em]',
-          full ? 'flex-1' : 'min-w-[104px] sm:min-w-[118px]',
+          "whitespace-nowrap px-1 text-center text-xs font-semibold tracking-[-0.014em]",
+          full ? "flex-1" : "min-w-[104px] sm:min-w-[118px]",
         )}
       >
         {label}
@@ -2124,7 +2561,15 @@ function RangeNav({
  * The employee name: a tap opens the month panel, a 350 ms hold selects the week so a touch user can
  * reach the bulk assign bar. Mouse users keep shift-click on the grid, so this is touch-only.
  */
-function NameButton({ person, onOpen, onSelectWeek }: { person: Staff; onOpen: () => void; onSelectWeek: () => void }) {
+function NameButton({
+  person,
+  onOpen,
+  onSelectWeek,
+}: {
+  person: Staff;
+  onOpen: () => void;
+  onSelectWeek: () => void;
+}) {
   const timer = useRef<number | null>(null);
   const origin = useRef<{ x: number; y: number } | null>(null);
   const fired = useRef(false);
@@ -2140,8 +2585,8 @@ function NameButton({ person, onOpen, onSelectWeek }: { person: Staff; onOpen: (
       type="button"
       title={`${person.name} — tap for the month, hold for the week`}
       className="max-w-full truncate text-left underline-offset-2 hover:text-primary hover:underline"
-      onPointerDown={e => {
-        if (e.pointerType !== 'touch') return;
+      onPointerDown={(e) => {
+        if (e.pointerType !== "touch") return;
         fired.current = false;
         origin.current = { x: e.clientX, y: e.clientY };
         timer.current = window.setTimeout(() => {
@@ -2150,14 +2595,18 @@ function NameButton({ person, onOpen, onSelectWeek }: { person: Staff; onOpen: (
           onSelectWeek();
         }, 350);
       }}
-      onPointerMove={e => {
+      onPointerMove={(e) => {
         const start = origin.current;
-        if (start && Math.abs(e.clientX - start.x) + Math.abs(e.clientY - start.y) > 8) stop();
+        if (
+          start &&
+          Math.abs(e.clientX - start.x) + Math.abs(e.clientY - start.y) > 8
+        )
+          stop();
       }}
       onPointerUp={stop}
       onPointerCancel={stop}
       onPointerLeave={stop}
-      onClick={e => {
+      onClick={(e) => {
         // The click that ends a long press must not also open the month panel.
         if (fired.current) {
           fired.current = false;
@@ -2180,7 +2629,6 @@ function DeptRows({
   today,
   rota,
   showFlags,
-  weekCount,
   onSet,
   nav,
   onDownCell,
@@ -2203,8 +2651,6 @@ function DeptRows({
   today: string;
   rota: Rota;
   showFlags: boolean;
-  /** Days booked this Mon–Sun, or undefined when the column is turned off. */
-  weekCount: (id: string) => number | undefined;
   onSet: (s: string, d: string, c: string) => void;
   nav: GridNav;
   onDownCell: (key: string, shift: boolean) => void;
@@ -2232,36 +2678,37 @@ function DeptRows({
             aria-expanded={!collapsed}
             className="sticky left-0 flex w-full items-center gap-1 px-2.5 py-1 text-left text-xs font-semibold uppercase tracking-widest text-muted-foreground hover:text-foreground"
           >
-            <ChevronDown className={cn('h-3 w-3 shrink-0 transition-transform', collapsed && '-rotate-90')} />
+            <ChevronDown
+              className={cn(
+                "h-3 w-3 shrink-0 transition-transform",
+                collapsed && "-rotate-90",
+              )}
+            />
             {dept} ({staff.length})
           </button>
         </td>
       </tr>
       {!collapsed &&
-        staff.map(s => (
+        staff.map((s) => (
           <tr key={s.id} className="hover:bg-muted/30">
             <td
               className={cn(
-                'sticky left-0 z-10 border-b border-r border-border bg-card py-1 font-semibold',
-                narrow ? 'px-1.5' : 'px-2.5',
+                "sticky left-0 z-10 border-b border-r border-border bg-card py-1 font-semibold",
+                narrow ? "px-1.5" : "px-2.5",
               )}
             >
-              <NameButton person={s} onOpen={() => onOpenPerson(s.id)} onSelectWeek={() => onSelectWeek(s.id)} />
+              <NameButton
+                person={s}
+                onOpen={() => onOpenPerson(s.id)}
+                onSelectWeek={() => onSelectWeek(s.id)}
+              />
               {(s.isManager || s.isPic) && (
                 <span className="ml-0.5 align-[2px] text-[7px] font-normal uppercase leading-none tracking-wide text-primary">
-                  {s.isManager ? 'MGR' : 'PIC'}
-                </span>
-              )}
-              {weekCount(s.id) !== undefined && (
-                <span
-                  className="ml-0.5 align-[2px] text-[7px] font-normal tabular-nums leading-none text-muted-foreground"
-                  title={`${weekCount(s.id)} of ${s.weeklyCapDays} working days that week`}
-                >
-                  {weekCount(s.id)}/{s.weeklyCapDays}
+                  {s.isManager ? "MGR" : "PIC"}
                 </span>
               )}
             </td>
-            {days.map(d => (
+            {days.map((d) => (
               <Cell
                 key={d}
                 sig={cellSignature(rota, s, d)}
@@ -2297,14 +2744,14 @@ function cellSignature(rota: Rota, staff: Staff, date: string) {
   const f = rota.flags(staff, date);
   return [
     code,
-    rota.codes.get(code)?.colorHex ?? '',
+    rota.codes.get(code)?.colorHex ?? "",
     f.run,
     f.longRun ? 1 : 0,
     f.shortRest ? 1 : 0,
     f.overCap ? 1 : 0,
     f.missing ? 1 : 0,
     f.ph ? 1 : 0,
-  ].join('|');
+  ].join("|");
 }
 
 /** "05:00-16:00" as "05–16": every shift here is an 11-hour span, so the pair is the whole story. */
@@ -2361,26 +2808,33 @@ function CellView(props: CellProps) {
   // Working shifts first, status codes under them: a manager picks a shift far more often than 'Sick', and the
   // two used to be one alphabetical grid where a mis-tap landed on the wrong kind of thing entirely.
   const tips = [
-    f.longRun && `Day ${f.run} of a run (max ${rota.settings.maxConsecutiveDays})`,
+    f.longRun &&
+      `Day ${f.run} of a run (max ${rota.settings.maxConsecutiveDays})`,
     f.shortRest && `Only ${f.rest}h rest`,
-    f.overCap && 'Over weekly cap',
-    f.missing && 'Unassigned',
+    f.overCap && "Over weekly cap",
+    f.missing && "Unassigned",
   ].filter(Boolean) as string[];
 
   const cellClass = cn(
     // One shape for every cell: a 6px rounded chip, same radius as the picker's chips and the legend swatches.
     // A stadium radius made short codes ('Off', 'PH') read as circles next to long ones ('07-18').
-    'relative flex w-full items-center justify-center overflow-hidden whitespace-nowrap rounded-md text-center font-mono leading-none text-neutral-800',
-    narrow ? 'h-[30px] px-0.5 text-[11px]' : 'h-[24px] px-1 text-xs',
-    'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary',
-    isSelected && 'outline outline-1 -outline-offset-1 outline-primary',
-    showFlags && f.missing && 'border-2 border-dashed border-orange-500',
-    showFlags && (f.shortRest || f.overCap) && 'ring-2 ring-inset ring-red-600',
-    showFlags && f.longRun && 'outline outline-2 -outline-offset-2 outline-violet-600',
-    !code && 'bg-transparent',
+    "relative flex w-full items-center justify-center overflow-hidden whitespace-nowrap rounded-md text-center font-mono leading-none text-neutral-800",
+    narrow ? "h-[30px] px-0.5 text-[11px]" : "h-[24px] px-1 text-xs",
+    "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary",
+    isSelected && "outline outline-1 -outline-offset-1 outline-primary",
+    showFlags && f.missing && "border-2 border-dashed border-orange-500",
+    showFlags && (f.shortRest || f.overCap) && "ring-2 ring-inset ring-red-600",
+    showFlags &&
+      f.longRun &&
+      "outline outline-2 -outline-offset-2 outline-violet-600",
+    !code && "bg-transparent",
   );
-  const cellStyle = { backgroundColor: code ? (c?.colorHex ?? 'hsl(var(--unassigned))') : undefined };
-  const label = `${staff.name}, ${shortDate(date)}: ${code || 'unassigned'}${tips.length ? ` — ${tips.join(', ')}` : ''}`;
+  const cellStyle = {
+    backgroundColor: code
+      ? (c?.colorHex ?? "hsl(var(--unassigned))")
+      : undefined,
+  };
+  const label = `${staff.name}, ${shortDate(date)}: ${code || "unassigned"}${tips.length ? ` — ${tips.join(", ")}` : ""}`;
   const body = (
     <>
       {code ? formatShiftText(code, format) : null}
@@ -2388,7 +2842,7 @@ function CellView(props: CellProps) {
         <span
           aria-hidden
           className={cn(
-            'absolute -right-0.5 -top-0.5 rounded-[3px] bg-white px-0.5 text-[10px] font-bold leading-[12px] shadow-sm',
+            "absolute -right-0.5 -top-0.5 rounded-[3px] bg-white px-0.5 text-[10px] font-bold leading-[12px] shadow-sm",
             glyph.tone,
           )}
         >
@@ -2398,18 +2852,21 @@ function CellView(props: CellProps) {
     </>
   );
   const tdClass = cn(
-    'relative border-b border-border',
-    'p-0.5',
-    isWeekend(date) && !f.ph && !isToday && 'bg-danger-subtle/50 dark:bg-danger/10',
-    f.ph && 'bg-warning-subtle dark:bg-warning/15',
-    isToday && 'bg-primary/5',
+    "relative border-b border-border",
+    "p-0.5",
+    isWeekend(date) &&
+      !f.ph &&
+      !isToday &&
+      "bg-danger-subtle/50 dark:bg-danger/10",
+    f.ph && "bg-warning-subtle dark:bg-warning/15",
+    isToday && "bg-primary/5",
   );
 
   return (
     <td className={tdClass}>
       <Popover
         open={open}
-        onOpenChange={v => {
+        onOpenChange={(v) => {
           if (locked) {
             if (v) hintLocked();
             return;
@@ -2419,20 +2876,20 @@ function CellView(props: CellProps) {
       >
         <PopoverTrigger asChild>
           <button
-            ref={el => register(key, el)}
+            ref={(el) => register(key, el)}
             tabIndex={isActive ? 0 : -1}
             onFocus={() => onFocusCell(key)}
             data-cell-key={key}
-            onPointerDown={e => {
+            onPointerDown={(e) => {
               if (e.button === 0) onDown(key, e.shiftKey);
             }}
-            onClickCapture={e => {
+            onClickCapture={(e) => {
               if (e.shiftKey || suppressClick()) {
                 e.preventDefault();
                 e.stopPropagation();
               }
             }}
-            onKeyDown={e => {
+            onKeyDown={(e) => {
               const dirs: Record<string, [number, number]> = {
                 ArrowRight: [0, 1],
                 ArrowLeft: [0, -1],
@@ -2444,22 +2901,25 @@ function CellView(props: CellProps) {
                 e.preventDefault();
                 onMove(key, d[0], d[1]);
               }
-              if (e.key === 'Escape') setOpen(false);
+              if (e.key === "Escape") setOpen(false);
             }}
             aria-label={label}
-            title={tips.join(' · ') || `${staff.name} · ${shortDate(date)}`}
+            title={tips.join(" · ") || `${staff.name} · ${shortDate(date)}`}
             className={cellClass}
             style={cellStyle}
           >
             {body}
           </button>
         </PopoverTrigger>
-        <PopoverContent className="w-64 rounded-lg border-border p-2" align="start">
+        <PopoverContent
+          className="w-64 rounded-lg border-border p-2"
+          align="start"
+        >
           <ShiftChoices
             rota={rota}
             staff={staff}
             date={date}
-            onSet={next => {
+            onSet={(next) => {
               onSet(staff.id, date, next);
               setOpen(false);
             }}
@@ -2470,7 +2930,7 @@ function CellView(props: CellProps) {
         <span
           role="separator"
           aria-label="Drag to fill from the selection"
-          onPointerDown={e => {
+          onPointerDown={(e) => {
             e.preventDefault();
             e.stopPropagation();
             startFill();
@@ -2530,21 +2990,24 @@ function CopyWeekDialog({
     return [prevMon, ...weeksTouching(mDays)];
   }, [mDays]);
 
-  const defaultTarget = weekStarts.find(w => w >= mDays[0]) ?? weekStarts[1] ?? weekStarts[0];
+  const defaultTarget =
+    weekStarts.find((w) => w >= mDays[0]) ?? weekStarts[1] ?? weekStarts[0];
   const defaultSource = addDays(defaultTarget, -7);
 
   const [sourceWeek, setSourceWeek] = useState(defaultSource);
   const [targetWeek, setTargetWeek] = useState(defaultTarget);
-  const [scope, setScope] = useState<'filtered' | 'all' | 'selected'>('filtered');
+  const [scope, setScope] = useState<"filtered" | "all" | "selected">(
+    "filtered",
+  );
   const [keepAbsences, setKeepAbsences] = useState(true);
   const [fillEmptyOnly, setFillEmptyOnly] = useState(true);
   const [skipConflicts, setSkipConflicts] = useState(false);
 
   const targetStaffList = useMemo(() => {
-    if (scope === 'all') return sortStaff(rota.staff);
-    if (scope === 'selected') {
+    if (scope === "all") return sortStaff(rota.staff);
+    if (scope === "selected") {
       const ids = new Set(selectedIds);
-      return sortStaff(rota.staff).filter(s => ids.has(s.id));
+      return sortStaff(rota.staff).filter((s) => ids.has(s.id));
     }
     return visibleStaff;
   }, [scope, rota.staff, selectedIds, visibleStaff]);
@@ -2558,7 +3021,12 @@ function CopyWeekDialog({
     }
 
     const planned: Entry[] = [];
-    const conflicts: { staffName: string; date: string; code: string; issues: string[] }[] = [];
+    const conflicts: {
+      staffName: string;
+      date: string;
+      code: string;
+      issues: string[];
+    }[] = [];
     let skippedAbsences = 0;
     let keptExisting = 0;
 
@@ -2572,7 +3040,7 @@ function CopyWeekDialog({
         // Any classified absence outranks a copy — not just the four codes that used to be listed
         // here, so a custom Maternity or Bereavement code is preserved too.
         const kind = sim.kind(existing);
-        const absence = kind !== 'Working' && kind !== 'Off';
+        const absence = kind !== "Working" && kind !== "Off";
         if (keepAbsences && (absence || isPendingOff(existing))) {
           skippedAbsences++;
           continue;
@@ -2584,16 +3052,29 @@ function CopyWeekDialog({
         if (existing === srcCode) continue;
         const issues = sim.previewIssues(s, dstDate, srcCode);
         if (issues.length > 0) {
-          conflicts.push({ staffName: s.name, date: dstDate, code: srcCode, issues });
+          conflicts.push({
+            staffName: s.name,
+            date: dstDate,
+            code: srcCode,
+            issues,
+          });
           if (skipConflicts) continue;
         }
         sim.set(s.id, dstDate, srcCode);
-        planned.push({ staffId: s.id, date: dstDate, code: srcCode, note: '' });
+        planned.push({ staffId: s.id, date: dstDate, code: srcCode, note: "" });
       }
     }
 
     return { planned, conflicts, skippedAbsences, keptExisting };
-  }, [rota, sourceWeek, targetWeek, targetStaffList, keepAbsences, fillEmptyOnly, skipConflicts]);
+  }, [
+    rota,
+    sourceWeek,
+    targetWeek,
+    targetStaffList,
+    keepAbsences,
+    fillEmptyOnly,
+    skipConflicts,
+  ]);
 
   const handleConfirm = () => {
     onApply(simulation.planned);
@@ -2601,25 +3082,28 @@ function CopyWeekDialog({
   };
 
   return (
-    <Dialog open={open} onOpenChange={o => !o && onClose()}>
+    <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
       <DialogContent className="max-w-lg rounded-lg">
         <DialogHeader>
           <DialogTitle>Copy Previous Week</DialogTitle>
           <DialogDescription>
-            Duplicate a Monday–Sunday schedule block onto another week with live compliance checks.
+            Duplicate a Monday–Sunday schedule block onto another week with live
+            compliance checks.
           </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-3 text-xs">
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
-              <Label className="text-xs font-semibold">Copy from (Source week)</Label>
+              <Label className="text-xs font-semibold">
+                Copy from (Source week)
+              </Label>
               <Select value={sourceWeek} onValueChange={setSourceWeek}>
                 <SelectTrigger className="h-9 rounded-full text-xs">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  {weekStarts.map(w => (
+                  {weekStarts.map((w) => (
                     <SelectItem key={w} value={w}>
                       {shortDate(w)} – {shortDate(addDays(w, 6))}
                     </SelectItem>
@@ -2629,15 +3113,17 @@ function CopyWeekDialog({
             </div>
 
             <div className="space-y-1">
-              <Label className="text-xs font-semibold">Paste into (Target week)</Label>
+              <Label className="text-xs font-semibold">
+                Paste into (Target week)
+              </Label>
               <Select value={targetWeek} onValueChange={setTargetWeek}>
                 <SelectTrigger className="h-9 rounded-full text-xs">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
                   {weekStarts
-                    .filter(w => w >= mDays[0])
-                    .map(w => (
+                    .filter((w) => w >= mDays[0])
+                    .map((w) => (
                       <SelectItem key={w} value={w}>
                         {shortDate(w)} – {shortDate(addDays(w, 6))}
                       </SelectItem>
@@ -2652,47 +3138,78 @@ function CopyWeekDialog({
               <Label className="text-xs font-semibold">Staff</Label>
               <Segmented
                 options={[
-                  { value: 'filtered', label: `Filtered (${visibleStaff.length})` },
-                  { value: 'all', label: `All (${rota.staff.length})` },
-                  { value: 'selected', label: `Selected (${selectedIds.length})` },
+                  {
+                    value: "filtered",
+                    label: `Filtered (${visibleStaff.length})`,
+                  },
+                  { value: "all", label: `All (${rota.staff.length})` },
+                  {
+                    value: "selected",
+                    label: `Selected (${selectedIds.length})`,
+                  },
                 ]}
                 value={scope}
-                onChange={v => setScope(v as 'filtered' | 'all' | 'selected')}
+                onChange={(v) => setScope(v as "filtered" | "all" | "selected")}
                 gap
               />
             </div>
             <div className="flex items-center justify-between gap-2">
-              <Label htmlFor="copy-empty" className="cursor-pointer text-xs font-normal">
+              <Label
+                htmlFor="copy-empty"
+                className="cursor-pointer text-xs font-normal"
+              >
                 Fill empty cells only (recommended)
               </Label>
-              <Switch id="copy-empty" checked={fillEmptyOnly} onCheckedChange={setFillEmptyOnly} />
+              <Switch
+                id="copy-empty"
+                checked={fillEmptyOnly}
+                onCheckedChange={setFillEmptyOnly}
+              />
             </div>
             <div className="flex items-center justify-between gap-2">
-              <Label htmlFor="copy-absences" className="cursor-pointer text-xs font-normal">
+              <Label
+                htmlFor="copy-absences"
+                className="cursor-pointer text-xs font-normal"
+              >
                 Preserve leave, sickness and staff absence blocks
               </Label>
-              <Switch id="copy-absences" checked={keepAbsences} onCheckedChange={setKeepAbsences} />
+              <Switch
+                id="copy-absences"
+                checked={keepAbsences}
+                onCheckedChange={setKeepAbsences}
+              />
             </div>
             <div className="flex items-center justify-between gap-2">
-              <Label htmlFor="copy-skip-conflicts" className="cursor-pointer text-xs font-normal">
+              <Label
+                htmlFor="copy-skip-conflicts"
+                className="cursor-pointer text-xs font-normal"
+              >
                 Skip shifts that trigger rule conflicts
               </Label>
-              <Switch id="copy-skip-conflicts" checked={skipConflicts} onCheckedChange={setSkipConflicts} />
+              <Switch
+                id="copy-skip-conflicts"
+                checked={skipConflicts}
+                onCheckedChange={setSkipConflicts}
+              />
             </div>
           </div>
 
           <div className="rounded-lg border border-border bg-card p-3">
             <div className="flex items-center justify-between font-semibold">
-              <span>Ready to apply: {simulation.planned.length} shift cells</span>
+              <span>
+                Ready to apply: {simulation.planned.length} shift cells
+              </span>
               <span className="flex items-center gap-2 text-xs font-normal text-muted-foreground">
                 {simulation.skippedAbsences > 0 && (
                   <span>
-                    {simulation.skippedAbsences} absence{simulation.skippedAbsences === 1 ? '' : 's'} preserved
+                    {simulation.skippedAbsences} absence
+                    {simulation.skippedAbsences === 1 ? "" : "s"} preserved
                   </span>
                 )}
                 {simulation.keptExisting > 0 && (
                   <span>
-                    {simulation.keptExisting} existing cell{simulation.keptExisting === 1 ? '' : 's'} kept
+                    {simulation.keptExisting} existing cell
+                    {simulation.keptExisting === 1 ? "" : "s"} kept
                   </span>
                 )}
               </span>
@@ -2701,38 +3218,50 @@ function CopyWeekDialog({
             {simulation.conflicts.length > 0 ? (
               <div className="mt-2 max-h-28 space-y-1 overflow-y-auto rounded-lg bg-red-50 p-2 text-xs text-destructive">
                 <div className="font-semibold">
-                  {simulation.conflicts.length} rule warning{simulation.conflicts.length === 1 ? '' : 's'}
-                  {skipConflicts ? ' (will be skipped):' : ' (will be copied & flagged):'}
+                  {simulation.conflicts.length} rule warning
+                  {simulation.conflicts.length === 1 ? "" : "s"}
+                  {skipConflicts
+                    ? " (will be skipped):"
+                    : " (will be copied & flagged):"}
                 </div>
                 {simulation.conflicts.slice(0, 6).map((c, idx) => (
                   <div key={idx}>
-                    · <span className="font-semibold">{c.staffName}</span> ({shortDate(c.date)} · {c.code}):{' '}
-                    {c.issues.join(', ')}
+                    · <span className="font-semibold">{c.staffName}</span> (
+                    {shortDate(c.date)} · {c.code}): {c.issues.join(", ")}
                   </div>
                 ))}
-                {simulation.conflicts.length > 6 && <div>· …and {simulation.conflicts.length - 6} more</div>}
+                {simulation.conflicts.length > 6 && (
+                  <div>· …and {simulation.conflicts.length - 6} more</div>
+                )}
               </div>
             ) : (
               <div className="mt-1 text-xs text-success">
-                All {simulation.planned.length} shifts pass rest, consecutive-day, weekly-cap, and MOD rules.
+                All {simulation.planned.length} shifts pass rest,
+                consecutive-day, weekly-cap, and MOD rules.
               </div>
             )}
           </div>
         </div>
 
         <DialogFooter>
-          <Button variant="outline" className="h-9 rounded-full px-4 text-xs font-normal" onClick={onClose}>
+          <Button
+            variant="outline"
+            className="h-9 rounded-full px-4 text-xs font-normal"
+            onClick={onClose}
+          >
             Cancel
           </Button>
           <Button
             className="h-9 rounded-full px-4 text-xs font-normal"
-            disabled={sourceWeek === targetWeek || simulation.planned.length === 0}
+            disabled={
+              sourceWeek === targetWeek || simulation.planned.length === 0
+            }
             title={
               sourceWeek === targetWeek
-                ? 'Pick a different week to copy into'
+                ? "Pick a different week to copy into"
                 : simulation.planned.length === 0
-                  ? 'Nothing in this week can be copied'
-                  : 'Copy these shifts into the target week'
+                  ? "Nothing in this week can be copied"
+                  : "Copy these shifts into the target week"
             }
             onClick={handleConfirm}
           >
@@ -2753,22 +3282,36 @@ function hintLocked() {
   const now = Date.now();
   if (now - lastLockHint < 4000) return;
   lastLockHint = now;
-  toast('Roster is locked', { description: 'Tap the padlock by the date bar to start editing.' });
+  toast("Roster is locked", {
+    description: "Tap the padlock by the date bar to start editing.",
+  });
 }
 
-function FooterRows({ rota, days, today }: { rota: Rota; days: string[]; today: string }) {
-  const stats = days.map(d => rota.day(d));
-  const row = (label: string, render: (s: (typeof stats)[number]) => React.ReactNode, strong = false) => (
-    <tr className={cn(strong && 'font-semibold')}>
+function FooterRows({
+  rota,
+  days,
+  today,
+}: {
+  rota: Rota;
+  days: string[];
+  today: string;
+}) {
+  const stats = days.map((d) => rota.day(d));
+  const row = (
+    label: string,
+    render: (s: (typeof stats)[number]) => React.ReactNode,
+    strong = false,
+  ) => (
+    <tr className={cn(strong && "font-semibold")}>
       <td className="sticky left-0 z-10 overflow-hidden text-ellipsis whitespace-nowrap border-b border-r border-border bg-muted px-2.5 py-1 text-xs font-medium text-foreground">
         {label}
       </td>
-      {stats.map(s => (
+      {stats.map((s) => (
         <td
           key={s.date}
           className={cn(
-            'border-b border-border px-1 py-1 text-center font-mono text-xs tabular-nums',
-            s.date === today ? 'bg-primary/10' : 'bg-secondary/30',
+            "border-b border-border px-1 py-1 text-center font-mono text-xs tabular-nums",
+            s.date === today ? "bg-primary/10" : "bg-secondary/30",
           )}
         >
           {render(s)}
@@ -2781,22 +3324,32 @@ function FooterRows({ rota, days, today }: { rota: Rota; days: string[]; today: 
       <tr>
         <td
           colSpan={days.length + 1}
-          className={cn('bg-muted/95 px-2.5 py-1 text-xs font-semibold uppercase tracking-widest text-muted-foreground')}
+          className={cn(
+            "bg-muted/95 px-2.5 py-1 text-xs font-semibold uppercase tracking-widest text-muted-foreground",
+          )}
         >
           <span className="sticky left-2.5 inline-block">Daily headcount</span>
         </td>
       </tr>
-      {DEPARTMENTS.map(dep => row(dep, s => s.byDept[dep] ?? 0))}
-      {row('On duty', s => s.onDuty, true)}
-      {row('Mgr + PIC', s => s.managersAndPics)}
-      {row('MOD', s => (
-        <span className={cn(s.tooFewManagers && 'font-semibold text-destructive')}>{s.mod.join(', ') || '—'}</span>
+      {DEPARTMENTS.map((dep) => row(dep, (s) => s.byDept[dep] ?? 0))}
+      {row("On duty", (s) => s.onDuty, true)}
+      {row("Mgr + PIC", (s) => s.managersAndPics)}
+      {row("MOD", (s) => (
+        <span
+          className={cn(s.tooFewManagers && "font-semibold text-destructive")}
+        >
+          {s.mod.join(", ") || "—"}
+        </span>
       ))}
-      {row('Target', s => s.target)}
+      {row("Target", (s) => s.target)}
       {row(
-        'Gap',
-        s => (
-          <span className={cn(s.gap < 0 ? 'font-semibold text-destructive' : 'text-success')}>
+        "Gap",
+        (s) => (
+          <span
+            className={cn(
+              s.gap < 0 ? "font-semibold text-destructive" : "text-success",
+            )}
+          >
             {s.gap > 0 ? `+${s.gap}` : s.gap}
           </span>
         ),
@@ -2819,9 +3372,14 @@ function CoverGaps({
   const today = todayIso();
   // "Nobody rostered yet" is not the same problem as "rostered but short". Conflating them made
   // a month that is simply not built out read as 27 days of understaffing.
-  const upcoming = useMemo(() => days.filter(d => d >= today).map(d => rota.brief(d)), [days, rota, today]);
-  const unplanned = upcoming.filter(d => d.onDuty === 0);
-  const short = upcoming.filter(d => d.onDuty > 0 && (d.belowTarget || d.tooFewManagers));
+  const upcoming = useMemo(
+    () => days.filter((d) => d >= today).map((d) => rota.brief(d)),
+    [days, rota, today],
+  );
+  const unplanned = upcoming.filter((d) => d.onDuty === 0);
+  const short = upcoming.filter(
+    (d) => d.onDuty > 0 && (d.belowTarget || d.tooFewManagers),
+  );
   if (!short.length && !unplanned.length) return null;
 
   const pick = (date: string, managersOnly: boolean) => {
@@ -2830,23 +3388,32 @@ function CoverGaps({
       const c = rota.get(s.id, date);
       if (rota.isWork(c)) counts.set(c, (counts.get(c) ?? 0) + 1);
     }
-    const code = [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? rota.data.codes.find(c => c.isWorkingShift)?.code;
+    const code =
+      [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ??
+      rota.data.codes.find((c) => c.isWorkingShift)?.code;
     if (!code) return null;
-    const c = rota.reliefCandidates(date, 'All', code).find(x => x.eligible && (!managersOnly || x.staff.isManager));
+    const c = rota
+      .reliefCandidates(date, "All", code)
+      .find((x) => x.eligible && (!managersOnly || x.staff.isManager));
     return c ? { ...c, code } : null;
   };
 
   return (
     <div className="mb-3.5 rounded-lg border border-border bg-card p-3">
-      <button onClick={() => setOpen(o => !o)} className="text-xs font-semibold uppercase tracking-wider text-destructive">
-        Cover gap finder · {short.length} day{short.length === 1 ? '' : 's'} short
-        {unplanned.length > 0 && ` · ${unplanned.length} not rostered`} {open ? '▴' : '▾'}
+      <button
+        onClick={() => setOpen((o) => !o)}
+        className="text-xs font-semibold uppercase tracking-wider text-destructive"
+      >
+        Cover gap finder · {short.length} day{short.length === 1 ? "" : "s"}{" "}
+        short
+        {unplanned.length > 0 && ` · ${unplanned.length} not rostered`}{" "}
+        {open ? "▴" : "▾"}
       </button>
       {open && (
         <>
           {short.length > 0 && (
             <div className="mt-2 grid gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
-              {short.map(g => {
+              {short.map((g) => {
                 const sug = pick(g.date, g.tooFewManagers && !g.belowTarget);
                 return (
                   <div
@@ -2857,8 +3424,8 @@ function CoverGaps({
                       <div className="font-semibold">{shortDate(g.date)}</div>
                       <div className="text-muted-foreground">
                         {g.belowTarget && `${g.onDuty}/${g.target} on duty`}
-                        {g.belowTarget && g.tooFewManagers && ' · '}
-                        {g.tooFewManagers && 'needs manager'}
+                        {g.belowTarget && g.tooFewManagers && " · "}
+                        {g.tooFewManagers && "needs manager"}
                       </div>
                     </div>
                     {sug ? (
@@ -2872,7 +3439,9 @@ function CoverGaps({
                         Add {sug.staff.name} · {sug.code}
                       </Button>
                     ) : (
-                      <span className="text-xs italic text-muted-foreground">No rule-safe cover</span>
+                      <span className="text-xs italic text-muted-foreground">
+                        No rule-safe cover
+                      </span>
                     )}
                   </div>
                 );
@@ -2881,13 +3450,14 @@ function CoverGaps({
           )}
           {unplanned.length > 0 && (
             <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-              {unplanned.length} upcoming day{unplanned.length === 1 ? ' has' : 's have'} nobody rostered yet (
+              {unplanned.length} upcoming day
+              {unplanned.length === 1 ? " has" : "s have"} nobody rostered yet (
               {unplanned
                 .slice(0, 3)
-                .map(u => shortDate(u.date))
-                .join(', ')}
-              {unplanned.length > 3 ? '...' : ''}). These are not counted as short — the roster simply has not been built
-              that far.
+                .map((u) => shortDate(u.date))
+                .join(", ")}
+              {unplanned.length > 3 ? "..." : ""}). These are not counted as
+              short — the roster simply has not been built that far.
             </p>
           )}
         </>
