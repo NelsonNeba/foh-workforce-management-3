@@ -1,0 +1,348 @@
+import { useMemo, useState } from 'react';
+import { queryOptions, useQuery } from '@tanstack/react-query';
+import { toast } from 'sonner';
+import { ArrowLeftRight, CalendarOff, Check, Inbox, Palmtree, X } from 'lucide-react';
+import { Button } from '@project/components/ui/button';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@project/components/ui/alert-dialog';
+import { cn } from '@project/components/lib/utils';
+import { isPendingOff, Rota, shortDate } from '../lib/rota';
+import { useRosterMutation } from '../lib/queries';
+import {
+  decideLeaveRequest,
+  decideShiftSwap,
+  getPendingSwapsForManager,
+  previewLeaveApproval,
+} from '../lib/roster.functions';
+
+const pendingSwapsQuery = queryOptions({
+  queryKey: ['swaps', 'pending'],
+  queryFn: () => getPendingSwapsForManager(),
+  // Eight database calls (281-1204 ms live). The approvals panel does not need this on every focus.
+  staleTime: 60_000,
+  refetchOnWindowFocus: false,
+});
+
+/**
+ * Approve with the cost shown: the dialog lists every working shift the approval would replace,
+ * fetched when it opens, so a two-week vacation cannot quietly erase a built rota.
+ */
+function ApproveLeaveButton({ leaveId, pending, onApprove }: { leaveId: string; pending: boolean; onApprove: () => void }) {
+  const [open, setOpen] = useState(false);
+  const { data, isFetching } = useQuery({
+    queryKey: ['leave-overwrite', leaveId],
+    queryFn: () => previewLeaveApproval({ data: { leaveId } }),
+    enabled: open,
+    staleTime: 0,
+  });
+  const list = data?.overwritten ?? [];
+  const overlaps = data?.overlaps ?? [];
+  return (
+    <AlertDialog open={open} onOpenChange={setOpen}>
+      <AlertDialogTrigger asChild>
+        <Button
+          size="sm"
+          className="h-11 sm:h-9 rounded-full px-3 text-xs font-normal"
+          disabled={pending}
+          title={pending ? 'Saving decision…' : 'Approve this leave request'}
+        >
+          <Check className="mr-1 h-3 w-3" /> Approve
+        </Button>
+      </AlertDialogTrigger>
+      <AlertDialogContent className="rounded-lg">
+        <AlertDialogHeader>
+          <AlertDialogTitle>Approve this leave?</AlertDialogTitle>
+          <AlertDialogDescription>
+            {isFetching
+              ? 'Checking what this replaces…'
+              : list.length === 0
+                ? 'No working shifts fall inside these dates — the rota is untouched.'
+                : `This replaces ${list.length} working shift${list.length === 1 ? '' : 's'}: ${list
+                    .map(x => `${shortDate(x.date)} ${x.code}`)
+                    .join(' · ')}.`}
+          </AlertDialogDescription>
+          {overlaps.length > 0 && (
+            <p className="text-xs text-warning">
+              Also off in this group:{' '}
+              {overlaps
+                .map(o => `${o.name} (${shortDate(o.from)} – ${shortDate(o.to)}, ${o.status.toLowerCase()})`)
+                .join(' · ')}
+            </p>
+          )}
+          {data && data.phDays > 0 && (
+            <p className="text-xs text-muted-foreground">
+              {data.charged}d charged — {data.phDays} public holiday{data.phDays === 1 ? '' : 's'} fall inside these dates.
+            </p>
+          )}
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel className="h-9 rounded-full">Back</AlertDialogCancel>
+          <AlertDialogAction className="h-9 rounded-full" onClick={onApprove}>
+            Approve and overwrite
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  );
+}
+
+export function UnifiedApprovals({
+  rota,
+  days,
+  onDecideOff,
+  defaultOpen = true,
+  showEmpty = false,
+}: {
+  rota: Rota;
+  days: string[];
+  onDecideOff: (s: string, d: string, c: string) => void;
+  defaultOpen?: boolean;
+  showEmpty?: boolean;
+}) {
+  const [expanded, setExpanded] = useState(defaultOpen);
+  const [kindFilter, setKindFilter] = useState<'all' | 'off' | 'swap' | 'leave'>('all');
+  const { data: swaps = [] } = useQuery(pendingSwapsQuery);
+  const decideSwap = useRosterMutation(
+    (vars: { swapId: string; decision: 'Approved' | 'Declined' }) => decideShiftSwap({ data: vars }),
+    'Shift swap updated',
+  );
+  const decideLeave = useRosterMutation(
+    (vars: { leaveId: string; decision: 'Approved' | 'Declined' }) => decideLeaveRequest({ data: vars }),
+    'Leave request updated',
+    res => {
+      if (res?.overwritten?.length) {
+        toast.warning(
+          `Approved — ${res.overwritten.length} rostered shift${res.overwritten.length === 1 ? '' : 's'} replaced (${res.overwritten.join(', ')})`,
+        );
+      }
+      // The same rules the grid reports, checked again after an approval.
+      const w = (res as { warnings?: { length: number } })?.warnings;
+      if (w && w.length > 0) {
+        toast.warning(`${w.length} rule warning${w.length === 1 ? '' : 's'} after this approval — check the schedule`);
+      }
+    },
+  );
+
+  const pendingLeaves = useMemo(
+    () => rota.data.leaveRequests.filter(l => l.status === 'Pending'),
+    [rota.data.leaveRequests],
+  );
+  const staffById = useMemo(() => new Map(rota.staff.map(s => [s.id, s])), [rota.staff]);
+
+  const dayOffs = useMemo(() => {
+    const notes = new Map(rota.data.entries.map(e => [`${e.staffId}|${e.date}`, e.note]));
+    return rota.staff.flatMap(s =>
+      days
+        .filter(d => isPendingOff(rota.get(s.id, d)))
+        .map(d => {
+          const rawNote = notes.get(`${s.id}|${d}`) ?? '';
+          const priorMatch = rawNote.match(/\[Prior:\s*([^\]]+)\]/);
+          const priorCode = priorMatch ? priorMatch[1].trim() : '';
+          const cleanNote = rawNote.replace(/\[Prior:[^\]]*\]/g, '').trim();
+          return { staff: s, date: d, priorCode, cleanNote };
+        }),
+    );
+  }, [rota, days]);
+
+  const totalCount = swaps.length + dayOffs.length + pendingLeaves.length;
+  // On the Day Board the row stays visible at zero, so a manager learns the inbox exists before
+  // the first request arrives. On the schedule it disappears, where an empty row would be noise.
+  if (totalCount === 0) {
+    if (!showEmpty) return null;
+    return (
+      <div className="mb-3.5 flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-2 text-xs text-muted-foreground">
+        <Inbox className="h-3.5 w-3.5" />
+        <span>No requests waiting</span>
+      </div>
+    );
+  }
+
+  const showSwaps = kindFilter === 'all' || kindFilter === 'swap';
+  const showOffs = kindFilter === 'all' || kindFilter === 'off';
+  const showLeaves = kindFilter === 'all' || kindFilter === 'leave';
+
+  return (
+    <div className="mb-3.5 rounded-lg border border-border bg-card p-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <button
+          type="button"
+          onClick={() => setExpanded(e => !e)}
+          className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-foreground"
+        >
+          <Inbox className="h-3.5 w-3.5 text-primary" />
+          <span>Requests awaiting approval ({totalCount})</span>
+          <span className="text-xs font-semibold text-primary">{expanded ? '▴' : '▾'}</span>
+        </button>
+
+        {expanded && (
+          <div className="flex flex-wrap rounded-full border border-border bg-background p-0.5">
+            {(
+              [
+                ['all', `All (${totalCount})`],
+                ['leave', `Vacation / Leave (${pendingLeaves.length})`],
+                ['off', `Day Off (${dayOffs.length})`],
+                ['swap', `Shift Swaps (${swaps.length})`],
+              ] as const
+            ).map(([k, lbl]) => (
+              <button
+                key={k}
+                type="button"
+                aria-pressed={kindFilter === k}
+                onClick={() => setKindFilter(k)}
+                className={cn(
+                  'rounded-full px-2.5 py-0.5 text-xs font-normal transition-colors',
+                  kindFilter === k ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
+                )}
+              >
+                {lbl}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {expanded && (
+        <div className="mt-2.5 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {showLeaves &&
+            pendingLeaves.map(lr => {
+              const st = staffById.get(lr.staffId);
+              return (
+                <div
+                  key={lr.id}
+                  className="flex flex-col justify-between gap-1.5 rounded-lg border border-border bg-background/60 p-2.5 text-xs"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-success-subtle px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-success">
+                        <Palmtree className="h-3 w-3" /> {lr.leaveType}
+                      </span>
+                      <span className="text-xs text-muted-foreground">{st?.department ?? ''}</span>
+                    </div>
+                    <div className="mt-1.5 font-semibold text-foreground">
+                      {st?.name ?? 'Staff'} · {lr.totalDays}d ({shortDate(lr.fromDate)} → {shortDate(lr.toDate)})
+                    </div>
+                    {lr.reason && <div className="mt-0.5 truncate italic text-muted-foreground">"{lr.reason}"</div>}
+                  </div>
+                  <div className="flex items-center justify-end gap-1.5 border-t border-border pt-1.5">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="h-11 sm:h-9 rounded-full border-destructive px-2.5 text-xs font-normal text-destructive hover:bg-destructive/5"
+                      disabled={decideLeave.isPending}
+                      title={decideLeave.isPending ? 'Saving decision…' : 'Decline this leave request'}
+                      onClick={() => decideLeave.mutate({ leaveId: lr.id, decision: 'Declined' })}
+                    >
+                      <X className="mr-1 h-3 w-3" /> Decline
+                    </Button>
+                    <ApproveLeaveButton
+                      leaveId={lr.id}
+                      pending={decideLeave.isPending}
+                      onApprove={() => decideLeave.mutate({ leaveId: lr.id, decision: 'Approved' })}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+
+          {showSwaps &&
+            swaps.map(sw => (
+              <div
+                key={sw.id}
+                className="flex flex-col justify-between gap-1.5 rounded-lg border border-border bg-background/60 p-2.5 text-xs"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-primary">
+                      <ArrowLeftRight className="h-3 w-3" /> {sw.type}
+                    </span>
+                    <span className="text-xs text-muted-foreground">{sw.requesterDept}</span>
+                  </div>
+                  <div className="mt-1.5 font-semibold text-foreground">{sw.summary}</div>
+                  {sw.note && <div className="mt-0.5 italic text-muted-foreground">"{sw.note}"</div>}
+                  {sw.issues.length > 0 && (
+                    <div className="mt-1 rounded-lg bg-red-50 px-2 py-0.5 text-xs font-semibold text-destructive">
+                      Rule warning: {sw.issues.join(' · ')}
+                    </div>
+                  )}
+                </div>
+                <div className="flex items-center justify-end gap-1.5 border-t border-border pt-1.5">
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    className="h-11 sm:h-9 rounded-full border-destructive px-2.5 text-xs font-normal text-destructive hover:bg-destructive/5"
+                    disabled={decideSwap.isPending}
+                    title={decideSwap.isPending ? 'Saving decision…' : 'Decline this swap'}
+                    onClick={() => decideSwap.mutate({ swapId: sw.id, decision: 'Declined' })}
+                  >
+                    <X className="mr-1 h-3 w-3" /> Decline
+                  </Button>
+                  <Button
+                    size="sm"
+                    className="h-11 sm:h-9 rounded-full px-3 text-xs font-normal"
+                    disabled={decideSwap.isPending}
+                    title={decideSwap.isPending ? 'Saving decision…' : 'Approve this swap'}
+                    onClick={() => decideSwap.mutate({ swapId: sw.id, decision: 'Approved' })}
+                  >
+                    <Check className="mr-1 h-3 w-3" /> Approve
+                  </Button>
+                </div>
+              </div>
+            ))}
+
+          {showOffs &&
+            dayOffs.map(({ staff: s, date: d, priorCode, cleanNote }) => (
+              <div
+                key={`${s.id}|${d}`}
+                className="flex flex-col justify-between gap-1.5 rounded-lg border border-border bg-background/60 p-2.5 text-xs"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-warning-subtle px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-warning">
+                      <CalendarOff className="h-3 w-3" /> Day Off
+                    </span>
+                    <span className="text-xs text-muted-foreground">{s.department}</span>
+                  </div>
+                  <div className="mt-1.5 flex items-center gap-2">
+                    <span className="font-semibold text-foreground">{s.name}</span>
+                    <span className="text-muted-foreground">· {shortDate(d)}</span>
+                    {priorCode && (
+                      <span className="rounded-full bg-muted px-2 py-0.5 font-mono text-xs">was {priorCode}</span>
+                    )}
+                  </div>
+                  {cleanNote && <div className="mt-0.5 truncate italic text-muted-foreground">{cleanNote}</div>}
+                </div>
+                <div className="flex items-center justify-end gap-1.5 border-t border-border pt-1.5">
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    className="h-11 sm:h-9 rounded-full border-destructive px-2.5 text-xs font-normal text-destructive hover:bg-destructive/5"
+                    onClick={() => onDecideOff(s.id, d, priorCode)}
+                    title={priorCode ? `Decline (restore ${priorCode})` : 'Decline (clear)'}
+                  >
+                    <X className="mr-1 h-3 w-3" /> Decline
+                  </Button>
+                  <Button
+                    size="sm"
+                    className="h-11 sm:h-9 rounded-full px-3 text-xs font-normal"
+                    onClick={() => onDecideOff(s.id, d, 'Off')}
+                    title="Approve (set Off)"
+                  >
+                    <Check className="mr-1 h-3 w-3" /> Approve
+                  </Button>
+                </div>
+              </div>
+            ))}
+        </div>
+      )}
+    </div>
+  );
+}

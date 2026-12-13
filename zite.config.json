@@ -3,5 +3,20 @@
   "project": {
     "name": "FOH Workforce Management",
     "basePublicIdentifier": "cbe4e168a41cb73a"
+  },
+  "integrations": {
+    "gmail": {
+      "type": "gmail",
+      "connectionId": "svc_600056"
+    },
+    "github": {
+      "type": "github",
+      "connectionId": "svc_600058"
+    },
+    "email": {
+      "type": "email",
+      "provider": "gmail",
+      "connectionId": "svc_600056"
+    }
   }
 }
