@@ -161,6 +161,18 @@ const refAt = page.indexOf("const touchStart = useRef");
 const navAt = page.indexOf("function RangeNav(");
 ok("the swipe ref lives in RangeNav", refAt > navAt && navAt !== -1);
 
+// --- the picker states the week once, and fits the viewport
+const picker = read("components/shift-choices.tsx");
+ok(
+  "the picker states an over-cap week once",
+  picker.includes("already over the cap"),
+);
+ok(
+  "the picker reads the week from one place",
+  picker.includes("rota.weekState(staff, date)"),
+);
+ok("the picker cannot overflow a phone", page.includes("calc(100vw-1rem)"));
+
 // --- the health strip answers for one week, and no longer for publishing
 ok(
   "the strip is scoped to a single week",
