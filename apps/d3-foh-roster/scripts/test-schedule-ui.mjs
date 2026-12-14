@@ -54,6 +54,11 @@ has('the cell panel is the shared picker', route, '<ShiftChoices');
 ok('the old inline picker is gone', !route.includes('const renderCode = (sc:'));
 has('the picker warns before the tap', read('lib/shift-choices.ts'), 'rota.previewIssues(staff, date, c.code)');
 has("the picker prints short codes", read("components/shift-choices.tsx"), "shortCode(c.code)");
+ok(
+  "the picker does not print the paid hours",
+  !read("components/shift-choices.tsx").includes(">{c.hours}h</span>"),
+);
+has("the picker keeps the hours on hover", read("components/shift-choices.tsx"), "c.hours > 0 ? `${c.hours}h`");
 has("the picker popover cannot overflow a phone", read("routes/_app/schedule.tsx"), "calc(100vw-1rem)");
 
 // ── copy week ──────────────────────────────────────────────────────────────

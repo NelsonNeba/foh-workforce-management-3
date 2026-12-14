@@ -13,10 +13,23 @@ export type ShiftChoice = {
 export const SHIFT_GROUP_ORDER: ShiftGroup[] = ['Recent', 'Opening', 'Mid', 'Closing', 'Other', 'Non-working'];
 
 /**
- * A time code reads as "07-18" in the picker: the column is ~120px wide and the section heading already
- * says the time of day. Anything that is not a clock range (Off, Sick, Pending OFF) is returned untouched.
+ * The picker prints a short code: a clock range as "07-18" (the column is ~120px and the section heading
+ * already says the time of day), and the long status words abbreviated, because "Bereavement" next to
+ * "07-18" reads as a different kind of thing when the two do the same job. The full code stays in the
+ * tooltip and the accessible name, so nothing is lost.
  */
-export const shortCode = (code: string) => (code.includes(':') ? code.replace(/:00/g, '') : code);
+const STATUS_SHORT: Record<string, string> = {
+  'pending off': 'Pend. OFF',
+  vacation: 'Vac.',
+  maternity: 'Mat.',
+  bereavement: 'Bereav.',
+};
+
+export const shortCode = (code: string) => {
+  if (!code) return code;
+  if (code.includes(':')) return code.replace(/:00/g, '');
+  return STATUS_SHORT[code.trim().toLowerCase()] ?? code;
+};
 
 /** Where a shift sits in the day, read from its own hours — never from its label. */
 export function groupOfTimes(t: { start: number; end: number } | null): ShiftGroup {

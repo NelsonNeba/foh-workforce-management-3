@@ -39,7 +39,7 @@ export function ShiftChoices({
                 onClick={() => onSet(c.code)}
                 aria-pressed={c.code === current}
                 aria-label={[c.code, c.hours > 0 ? `${c.hours} hours` : '', ...c.notes].filter(Boolean).join(', ')}
-                title={[c.code, ...c.notes].join(' · ')}
+                title={[c.code, c.hours > 0 ? `${c.hours}h` : '', ...c.notes].filter(Boolean).join(' · ')}
                 className={cn(
                   'min-h-9 rounded-md border px-1.5 py-1 text-left leading-tight transition-colors',
                   c.code === current ? 'border-primary bg-primary/10 font-semibold' : 'border-border hover:bg-muted',
@@ -51,7 +51,6 @@ export function ShiftChoices({
                     style={{ backgroundColor: rota.codes.get(c.code)?.colorHex }}
                   />
                   <span className="truncate font-mono">{shortCode(c.code)}</span>
-                  {c.hours > 0 && <span className="ml-auto shrink-0 text-[10px] text-muted-foreground">{c.hours}h</span>}
                 </span>
                 {c.notes.length > 0 && (
                   <span className="mt-0.5 block truncate text-[10px] font-normal text-warning">{c.notes[0]}</span>
