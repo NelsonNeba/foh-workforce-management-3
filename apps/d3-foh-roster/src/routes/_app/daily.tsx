@@ -21,6 +21,9 @@ import {
 import { saveEntries } from '../../lib/roster.functions';
 import { UnifiedApprovals } from '../../components/approvals';
 import { StationBoard } from '../../components/station-board';
+import { PettyCashPanel } from '../../components/petty-cash-panel';
+import { meQuery } from '../../lib/queries';
+import { useQuery } from '@tanstack/react-query';
 import { DEPARTMENTS, GROUP_FILTERS, type GroupFilter, type Staff } from '../../lib/types';
 import { cn } from '@project/components/lib/utils';
 
@@ -113,7 +116,11 @@ function DailyPage() {
     [staff, rota, date],
   );
 
-  const [tab, setTab] = useState<'board' | 'stations'>('board');
+  const [tab, setTab] = useState<'board' | 'stations' | 'cash'>('board');
+  // Money is managers' business: the tab only exists for them, and every petty cash function checks again
+  // server-side, because a hidden tab is not a permission.
+  const { data: me } = useQuery(meQuery);
+  const maySeeCash = !!me?.isAdmin;
   const isToday = date === todayIso();
   const nowHour = venueHour();
   const onNow = isToday ? staff.filter(s => rota.covers(s.id, date, nowHour)).length : null;
@@ -152,10 +159,11 @@ function DailyPage() {
       />
 
       <div className="mb-3 max-w-full">
-        <Segmented<'board' | 'stations'>
+        <Segmented<'board' | 'stations' | 'cash'>
           options={[
             { value: 'board', label: 'Board' },
             { value: 'stations', label: 'Stations' },
+            ...(maySeeCash ? [{ value: 'cash' as const, label: 'Petty cash' }] : []),
           ]}
           value={tab}
           onChange={setTab}
@@ -236,6 +244,7 @@ function DailyPage() {
       </div>
 
       {tab === 'stations' && <StationBoard rota={rota} date={date} />}
+      {tab === 'cash' && maySeeCash && <PettyCashPanel date={date} />}
     </div>
   );
 }

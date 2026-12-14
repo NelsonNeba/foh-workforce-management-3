@@ -3320,6 +3320,238 @@
           }
         }
       ]
+    },
+    {
+      "id": "tpz2RX2ufuR",
+      "sdkName": "pettyCash",
+      "name": "Petty Cash",
+      "primaryFieldId": "fadbwY4jDFL",
+      "fields": [
+        {
+          "id": "fadbwY4jDFL",
+          "sdkName": "date",
+          "definition": {
+            "name": "Date",
+            "type": "date",
+            "template": {
+              "dateFormat": "local"
+            }
+          }
+        },
+        {
+          "id": "fqMT9PK3T31",
+          "sdkName": "purpose",
+          "definition": {
+            "name": "Purpose",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "faMnV2UtoGa",
+          "sdkName": "branch",
+          "definition": {
+            "name": "Branch",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "k8re",
+                  "label": "D3",
+                  "color": "blue"
+                },
+                {
+                  "value": "5suy",
+                  "label": "JVC",
+                  "color": "purple"
+                },
+                {
+                  "value": "mxLJ",
+                  "label": "Serkal",
+                  "color": "orange"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fg3AEPJdfuU",
+          "sdkName": "head",
+          "definition": {
+            "name": "Head",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "rd78",
+                  "label": "Purchase",
+                  "color": "purple"
+                },
+                {
+                  "value": "9zHR",
+                  "label": "Conveyance",
+                  "color": "orange"
+                },
+                {
+                  "value": "diJk",
+                  "label": "Repairs",
+                  "color": "blue"
+                },
+                {
+                  "value": "ogP5",
+                  "label": "General",
+                  "color": "gray"
+                },
+                {
+                  "value": "ej5A",
+                  "label": "Staff advance",
+                  "color": "red"
+                },
+                {
+                  "value": "qHwb",
+                  "label": "Salary & wages",
+                  "color": "yellow"
+                },
+                {
+                  "value": "kBih",
+                  "label": "Temp staff",
+                  "color": "green"
+                },
+                {
+                  "value": "qfWY",
+                  "label": "Events",
+                  "color": "pink"
+                },
+                {
+                  "value": "mUQS",
+                  "label": "Marketing",
+                  "color": "lime"
+                },
+                {
+                  "value": "kkAy",
+                  "label": "Printing",
+                  "color": "tangerine"
+                },
+                {
+                  "value": "cC3D",
+                  "label": "Suspense",
+                  "color": "emerald"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fgBRfStgKbv",
+          "sdkName": "payIn",
+          "definition": {
+            "name": "Pay In",
+            "type": "currency",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 2,
+              "currencySymbol": "AED"
+            }
+          }
+        },
+        {
+          "id": "faw7nzARrRk",
+          "sdkName": "payOut",
+          "definition": {
+            "name": "Pay Out",
+            "type": "currency",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 2,
+              "currencySymbol": "AED"
+            }
+          }
+        },
+        {
+          "id": "f5KhfsYcxCA",
+          "sdkName": "receipts",
+          "definition": {
+            "name": "Receipts",
+            "type": "attachments",
+            "template": {}
+          }
+        },
+        {
+          "id": "fq1feVoZBfH",
+          "sdkName": "note",
+          "definition": {
+            "name": "Note",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f4CkE66zL8A",
+          "sdkName": "paidTo",
+          "definition": {
+            "name": "Paid to",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "ffjuA35BEtt",
+          "sdkName": "created",
+          "definition": {
+            "name": "Created",
+            "type": "created_at",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "t5CVVxZzCJg",
+      "sdkName": "pettyCashOpening",
+      "name": "Petty Cash Opening",
+      "primaryFieldId": "fhQwQxc7FW2",
+      "fields": [
+        {
+          "id": "fhQwQxc7FW2",
+          "sdkName": "month",
+          "definition": {
+            "name": "Month",
+            "type": "date",
+            "template": {
+              "dateFormat": "local"
+            }
+          }
+        },
+        {
+          "id": "fudohTLgQTF",
+          "sdkName": "opening",
+          "definition": {
+            "name": "Opening",
+            "type": "currency",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 2,
+              "currencySymbol": "AED"
+            }
+          }
+        },
+        {
+          "id": "f4t4SMspUsh",
+          "sdkName": "note",
+          "definition": {
+            "name": "Note",
+            "type": "single_line_text",
+            "template": {}
+          }
+        }
+      ]
     }
   ]
 }

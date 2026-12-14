@@ -53,7 +53,10 @@ has('a bulk edit cannot overwrite a staff block', route, 'absenceOn(person, date
 has('the cell panel is the shared picker', route, '<ShiftChoices');
 
 // Section holders: the day board mounts it, the board reads and writes deployments, and a hole is visible.
-has('the day board has a stations tab', read('routes/_app/daily.tsx'), "Segmented<'board' | 'stations'>");
+has('the day board has a stations tab', read('routes/_app/daily.tsx'), "{ value: 'stations', label: 'Stations' }");
+has('petty cash is a third tab', read('routes/_app/daily.tsx'), "{ value: 'cash' as const, label: 'Petty cash' }");
+has('the petty cash tab is admin-gated in the ui', read('routes/_app/daily.tsx'), 'maySeeCash ?');
+has('every petty cash write is gated on the server', read('lib/petty-cash.functions.ts'), 'await requireAdmin(context.user)');
 has('the stations tab renders the board', read('routes/_app/daily.tsx'), "tab === 'stations'");
 has('the board is only mounted on its tab', read('routes/_app/daily.tsx'), '<StationBoard rota={rota} date={date} />');
 has('the message is generated from the board', read('components/station-board.tsx'), 'sectionsMessage(');

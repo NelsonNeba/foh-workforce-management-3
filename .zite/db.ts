@@ -928,6 +928,55 @@ export type OnboardingProgressRecordInput = {
   item: string | string[] | null;
 };
 
+/** A record in the "Petty Cash" table, as it is read back. */
+export type PettyCashRecordType = {
+  id: string;
+  /** Primary field. "Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  date?: string;
+  purpose?: string;
+  branch?: "D3" | "JVC" | "Serkal" | string;
+  head?: "Purchase" | "Conveyance" | "Repairs" | "General" | "Staff advance" | "Salary & wages" | "Temp staff" | "Events" | "Marketing" | "Printing" | "Suspense" | string;
+  /** "Pay In". Value is a raw number; display as currency with symbol "AED", 2 decimal places, format: local (e.g. 1,000,000.50) */
+  payIn?: number;
+  /** "Pay Out". Value is a raw number; display as currency with symbol "AED", 2 decimal places, format: local (e.g. 1,000,000.50) */
+  payOut?: number;
+  receipts?: ZiteAttachment[];
+  note?: string;
+  paidTo?: string;
+  /** Read-only. "Created". Auto-set when record was created (ISO 8601) */
+  created?: string;
+};
+
+/** What you may write when creating or updating a record in the "Petty Cash" table. */
+export type PettyCashRecordInput = {
+  date: string | Date | null;
+  purpose: string | null;
+  branch: "D3" | "JVC" | "Serkal" | string | null;
+  head: "Purchase" | "Conveyance" | "Repairs" | "General" | "Staff advance" | "Salary & wages" | "Temp staff" | "Events" | "Marketing" | "Printing" | "Suspense" | string | null;
+  payIn: string | number | null;
+  payOut: string | number | null;
+  receipts: ZiteAttachmentInput[] | ZiteAttachmentInput | null;
+  note: string | null;
+  paidTo: string | null;
+};
+
+/** A record in the "Petty Cash Opening" table, as it is read back. */
+export type PettyCashOpeningRecordType = {
+  id: string;
+  /** Primary field. "Month". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  month?: string;
+  /** "Opening". Value is a raw number; display as currency with symbol "AED", 2 decimal places, format: local (e.g. 1,000,000.50) */
+  opening?: number;
+  note?: string;
+};
+
+/** What you may write when creating or updating a record in the "Petty Cash Opening" table. */
+export type PettyCashOpeningRecordInput = {
+  month: string | Date | null;
+  opening: string | number | null;
+  note: string | null;
+};
+
 export interface ZiteAuthUser {
   id: string;
   name: string;
@@ -964,6 +1013,8 @@ export const zite = {
   stationDeployments: createTableClient<StationDeploymentsRecordType, StationDeploymentsRecordInput>('StationDeployments'), // "Station Deployments"
   onboardingItems: createTableClient<OnboardingItemsRecordType, OnboardingItemsRecordInput>('OnboardingItems'), // "Onboarding Items"
   onboardingProgress: createTableClient<OnboardingProgressRecordType, OnboardingProgressRecordInput>('OnboardingProgress'), // "Onboarding Progress"
+  pettyCash: createTableClient<PettyCashRecordType, PettyCashRecordInput>('PettyCash'), // "Petty Cash"
+  pettyCashOpening: createTableClient<PettyCashOpeningRecordType, PettyCashOpeningRecordInput>('PettyCashOpening'), // "Petty Cash Opening"
   sql: createSqlClient(),
   auth: createAuthClient<ZiteAuthUser>(),
 };
