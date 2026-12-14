@@ -127,9 +127,13 @@ ok('the picker shows staff and date in one header', pickHtml.includes('Amina') &
 ok('the current code is presented as a badge', pickHtml.includes('aria-label="Current:') && pickHtml.includes('Off'));
 ok('the clear icon has an accessible name', pickHtml.includes('Clear Amina'));
 ok('the paid hours remain available in the tooltip', pickHtml.includes('11h'));
-ok('a warning still reads as text, not a bare marker', pickHtml.includes('5h rest before'));
+ok('the reason is in the accessible name and tooltip', pickHtml.includes('5h rest before'));
 ok('tinted chips pin their ink instead of inheriting the theme', pickHtml.includes('color:#171717'));
-ok('the warning marker did not replace the note', !pickHtml.includes('>!<'));
+ok('a risky option wears a marker dot', pickHtml.includes('right-1 top-1 size-1.5 rounded-full'));
+ok('the marker is the pinned graphic ink', pickHtml.includes('#b91c1c'));
+ok('the marker says what it means to a screen reader', /rule issues?/.test(pickHtml));
+ok('the reason is not crammed into the chip any more', !pickHtml.includes('mt-0.5 block truncate'));
+ok('a count line stands in until one is inspected', pickHtml.includes('would break a rule'));
 ok('the picker prints no placeholder text', clean(pickHtml));
 
 // The day panel reads the roster, not a mock.

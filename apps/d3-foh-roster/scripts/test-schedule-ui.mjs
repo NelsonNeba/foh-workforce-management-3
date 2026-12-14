@@ -59,7 +59,9 @@ has('work shift grid is four columns', read('components/shift-choices.tsx'), 'gr
 has('status grid is three columns', read('components/shift-choices.tsx'), 'grid grid-cols-3');
 has('work and status split on the configured flag', read('components/shift-choices.tsx'), 'isWorkingShift === true');
 ok('tinted chips carry their own ink token', read('components/shift-choices.tsx').includes('FILL_INK'));
-ok('the warning is still rendered as text', read('components/shift-choices.tsx').includes('{c.notes[0]}'));
+ok('the reason moved to a hover/focus line', read('components/shift-choices.tsx').includes('{hint ??'));
+ok('a marked option says so to a screen reader', /rule \$\{c\.notes\.length/.test(read('components/shift-choices.tsx')));
+has('the marker is a pinned graphic ink', read('components/shift-choices.tsx'), 'MARK_INK');
 has('staff and date share the compact header', read('components/shift-choices.tsx'), '{staff.name} <span className="text-muted-foreground">· {shortDate(date)}</span>');
 has('clear X is accessible and names the person', read('components/shift-choices.tsx'), 'aria-label={`Clear ${staff.name}');
 has('clear X is accessible and names the date', read('components/shift-choices.tsx'), 'on ${shortDate(date)}`}');

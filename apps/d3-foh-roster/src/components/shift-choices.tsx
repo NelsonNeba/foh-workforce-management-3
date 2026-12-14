@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { X } from 'lucide-react';
 import { cn } from '@project/components/lib/utils';
 import { shiftChoices, shortCode, type ShiftChoice } from '../lib/shift-choices';
@@ -8,15 +8,18 @@ import type { Staff } from '../lib/types';
 /**
  * Shift Codes carry pastel hex fills. Painted inside the popover they need their own ink: in the dark theme the
  * inherited foreground is near-white and measures 1.00-1.15:1 on these fills, while a near-black ink measures
- * 12.4-15.5:1. The note colour is pinned for the same reason (worst case 6.5:1), because --warning flips to a
- * light amber in dark mode and would vanish on a pastel chip.
+ * 12.4-15.5:1. The marker is a graphic, so it only needs 3:1 and is pinned at 4.47:1 on the palest fill.
  */
 const FILL_INK = '#171717';
-const NOTE_INK = '#7c2d12';
+const MARK_INK = '#b91c1c';
 
 /**
  * The one shift picker. Schedule wraps it in a popover on a cell; Auto Schedule wraps it in a dialog.
  * It is deliberately plain buttons: a manager choosing 30 shifts an hour should never wait for a menu.
+ *
+ * A choice that would break a rule wears a marker rather than a sentence: at four columns a chip is ~73px, and
+ * "5h rest before" truncates to "5h res..." there. The reason is one hover or focus away, in the line under the
+ * grid, and it is always in the button's accessible name so nothing depends on pointing at it.
  */
 export function ShiftChoices({
   rota,
@@ -37,34 +40,42 @@ export function ShiftChoices({
   const workChoices = choices.filter(c => isWork(c.code));
   const statusChoices = choices.filter(c => !isWork(c.code));
   const currentChoice = choices.find(c => c.code === current);
+  const flagged = choices.filter(c => c.notes.length > 0);
+  // The reason for whichever marked option the pointer or the keyboard is on; null falls back to the count.
+  const [hint, setHint] = useState<string | null>(null);
 
   const option = (c: ShiftChoice) => {
     const isCurrent = c.code === current;
     const fill = isCurrent ? undefined : rota.codes.get(c.code)?.colorHex;
+    const reason = c.notes.join(' · ');
     return (
       <button
         key={c.code}
         type="button"
         onClick={() => onSet(c.code)}
+        onMouseEnter={() => setHint(reason || null)}
+        onMouseLeave={() => setHint(null)}
+        onFocus={() => setHint(reason || null)}
+        onBlur={() => setHint(null)}
         aria-pressed={isCurrent}
         aria-label={[c.code, c.hours > 0 ? `${c.hours} hours` : '', ...c.notes].filter(Boolean).join(', ')}
         title={[c.code, c.hours > 0 ? `${c.hours}h` : '', ...c.notes].filter(Boolean).join(' · ')}
         className={cn(
-          'flex min-h-9 flex-col justify-center rounded-md border px-1.5 py-1 text-center leading-tight transition-colors',
+          'relative flex min-h-9 flex-col justify-center rounded-md border px-1.5 py-1 text-center leading-tight transition-colors',
           isCurrent ? 'border-primary bg-primary/10 font-semibold ring-1 ring-primary' : 'border-border hover:bg-muted',
         )}
         style={{ backgroundColor: fill, color: fill ? FILL_INK : undefined }}
       >
-        <span className="flex min-w-0 items-center justify-center gap-1">
-          <span className="truncate font-mono">{shortCode(c.code)}</span>
-        </span>
+        <span className="truncate font-mono">{shortCode(c.code)}</span>
         {c.notes.length > 0 && (
-          <span
-            className={cn('mt-0.5 block truncate text-[10px] font-normal', !fill && 'text-warning')}
-            style={fill ? { color: NOTE_INK } : undefined}
-          >
-            {c.notes[0]}
-          </span>
+          <>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute right-1 top-1 size-1.5 rounded-full"
+              style={{ backgroundColor: MARK_INK }}
+            />
+            <span className="sr-only">{`${c.notes.length} rule ${c.notes.length === 1 ? 'issue' : 'issues'}`}</span>
+          </>
         )}
       </button>
     );
@@ -105,6 +116,12 @@ export function ShiftChoices({
           <h3 className="mb-1 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">Status</h3>
           <div className="grid grid-cols-3 gap-1">{statusChoices.map(option)}</div>
         </section>
+      )}
+      {(hint || flagged.length > 0) && (
+        <p className={cn('text-[10px] leading-tight', hint ? 'font-medium text-warning' : 'text-muted-foreground')}>
+          {hint ??
+            `${flagged.length} of ${choices.length} options would break a rule — hover or focus a marked one`}
+        </p>
       )}
     </div>
   );
