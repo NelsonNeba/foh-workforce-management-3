@@ -1,1 +1,0 @@
-import{P as e}from"./index-WlABSys6.js";import{r as t}from"./useRouter-DipZXsTN.js";var n=t();function r(){return(0,n.jsx)(e,{"data-zite-id":`src/routes/_app/appraisals.tsx|14|9`,"data-zite-component":`Outlet`})}export{r as component};

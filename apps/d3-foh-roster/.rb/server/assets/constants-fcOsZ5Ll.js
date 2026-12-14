@@ -1,1 +1,0 @@
-var e=`zite-editor-`,t=`zite-action-`,n=`zite-snapshot-`,r=[`zite-dev-sandbox.com`,`zite-dev-app.com`,`zite-sandbox.com`,`zite-app.com`],i=`usageToken`;export{r as a,n as i,t as n,e as r,i as t};

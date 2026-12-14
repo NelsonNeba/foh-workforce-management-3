@@ -1,1 +1,0 @@
-import{s as e}from"./api-BN-LZmNk.js";import{h as t}from"./factories-Bl1XYFAc.js";function n(n){return e(t,n)}export{n as t};

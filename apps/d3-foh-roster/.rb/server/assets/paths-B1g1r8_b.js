@@ -1,1 +1,0 @@
-var e=e=>e===`/auth`||e.startsWith(`/auth/`)||e===`/api/auth`||e.startsWith(`/api/auth/`),t=`/auth/refresh`;export{e as n,t};

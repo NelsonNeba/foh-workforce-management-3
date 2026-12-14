@@ -6,12 +6,14 @@
 
 @layer base {
   :root {
-    /* Pass 1: a tinted page under white cards. Before this both were within 2.5 L*,
-       so every panel was separated by its 1px border and nothing else. */
+    /* The card is #EAE3C5 (hsl 48.6 46.8% 84.5%), a warm paper on the tinted page: 1.13:1 between them.
+       Only the card was moved, on request, so two neighbours inside it now sit above the surface rather
+       than below: --border (89%) measures 1.01:1 against it and --muted (92.5%) 1.08:1, and primary at
+       37% drops to 4.13:1 as text on the card. Each is a one-line correction if you want it. */
     --background: 220 20% 94.5%;
     --foreground: 210 25% 7.8431%;
 
-    --card: 0 0% 100%;
+    --card: 48.6 46.8% 84.5%;
     --card-foreground: 210 25% 7.8431%;
 
     --popover: 0 0% 100%;
