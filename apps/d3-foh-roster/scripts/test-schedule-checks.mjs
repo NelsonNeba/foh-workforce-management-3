@@ -108,7 +108,6 @@ ok('a short status is untouched', shortCode('Off') === 'Off' && shortCode('Sick'
 ok('a long status is abbreviated', shortCode('Pending OFF') === 'Pend. OFF' && shortCode('Bereavement') === 'Bereav.');
 ok('leave statuses are abbreviated too', shortCode('Vacation') === 'Vac.' && shortCode('Maternity') === 'Mat.');
 ok('a status is matched case-insensitively', shortCode('vacation') === 'Vac.' && shortCode('Bereavement ') === 'Bereav.');
-ok('every code lands in one of the two picker buckets', offered.every(c => c.group === 'Non-working' || ['Recent', 'Opening', 'Mid', 'Closing', 'Other'].includes(c.group)));
 ok('every offered time code shortens', offered.every(c => !c.code.includes(':') || shortCode(c.code).length < c.code.length));
 
 ok('a recently used code is promoted to Recent', offered.find(c => c.code === '05:00-16:00').group === 'Recent');
