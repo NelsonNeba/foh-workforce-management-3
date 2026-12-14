@@ -85,6 +85,7 @@ import { collectWarnings, type RotaWarning } from '../../lib/warnings';
 import { scheduleChecks, type CheckKind, type ScheduleCheck } from '../../lib/schedule-checks';
 import { SaveQueue } from '../../lib/save-queue';
 import { swipeDirection } from '../../lib/swipe';
+import { flagGlyph } from '../../lib/flags';
 import { ScheduleHealth, IssueNavigator, CoveragePanel, PersonPanel } from '../../components/schedule-health';
 import { SchedulePublish } from '../../components/schedule-publish';
 import { ShiftChoices } from '../../components/shift-choices';
@@ -125,19 +126,6 @@ type GridNav = {
 };
 
 const cellKey = (staffId: string, date: string) => `${staffId}|${date}`;
-
-/**
- * The flag a cell shows as a glyph. Colour alone is not a signal a colour-blind manager or
- * someone on a tablet (where `title` never appears) can read, so every rule break gets a
- * distinct shape as well.
- */
-function flagGlyph(f: { longRun: boolean; shortRest: boolean; overCap: boolean; missing: boolean }) {
-  if (f.missing) return { char: '?', tone: 'text-orange-700', label: 'unassigned' };
-  if (f.shortRest) return { char: '!', tone: 'text-red-700', label: 'short rest' };
-  if (f.overCap) return { char: '▲', tone: 'text-red-700', label: 'over weekly cap' };
-  if (f.longRun) return { char: '→', tone: 'text-violet-700', label: 'long run' };
-  return null;
-}
 
 /** Sat/Sun, using the same UTC day maths as the rest of the roster. */
 const isWeekend = (iso: string) => {

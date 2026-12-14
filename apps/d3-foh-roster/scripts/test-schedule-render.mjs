@@ -129,14 +129,30 @@ ok('the clear icon has an accessible name', pickHtml.includes('Clear Amina'));
 ok('the paid hours remain available in the tooltip', pickHtml.includes('11h'));
 ok('the reason is in the accessible name and tooltip', pickHtml.includes('5h rest before'));
 ok('tinted chips pin their ink instead of inheriting the theme', pickHtml.includes('color:#171717'));
-ok('a risky option wears a marker dot', pickHtml.includes('right-0.5 top-0.5 size-1.5 rounded-full'));
-ok('the marker is the pinned graphic ink', pickHtml.includes('#b91c1c'));
+ok('a risky option wears the grid glyph plate', pickHtml.includes('rounded-[3px] bg-white px-0.5'));
+ok('the marker uses the grid tone', pickHtml.includes('text-red-700') || pickHtml.includes('text-orange-700'));
 ok('the picker chip matches the schedule cell height', pickHtml.includes('h-[30px]') && pickHtml.includes('lg:h-[24px]'));
 ok('the picker chip matches the schedule cell type', pickHtml.includes('lg:text-xs') && pickHtml.includes('text-[11px]'));
 ok('no 36px minimum is left on the chips', !pickHtml.includes('min-h-9'));
-ok('the marker says what it means to a screen reader', /rule issues?/.test(pickHtml));
+ok('the marker names the rule to a screen reader', /short rest|over weekly cap|long run/.test(pickHtml));
 ok('the reason is not crammed into the chip any more', !pickHtml.includes('mt-0.5 block truncate'));
 ok('a count line stands in until one is inspected', pickHtml.includes('would break a rule'));
+
+// Two rules on one choice show two shapes: rest and cap together are common on a sixth day.
+const tight = new Rota({
+  ...data,
+  entries: [
+    ['2026-11-30', '05:00-16:00'],
+    ['2026-12-01', '05:00-16:00'],
+    ['2026-12-02', '05:00-16:00'],
+    ['2026-12-03', '05:00-16:00'],
+    ['2026-12-04', '13:00-00:00'],
+  ].map(([date, code]) => ({ staffId: 's1', date, code, note: '' })),
+});
+const tightHtml = render(h(ShiftChoices, { rota: tight, staff: staff[0], date: '2026-12-05', onSet() {} }));
+ok('two rules show two glyphs', tightHtml.includes('>!</span>') && tightHtml.includes('>▲</span>'));
+ok('a third rule is dropped from a two-mark chip', !tightHtml.includes('short rest, over weekly cap, long run'));
+ok('both rules are named to a screen reader', /short rest/.test(tightHtml) && /over weekly cap/.test(tightHtml));
 ok('the picker prints no placeholder text', clean(pickHtml));
 
 // The day panel reads the roster, not a mock.

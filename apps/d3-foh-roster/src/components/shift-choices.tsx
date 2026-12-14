@@ -2,16 +2,16 @@ import { useMemo, useState } from 'react';
 import { X } from 'lucide-react';
 import { cn } from '@project/components/lib/utils';
 import { shiftChoices, shortCode, type ShiftChoice } from '../lib/shift-choices';
+import { previewGlyphs } from '../lib/flags';
 import { shortDate, type Rota } from '../lib/rota';
 import type { Staff } from '../lib/types';
 
 /**
  * Shift Codes carry pastel hex fills. Painted inside the popover they need their own ink: in the dark theme the
  * inherited foreground is near-white and measures 1.00-1.15:1 on these fills, while a near-black ink measures
- * 12.4-15.5:1. The marker is a graphic, so it only needs 3:1 and is pinned at 4.47:1 on the palest fill.
+ * 12.4-15.5:1. The rule marks use the grid's own glyphs and tones, so a mark means the same thing here as there.
  */
 const FILL_INK = '#171717';
-const MARK_INK = '#b91c1c';
 
 /**
  * The one shift picker. Schedule wraps it in a popover on a cell; Auto Schedule wraps it in a dialog.
@@ -50,6 +50,8 @@ export function ShiftChoices({
     const isCurrent = c.code === current;
     const fill = isCurrent ? undefined : rota.codes.get(c.code)?.colorHex;
     const reason = c.notes.join(' · ');
+    // At most two shapes: a fifth day on a long run breaks rest and cap together, and one glyph would hide that.
+    const marks = previewGlyphs(c.notes);
     return (
       <button
         key={c.code}
@@ -71,14 +73,19 @@ export function ShiftChoices({
         style={{ backgroundColor: fill, color: fill ? FILL_INK : undefined }}
       >
         <span className="truncate font-mono">{shortCode(c.code)}</span>
-        {c.notes.length > 0 && (
+        {marks.length > 0 && (
           <>
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute right-0.5 top-0.5 size-1.5 rounded-full"
-              style={{ backgroundColor: MARK_INK }}
-            />
-            <span className="sr-only">{`${c.notes.length} rule ${c.notes.length === 1 ? 'issue' : 'issues'}`}</span>
+            <span aria-hidden="true" className="pointer-events-none absolute -right-0.5 -top-0.5 flex gap-px">
+              {marks.map(m => (
+                <span
+                  key={m.kind}
+                  className={cn('rounded-[3px] bg-white px-0.5 text-[9px] font-bold leading-[11px] shadow-sm', m.tone)}
+                >
+                  {m.char}
+                </span>
+              ))}
+            </span>
+            <span className="sr-only">{marks.map(m => m.label).join(', ')}</span>
           </>
         )}
       </button>
