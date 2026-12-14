@@ -90,6 +90,7 @@ import { ScheduleHealth, IssueNavigator, CoveragePanel, PersonPanel } from '../.
 import { SchedulePublish } from '../../components/schedule-publish';
 import { ShiftChoices } from '../../components/shift-choices';
 import { saveEntries, publishRoster } from '../../lib/roster.functions';
+import { horizon, planGap } from '../../lib/plan-gaps';
 import { DEPARTMENTS, DEPT_GROUP_FILTERS, type Entry, type RosterData, type Staff } from '../../lib/types';
 
 export const Route = createFileRoute('/_app/schedule')({
@@ -1031,9 +1032,15 @@ function ScheduleBody({
 
   // How far the roster is actually built: a month that stops on the 6th should say so, rather
   // than leaving 25 empty columns to be discovered by scrolling.
-  const planned = useMemo(() => days.map(d => ({ d, on: rota.brief(d).onDuty })), [days, rota]);
-  const lastPlanned = [...planned].reverse().find(x => x.on > 0);
-  const daysAfterPlan = lastPlanned ? planned.filter(x => x.d > lastPlanned.d).length : 0;
+  // The notice is about the fortnight ahead, not the days on screen: a manager may be looking at last month and
+  // still needs to know that Monday has nobody on it. The old version read the visible range, so the same state
+  // spoke differently in week and month view, and went silent when NOTHING was built — the case it exists for.
+  const ahead = useMemo(
+    () => horizon(todayIso(), 14, addDays).map(d => ({ date: d, onDuty: rota.brief(d).onDuty })),
+    [rota],
+  );
+  const gap = useMemo(() => planGap(ahead), [ahead]);
+  const gapKey = gap.first ? gap.first + '|' + gap.blank.length : null;
 
   // One threshold for both. Two of them meant a tablet in portrait got the narrow header above a
   // full-density grid — the worst of both layouts.
@@ -1353,11 +1360,21 @@ function ScheduleBody({
         onReset={resetFilters}
       />
 
-      {lastPlanned && daysAfterPlan > 0 && bannerDismissedFor !== lastPlanned.d && (
+      {gapKey && bannerDismissedFor !== gapKey && (
         <div className="relative mb-3 rounded-lg border border-warning-border/70 bg-warning-subtle py-2 pl-3 pr-10 text-xs dark:border-warning-border/40 dark:bg-warning/10">
           <span className="block text-warning">
-            The roster stops at <strong>{shortDate(lastPlanned.d)}</strong> — {daysAfterPlan} day
-            {daysAfterPlan === 1 ? '' : 's'} of {monthLabel(ym)} after that have nobody assigned.
+            {gap.allBlank ? (
+              <>
+                Nothing is built for the next {gap.blank.length} days, starting{' '}
+                <strong>{shortDate(gap.first as string)}</strong>.
+              </>
+            ) : (
+              <>
+                {gap.blank.length} {gap.blank.length === 1 ? 'day' : 'days'} in the next two weeks{' '}
+                {gap.blank.length === 1 ? 'has' : 'have'} nobody assigned, starting{' '}
+                <strong>{shortDate(gap.first as string)}</strong>.
+              </>
+            )}
           </span>
           <Button
             asChild
@@ -1370,11 +1387,11 @@ function ScheduleBody({
             type="button"
             onClick={() => {
               try {
-                window.localStorage.setItem('d3-schedule-banner-dismissed', lastPlanned.d);
+                if (gapKey) window.localStorage.setItem('d3-schedule-banner-dismissed', gapKey);
               } catch {
                 /* private mode: the notice simply returns next time */
               }
-              setBannerDismissedFor(lastPlanned.d);
+              setBannerDismissedFor(gapKey);
             }}
             aria-label="Dismiss this notice"
             title="Dismiss"

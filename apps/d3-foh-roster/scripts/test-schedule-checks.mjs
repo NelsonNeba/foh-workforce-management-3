@@ -124,6 +124,7 @@ ok('an over-cap choice warns before it is taken', sixth.notes.some(n => n.includ
 const afterClose = shiftChoices(mk([{ staffId: 's1', date: '2026-11-30', code: '13:00-00:00', note: '' }]), staff[0], '2026-12-01').find(c => c.code === '05:00-16:00');
 ok('a short turnaround warns before it is taken', afterClose.notes.some(n => n.includes('rest before')));
 
+
 if (failures.length) {
   console.error(`✗ ${failures.length} failed\n${failures.map(f => `  ${f}`).join('\n')}`);
   process.exit(1);

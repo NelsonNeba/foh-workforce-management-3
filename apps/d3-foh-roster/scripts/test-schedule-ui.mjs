@@ -69,6 +69,12 @@ has('only people on duty can be added by hand', read('components/station-board.t
 ok('the old inline picker is gone', !route.includes('const renderCode = (sc:'));
 has('the picker warns before the tap', read('lib/shift-choices.ts'), 'rota.previewIssues(staff, date, c.code)');
 has("the picker prints short codes", read("components/shift-choices.tsx"), "shortCode(c.code)");
+// The "build next week" notice: about the fortnight ahead, and it speaks when nothing is built.
+has('the gap notice reads the fortnight ahead', route, 'horizon(todayIso(), 14, addDays)');
+has('the gap notice names the first blank day', route, 'planGap(ahead)');
+has('the notice has a case for everything being blank', route, 'gap.allBlank');
+ok('the notice no longer reads the visible range', !route.includes('lastPlanned') && !route.includes('daysAfterPlan'));
+
 ok('the picker has no Recent section', !read('lib/shift-choices.ts').includes("'Recent'"));
 has('work shift grid is four columns', read('components/shift-choices.tsx'), 'grid grid-cols-4');
 has('status grid is three columns', read('components/shift-choices.tsx'), 'grid grid-cols-3');
