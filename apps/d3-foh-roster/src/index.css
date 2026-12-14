@@ -6,11 +6,13 @@
 
 @layer base {
   :root {
-    /* The card is #EAE3C5 (hsl 48.6 46.8% 84.5%), a warm paper on the tinted page: 1.13:1 between them.
+    /* Warm sand page (#fbf9f4) under the #EAE3C5 card (#EAE3C5 = hsl 48.6 46.8% 84.5%): 1.23:1 between them,
+       both in one hue family. A faint brand-red wash (357 45% 97%, #fbf4f4) is 1.19:1 and is a one-line
+       swap if the pink cast is preferred. Neighbours inside the card are still the cool ramp on request:
        Only the card was moved, on request, so two neighbours inside it now sit above the surface rather
        than below: --border (89%) measures 1.01:1 against it and --muted (92.5%) 1.08:1, and primary at
        37% drops to 4.13:1 as text on the card. Each is a one-line correction if you want it. */
-    --background: 220 20% 94.5%;
+    --background: 48 45% 97%;
     --foreground: 210 25% 7.8431%;
 
     --card: 48.6 46.8% 84.5%;
