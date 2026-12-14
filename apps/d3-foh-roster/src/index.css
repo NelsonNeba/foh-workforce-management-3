@@ -26,9 +26,8 @@
     --secondary: 240 46% 23%;
     --secondary-foreground: 0 0% 98%;
 
-    /* The only black surface in the app: the phone header and its drawer. Named so nothing else
-       reaches for bg-black and another "sometimes dark" band appears. */
-    --chrome: 0 0% 0%;
+    /* The brand's dark navy (#1F1F54): sidebar, phone header and drawer. */
+    --chrome: 240 46% 23%;
     --chrome-foreground: 0 0% 100%;
 
     --muted: 48 50% 92%;
@@ -46,10 +45,10 @@
     --ring: 357 72% 46%;
 
     --chart-1: 357 72% 46%;
-    --chart-2: 72 70% 34%;
-    --chart-3: 173 70% 35%;
-    --chart-4: 197 70% 44%;
-    --chart-5: 43 70% 40%;
+    --chart-2: 240 46% 30%;
+    --chart-3: 2 60% 56%;
+    --chart-4: 353 67% 38%;
+    --chart-5: 38 55% 48%;
 
     --sidebar-background: 48 50% 96%;
     --sidebar-foreground: 0 0% 4%;
@@ -69,7 +68,7 @@
     --shadow-y: 4px;
     --shadow-blur: 12px;
     --shadow-spread: -1px;
-    --shadow-opacity: 0.8;
+    --shadow-opacity: 0;
     --shadow-color: #000000;
     --shadow-rgb: 0 0 0;
 
@@ -96,14 +95,14 @@
     --primary: 357 75% 65%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 0 0% 14.9020%;
-    --secondary-foreground: 0 0% 89.8039%;
+    --secondary: 240 35% 28%;
+    --secondary-foreground: 0 0% 96%;
 
     --muted: 0 0% 12.1569%;
     --muted-foreground: 0 0% 63.9216%;
 
-    --accent: 224.4444 64.2857% 32.9412%;
-    --accent-foreground: 213.3333 96.9231% 87.2549%;
+    --accent: 353 55% 45%;
+    --accent-foreground: 0 0% 98%;
 
     --destructive: 0 84% 67%;
     --destructive-foreground: 0 63% 10%;
@@ -112,18 +111,18 @@
     --input: 0 0% 25.0980%;
     --ring: 357 75% 65%;
 
-    --chart-1: 213.1169 93.9024% 67.8431%;
-    --chart-2: 217.2193 91.2195% 59.8039%;
-    --chart-3: 221.2121 83.1933% 53.3333%;
-    --chart-4: 224.2781 76.3265% 48.0392%;
-    --chart-5: 225.9310 70.7317% 40.1961%;
+    --chart-1: 357 75% 65%;
+    --chart-2: 240 45% 70%;
+    --chart-3: 2 65% 70%;
+    --chart-4: 353 55% 55%;
+    --chart-5: 38 60% 60%;
 
     --sidebar-background: 0 0% 9.0196%;
     --sidebar-foreground: 0 0% 89.8039%;
     --sidebar-primary: 357 75% 65%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 224.4444 64.2857% 32.9412%;
-    --sidebar-accent-foreground: 213.3333 96.9231% 87.2549%;
+    --sidebar-accent: 353 55% 45%;
+    --sidebar-accent-foreground: 0 0% 98%;
     --sidebar-border: 0 0% 25.0980%;
     --sidebar-ring: 357 75% 65%;
   }
