@@ -19,7 +19,7 @@ const MARK_INK = '#b91c1c';
  *
  * The chips are the schedule's own chip: 30px with 11px mono below 1024px, 24px with 12px mono above it, so
  * the picker reads as the same material as the grid it edits. A choice that would break a rule wears a marker
- * rather than a sentence: at four columns a chip is ~73px, and "5h rest before" truncates to "5h res..." there.
+ * rather than a sentence: at four columns a chip is ~61px, and "5h rest before" truncates to "5h res..." there.
  * The reason is one hover or focus away, in the line under the grid, and it is always in the button's accessible
  * name so nothing depends on pointing at it.
  */
@@ -123,8 +123,7 @@ export function ShiftChoices({
       )}
       {(hint || flagged.length > 0) && (
         <p className={cn('text-[10px] leading-tight', hint ? 'font-medium text-warning' : 'text-muted-foreground')}>
-          {hint ??
-            `${flagged.length} of ${choices.length} options would break a rule — hover or focus a marked one`}
+          {hint ?? `${flagged.length} of ${choices.length} would break a rule`}
         </p>
       )}
     </div>
