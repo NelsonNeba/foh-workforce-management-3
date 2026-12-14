@@ -65,6 +65,8 @@ const ok = (name, cond) => (cond ? passed++ : failures.push(name));
 const clean = html => !/undefined|NaN|\[object Object\]/.test(html);
 // React separates adjacent text nodes with a comment, so '10h' arrives as '10<!-- -->h'.
 const text = html => html.replace(/<!-- -->/g, '');
+// Attributes are not pixels: strip tags to see what the button actually shows.
+const face = html => html.replace(/<[^>]*>/g, ' ').replace(/<!-- -->/g, '');
 
 const codes = [
   ['c1', '05:00-16:00', 'Opening', '05:00', '16:00', 10, true, 'Working'],
@@ -116,10 +118,13 @@ ok('the navigator prints no placeholder text', clean(navHtml));
 
 // The picker lists real configured codes, with their hours.
 const pickHtml = render(h(ShiftChoices, { rota, staff: staff[0], date: '2026-12-03', onSet() {} }));
-ok('the picker offers every working code', pickHtml.includes('05:00-16:00') && pickHtml.includes('13:00-00:00'));
-ok('the picker offers the status codes', pickHtml.includes('Off'));
-ok('the picker shows the paid hours', text(pickHtml).includes(`${rota.paid('05:00-16:00')}h`));
-ok('the picker can clear the cell', pickHtml.includes('Clear cell'));
+ok('the picker offers every working code as a short code', />05-16</.test(pickHtml) && />13-00</.test(pickHtml));
+ok('the picker offers the status codes in their own block', />Off</.test(pickHtml) && pickHtml.includes('grid-cols-3'));
+ok(
+  'the picker keeps the paid hours on the tooltip, not the face',
+  pickHtml.includes(`05:00-16:00 · ${rota.paid('05:00-16:00')}h`) && !face(pickHtml).includes(`${rota.paid('05:00-16:00')}h`),
+);
+ok('the picker can clear the cell from its header', pickHtml.includes('aria-label="Clear this cell"'));
 ok('the picker prints no placeholder text', clean(pickHtml));
 
 // The day panel reads the roster, not a mock.

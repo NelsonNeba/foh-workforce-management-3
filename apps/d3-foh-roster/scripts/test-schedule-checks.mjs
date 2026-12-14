@@ -108,6 +108,7 @@ ok('a short status is untouched', shortCode('Off') === 'Off' && shortCode('Sick'
 ok('a long status is abbreviated', shortCode('Pending OFF') === 'Pend. OFF' && shortCode('Bereavement') === 'Bereav.');
 ok('leave statuses are abbreviated too', shortCode('Vacation') === 'Vac.' && shortCode('Maternity') === 'Mat.');
 ok('a status is matched case-insensitively', shortCode('vacation') === 'Vac.' && shortCode('Bereavement ') === 'Bereav.');
+ok('every code lands in one of the two picker buckets', offered.every(c => c.group === 'Non-working' || ['Recent', 'Opening', 'Mid', 'Closing', 'Other'].includes(c.group)));
 ok('every offered time code shortens', offered.every(c => !c.code.includes(':') || shortCode(c.code).length < c.code.length));
 
 ok('a recently used code is promoted to Recent', offered.find(c => c.code === '05:00-16:00').group === 'Recent');
@@ -117,7 +118,10 @@ ok('groups drop the empty headings', groupedChoices(offered).every(g => g.items.
 // The picker warns before the tap, not after it.
 const almostFull = mk(week.slice(0, 5).map(date => ({ staffId: 's1', date, code: '05:00-16:00', note: '' })));
 const sixth = shiftChoices(almostFull, staff[0], '2026-12-05').find(c => c.code === '05:00-16:00');
-ok('an over-cap choice warns before it is taken', sixth.notes.some(n => n.includes('6/5')));
+ok('the cap is not repeated under every choice', sixth.notes.every(n => !/\d+\/\d+ days/.test(n)));
+ok('the cap is stated once, for the person', almostFull.weekState(staff[0], '2026-12-05').atCap === true);
+ok('someone under the cap has no cap line', mk([]).weekState(staff[0], '2026-12-05').atCap === false);
+ok('weekState reports over only past the cap', mk(week.slice(0, 6).map(date => ({ staffId: 's1', date, code: '05:00-16:00', note: '' }))).weekState(staff[0], '2026-12-05').over === true);
 const afterClose = shiftChoices(mk([{ staffId: 's1', date: '2026-11-30', code: '13:00-00:00', note: '' }]), staff[0], '2026-12-01').find(c => c.code === '05:00-16:00');
 ok('a short turnaround warns before it is taken', afterClose.notes.some(n => n.includes('rest before')));
 

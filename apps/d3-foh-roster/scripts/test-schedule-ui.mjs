@@ -60,6 +60,12 @@ ok(
 );
 has("the picker keeps the hours on hover", read("components/shift-choices.tsx"), "c.hours > 0 ? `${c.hours}h`");
 has("the picker popover cannot overflow a phone", read("routes/_app/schedule.tsx"), "calc(100vw-1rem)");
+ok('the picker has no section headings', !read('components/shift-choices.tsx').includes('<h3'));
+has('the statuses sit in three columns', read('components/shift-choices.tsx'), 'grid-cols-3');
+has('clear is a header action, not a row', read('components/shift-choices.tsx'), 'aria-label="Clear this cell"');
+has('picker rows are sized by one css rule', read('index.css'), '.picker-row');
+has('a touch screen gets thumb-sized rows', read('index.css'), '@media (pointer: coarse)');
+has('the week cap is stated once in the header', read('components/shift-choices.tsx'), 'days this week');
 
 // ── copy week ──────────────────────────────────────────────────────────────
 has('copy week protects every classified absence', route, "const kind = sim.kind(existing);");

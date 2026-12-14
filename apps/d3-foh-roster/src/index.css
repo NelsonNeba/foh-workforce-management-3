@@ -221,6 +221,17 @@
   }
 }
 
+/* Picker rows: dense with a pointer, thumb-sized on a touch screen. */
+.picker-row {
+  min-height: 2rem;
+}
+
+@media (pointer: coarse) {
+  .picker-row {
+    min-height: 2.75rem;
+  }
+}
+
 .cell-sel {
   outline: 1px solid hsl(var(--primary));
   outline-offset: -1px;
