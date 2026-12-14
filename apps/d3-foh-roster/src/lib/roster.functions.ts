@@ -3,6 +3,9 @@ import { summarizePending } from './publish-summary';
 import { overview } from './team-overview';
 import { signedInFn, ZiteError } from 'zitejs/start';
 import { zite } from 'zitejs/db';
+import { loadDeployments, replaceDeployments } from './deployments.server';
+import { stationOf } from './stations';
+import type { Holder } from './deployments';
 import { ZitePdf } from 'zitejs/pdf';
 import { appraisalHtml } from './appraisal-pdf.server';
 import {
@@ -2194,4 +2197,33 @@ export const downloadAppraisalPdf = signedInFn({
       filename: `Onelife_Appraisal_${safeName}_${detail.appraisal.periodTo || 'draft'}.pdf`,
     });
     return { url };
+  });
+
+export const getDeployments = signedInFn({ method: 'GET', description: 'Who holds each station on a date' })
+  .validator(z.object({ date: iso }))
+  .handler(async ({ data }) => loadDeployments(data.date));
+
+export const saveDeployments = signedInFn({ method: 'POST', description: 'Sets the station holders for a date' })
+  .validator(
+    z.object({
+      date: iso,
+      rows: z
+        .array(
+          z.object({
+            station: z.string().min(1).max(40),
+            staffId: z.string().min(1),
+            note: z.string().max(160).optional(),
+          }),
+        )
+        .max(200),
+    }),
+  )
+  .handler(async ({ data, context }) => {
+    await requireAdmin(context.user);
+    // The station travels as a string from the client; anything off the list is dropped rather than stored.
+    const rows = data.rows
+      .map(row => ({ ...row, station: stationOf(row.station) }))
+      .filter((row): row is Holder => Boolean(row.station));
+    const saved = await replaceDeployments(data.date, rows.map(r => ({ ...r, station: r.station! })));
+    return { saved };
   });

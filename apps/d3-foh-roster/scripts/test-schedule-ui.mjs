@@ -51,6 +51,14 @@ ok('full screen exists', /setFull\(\(?\w+\)?\s*=>\s*!v\)/.test(route));
 has('the bulk bar assigns over a selection', route, 'assignSelection(sc.code)');
 has('a bulk edit cannot overwrite a staff block', route, 'absenceOn(person, date)');
 has('the cell panel is the shared picker', route, '<ShiftChoices');
+
+// Section holders: the day board mounts it, the board reads and writes deployments, and a hole is visible.
+has('the day board mounts the station board', read('routes/_app/daily.tsx'), '<StationBoard rota={rota} date={date} />');
+has('the board reads holders from the server', read('components/station-board.tsx'), 'getDeployments({ data: { date } })');
+has('the board saves the date as a whole', read('components/station-board.tsx'), 'saveDeployments({');
+has('an unheld station says so', read('components/station-board.tsx'), 'nobody');
+has('the paste is read before it is applied', read('components/station-board.tsx'), 'readPaste');
+has('only people on duty can be added by hand', read('components/station-board.tsx'), 'rota.works(s.id, date)');
 ok('the old inline picker is gone', !route.includes('const renderCode = (sc:'));
 has('the picker warns before the tap', read('lib/shift-choices.ts'), 'rota.previewIssues(staff, date, c.code)');
 has("the picker prints short codes", read("components/shift-choices.tsx"), "shortCode(c.code)");

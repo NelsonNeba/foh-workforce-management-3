@@ -10,12 +10,12 @@ const here = dirname(fileURLToPath(import.meta.url));
 const src = join(here, '..', 'src').replace(/./g, c => (c === String.fromCharCode(92) ? '/' : c));
 const dir = mkdtempSync(join(tmpdir(), 'd3-stations-'));
 const entry = join(dir, 'entry.ts');
-writeFileSync(entry, `export * from '${src}/lib/stations.ts';`);
+writeFileSync(entry, `export * from '${src}/lib/stations.ts';` + String.fromCharCode(10) + `export * from '${src}/lib/deployments.ts';`);
 await build({ entryPoints: [entry], bundle: true, format: 'esm', platform: 'node', outfile: join(dir, 'bundle.mjs'), logLevel: 'silent' });
 const mod = await import(pathToFileURL(join(dir, 'bundle.mjs')).href);
 rmSync(dir, { recursive: true, force: true });
 
-const { STATIONS, stationOf, parseSectionsToday, resolveHolder } = mod;
+const { STATIONS, stationOf, parseSectionsToday, resolveHolder, planFromPaste, withHolder, withoutHolder, byStation } = mod;
 let passed = 0;
 const failures = [];
 const ok = (name, cond) => (cond ? passed++ : failures.push(name));
@@ -68,6 +68,18 @@ ok('names match case-insensitively', resolveHolder('maya', people) === 's1');
 
 ok('an alias resolves', stationOf('MEZZ') === 'MEZZANINE' && stationOf('old 1 life') === 'OLD 1LIFE');
 ok('a stranger heading is not a station', stationOf('Milk tea') === null && stationOf('') === null);
+
+
+// The paste becomes rows: resolved people are saved, those off that day are reported, strangers stay empty.
+const plan = planFromPaste(parsed, people, id => id === 's1');
+ok('the plan saves one row per resolved holder', plan.rows.length === 1 && plan.rows[0].station === 'COUNTER' && plan.rows[0].staffId === 's1');
+ok('the section note rides along on the row', plan.rows[0].note === '');
+ok('unresolvable names are reported, not saved', plan.unresolved.length === 16 && plan.unresolved.every(n => n === 'Unknown user'));
+ok('a resolved person who is off that day is flagged', planFromPaste(parsed, people, () => false).lines[0].offDuty.length === 1);
+ok('announcements survive the plan', plan.announcements.length === 4);
+ok('adding a holder is idempotent', withHolder([], 'PASS', 's1').length === 1 && withHolder([{ station: 'PASS', staffId: 's1' }], 'PASS', 's1').length === 1);
+ok('removing one holder leaves the others', withoutHolder([{ station: 'PASS', staffId: 's1' }, { station: 'PASS', staffId: 's2' }], 'PASS', 's1').length === 1);
+ok('stations are grouped in venue order', Object.keys(byStation([{ station: 'DELIVERY' }])).join('|') === STATIONS.join('|'));
 
 if (failures.length) {
   console.error(`FAILED ${failures.length}` + NL + failures.map(f => '  ' + f).join(NL));

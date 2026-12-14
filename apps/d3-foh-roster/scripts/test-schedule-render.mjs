@@ -63,8 +63,6 @@ let passed = 0;
 const failures = [];
 const ok = (name, cond) => (cond ? passed++ : failures.push(name));
 const clean = html => !/undefined|NaN|\[object Object\]/.test(html);
-// React separates adjacent text nodes with a comment, so '10h' arrives as '10<!-- -->h'.
-const text = html => html.replace(/<!-- -->/g, '');
 
 const codes = [
   ['c1', '05:00-16:00', 'Opening', '05:00', '16:00', 10, true, 'Working'],

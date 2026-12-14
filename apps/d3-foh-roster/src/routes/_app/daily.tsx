@@ -20,6 +20,7 @@ import {
 } from '../../lib/rota';
 import { saveEntries } from '../../lib/roster.functions';
 import { UnifiedApprovals } from '../../components/approvals';
+import { StationBoard } from '../../components/station-board';
 import { DEPARTMENTS, GROUP_FILTERS, type GroupFilter, type Staff } from '../../lib/types';
 import { cn } from '@project/components/lib/utils';
 
@@ -178,6 +179,10 @@ function DailyPage() {
       </div>
 
       <Coverage hourly={day.hourly} holes={holes} nowHour={isToday ? nowHour : null} onNow={onNow} />
+
+      <div className="mb-3">
+        <StationBoard rota={rota} date={date} />
+      </div>
 
       <div className="mb-3 flex flex-wrap gap-2">
         <GroupTabs value={group} onChange={(g: GroupFilter) => setSearch({ group: g })} />
