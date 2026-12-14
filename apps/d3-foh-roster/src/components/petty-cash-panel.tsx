@@ -1,11 +1,28 @@
 import { useMemo, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient, queryOptions } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import { Paperclip, Plus, Download, Pencil, Trash2, X } from 'lucide-react';
+import {
+  ArrowDownLeft,
+  ArrowUpRight,
+  ChevronDown,
+  Download,
+  FileSpreadsheet,
+  FileText,
+  Paperclip,
+  Pencil,
+  Trash2,
+  X,
+} from 'lucide-react';
 import { Button } from '@project/components/ui/button';
 import { Input } from '@project/components/ui/input';
 import { Dialog, DialogContent, DialogTitle } from '@project/components/ui/dialog';
 import { Popover, PopoverContent, PopoverTrigger } from '@project/components/ui/popover';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@project/components/ui/dropdown-menu';
 import { ConfirmButton, MonthNav, Stat } from './bits';
 import { cn } from '@project/components/lib/utils';
 import { useUpload } from 'zitejs/upload';
@@ -23,9 +40,11 @@ import {
   type CashEntry,
   type Head,
 } from '../lib/petty-cash';
+import { exportPettyCashExcel, monthName } from '../lib/petty-cash-export';
 import {
   addCashReceipt,
   deleteCashEntry,
+  downloadPettyCashPdf,
   getPettyCash,
   removeCashReceipt,
   saveCashEntry,
@@ -38,18 +57,14 @@ const cashQuery = (ym: string) =>
     queryFn: () => getPettyCash({ data: { from: ym + '-01', to: monthEnd(ym), ym } }),
   });
 
-const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
-const monthLabel = (ym: string) => {
-  const [year, month] = ym.split('-');
-  return MONTH_NAMES[Number(month) - 1] + ' ' + year;
-};
+const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 const dayLabel = (iso: string) => {
   const [, month, day] = iso.split('-');
-  return day.padStart(2, '0') + ' ' +
-    MONTH_NAMES[Number(month) - 1];
+  return day.padStart(2, '0') + ' ' + MONTH_SHORT[Number(month) - 1];
 };
+
+type Direction = 'in' | 'out';
 
 /**
  * Petty cash for a month: what came in, what went out, what is left, and which lines are still missing a receipt.
@@ -59,7 +74,7 @@ export function PettyCashPanel({ date }: { date: string }) {
   const client = useQueryClient();
   const [ym, setYm] = useState(() => date.slice(0, 7));
   const query = useQuery(cashQuery(ym));
-  const [editing, setEditing] = useState<CashEntry | 'new' | null>(null);
+  const [editing, setEditing] = useState<{ entry: CashEntry | null; direction: Direction } | null>(null);
 
   const entries = (query.data?.entries ?? []) as CashEntry[];
   const opening = query.data?.opening.amount ?? null;
@@ -88,6 +103,15 @@ export function PettyCashPanel({ date }: { date: string }) {
     onError: (error: Error) => toast.error(error.message),
   });
 
+  const pdf = useMutation({
+    mutationFn: () => downloadPettyCashPdf({ data: { ym } }),
+    onSuccess: ({ url }) => {
+      const opened = window.open(url, '_blank', 'noopener');
+      if (!opened) window.location.href = url;
+    },
+    onError: (error: Error) => toast.error(error.message),
+  });
+
   const exportCsv = () => {
     const blob = new Blob([toCsv(rows)], { type: 'text/csv;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -102,17 +126,41 @@ export function PettyCashPanel({ date }: { date: string }) {
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <MonthNav ym={ym} onChange={setYm} />
-        <div className="flex items-center gap-2">
-          {missing.length > 0 && (
-            <span className="rounded-full border border-warning/40 bg-warning/10 px-2 py-1 text-[11px] font-semibold text-warning" title={missing.map(e => e.purpose).slice(0, 8).join(' · ')}>
-              {missing.length} missing receipt{missing.length === 1 ? '' : 's'}
-            </span>
-          )}
-          <Button variant="outline" size="sm" className="h-8 gap-1.5 text-xs" onClick={exportCsv} disabled={!rows.length}>
-            <Download className="h-3.5 w-3.5" /> CSV
+        <div className="flex items-center gap-1.5">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" size="sm" className="h-8 gap-1 px-2.5 text-xs" disabled={!rows.length}>
+                <Download className="h-3.5 w-3.5" /> Export <ChevronDown className="h-3 w-3 opacity-60" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-52">
+              <DropdownMenuItem onSelect={() => exportPettyCashExcel(entries, opening, ym)}>
+                <FileSpreadsheet className="mr-2 h-3.5 w-3.5" /> Excel (.xlsx)
+              </DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => pdf.mutate()} disabled={pdf.isPending}>
+                <FileText className="mr-2 h-3.5 w-3.5" /> {pdf.isPending ? 'Preparing PDF…' : ' PDF statement'}
+              </DropdownMenuItem>
+              <DropdownMenuItem onSelect={exportCsv}>
+                <Download className="mr-2 h-3.5 w-3.5" /> CSV
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+          <Button
+            size="sm"
+            className="h-8 gap-1 px-2.5 text-xs"
+            onClick={() => setEditing({ entry: null, direction: 'in' })}
+            title="Money added to the box"
+          >
+            <ArrowDownLeft className="h-3.5 w-3.5" /> Cash in
           </Button>
-          <Button size="sm" className="h-8 gap-1.5 text-xs" onClick={() => setEditing('new')}>
-            <Plus className="h-3.5 w-3.5" /> Entry
+          <Button
+            variant="outline"
+            size="sm"
+            className="h-8 gap-1 px-2.5 text-xs"
+            onClick={() => setEditing({ entry: null, direction: 'out' })}
+            title="Money spent from the box"
+          >
+            <ArrowUpRight className="h-3.5 w-3.5" /> Cash out
           </Button>
         </div>
       </div>
@@ -143,24 +191,30 @@ export function PettyCashPanel({ date }: { date: string }) {
         />
       </div>
 
-      {heads.length > 0 && (
-        <div className="flex flex-wrap gap-1.5">
-          {heads.map(head => (
-            <span
-              key={head.head}
-              className={cn(
-                'rounded-full border px-2 py-0.5 text-[11px] tabular-nums',
-                head.head === 'Uncategorised'
-                  ? 'border-warning/40 bg-warning/10 text-warning'
-                  : 'border-border bg-card text-muted-foreground',
-              )}
-              title={head.count + ' entries'}
-            >
-              {head.head} <span className="font-semibold text-foreground">{money(head.out)}</span>
-            </span>
-          ))}
-        </div>
-      )}
+      <div className="flex flex-wrap items-center gap-1.5">
+        {heads.map(head => (
+          <span
+            key={head.head}
+            className={cn(
+              'rounded-full border px-2 py-0.5 text-[11px] tabular-nums',
+              head.head === 'Uncategorised'
+                ? 'border-warning/40 bg-warning/10 text-warning'
+                : 'border-border bg-card text-muted-foreground',
+            )}
+            title={head.count + ' entries'}
+          >
+            {head.head} <span className="font-semibold text-foreground">{money(head.out)}</span>
+          </span>
+        ))}
+        {missing.length > 0 && (
+          <span
+            className="rounded-full border border-warning/40 bg-warning/10 px-2 py-0.5 text-[11px] font-semibold text-warning"
+            title={missing.map(e => e.purpose).slice(0, 8).join(' · ')}
+          >
+            {missing.length} missing receipt{missing.length === 1 ? '' : 's'}
+          </span>
+        )}
+      </div>
 
       <div className="overflow-x-auto rounded-lg border border-border bg-card">
         <table className="w-full table-fixed border-collapse text-[11px] tabular-nums">
@@ -186,7 +240,7 @@ export function PettyCashPanel({ date }: { date: string }) {
             {!query.isLoading && !rows.length && (
               <tr>
                 <td colSpan={9} className="px-2 py-8 text-center text-muted-foreground">
-                  Nothing recorded in {monthLabel(ym)}. Add the first entry, or set an opening balance.
+                  Nothing recorded in {monthName(ym)}. Add the first entry, or set an opening balance.
                 </td>
               </tr>
             )}
@@ -201,7 +255,7 @@ export function PettyCashPanel({ date }: { date: string }) {
                   {row.head ?? <span className="text-warning">Uncategorised</span>}
                 </td>
                 <td className="px-2 text-muted-foreground">{row.branch ?? '—'}</td>
-                <td className="px-2 text-right">{row.in > 0 ? money(row.in) : ''}</td>
+                <td className="px-2 text-right text-success">{row.in > 0 ? money(row.in) : ''}</td>
                 <td className="px-2 text-right">{row.out > 0 ? money(row.out) : ''}</td>
                 <td className={cn('px-2 text-right font-medium', row.balance !== null && row.balance < 0 && 'text-danger')}>
                   {row.balance === null ? '—' : money(row.balance)}
@@ -211,7 +265,13 @@ export function PettyCashPanel({ date }: { date: string }) {
                 </td>
                 <td className="px-1">
                   <div className="flex items-center justify-end gap-0.5 opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
-                    <Button variant="ghost" size="icon" className="h-6 w-6" aria-label={'Edit ' + row.purpose} onClick={() => setEditing(row)}>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="h-6 w-6"
+                      aria-label={'Edit ' + row.purpose}
+                      onClick={() => setEditing({ entry: row, direction: row.in > 0 ? 'in' : 'out' })}
+                    >
                       <Pencil className="h-3 w-3" />
                     </Button>
                     <ConfirmButton
@@ -235,7 +295,7 @@ export function PettyCashPanel({ date }: { date: string }) {
                 <td className="px-2 py-1.5" colSpan={4}>
                   {position.entries} entr{position.entries === 1 ? 'y' : 'ies'}
                 </td>
-                <td className="px-2 text-right">{money(position.in)}</td>
+                <td className="px-2 text-right text-success">{money(position.in)}</td>
                 <td className="px-2 text-right">{money(position.out)}</td>
                 <td className="px-2 text-right">{position.closing === null ? '—' : money(position.closing)}</td>
                 <td colSpan={2} />
@@ -247,7 +307,8 @@ export function PettyCashPanel({ date }: { date: string }) {
 
       {editing && (
         <EntryDialog
-          entry={editing === 'new' ? null : editing}
+          entry={editing.entry}
+          direction={editing.direction}
           defaultDate={date}
           onClose={() => setEditing(null)}
           onSaved={() => {
@@ -397,16 +458,19 @@ function Receipts({ entry, onChanged }: { entry: CashEntry; onChanged: () => voi
 
 function EntryDialog({
   entry,
+  direction,
   defaultDate,
   onClose,
   onSaved,
 }: {
   entry: CashEntry | null;
+  direction: Direction;
   defaultDate: string;
   onClose: () => void;
   onSaved: () => void;
 }) {
   const { upload } = useUpload();
+  const [dir, setDir] = useState<Direction>(direction);
   const [date, setDate] = useState(entry?.date ?? defaultDate);
   const [purpose, setPurpose] = useState(entry?.purpose ?? '');
   const [head, setHead] = useState(entry?.head ?? '');
@@ -447,16 +511,20 @@ function EntryDialog({
       return result;
     },
     onSuccess: () => {
-      toast.success(entry ? 'Entry updated' : 'Entry added');
+      toast.success(entry ? 'Entry updated' : dir === 'in' ? 'Cash in recorded' : 'Cash out recorded');
       onSaved();
     },
     onError: (error: Error) => toast.error(error.message),
   });
 
+  const isIn = dir === 'in';
+
   return (
     <Dialog open onOpenChange={next => !next && onClose()}>
       <DialogContent className="w-[min(30rem,calc(100vw-1rem))] gap-3">
-        <DialogTitle className="text-sm font-semibold">{entry ? 'Edit entry' : 'New petty cash entry'}</DialogTitle>
+        <DialogTitle className="text-sm font-semibold">
+          {entry ? 'Edit entry' : isIn ? 'Cash in — money added to the box' : 'Cash out — money spent from the box'}
+        </DialogTitle>
         <form
           className="space-y-2"
           onSubmit={event => {
@@ -464,11 +532,67 @@ function EntryDialog({
             save.mutate();
           }}
         >
+          {!entry && (
+            <div className="grid grid-cols-2 gap-1 rounded-lg border border-border p-0.5">
+              <button
+                type="button"
+                onClick={() => setDir('in')}
+                aria-pressed={isIn}
+                className={cn(
+                  'flex h-7 items-center justify-center gap-1 rounded-md text-xs font-semibold',
+                  isIn ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted',
+                )}
+              >
+                <ArrowDownLeft className="h-3.5 w-3.5" /> Cash in
+              </button>
+              <button
+                type="button"
+                onClick={() => setDir('out')}
+                aria-pressed={!isIn}
+                className={cn(
+                  'flex h-7 items-center justify-center gap-1 rounded-md text-xs font-semibold',
+                  !isIn ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted',
+                )}
+              >
+                <ArrowUpRight className="h-3.5 w-3.5" /> Cash out
+              </button>
+            </div>
+          )}
+
           <div className="grid grid-cols-2 gap-2">
             <label className="space-y-1">
               <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Date</span>
               <Input type="date" className="h-8 text-xs" value={date} onChange={event => setDate(event.target.value)} required />
             </label>
+            <label className="space-y-1">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                Amount{isIn ? ' in' : ' out'}
+              </span>
+              <Input
+                className="h-8 text-xs font-semibold tabular-nums"
+                inputMode="decimal"
+                placeholder="0.00"
+                value={isIn ? payIn : payOut}
+                onChange={event => (isIn ? setPayIn(event.target.value) : setPayOut(event.target.value))}
+                autoFocus
+              />
+            </label>
+          </div>
+
+          <label className="block space-y-1">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+              {isIn ? 'Where it came from' : 'Purpose'}
+            </span>
+            <Input
+              className="h-8 text-xs"
+              placeholder={isIn ? 'Tips · Pluto card top-up · cash added' : 'Paid ice · Kareem taxi · Bon cafe'}
+              value={purpose}
+              onChange={event => setPurpose(event.target.value)}
+              required
+            />
+          </label>
+
+          <div className="grid grid-cols-2 gap-2">
             <label className="space-y-1">
               <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Head</span>
               <select
@@ -481,26 +605,6 @@ function EntryDialog({
                   <option key={option} value={option}>{option}</option>
                 ))}
               </select>
-            </label>
-          </div>
-          <label className="block space-y-1">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Purpose</span>
-            <Input
-              className="h-8 text-xs"
-              placeholder="Paid ice · Kareem taxi · Bon cafe"
-              value={purpose}
-              onChange={event => setPurpose(event.target.value)}
-              required
-            />
-          </label>
-          <div className="grid grid-cols-3 gap-2">
-            <label className="space-y-1">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Pay in</span>
-              <Input className="h-8 text-xs tabular-nums" inputMode="decimal" placeholder="0.00" value={payIn} onChange={event => setPayIn(event.target.value)} />
-            </label>
-            <label className="space-y-1">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Pay out</span>
-              <Input className="h-8 text-xs tabular-nums" inputMode="decimal" placeholder="0.00" value={payOut} onChange={event => setPayOut(event.target.value)} />
             </label>
             <label className="space-y-1">
               <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Branch</span>
@@ -516,14 +620,17 @@ function EntryDialog({
               </select>
             </label>
           </div>
-          <label className="block space-y-1">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Paid to</span>
-            <Input className="h-8 text-xs" placeholder="Joey · Kerwin · supplier" value={paidTo} onChange={event => setPaidTo(event.target.value)} />
-          </label>
-          <label className="block space-y-1">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Note</span>
-            <Input className="h-8 text-xs" placeholder="Optional" value={note} onChange={event => setNote(event.target.value)} />
-          </label>
+
+          <div className="grid grid-cols-2 gap-2">
+            <label className="space-y-1">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Paid to</span>
+              <Input className="h-8 text-xs" placeholder="Joey · supplier" value={paidTo} onChange={event => setPaidTo(event.target.value)} />
+            </label>
+            <label className="space-y-1">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Note</span>
+              <Input className="h-8 text-xs" placeholder="Optional" value={note} onChange={event => setNote(event.target.value)} />
+            </label>
+          </div>
 
           <div className="space-y-1">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Receipts</span>
@@ -560,8 +667,13 @@ function EntryDialog({
             <Button type="button" variant="ghost" size="sm" className="h-8 text-xs" onClick={onClose}>
               Cancel
             </Button>
-            <Button type="submit" size="sm" className="h-8 text-xs" disabled={save.isPending || !purpose.trim() || (!amount(payIn) && !amount(payOut))}>
-              {save.isPending ? 'Saving…' : entry ? 'Save changes' : 'Add entry'}
+            <Button
+              type="submit"
+              size="sm"
+              className="h-8 text-xs"
+              disabled={save.isPending || !purpose.trim() || (isIn ? !amount(payIn) : !amount(payOut))}
+            >
+              {save.isPending ? 'Saving…' : entry ? 'Save changes' : isIn ? 'Add cash in' : 'Add cash out'}
             </Button>
           </div>
         </form>

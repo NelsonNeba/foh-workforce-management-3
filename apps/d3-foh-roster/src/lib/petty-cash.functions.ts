@@ -1,7 +1,9 @@
 import { z } from 'zod';
+import { ZitePdf } from 'zitejs/pdf';
 import { signedInFn, ZiteError } from 'zitejs/start';
 import { requireAdmin } from './data.server';
 import { BRANCHES, HEADS } from './petty-cash';
+import { pettyCashHtml } from './petty-cash-export';
 import {
   appendReceipt,
   createCash,
@@ -128,4 +130,27 @@ export const setCashOpening = signedInFn({
   .handler(async ({ data, context }) => {
     await requireAdmin(context.user);
     await saveOpening(data.ym, data.amount);
+  });
+
+/**
+ * The statement as a PDF, rendered by the platform from our own HTML: the same figures as the screen, in a shape that
+ * can be signed and filed. Kept on the server so the document cannot be edited by the browser that asks for it.
+ */
+export const downloadPettyCashPdf = signedInFn({
+  method: 'POST',
+  description: 'Renders the petty cash statement for a month as a PDF',
+})
+  .validator(z.object({ ym: month }))
+  .handler(async ({ data, context }) => {
+    await requireAdmin(context.user);
+    const [year, mon] = data.ym.split('-').map(Number);
+    const from = data.ym + '-01';
+    // Day 0 of the next month is the last day of this one, without pulling a date library into the Worker.
+    const to = new Date(Date.UTC(year, mon, 0)).toISOString().slice(0, 10);
+    const [entries, opening] = await Promise.all([loadCash(from, to), loadOpening(data.ym)]);
+    const { url } = await ZitePdf.renderHtml({
+      html: pettyCashHtml({ ym: data.ym, entries, opening: opening.amount, preparedBy: context.user.email }),
+      filename: 'Onelife_Petty_Cash_' + data.ym + '.pdf',
+    });
+    return { url };
   });

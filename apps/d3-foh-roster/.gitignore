@@ -1,3 +1,4 @@
 .wrangler
 .rb
 .render-test.mjs
+.cash-export-test
