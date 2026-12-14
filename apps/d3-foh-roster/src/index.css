@@ -6,15 +6,16 @@
 
 @layer base {
   :root {
-    /* Pass 1: a tinted page under white cards. Before this both were within 2.5 L*,
-       so every panel was separated by its 1px border and nothing else. */
+    /* A near-white page (kept from the incoming edit) with the card a step darker, because a page and a
+       card at the same value separate themselves with nothing but their 1px border. Card vs page now
+       measures 1.15:1; putting the card *above* the page would need the tinted page this edit replaced. */
     --background: 48 50% 96%;
     --foreground: 0 0% 4%;
 
-    --card: 48 50% 96%;
+    --card: 48 45% 88%;
     --card-foreground: 0 0% 4%;
 
-    --popover: 48 50% 96%;
+    --popover: 48 45% 88%;
     --popover-foreground: 0 0% 4%;
 
     /* 38% lightness: 5.10:1 on white and with white text (was 53% = 2.94:1 either way) */
