@@ -251,25 +251,35 @@
 /* ---------------------------------------------------------------------------------------------
    The platform's sign-in screen.
 
-   /auth/login is not a route of this app: the platform renders it and loads both its own
-   auth-page.css and our built stylesheet. So the branding cannot live in the tokens at the top of
-   this file -- those are the app's, and a card tinted there tints every panel in the product (which
-   is exactly what happened once).
+   /auth/login is not a route of this app: the platform renders it, and it loads our built stylesheet
+   as well as its own auth-page.css. Its markup is not .zs-* (that is a different auth variant) -- it
+   is auth-card plus Tailwind utilities that resolve the SAME variables this file defines:
 
-   What we do have is a scope: .zs-* exists only on that screen. Colours are set here as variables
-   on the platform's own elements rather than as background declarations, so they win without a
-   specificity fight -- auth-page.css paints with hsl(var(--background)), and a custom property
-   declared on the element beats the one inherited from :root.
+       <div class="... bg-background">            the page
+       <div class="auth-card ... bg-card">         the card
+       <input class="... border border-border bg-card">
+
+   So the branding is scoped to names that appear only there. The page gets its colour through
+   body:has(.auth-card), which is a page containing a sign-in card and nothing else in this app;
+   the card sets --card on itself, and a custom property declared on an element beats the one it
+   inherits from :root, so bg-card paints with it without a specificity fight. If :has() is ever
+   unsupported the page falls back to the app's grey and the card still tints.
    --------------------------------------------------------------------------------------------- */
 
-.zs-page {
+body:has(.auth-card) {
   --background: 48 45% 97%; /* #fbf9f4, warm sand */
   --foreground: 30 14% 11%;
 }
 
-.zs-card {
+.auth-card {
   --card: 48.6 46.8% 84.5%; /* #EAE3C5 */
   --card-foreground: 30 14% 11%;
-  --border: 42 24% 73%; /* a line has to be darker than this card, or it vanishes */
-  --muted-foreground: 30 8% 36%; /* 5.11:1 on the card; 4.73 at the inherited 40% */
+  --border: 42 24% 73%; /* darker than this card, or the hairline disappears */
+  --muted-foreground: 30 8% 36%; /* 5.11:1 on the card */
+}
+
+/* Fields sit on a tinted card, so they keep a white fill and their own border. */
+.auth-card input {
+  --card: 0 0% 100%;
+  --border: 42 24% 78%;
 }
