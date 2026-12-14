@@ -637,6 +637,20 @@
               "inverseFieldId": "fcr9vBWqEiF"
             }
           }
+        },
+        {
+          "id": "f9W1CPDrGmu",
+          "sdkName": "stationDeployments",
+          "definition": {
+            "name": "Station Deployments",
+            "type": "linked_record",
+            "template": {
+              "tableId": "ttRXeP8eNkV",
+              "isInverse": true,
+              "allowMultiple": false,
+              "inverseFieldId": "fbeExHsAYMA"
+            }
+          }
         }
       ]
     },
@@ -3060,6 +3074,57 @@
               "allowMultiple": false,
               "inverseFieldId": "fveLGxfq3jf"
             }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ttRXeP8eNkV",
+      "sdkName": "stationDeployments",
+      "name": "Station Deployments",
+      "primaryFieldId": "fvMuozVF9ip",
+      "fields": [
+        {
+          "id": "fvMuozVF9ip",
+          "sdkName": "station",
+          "definition": {
+            "name": "Station",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fovQktLBpHP",
+          "sdkName": "date",
+          "definition": {
+            "name": "Date",
+            "type": "date",
+            "template": {
+              "dateFormat": "local"
+            }
+          }
+        },
+        {
+          "id": "fbeExHsAYMA",
+          "sdkName": "staff",
+          "definition": {
+            "name": "Staff",
+            "type": "linked_record",
+            "template": {
+              "tableId": "t5AWCeTApJa",
+              "isInverse": false,
+              "allowMultiple": false,
+              "inverseFieldId": "f9W1CPDrGmu"
+            }
+          }
+        },
+        {
+          "id": "fiPuTj2MbeS",
+          "sdkName": "note",
+          "definition": {
+            "name": "Note",
+            "type": "single_line_text",
+            "template": {}
           }
         }
       ]

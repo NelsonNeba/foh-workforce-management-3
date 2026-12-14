@@ -83,6 +83,7 @@
 //   "AppraisalsCheckinAnswers" — columns: "appraisalsId", "checkinAnswersId" (joins "Appraisals" and "Checkin Answers")
 //   "CheckinAnswersStaff" — columns: "checkinAnswersId", "staffId" (joins "Checkin Answers" and "Staff")
 //   "CheckinAnswersCheckinPrompts" — columns: "checkinAnswersId", "checkinPromptsId" (joins "Checkin Answers" and "Checkin Prompts")
+//   "StaffStationDeployments" — columns: "staffId", "stationDeploymentsId" (joins "Staff" and "Station Deployments")
 import { createTableClient, createSqlClient, createAuthClient } from 'zitejs/runtime';
 
 /** An attachment as returned when reading a record. */
@@ -186,6 +187,8 @@ export type StaffRecordType = {
   appraisalRatings?: string | string[];
   /** Links to checkinAnswers ("Checkin Answers"). Single record only. "Checkin Answers" */
   checkinAnswers?: string | string[];
+  /** Links to stationDeployments ("Station Deployments"). Single record only. "Station Deployments" */
+  stationDeployments?: string | string[];
 };
 
 /** What you may write when creating or updating a record in the "Staff" table. */
@@ -235,6 +238,7 @@ export type StaffRecordInput = {
   stationSignoffs1: string | string[] | null;
   appraisalRatings: string | string[] | null;
   checkinAnswers: string | string[] | null;
+  stationDeployments: string | string[] | null;
 };
 
 /** A record in the "Shift Codes" table, as it is read back. */
@@ -849,6 +853,26 @@ export type CheckinAnswersRecordInput = {
   prompt: string | string[] | null;
 };
 
+/** A record in the "Station Deployments" table, as it is read back. */
+export type StationDeploymentsRecordType = {
+  id: string;
+  /** Primary field. "Station" */
+  station?: string;
+  /** "Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  date?: string;
+  /** Links to staff ("Staff"). Single record only. "Staff" */
+  staff?: string | string[];
+  note?: string;
+};
+
+/** What you may write when creating or updating a record in the "Station Deployments" table. */
+export type StationDeploymentsRecordInput = {
+  station: string | null;
+  date: string | Date | null;
+  staff: string | string[] | null;
+  note: string | null;
+};
+
 export interface ZiteAuthUser {
   id: string;
   name: string;
@@ -882,6 +906,7 @@ export const zite = {
   appraisalRatings: createTableClient<AppraisalRatingsRecordType, AppraisalRatingsRecordInput>('AppraisalRatings'), // "Appraisal Ratings"
   checkinPrompts: createTableClient<CheckinPromptsRecordType, CheckinPromptsRecordInput>('CheckinPrompts'), // "Checkin Prompts"
   checkinAnswers: createTableClient<CheckinAnswersRecordType, CheckinAnswersRecordInput>('CheckinAnswers'), // "Checkin Answers"
+  stationDeployments: createTableClient<StationDeploymentsRecordType, StationDeploymentsRecordInput>('StationDeployments'), // "Station Deployments"
   sql: createSqlClient(),
   auth: createAuthClient<ZiteAuthUser>(),
 };
