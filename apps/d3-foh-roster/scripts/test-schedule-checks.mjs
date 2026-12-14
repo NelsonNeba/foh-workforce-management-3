@@ -10,12 +10,12 @@ const here = dirname(fileURLToPath(import.meta.url));
 const src = join(here, '..', 'src').replace(/\\/g, '/');
 const dir = mkdtempSync(join(tmpdir(), 'd3-checks-'));
 const entry = join(dir, 'entry.ts');
-writeFileSync(entry, `export * from '${src}/lib/rota.ts';\nexport { scheduleChecks, checkCounts, CHECK_KINDS, CHECK_LABEL, CERT_WARN_DAYS } from '${src}/lib/schedule-checks.ts';\nexport { shiftChoices, groupedChoices, groupOfTimes, recentCodes, shortCode } from '${src}/lib/shift-choices.ts';\n`);
+writeFileSync(entry, `export * from '${src}/lib/rota.ts';\nexport { scheduleChecks, checkCounts, CHECK_KINDS, CHECK_LABEL, CERT_WARN_DAYS } from '${src}/lib/schedule-checks.ts';\nexport { shiftChoices, groupedChoices, groupOfTimes, shortCode } from '${src}/lib/shift-choices.ts';\n`);
 await build({ entryPoints: [entry], bundle: true, format: 'esm', platform: 'node', outfile: join(dir, 'bundle.mjs'), logLevel: 'silent' });
 const mod = await import(pathToFileURL(join(dir, 'bundle.mjs')).href);
 rmSync(dir, { recursive: true, force: true });
 
-const { Rota, scheduleChecks, checkCounts, CHECK_KINDS, shiftChoices, groupedChoices, groupOfTimes, recentCodes, shortCode } = mod;
+const { Rota, scheduleChecks, checkCounts, CHECK_KINDS, shiftChoices, groupedChoices, groupOfTimes, shortCode } = mod;
 let passed = 0;
 const failures = [];
 const ok = (name, cond) => (cond ? passed++ : failures.push(name));
@@ -93,13 +93,15 @@ ok('a late finish groups as Closing', groupOfTimes({ start: 780, end: 1440 }) ==
 ok('a daytime shift groups as Mid', groupOfTimes({ start: 660, end: 1080 }) === 'Mid');
 ok('a code with no hours has no group', groupOfTimes(null) === 'Other');
 
+// Recent assignments must not change the picker's fixed time-of-day groups or create a Recent section.
 const pick = mk([
   { staffId: 's1', date: '2026-11-29', code: '13:00-00:00', note: '' },
   { staffId: 's1', date: '2026-11-30', code: '05:00-16:00', note: '' },
 ]);
-ok('recent codes are newest first', recentCodes(pick, staff[0], '2026-12-01').join(',') === '05:00-16:00,13:00-00:00');
 const offered = shiftChoices(pick, staff[0], '2026-12-01');
 ok('every configured code is offered', offered.length === codes.length);
+ok('historical work stays in its time-of-day group', offered.find(c => c.code === '05:00-16:00').group === 'Opening');
+ok('no choice is assigned to Recent', offered.every(c => c.group !== 'Recent'));
 
 // The picker prints a short code; the full range stays in the tooltip and the accessible name.
 ok('a clock range reads short', shortCode('07:00-18:00') === '07-18');
@@ -110,7 +112,8 @@ ok('leave statuses are abbreviated too', shortCode('Vacation') === 'Vac.' && sho
 ok('a status is matched case-insensitively', shortCode('vacation') === 'Vac.' && shortCode('Bereavement ') === 'Bereav.');
 ok('every offered time code shortens', offered.every(c => !c.code.includes(':') || shortCode(c.code).length < c.code.length));
 
-ok('a recently used code is promoted to Recent', offered.find(c => c.code === '05:00-16:00').group === 'Recent');
+const noHistory = shiftChoices(mk([]), staff[0], '2026-12-01');
+ok('recent history does not change available code order', offered.map(c => c.code).join('|') === noHistory.map(c => c.code).join('|'));
 ok('a non-working code is not offered as a shift', offered.find(c => c.code === 'Off').group === 'Non-working');
 ok('groups drop the empty headings', groupedChoices(offered).every(g => g.items.length > 0));
 
