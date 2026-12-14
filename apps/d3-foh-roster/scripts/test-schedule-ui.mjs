@@ -53,6 +53,8 @@ has('a bulk edit cannot overwrite a staff block', route, 'absenceOn(person, date
 has('the cell panel is the shared picker', route, '<ShiftChoices');
 ok('the old inline picker is gone', !route.includes('const renderCode = (sc:'));
 has('the picker warns before the tap', read('lib/shift-choices.ts'), 'rota.previewIssues(staff, date, c.code)');
+has("the picker prints short codes", read("components/shift-choices.tsx"), "shortCode(c.code)");
+has("the picker popover cannot overflow a phone", read("routes/_app/schedule.tsx"), "calc(100vw-1rem)");
 
 // ── copy week ──────────────────────────────────────────────────────────────
 has('copy week protects every classified absence', route, "const kind = sim.kind(existing);");

@@ -12,6 +12,12 @@ export type ShiftChoice = {
 
 export const SHIFT_GROUP_ORDER: ShiftGroup[] = ['Recent', 'Opening', 'Mid', 'Closing', 'Other', 'Non-working'];
 
+/**
+ * A time code reads as "07-18" in the picker: the column is ~120px wide and the section heading already
+ * says the time of day. Anything that is not a clock range (Off, Sick, Pending OFF) is returned untouched.
+ */
+export const shortCode = (code: string) => (code.includes(':') ? code.replace(/:00/g, '') : code);
+
 /** Where a shift sits in the day, read from its own hours — never from its label. */
 export function groupOfTimes(t: { start: number; end: number } | null): ShiftGroup {
   if (!t) return 'Other';

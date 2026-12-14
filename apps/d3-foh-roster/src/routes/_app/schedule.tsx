@@ -2454,7 +2454,12 @@ function CellView(props: CellProps) {
             {body}
           </button>
         </PopoverTrigger>
-        <PopoverContent className="w-64 rounded-lg border-border p-2" align="start">
+        <PopoverContent
+          className="w-[min(20rem,calc(100vw-1rem))] rounded-lg border-border p-2"
+          align="start"
+          sideOffset={4}
+          collisionPadding={8}
+        >
           <ShiftChoices
             rota={rota}
             staff={staff}
