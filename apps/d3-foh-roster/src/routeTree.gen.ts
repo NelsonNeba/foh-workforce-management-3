@@ -20,6 +20,7 @@ import { Route as AppHeadcountRouteImport } from './routes/_app/headcount'
 import { Route as AppHealthRouteImport } from './routes/_app/health'
 import { Route as AppLeavePlanRouteImport } from './routes/_app/leave-plan'
 import { Route as AppMeRouteImport } from './routes/_app/me'
+import { Route as AppOnboardingRouteImport } from './routes/_app/onboarding'
 import { Route as AppPhRouteImport } from './routes/_app/ph'
 import { Route as AppScheduleRouteImport } from './routes/_app/schedule'
 import { Route as AppSetupRouteImport } from './routes/_app/setup'
@@ -85,6 +86,11 @@ const AppMeRoute = AppMeRouteImport.update({
   path: '/me',
   getParentRoute: () => AppRoute,
 } as any)
+const AppOnboardingRoute = AppOnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppPhRoute = AppPhRouteImport.update({
   id: '/ph',
   path: '/ph',
@@ -147,6 +153,7 @@ export interface FileRoutesByFullPath {
   '/health': typeof AppHealthRoute
   '/leave-plan': typeof AppLeavePlanRoute
   '/me': typeof AppMeRoute
+  '/onboarding': typeof AppOnboardingRoute
   '/ph': typeof AppPhRoute
   '/schedule': typeof AppScheduleRoute
   '/setup': typeof AppSetupRoute
@@ -167,6 +174,7 @@ export interface FileRoutesByTo {
   '/health': typeof AppHealthRoute
   '/leave-plan': typeof AppLeavePlanRoute
   '/me': typeof AppMeRoute
+  '/onboarding': typeof AppOnboardingRoute
   '/ph': typeof AppPhRoute
   '/schedule': typeof AppScheduleRoute
   '/setup': typeof AppSetupRoute
@@ -191,6 +199,7 @@ export interface FileRoutesById {
   '/_app/health': typeof AppHealthRoute
   '/_app/leave-plan': typeof AppLeavePlanRoute
   '/_app/me': typeof AppMeRoute
+  '/_app/onboarding': typeof AppOnboardingRoute
   '/_app/ph': typeof AppPhRoute
   '/_app/schedule': typeof AppScheduleRoute
   '/_app/setup': typeof AppSetupRoute
@@ -216,6 +225,7 @@ export interface FileRouteTypes {
     | '/health'
     | '/leave-plan'
     | '/me'
+    | '/onboarding'
     | '/ph'
     | '/schedule'
     | '/setup'
@@ -236,6 +246,7 @@ export interface FileRouteTypes {
     | '/health'
     | '/leave-plan'
     | '/me'
+    | '/onboarding'
     | '/ph'
     | '/schedule'
     | '/setup'
@@ -259,6 +270,7 @@ export interface FileRouteTypes {
     | '/_app/health'
     | '/_app/leave-plan'
     | '/_app/me'
+    | '/_app/onboarding'
     | '/_app/ph'
     | '/_app/schedule'
     | '/_app/setup'
@@ -353,6 +365,13 @@ declare module '@tanstack/react-router' {
       path: '/me'
       fullPath: '/me'
       preLoaderRoute: typeof AppMeRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/onboarding': {
+      id: '/_app/onboarding'
+      path: '/onboarding'
+      fullPath: '/onboarding'
+      preLoaderRoute: typeof AppOnboardingRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/ph': {
@@ -452,6 +471,7 @@ interface AppRouteChildren {
   AppHealthRoute: typeof AppHealthRoute
   AppLeavePlanRoute: typeof AppLeavePlanRoute
   AppMeRoute: typeof AppMeRoute
+  AppOnboardingRoute: typeof AppOnboardingRoute
   AppPhRoute: typeof AppPhRoute
   AppScheduleRoute: typeof AppScheduleRoute
   AppSetupRoute: typeof AppSetupRoute
@@ -473,6 +493,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppHealthRoute: AppHealthRoute,
   AppLeavePlanRoute: AppLeavePlanRoute,
   AppMeRoute: AppMeRoute,
+  AppOnboardingRoute: AppOnboardingRoute,
   AppPhRoute: AppPhRoute,
   AppScheduleRoute: AppScheduleRoute,
   AppSetupRoute: AppSetupRoute,

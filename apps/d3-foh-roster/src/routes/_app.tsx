@@ -19,6 +19,7 @@ import {
   Smartphone,
   Sparkles,
   Sun,
+  UserPlus,
 } from 'lucide-react';
 import { loginHref } from 'zitejs/start';
 import { BUILD } from '../build-info';
@@ -78,6 +79,7 @@ const ADMIN_GROUPS: { label: string; items: NavItem[] }[] = [
   {
     label: 'Admin',
     items: [
+      { to: '/onboarding', label: 'Onboarding', icon: UserPlus },
       { to: '/appraisals', label: 'Appraisals', icon: ClipboardCheck },
       { to: '/analytics', label: 'Insights', icon: Activity },
       { to: '/setup', label: 'Setup', icon: Settings },
@@ -339,9 +341,7 @@ function Layout() {
         >
           <SheetHeader className="border-b border-white/10 px-4 py-3 text-left">
             <SheetTitle className="flex items-center gap-2.5 text-white">
-              <div className="grid h-11 sm:h-9 w-11 sm:w-9 place-items-center rounded-lg bg-sidebar-primary font-mono text-xs font-semibold text-white">
-                d3
-              </div>
+              <img src="https://images.fillout.com/orgid-954432/flowpublicid-account/widgetid-branding-kit-logo/jWQ1vbxgb5tbuYdmrKCZJ2/logo-icon.png" alt="One Life" className="h-11 w-11 rounded-lg bg-white object-contain p-1 sm:h-9 sm:w-9" />
               <div className="leading-tight">
                 <div className="text-xs font-semibold tracking-[-0.016em] text-white">{VENUE_NAME}</div>
                 <div className="text-xs font-normal uppercase tracking-widest text-white/60">FOH Roster</div>
@@ -379,9 +379,7 @@ function Layout() {
             className="flex items-center gap-2.5 overflow-hidden"
             title={VENUE_NAME}
           >
-            <div className="grid h-11 sm:h-9 w-11 sm:w-9 shrink-0 place-items-center rounded-lg bg-sidebar-primary font-mono text-xs font-semibold text-white">
-              d3
-            </div>
+            <img src="https://images.fillout.com/orgid-954432/flowpublicid-account/widgetid-branding-kit-logo/jWQ1vbxgb5tbuYdmrKCZJ2/logo-icon.png" alt="One Life" className="h-11 w-11 shrink-0 rounded-lg bg-white object-contain p-1 sm:h-9 sm:w-9" />
             {!collapsed && (
               <div className="min-w-0 leading-tight">
                 <div className="truncate text-xs font-semibold tracking-[-0.016em] text-white">{VENUE_NAME}</div>

@@ -84,6 +84,8 @@
 //   "CheckinAnswersStaff" — columns: "checkinAnswersId", "staffId" (joins "Checkin Answers" and "Staff")
 //   "CheckinAnswersCheckinPrompts" — columns: "checkinAnswersId", "checkinPromptsId" (joins "Checkin Answers" and "Checkin Prompts")
 //   "StaffStationDeployments" — columns: "staffId", "stationDeploymentsId" (joins "Staff" and "Station Deployments")
+//   "OnboardingProgressStaff" — columns: "onboardingProgressId", "staffId" (joins "Onboarding Progress" and "Staff")
+//   "OnboardingItemsOnboardingProgress" — columns: "onboardingItemsId", "onboardingProgressId" (joins "Onboarding Items" and "Onboarding Progress")
 import { createTableClient, createSqlClient, createAuthClient } from 'zitejs/runtime';
 
 /** An attachment as returned when reading a record. */
@@ -189,6 +191,8 @@ export type StaffRecordType = {
   checkinAnswers?: string | string[];
   /** Links to stationDeployments ("Station Deployments"). Single record only. "Station Deployments" */
   stationDeployments?: string | string[];
+  /** Links to onboardingProgress ("Onboarding Progress"). Single record only. "Onboarding Progress" */
+  onboardingProgress?: string | string[];
 };
 
 /** What you may write when creating or updating a record in the "Staff" table. */
@@ -239,6 +243,7 @@ export type StaffRecordInput = {
   appraisalRatings: string | string[] | null;
   checkinAnswers: string | string[] | null;
   stationDeployments: string | string[] | null;
+  onboardingProgress: string | string[] | null;
 };
 
 /** A record in the "Shift Codes" table, as it is read back. */
@@ -873,6 +878,56 @@ export type StationDeploymentsRecordInput = {
   note: string | null;
 };
 
+/** A record in the "Onboarding Items" table, as it is read back. */
+export type OnboardingItemsRecordType = {
+  id: string;
+  /** Primary field. "Title" */
+  title?: string;
+  section?: "Paperwork" | "Uniform & Kit" | "Systems Access" | "Training" | "First Week" | string;
+  /** "Order". 0 decimal places, format: local (e.g. 1,000,000.50) */
+  order?: number;
+  /** "Due Day". 0 decimal places, format: local (e.g. 1,000,000.50) */
+  dueDay?: number;
+  details?: string;
+  active?: boolean;
+  /** Links to onboardingProgress ("Onboarding Progress"). Single record only. "Onboarding Progress" */
+  onboardingProgress?: string | string[];
+};
+
+/** What you may write when creating or updating a record in the "Onboarding Items" table. */
+export type OnboardingItemsRecordInput = {
+  title: string | null;
+  section: "Paperwork" | "Uniform & Kit" | "Systems Access" | "Training" | "First Week" | string | null;
+  order: string | number | null;
+  dueDay: string | number | null;
+  details: string | null;
+  active: string | boolean | null;
+  onboardingProgress: string | string[] | null;
+};
+
+/** A record in the "Onboarding Progress" table, as it is read back. */
+export type OnboardingProgressRecordType = {
+  id: string;
+  /** Primary field. "Label" */
+  label?: string;
+  /** "Completed On". Date-only field (YYYY-MM-DD string), null when unset, display as "iso" format (e.g. 2024-01-15) */
+  completedOn?: string;
+  completedBy?: string;
+  /** Links to staff ("Staff"). Single record only. "Staff" */
+  staff?: string | string[];
+  /** Links to onboardingItems ("Onboarding Items"). Single record only. "Item" */
+  item?: string | string[];
+};
+
+/** What you may write when creating or updating a record in the "Onboarding Progress" table. */
+export type OnboardingProgressRecordInput = {
+  label: string | null;
+  completedOn: string | Date | null;
+  completedBy: string | null;
+  staff: string | string[] | null;
+  item: string | string[] | null;
+};
+
 export interface ZiteAuthUser {
   id: string;
   name: string;
@@ -907,6 +962,8 @@ export const zite = {
   checkinPrompts: createTableClient<CheckinPromptsRecordType, CheckinPromptsRecordInput>('CheckinPrompts'), // "Checkin Prompts"
   checkinAnswers: createTableClient<CheckinAnswersRecordType, CheckinAnswersRecordInput>('CheckinAnswers'), // "Checkin Answers"
   stationDeployments: createTableClient<StationDeploymentsRecordType, StationDeploymentsRecordInput>('StationDeployments'), // "Station Deployments"
+  onboardingItems: createTableClient<OnboardingItemsRecordType, OnboardingItemsRecordInput>('OnboardingItems'), // "Onboarding Items"
+  onboardingProgress: createTableClient<OnboardingProgressRecordType, OnboardingProgressRecordInput>('OnboardingProgress'), // "Onboarding Progress"
   sql: createSqlClient(),
   auth: createAuthClient<ZiteAuthUser>(),
 };

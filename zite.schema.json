@@ -651,6 +651,20 @@
               "inverseFieldId": "fbeExHsAYMA"
             }
           }
+        },
+        {
+          "id": "fuY7LHaaTuy",
+          "sdkName": "onboardingProgress",
+          "definition": {
+            "name": "Onboarding Progress",
+            "type": "linked_record",
+            "template": {
+              "tableId": "tcUwUtVQoDp",
+              "isInverse": true,
+              "allowMultiple": false,
+              "inverseFieldId": "fnCH3yqneqH"
+            }
+          }
         }
       ]
     },
@@ -3125,6 +3139,184 @@
             "name": "Note",
             "type": "single_line_text",
             "template": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "t5G8ML9xZxN",
+      "sdkName": "onboardingItems",
+      "name": "Onboarding Items",
+      "primaryFieldId": "fpPAUrhoJfY",
+      "fields": [
+        {
+          "id": "fpPAUrhoJfY",
+          "sdkName": "title",
+          "definition": {
+            "name": "Title",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "ff8Nx7CxmF9",
+          "sdkName": "section",
+          "definition": {
+            "name": "Section",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "qH4v",
+                  "label": "Paperwork",
+                  "color": "blue"
+                },
+                {
+                  "value": "3Ay4",
+                  "label": "Uniform & Kit",
+                  "color": "orange"
+                },
+                {
+                  "value": "5xm3",
+                  "label": "Systems Access",
+                  "color": "purple"
+                },
+                {
+                  "value": "dtLn",
+                  "label": "Training",
+                  "color": "green"
+                },
+                {
+                  "value": "fEm1",
+                  "label": "First Week",
+                  "color": "red"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fhNPGDft7YM",
+          "sdkName": "order",
+          "definition": {
+            "name": "Order",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 0
+            }
+          }
+        },
+        {
+          "id": "f8iQg9PMbAH",
+          "sdkName": "dueDay",
+          "definition": {
+            "name": "Due Day",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 0
+            }
+          }
+        },
+        {
+          "id": "fm7AHoz5Ejy",
+          "sdkName": "details",
+          "definition": {
+            "name": "Details",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "frWpPQ6vvQy",
+          "sdkName": "active",
+          "definition": {
+            "name": "Active",
+            "type": "checkbox",
+            "template": {
+              "defaultValue": true
+            }
+          }
+        },
+        {
+          "id": "fhHvxMCyiKF",
+          "sdkName": "onboardingProgress",
+          "definition": {
+            "name": "Onboarding Progress",
+            "type": "linked_record",
+            "template": {
+              "tableId": "tcUwUtVQoDp",
+              "isInverse": true,
+              "allowMultiple": false,
+              "inverseFieldId": "ffMwx2NTyhr"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tcUwUtVQoDp",
+      "sdkName": "onboardingProgress",
+      "name": "Onboarding Progress",
+      "primaryFieldId": "fpE2RB3Z9zx",
+      "fields": [
+        {
+          "id": "fpE2RB3Z9zx",
+          "sdkName": "label",
+          "definition": {
+            "name": "Label",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f6mmKU5vEze",
+          "sdkName": "completedOn",
+          "definition": {
+            "name": "Completed On",
+            "type": "date",
+            "template": {
+              "dateFormat": "iso"
+            }
+          }
+        },
+        {
+          "id": "ftHCfn7tgCu",
+          "sdkName": "completedBy",
+          "definition": {
+            "name": "Completed By",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fnCH3yqneqH",
+          "sdkName": "staff",
+          "definition": {
+            "name": "Staff",
+            "type": "linked_record",
+            "template": {
+              "tableId": "t5AWCeTApJa",
+              "isInverse": false,
+              "allowMultiple": false,
+              "inverseFieldId": "fuY7LHaaTuy"
+            }
+          }
+        },
+        {
+          "id": "ffMwx2NTyhr",
+          "sdkName": "item",
+          "definition": {
+            "name": "Item",
+            "type": "linked_record",
+            "template": {
+              "tableId": "t5G8ML9xZxN",
+              "isInverse": false,
+              "allowMultiple": false,
+              "inverseFieldId": "fhHvxMCyiKF"
+            }
           }
         }
       ]
