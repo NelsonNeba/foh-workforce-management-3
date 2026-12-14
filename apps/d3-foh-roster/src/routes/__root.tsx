@@ -13,8 +13,6 @@ export const Route = createRootRouteWithContext<ZiteRouterContext>()({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      // The brand red on the mobile browser bar, so the site does not wear the default chrome.
-      { name: 'theme-color', content: '#ca2129' },
     ],
     links: [
       { rel: 'stylesheet', href: appCss },

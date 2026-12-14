@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&family=Geist+Mono:wght@300;400;500;600;700&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,125 +6,142 @@
 
 @layer base {
   :root {
-    /* A near-white page (kept from the incoming edit) with the card a step darker, because a page and a
-       card at the same value separate themselves with nothing but their 1px border. Card vs page now
-       measures 1.15:1; putting the card *above* the page would need the tinted page this edit replaced. */
-    --background: 48 50% 96%;
-    --foreground: 0 0% 4%;
+    /* Pass 1: a tinted page under white cards. Before this both were within 2.5 L*,
+       so every panel was separated by its 1px border and nothing else. */
+    --background: 220 20% 94.5%;
+    --foreground: 210 25% 7.8431%;
 
-    --card: 48 45% 88%;
-    --card-foreground: 0 0% 4%;
+    --card: 0 0% 100%;
+    --card-foreground: 210 25% 7.8431%;
 
-    --popover: 48 45% 88%;
-    --popover-foreground: 0 0% 4%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 25% 7.8431%;
 
-    /* Onelife brand red #C82028 = hsl(357 72% 46%): 4.66:1 as text on the card and 5.69:1 as a fill with
-       white, so the real hex clears both floors. The coral #E05848 is 3.04:1 as text and is fills-only. */
-    --primary: 357 72% 46%;
+    /* 38% lightness: 5.10:1 on white and with white text (was 53% = 2.94:1 either way) */
+    --primary: 203.8863 88.2845% 37%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 240 46% 23%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 210 25% 7.8431%;
+    --secondary-foreground: 0 0% 100%;
 
-    /* The brand's dark navy (#1F1F54): sidebar, phone header and drawer. */
-    --chrome: 240 46% 23%;
+    /* The only black surface in the app: the phone header and its drawer. Named so nothing else
+       reaches for bg-black and another "sometimes dark" band appears. */
+    --chrome: 0 0% 0%;
     --chrome-foreground: 0 0% 100%;
 
-    --muted: 48 50% 92%;
+    --muted: 220 16% 92.5%;
     /* was identical to --foreground, so secondary text had no hierarchy: 5.87:1 on white */
-    --muted-foreground: 0 0% 43%;
+    --muted-foreground: 210 12% 40%;
 
-    --accent: 353 67% 38%;
-    --accent-foreground: 0 0% 98%;
+    --accent: 216 45% 94%;
+    --accent-foreground: 203.8863 88.2845% 53.1373%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 4%;
+    --destructive: 356.3033 90.5579% 45%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 48 50% 86%;
-    --input: 48 50% 86%;
-    --ring: 357 72% 46%;
+    --border: 220 16% 89%;
+    --input: 0 0% 100%;
+    --ring: 203.8863 88.2845% 38%;
 
-    --chart-1: 357 72% 46%;
-    --chart-2: 240 46% 30%;
-    --chart-3: 2 60% 56%;
-    --chart-4: 353 67% 38%;
-    --chart-5: 38 55% 48%;
+    --chart-1: 203.8863 88.2845% 53.1373%;
+    --chart-2: 159.7826 100% 36.0784%;
+    --chart-3: 42.029 92.8251% 56.2745%;
+    --chart-4: 147.1429 78.5047% 41.9608%;
+    --chart-5: 341.4894 75.2% 50.9804%;
 
-    --sidebar-background: 48 50% 96%;
-    --sidebar-foreground: 0 0% 4%;
-    --sidebar-primary: 357 72% 46%;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 210 25% 7.8431%;
+    --sidebar-primary: 203.8863 88.2845% 38%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 353 67% 38%;
-    --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 48 50% 86%;
-    --sidebar-ring: 357 72% 46%;
+    --sidebar-accent: 211.5789 51.3514% 92.7451%;
+    --sidebar-accent-foreground: 203.8863 88.2845% 38%;
+    --sidebar-border: 205 25% 90.5882%;
+    --sidebar-ring: 202.8169 89.1213% 53.1373%;
 
     /* matches the surfaces (rounded-lg, 8px). Chips are 6px; nothing was ever 20.8px. */
-    --radius: 0.75rem;
+    --radius: 0.625rem;
 
-    --font-sans: 'Josefin Sans', sans-serif;
-    --font-mono: 'Geist Mono', 'Courier New', monospace;
+    --font-sans: 'Open Sans', sans-serif;
+    --font-mono: 'Source Code Pro', monospace;
     --shadow-x: 0px;
-    --shadow-y: 4px;
-    --shadow-blur: 12px;
-    --shadow-spread: -1px;
+    --shadow-y: 2px;
+    --shadow-blur: 0px;
+    --shadow-spread: 0px;
     --shadow-opacity: 0;
-    --shadow-color: #000000;
-    --shadow-rgb: 0 0 0;
+    --shadow-color: hsl(202.8169 89.1213% 53.1373%);
+    --shadow-rgb: 29 161 242;
 
-    --shadow-2xs: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / calc(var(--shadow-opacity) * 0.5));
-    --shadow-xs: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / calc(var(--shadow-opacity) * 0.5));
-    --shadow-sm: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / var(--shadow-opacity)), var(--shadow-x) calc(var(--shadow-y) / 4) calc(var(--shadow-blur) / 2) calc(var(--shadow-spread) - 1px) rgb(var(--shadow-rgb) / var(--shadow-opacity));
-    --shadow: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / var(--shadow-opacity)), var(--shadow-x) calc(var(--shadow-y) / 2) calc(var(--shadow-blur) / 2) calc(var(--shadow-spread) - 1px) rgb(var(--shadow-rgb) / var(--shadow-opacity));
-    --shadow-md: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / var(--shadow-opacity)), var(--shadow-x) calc(var(--shadow-y) / 2) calc(var(--shadow-blur) * 2) calc(var(--shadow-spread) - 1px) rgb(var(--shadow-rgb) / var(--shadow-opacity));
-    --shadow-lg: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / var(--shadow-opacity)), var(--shadow-x) var(--shadow-y) calc(var(--shadow-blur) * 3) calc(var(--shadow-spread) - 1px) rgb(var(--shadow-rgb) / var(--shadow-opacity));
-    --shadow-xl: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / var(--shadow-opacity)), var(--shadow-x) calc(var(--shadow-y) * 2) calc(var(--shadow-blur) * 5) calc(var(--shadow-spread) - 1px) rgb(var(--shadow-rgb) / var(--shadow-opacity));
-    --shadow-2xl: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / calc(var(--shadow-opacity) * 2.5));
+    --shadow-2xs: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread)
+      rgb(var(--shadow-rgb) / calc(var(--shadow-opacity) * 0.5));
+    --shadow-xs: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread)
+      rgb(var(--shadow-rgb) / calc(var(--shadow-opacity) * 0.5));
+    --shadow-sm:
+      var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / var(--shadow-opacity)),
+      var(--shadow-x) calc(var(--shadow-y) / 4) calc(var(--shadow-blur) / 2) calc(var(--shadow-spread) - 1px)
+        rgb(var(--shadow-rgb) / var(--shadow-opacity));
+    --shadow:
+      var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / var(--shadow-opacity)),
+      var(--shadow-x) calc(var(--shadow-y) / 2) calc(var(--shadow-blur) / 2) calc(var(--shadow-spread) - 1px)
+        rgb(var(--shadow-rgb) / var(--shadow-opacity));
+    --shadow-md:
+      var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / var(--shadow-opacity)),
+      var(--shadow-x) calc(var(--shadow-y) / 2) calc(var(--shadow-blur) * 2) calc(var(--shadow-spread) - 1px)
+        rgb(var(--shadow-rgb) / var(--shadow-opacity));
+    --shadow-lg:
+      var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / var(--shadow-opacity)),
+      var(--shadow-x) var(--shadow-y) calc(var(--shadow-blur) * 3) calc(var(--shadow-spread) - 1px)
+        rgb(var(--shadow-rgb) / var(--shadow-opacity));
+    --shadow-xl:
+      var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / var(--shadow-opacity)),
+      var(--shadow-x) calc(var(--shadow-y) * 2) calc(var(--shadow-blur) * 5) calc(var(--shadow-spread) - 1px)
+        rgb(var(--shadow-rgb) / var(--shadow-opacity));
+    --shadow-2xl: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread)
+      rgb(var(--shadow-rgb) / calc(var(--shadow-opacity) * 2.5));
   }
 
   .dark {
-    --background: 0 0% 9.0196%;
+    --background: 220 12% 8.5%;
     --foreground: 0 0% 89.8039%;
 
-    --card: 0 0% 14.9020%;
+    --card: 220 10% 12.5%;
     --card-foreground: 0 0% 89.8039%;
 
-    --popover: 0 0% 14.9020%;
+    --popover: 0 0% 14.902%;
     --popover-foreground: 0 0% 89.8039%;
 
-    --primary: 357 75% 65%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 217.2193 91.2195% 59.8039%;
+    --primary-foreground: 0 0% 9%;
 
-    --secondary: 240 35% 28%;
-    --secondary-foreground: 0 0% 96%;
+    --secondary: 0 0% 14.902%;
+    --secondary-foreground: 0 0% 89.8039%;
 
-    --muted: 0 0% 12.1569%;
+    --muted: 220 8% 16%;
     --muted-foreground: 0 0% 63.9216%;
 
-    --accent: 353 55% 45%;
-    --accent-foreground: 0 0% 98%;
+    --accent: 224.4444 64.2857% 32.9412%;
+    --accent-foreground: 213.3333 96.9231% 87.2549%;
 
     --destructive: 0 84% 67%;
     --destructive-foreground: 0 63% 10%;
 
-    --border: 0 0% 25.0980%;
-    --input: 0 0% 25.0980%;
-    --ring: 357 75% 65%;
+    --border: 0 0% 25.098%;
+    --input: 0 0% 25.098%;
+    --ring: 217.2193 91.2195% 59.8039%;
 
-    --chart-1: 357 75% 65%;
-    --chart-2: 240 45% 70%;
-    --chart-3: 2 65% 70%;
-    --chart-4: 353 55% 55%;
-    --chart-5: 38 60% 60%;
+    --chart-1: 213.1169 93.9024% 67.8431%;
+    --chart-2: 217.2193 91.2195% 59.8039%;
+    --chart-3: 221.2121 83.1933% 53.3333%;
+    --chart-4: 224.2781 76.3265% 48.0392%;
+    --chart-5: 225.931 70.7317% 40.1961%;
 
     --sidebar-background: 0 0% 9.0196%;
     --sidebar-foreground: 0 0% 89.8039%;
-    --sidebar-primary: 357 75% 65%;
+    --sidebar-primary: 217.2193 91.2195% 59.8039%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 353 55% 45%;
-    --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 0 0% 25.0980%;
-    --sidebar-ring: 357 75% 65%;
+    --sidebar-accent: 224.4444 64.2857% 32.9412%;
+    --sidebar-accent-foreground: 213.3333 96.9231% 87.2549%;
+    --sidebar-border: 0 0% 25.098%;
+    --sidebar-ring: 217.2193 91.2195% 59.8039%;
   }
 }
 
