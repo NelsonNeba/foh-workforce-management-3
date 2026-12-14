@@ -53,7 +53,14 @@ has('a bulk edit cannot overwrite a staff block', route, 'absenceOn(person, date
 has('the cell panel is the shared picker', route, '<ShiftChoices');
 
 // Section holders: the day board mounts it, the board reads and writes deployments, and a hole is visible.
-has('the day board mounts the station board', read('routes/_app/daily.tsx'), '<StationBoard rota={rota} date={date} />');
+has('the day board has a stations tab', read('routes/_app/daily.tsx'), "Segmented<'board' | 'stations'>");
+has('the stations tab renders the board', read('routes/_app/daily.tsx'), "tab === 'stations'");
+has('the board is only mounted on its tab', read('routes/_app/daily.tsx'), '<StationBoard rota={rota} date={date} />');
+has('the message is generated from the board', read('components/station-board.tsx'), 'sectionsMessage(');
+has('the message stays editable', read('components/station-board.tsx'), 'setDraft(e.target.value)');
+has('export: copy', read('components/station-board.tsx'), 'navigator.clipboard.writeText(message)');
+has('export: download', read('components/station-board.tsx'), "link.download = 'sections-'");
+has('export: share where the device supports it', read('components/station-board.tsx'), 'nav.share({');
 has('the board reads holders from the server', read('components/station-board.tsx'), 'getDeployments({ data: { date } })');
 has('the board saves the date as a whole', read('components/station-board.tsx'), 'saveDeployments({');
 has('an unheld station says so', read('components/station-board.tsx'), 'nobody');

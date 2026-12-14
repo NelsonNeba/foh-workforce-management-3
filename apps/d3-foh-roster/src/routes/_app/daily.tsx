@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { z } from 'zod';
 import { Button } from '@project/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@project/components/ui/popover';
-import { DayNav, GroupTabs, PageHeader, PageSkeleton, SectionFilter, Stat } from '../../components/bits';
+import { DayNav, GroupTabs, PageHeader, PageSkeleton, SectionFilter, Segmented, Stat } from '../../components/bits';
 import { monthQuery, useMonthRota, useRosterMutation } from '../../lib/queries';
 import {
   HOURS,
@@ -113,6 +113,7 @@ function DailyPage() {
     [staff, rota, date],
   );
 
+  const [tab, setTab] = useState<'board' | 'stations'>('board');
   const isToday = date === todayIso();
   const nowHour = venueHour();
   const onNow = isToday ? staff.filter(s => rota.covers(s.id, date, nowHour)).length : null;
@@ -150,6 +151,18 @@ function DailyPage() {
         }
       />
 
+      <div className="mb-3 max-w-full">
+        <Segmented<'board' | 'stations'>
+          options={[
+            { value: 'board', label: 'Board' },
+            { value: 'stations', label: 'Stations' },
+          ]}
+          value={tab}
+          onChange={setTab}
+        />
+      </div>
+
+      <div className={tab === 'board' ? 'contents' : 'hidden'}>
       {holidayName && (
         <div className="mb-3 rounded-lg border border-warning-border/70 bg-warning-subtle px-3 py-2 text-xs text-warning">
           Public holiday · {holidayName}
@@ -180,9 +193,6 @@ function DailyPage() {
 
       <Coverage hourly={day.hourly} holes={holes} nowHour={isToday ? nowHour : null} onNow={onNow} />
 
-      <div className="mb-3">
-        <StationBoard rota={rota} date={date} />
-      </div>
 
       <div className="mb-3 flex flex-wrap gap-2">
         <GroupTabs value={group} onChange={(g: GroupFilter) => setSearch({ group: g })} />
@@ -223,6 +233,9 @@ function DailyPage() {
           <strong className="text-violet-700">→</strong> {rota.settings.maxConsecutiveDays + 1}th day in a row
         </span>
       </p>
+      </div>
+
+      {tab === 'stations' && <StationBoard rota={rota} date={date} />}
     </div>
   );
 }

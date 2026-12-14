@@ -15,7 +15,7 @@ await build({ entryPoints: [entry], bundle: true, format: 'esm', platform: 'node
 const mod = await import(pathToFileURL(join(dir, 'bundle.mjs')).href);
 rmSync(dir, { recursive: true, force: true });
 
-const { STATIONS, stationOf, parseSectionsToday, resolveHolder, planFromPaste, withHolder, withoutHolder, byStation } = mod;
+const { STATIONS, stationOf, parseSectionsToday, resolveHolder, planFromPaste, withHolder, withoutHolder, byStation, sectionsMessage } = mod;
 let passed = 0;
 const failures = [];
 const ok = (name, cond) => (cond ? passed++ : failures.push(name));
@@ -80,6 +80,18 @@ ok('announcements survive the plan', plan.announcements.length === 4);
 ok('adding a holder is idempotent', withHolder([], 'PASS', 's1').length === 1 && withHolder([{ station: 'PASS', staffId: 's1' }], 'PASS', 's1').length === 1);
 ok('removing one holder leaves the others', withoutHolder([{ station: 'PASS', staffId: 's1' }, { station: 'PASS', staffId: 's2' }], 'PASS', 's1').length === 1);
 ok('stations are grouped in venue order', Object.keys(byStation([{ station: 'DELIVERY' }])).join('|') === STATIONS.join('|'));
+
+
+// The board written back out as a message, and read again: the app must parse its own export.
+const msg = sectionsMessage([{ station: 'COUNTER', staffName: 'Maya' }, { station: 'MEZZANINE', staffName: 'A' }, { station: 'MEZZANINE', staffName: 'B' }], 'Sun 20 Dec');
+ok('the message carries the header and the date', msg.split(String.fromCharCode(10))[0] === '*SECTIONS TODAY*' && msg.includes('Sun 20 Dec'));
+ok('every station gets a line, empty ones included', STATIONS.every(s => msg.includes(s + ':')));
+ok('a holder is written after the station', msg.includes('COUNTER: Maya'));
+ok('several holders share a line', msg.includes('MEZZANINE: A B'));
+ok('empty stations can be dropped', !sectionsMessage([], 'x', { includeEmpty: false }).includes('OUTSIDE:'));
+const reread = parseSectionsToday(msg);
+ok('the app can read its own export', reread.sections.length === 10 && reread.sections[0].holders.join(',') === 'Maya');
+ok('a two-holder line survives the round trip', reread.sections[4].holders.length === 2);
 
 if (failures.length) {
   console.error(`FAILED ${failures.length}` + NL + failures.map(f => '  ' + f).join(NL));

@@ -49,3 +49,21 @@ export function withHolder(rows: Holder[], station: StationName, staffId: string
 export function withoutHolder(rows: Holder[], station: StationName, staffId: string): Holder[] {
   return rows.filter(r => !(r.station === station && r.staffId === staffId));
 }
+
+export type MessageRow = { station: StationName; staffName: string };
+
+/**
+ * The board written back out as the message managers actually send: one section per line, in venue order, the
+ * heading in bold markers so it pastes into WhatsApp intact. Empty stations are included by default — a section
+ * with no name on it is information, not noise — and can be dropped for a cleaner post.
+ */
+export function sectionsMessage(rows: MessageRow[], dateLabel: string, opts?: { includeEmpty?: boolean }): string {
+  const includeEmpty = opts?.includeEmpty ?? true;
+  const lines = ['*SECTIONS TODAY*', dateLabel, ''];
+  for (const station of STATIONS) {
+    const names = rows.filter(r => r.station === station).map(r => r.staffName.trim()).filter(Boolean);
+    if (names.length === 0 && !includeEmpty) continue;
+    lines.push(station + ': ' + names.join(' '));
+  }
+  return lines.join(String.fromCharCode(10)).trimEnd();
+}

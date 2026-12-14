@@ -5,9 +5,9 @@ import { Button } from '@project/components/ui/button';
 import { Dialog, DialogContent, DialogTitle } from '@project/components/ui/dialog';
 import { Popover, PopoverContent, PopoverTrigger } from '@project/components/ui/popover';
 import { STATIONS, parseSectionsToday } from '../lib/stations';
-import { planFromPaste, withHolder, withoutHolder, type Holder } from '../lib/deployments';
+import { planFromPaste, sectionsMessage, withHolder, withoutHolder, type Holder } from '../lib/deployments';
 import { getDeployments, saveDeployments } from '../lib/roster.functions';
-import type { Rota } from '../lib/rota';
+import { shortDate, type Rota } from '../lib/rota';
 
 type Row = Holder & { staffName?: string };
 
@@ -41,6 +41,39 @@ export function StationBoard({ rota, date }: { rota: Rota; date: string }) {
   const [pasteOpen, setPasteOpen] = useState(false);
   const [text, setText] = useState('');
   const [plan, setPlan] = useState<ReturnType<typeof planFromPaste> | null>(null);
+
+  // The message is generated from the board but stays editable: a manager can add a line before sending it.
+  const dateLabel = shortDate(date);
+  const generated = sectionsMessage(
+    rows.map(r => ({ station: r.station, staffName: nameOf(r.staffId) })),
+    dateLabel,
+  );
+  const [draft, setDraft] = useState<string | null>(null);
+  const canShare = typeof window !== 'undefined' && 'share' in navigator;
+  const message = draft ?? generated;
+  const copyMessage = async () => {
+    try {
+      await navigator.clipboard.writeText(message);
+      toast.success('Sections message copied');
+    } catch {
+      toast.error('Could not reach the clipboard - select the text and copy it');
+    }
+  };
+  const downloadMessage = () => {
+    const blob = new Blob([message], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'sections-' + date + '.txt';
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+  const shareMessage = () => {
+    const nav = navigator as Navigator & { share?: (data: { title: string; text: string }) => Promise<void> };
+    if (!nav.share) return;
+    void nav.share({ title: 'Sections today', text: message });
+  };
+
 
   const readPaste = () => {
     const parsed = parseSectionsToday(text);
@@ -99,6 +132,34 @@ export function StationBoard({ rota, date }: { rota: Rota; date: string }) {
           );
         })}
       </ul>
+      <div className="border-t border-border p-2">
+        <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
+          <span className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">Message</span>
+          <div className="flex items-center gap-1">
+            <Button variant="ghost" size="sm" className="h-7 px-2 text-[11px]" onClick={() => setDraft(null)}>
+              Regenerate
+            </Button>
+            <Button variant="outline" size="sm" className="h-7 px-2 text-[11px]" onClick={copyMessage}>
+              Copy
+            </Button>
+            <Button variant="outline" size="sm" className="h-7 px-2 text-[11px]" onClick={downloadMessage}>
+              Download
+            </Button>
+            {canShare && (
+              <Button variant="outline" size="sm" className="h-7 px-2 text-[11px]" onClick={shareMessage}>
+                Share
+              </Button>
+            )}
+          </div>
+        </div>
+        <textarea
+          value={message}
+          onChange={e => setDraft(e.target.value)}
+          rows={7}
+          aria-label="Sections message"
+          className="w-full resize-y rounded-md border border-border bg-background p-2 font-mono text-[11px]"
+        />
+      </div>
       <Dialog open={pasteOpen} onOpenChange={setPasteOpen}>
         <DialogContent className="max-w-lg">
           <DialogTitle className="text-sm font-semibold">Paste today sections</DialogTitle>
