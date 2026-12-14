@@ -10,8 +10,7 @@ import type { Staff } from '../lib/types';
  *
  * There are no section headings. The codes are ordered by start time, the three they worked lately come first,
  * and a hairline separates the non-working statuses — five rows of uppercase text and ~70px less to scroll,
- * without hiding anything. The week cap is stated once in the header rather than under every working choice,
- * because on a given date every working choice adds the same day.
+ * without hiding anything.
  */
 export function ShiftChoices({
   rota,
@@ -25,7 +24,6 @@ export function ShiftChoices({
   onSet: (code: string) => void;
 }) {
   const current = rota.get(staff.id, date);
-  const week = rota.weekState(staff, date);
   const choices = useMemo(() => shiftChoices(rota, staff, date), [rota, staff, date]);
 
   // Recent first in the order they were worked, then the rest by start time; statuses keep the codes' order.
@@ -51,7 +49,7 @@ export function ShiftChoices({
       aria-label={[c.code, c.hours > 0 ? `${c.hours} hours` : '', ...c.notes].filter(Boolean).join(', ')}
       title={[c.code, c.hours > 0 ? `${c.hours}h` : '', ...c.notes].filter(Boolean).join(' · ')}
       className={cn(
-        'picker-row rounded-md border px-1.5 py-1 text-left leading-tight transition-colors',
+        'min-h-9 rounded-md border px-1.5 py-1 text-left leading-tight transition-colors',
         c.code === current ? 'border-primary bg-primary/10 font-semibold' : 'border-border hover:bg-muted',
       )}
     >
@@ -84,11 +82,6 @@ export function ShiftChoices({
           </button>
         </span>
       </div>
-      {week.atCap && (
-        <p className="text-[10px] font-medium text-warning">
-          {week.total}/{week.cap} days this week — {week.over ? 'over the cap' : 'at the cap'}
-        </p>
-      )}
       <div className="grid grid-cols-2 gap-1">{shifts.map(option)}</div>
       {statuses.length > 0 && (
         <>

@@ -318,12 +318,6 @@ export class Rota {
     for (let d = mondayOf(date); d <= date; d = addDays(d, 1)) if (this.works(staffId, d)) n++;
     return n;
   }
-  /** Working days booked in the Mon–Sun week around a date, against the person's cap. */
-  weekState(s: Staff, date: string) {
-    const total = this.weekTotal(s.id, mondayOf(date));
-    return { total, cap: s.weeklyCapDays, over: total > s.weeklyCapDays, atCap: total >= s.weeklyCapDays };
-  }
-
   weekTotal(staffId: string, monday: string) {
     let n = 0;
     for (let i = 0; i < 7; i++) if (this.works(staffId, addDays(monday, i))) n++;
@@ -439,8 +433,8 @@ export class Rota {
       let run = this.runLength(s.id, date);
       for (let d = addDays(date, 1); this.works(s.id, d) && run < 90; d = addDays(d, 1)) run++;
       if (run > this.settings.maxConsecutiveDays) issues.push(`${run}-day run`);
-      // The week total is identical for every working option on a date, so weekState() states it once in
-      // the picker's header instead of repeating the same sentence under every choice.
+      const wk = this.weekTotal(s.id, mondayOf(date));
+      if (wk > s.weeklyCapDays) issues.push(`week ${wk}/${s.weeklyCapDays} days`);
     }
     if (!mgrBefore && this.day(date).tooFewManagers) issues.push('leaves too few managers');
     this.grid.get(s.id)!.set(date, old);
