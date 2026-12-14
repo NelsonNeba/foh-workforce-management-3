@@ -1,0 +1,1 @@
+var e=Symbol.for(`zitejs:platform-requests`),t=t=>t instanceof Request&&(globalThis[e]?.has(t)??!1),n=t=>((globalThis[e]??=new WeakSet).add(t),fetch(t)),r=(e,t)=>{let n=e[t];if(!n)throw Error(`The platform named no URL for the ${t} service`);return n},i=`/__zite/uploads/session`;export{n as i,r as n,t as r,i as t};

@@ -1,0 +1,1 @@
+import{n as e}from"./Match-D77Sm1qb.js";import{r as t}from"./useRouter-X7GArNYi.js";var n=t();function r(){return(0,n.jsx)(e,{"data-zite-id":`src/routes/_app/appraisals.tsx|14|9`,"data-zite-component":`Outlet`})}export{r as component};
