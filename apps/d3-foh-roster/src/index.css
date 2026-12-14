@@ -59,15 +59,15 @@
     --sidebar-ring: 1 60% 56%;
 
     /* matches the surfaces (rounded-lg, 8px). Chips are 6px; nothing was ever 20.8px. */
-    --radius: 1.3rem;
+    --radius: 0.75rem;
 
     --font-sans: 'Josefin Sans', sans-serif;
     --font-mono: 'Geist Mono', 'Courier New', monospace;
     --shadow-x: 0px;
-    --shadow-y: 0px;
-    --shadow-blur: 0px;
+    --shadow-y: 1px;
+    --shadow-blur: 4px;
     --shadow-spread: 0px;
-    --shadow-opacity: 0;
+    --shadow-opacity: 0.2;
     --shadow-color: #000000;
     --shadow-rgb: 0 0 0;
 
