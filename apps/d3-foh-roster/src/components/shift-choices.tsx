@@ -17,9 +17,11 @@ const MARK_INK = '#b91c1c';
  * The one shift picker. Schedule wraps it in a popover on a cell; Auto Schedule wraps it in a dialog.
  * It is deliberately plain buttons: a manager choosing 30 shifts an hour should never wait for a menu.
  *
- * A choice that would break a rule wears a marker rather than a sentence: at four columns a chip is ~73px, and
- * "5h rest before" truncates to "5h res..." there. The reason is one hover or focus away, in the line under the
- * grid, and it is always in the button's accessible name so nothing depends on pointing at it.
+ * The chips are the schedule's own chip: 30px with 11px mono below 1024px, 24px with 12px mono above it, so
+ * the picker reads as the same material as the grid it edits. A choice that would break a rule wears a marker
+ * rather than a sentence: at four columns a chip is ~73px, and "5h rest before" truncates to "5h res..." there.
+ * The reason is one hover or focus away, in the line under the grid, and it is always in the button's accessible
+ * name so nothing depends on pointing at it.
  */
 export function ShiftChoices({
   rota,
@@ -61,7 +63,9 @@ export function ShiftChoices({
         aria-label={[c.code, c.hours > 0 ? `${c.hours} hours` : '', ...c.notes].filter(Boolean).join(', ')}
         title={[c.code, c.hours > 0 ? `${c.hours}h` : '', ...c.notes].filter(Boolean).join(' · ')}
         className={cn(
-          'relative flex min-h-9 flex-col justify-center rounded-md border px-1.5 py-1 text-center leading-tight transition-colors',
+          // The same chip as a schedule cell: h-30/11px below 1024, h-24/12px above it, mono, leading-none.
+          'relative flex h-[30px] items-center justify-center overflow-hidden whitespace-nowrap rounded-md border px-0.5',
+          'text-center font-mono text-[11px] leading-none transition-colors lg:h-[24px] lg:px-1 lg:text-xs',
           isCurrent ? 'border-primary bg-primary/10 font-semibold ring-1 ring-primary' : 'border-border hover:bg-muted',
         )}
         style={{ backgroundColor: fill, color: fill ? FILL_INK : undefined }}
@@ -71,7 +75,7 @@ export function ShiftChoices({
           <>
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute right-1 top-1 size-1.5 rounded-full"
+              className="pointer-events-none absolute right-0.5 top-0.5 size-1.5 rounded-full"
               style={{ backgroundColor: MARK_INK }}
             />
             <span className="sr-only">{`${c.notes.length} rule ${c.notes.length === 1 ? 'issue' : 'issues'}`}</span>

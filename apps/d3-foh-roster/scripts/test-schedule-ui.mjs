@@ -62,6 +62,9 @@ ok('tinted chips carry their own ink token', read('components/shift-choices.tsx'
 ok('the reason moved to a hover/focus line', read('components/shift-choices.tsx').includes('{hint ??'));
 ok('a marked option says so to a screen reader', /rule \$\{c\.notes\.length/.test(read('components/shift-choices.tsx')));
 has('the marker is a pinned graphic ink', read('components/shift-choices.tsx'), 'MARK_INK');
+has('picker chips use the cell height below 1024', read('components/shift-choices.tsx'), 'h-[30px]');
+has('picker chips use the cell height above 1024', read('components/shift-choices.tsx'), 'lg:h-[24px]');
+ok('picker chip heights equal the grid cell heights', read('routes/_app/schedule.tsx').includes("narrow ? 'h-[30px] px-0.5 text-[11px]' : 'h-[24px] px-1 text-xs'"));
 has('staff and date share the compact header', read('components/shift-choices.tsx'), '{staff.name} <span className="text-muted-foreground">· {shortDate(date)}</span>');
 has('clear X is accessible and names the person', read('components/shift-choices.tsx'), 'aria-label={`Clear ${staff.name}');
 has('clear X is accessible and names the date', read('components/shift-choices.tsx'), 'on ${shortDate(date)}`}');
