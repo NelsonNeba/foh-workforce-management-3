@@ -168,7 +168,8 @@ function RulesTab({ rota }: { rota: Rota }) {
       </div>
       <div>
         <h3 className="mb-3 text-sm font-semibold">Minimum daily cover</h3>
-        <table className="text-sm">
+        <div className="-mx-1 overflow-x-auto px-1">
+        <table className="min-w-[20rem] text-sm">
           <thead className="text-xs text-muted-foreground">
             <tr>
               <th className="pr-6 text-left font-semibold">Department</th>
@@ -186,6 +187,7 @@ function RulesTab({ rota }: { rota: Rota }) {
             ))}
           </tbody>
         </table>
+        </div>
       </div>
       {invalid && <p className="text-xs text-destructive">Every value must be a number of 0 or more.</p>}
       <Button

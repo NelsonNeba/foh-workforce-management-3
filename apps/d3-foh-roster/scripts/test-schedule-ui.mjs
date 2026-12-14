@@ -93,6 +93,14 @@ ok(
 has("the picker keeps the hours on hover", read("components/shift-choices.tsx"), "c.hours > 0 ? `${c.hours}h`");
 has("the picker popover cannot overflow a phone", read("routes/_app/schedule.tsx"), "calc(100vw-1rem)");
 
+// ── tables ──────────────────────────────────────────────────────────────────
+// Every route with a table needs a scroller: a squashed table loses columns silently on a phone.
+const tableRoutes = ['analytics.tsx','appraisals.index.tsx','leave-plan.tsx','me.tsx','ph.tsx','schedule.tsx','setup.tsx','sick.tsx','timesheet.tsx','weekly.tsx'];
+ok(
+  'every table route can scroll instead of squashing',
+  tableRoutes.every(f => { const src = read('routes/_app/' + f); return src.includes('overflow-x-auto') || src.includes('overflow-auto'); }),
+);
+
 // ── copy week ──────────────────────────────────────────────────────────────
 has('copy week protects every classified absence', route, "const kind = sim.kind(existing);");
 ok('copy week defaults to filling empty cells only', /useState\(true\);\s*const \[skipConflicts/.test(route));
