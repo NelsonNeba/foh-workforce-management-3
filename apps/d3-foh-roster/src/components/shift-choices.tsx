@@ -50,8 +50,10 @@ export function ShiftChoices({
     const isCurrent = c.code === current;
     const fill = isCurrent ? undefined : rota.codes.get(c.code)?.colorHex;
     const reason = c.notes.join(' · ');
-    // At most two shapes: a fifth day on a long run breaks rest and cap together, and one glyph would hide that.
-    const marks = previewGlyphs(c.notes);
+    // One plate, exactly as the grid shows one shape per cell. Two plates (~27px) overlapped the centred code on a
+    // 61px chip, so the chip carries the highest-priority shape and every rule is named in text and to a reader.
+    const allMarks = previewGlyphs(c.notes, 5);
+    const marks = allMarks.slice(0, 1);
     return (
       <button
         key={c.code}
@@ -79,13 +81,13 @@ export function ShiftChoices({
               {marks.map(m => (
                 <span
                   key={m.kind}
-                  className={cn('rounded-[3px] bg-white px-0.5 text-[9px] font-bold leading-[11px] shadow-sm', m.tone)}
+                  className={cn('rounded-[3px] bg-white px-0.5 text-[10px] font-bold leading-[12px] shadow-sm', m.tone)}
                 >
                   {m.char}
                 </span>
               ))}
             </span>
-            <span className="sr-only">{marks.map(m => m.label).join(', ')}</span>
+            <span className="sr-only">{allMarks.map(m => m.label).join(', ')}</span>
           </>
         )}
       </button>

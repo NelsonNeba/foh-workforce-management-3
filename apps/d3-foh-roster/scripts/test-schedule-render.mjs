@@ -150,8 +150,8 @@ const tight = new Rota({
   ].map(([date, code]) => ({ staffId: 's1', date, code, note: '' })),
 });
 const tightHtml = render(h(ShiftChoices, { rota: tight, staff: staff[0], date: '2026-12-05', onSet() {} }));
-ok('two rules show two glyphs', tightHtml.includes('>!</span>') && tightHtml.includes('>▲</span>'));
-ok('a third rule is dropped from a two-mark chip', !tightHtml.includes('short rest, over weekly cap, long run'));
+ok('no chip carries more than one shape', tightHtml.split('<button').slice(1).every(c => (c.match(/rounded-\[3px\] bg-white/g) || []).length <= 1));
+ok('every rule is still named in text for that chip', tightHtml.includes('short rest, over weekly cap, long run'));
 ok('both rules are named to a screen reader', /short rest/.test(tightHtml) && /over weekly cap/.test(tightHtml));
 ok('the picker prints no placeholder text', clean(pickHtml));
 
