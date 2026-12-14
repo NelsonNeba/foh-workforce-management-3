@@ -55,6 +55,12 @@ ok('the old inline picker is gone', !route.includes('const renderCode = (sc:'));
 has('the picker warns before the tap', read('lib/shift-choices.ts'), 'rota.previewIssues(staff, date, c.code)');
 has("the picker prints short codes", read("components/shift-choices.tsx"), "shortCode(c.code)");
 ok('the picker has no Recent section', !read('lib/shift-choices.ts').includes("'Recent'"));
+has('work shift grid is four columns', read('components/shift-choices.tsx'), 'grid grid-cols-4');
+has('status grid is three columns', read('components/shift-choices.tsx'), 'grid grid-cols-3');
+has('staff and date share the compact header', read('components/shift-choices.tsx'), '{staff.name} <span className="text-muted-foreground">· {shortDate(date)}</span>');
+has('clear X is accessible and names the person', read('components/shift-choices.tsx'), 'aria-label={`Clear ${staff.name}');
+has('clear X is accessible and names the date', read('components/shift-choices.tsx'), 'on ${shortDate(date)}`}');
+ok('full-width clear row is gone', !read('components/shift-choices.tsx').includes('Clear cell</button>'));
 ok(
   "the picker does not print the paid hours",
   !read("components/shift-choices.tsx").includes(">{c.hours}h</span>"),

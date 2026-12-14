@@ -114,12 +114,19 @@ ok('the navigator names the person and the reason', navHtml.includes('Amina') &&
 ok('the navigator offers the jump', navHtml.includes('Show in grid'));
 ok('the navigator prints no placeholder text', clean(navHtml));
 
-// The picker lists real configured codes, with their hours.
+// The picker mirrors the compact screenshot structure: one-line identity/current/clear header,
+// four columns for work codes, then the three-column status grid. Warning text remains unchanged.
+rota.set('s1', '2026-12-03', 'Off');
 const pickHtml = render(h(ShiftChoices, { rota, staff: staff[0], date: '2026-12-03', onSet() {} }));
-ok('the picker offers every working code', pickHtml.includes('05:00-16:00') && pickHtml.includes('13:00-00:00'));
-ok('the picker offers the status codes', pickHtml.includes('Off'));
-ok('the picker shows the paid hours', text(pickHtml).includes(`${rota.paid('05:00-16:00')}h`));
-ok('the picker can clear the cell', pickHtml.includes('Clear cell'));
+ok('the picker offers every configured code', ['05:00-16:00', '13:00-00:00', 'Off'].every(code => pickHtml.includes(code)));
+ok('the picker shortens work codes on the face', pickHtml.includes('05-16') && pickHtml.includes('13-00'));
+ok('work choices use four columns', pickHtml.includes('grid-cols-4'));
+ok('statuses use three columns', pickHtml.includes('grid-cols-3'));
+ok('the picker has a named status section', pickHtml.includes('aria-label="Status"') && pickHtml.includes('Status'));
+ok('the picker shows staff and date in one header', pickHtml.includes('Amina') && pickHtml.includes('Thu 3 Dec'));
+ok('the current code is presented as a badge', pickHtml.includes('aria-label="Current:') && pickHtml.includes('Off'));
+ok('the clear icon has an accessible name', pickHtml.includes('Clear Amina'));
+ok('the paid hours remain available in the tooltip', pickHtml.includes('11h'));
 ok('the picker prints no placeholder text', clean(pickHtml));
 
 // The day panel reads the roster, not a mock.
