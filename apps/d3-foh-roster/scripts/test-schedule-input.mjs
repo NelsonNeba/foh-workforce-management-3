@@ -164,8 +164,8 @@ ok("the swipe ref lives in RangeNav", refAt > navAt && navAt !== -1);
 // --- the picker states the week once, and fits the viewport
 const picker = read("components/shift-choices.tsx");
 ok(
-  "the picker states an over-cap week once",
-  picker.includes("already over the cap"),
+  "the picker states the cap once",
+  picker.includes("week.atCap") && picker.includes("at the cap"),
 );
 ok(
   "the picker reads the week from one place",

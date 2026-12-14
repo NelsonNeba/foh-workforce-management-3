@@ -322,8 +322,16 @@ const sixth = shiftChoices(almostFull, staff[0], "2026-12-05").find(
   (c) => c.code === "05:00-16:00",
 );
 ok(
-  "an over-cap choice warns before it is taken",
-  sixth.notes.some((n) => n.includes("6/5")),
+  "a cap note is not repeated per choice",
+  !sixth.notes.some((n) => n.includes("/5 days")),
+);
+ok(
+  "the cap is stated once, at the cap",
+  almostFull.weekState(staff[0], "2026-12-02").atCap === true,
+);
+ok(
+  "at the cap is not over the cap",
+  almostFull.weekState(staff[0], "2026-12-02").over === false,
 );
 const afterClose = shiftChoices(
   mk([{ staffId: "s1", date: "2026-11-30", code: "13:00-00:00", note: "" }]),
@@ -348,14 +356,15 @@ ok(
   "an already-over week is not repeated on every choice",
   !overChoice.notes.some((n) => n.includes("/5 days")),
 );
+const overWeek = alreadyOver.weekState(staff[0], "2026-12-02");
 ok(
-  "the picker can state the week once",
-  JSON.stringify(alreadyOver.weekState(staff[0], "2026-12-02")) ===
-    '{"total":6,"cap":5,"over":true}',
+  "an over-cap week reports total, cap and over",
+  overWeek.total === 6 && overWeek.cap === 5 && overWeek.over === true,
 );
+ok("an over-cap week is also at the cap", overWeek.atCap === true);
 ok(
   "a week inside the cap is not flagged",
-  !pick.weekState(staff[0], "2026-12-01").over,
+  pick.weekState(staff[0], "2026-12-01").atCap === false,
 );
 
 if (failures.length) {

@@ -34,9 +34,10 @@ export function ShiftChoices({
           {rota.label(current) || "empty"}
         </span>
       </div>
-      {week.over && (
+      {week.atCap && (
         <p className="text-[10px] font-medium text-warning">
-          {week.total}/{week.cap} days this week — already over the cap
+          {week.total}/{week.cap} days this week —{" "}
+          {week.over ? "over the cap" : "at the cap"}
         </p>
       )}
       {groups.map(({ group, items }) => (

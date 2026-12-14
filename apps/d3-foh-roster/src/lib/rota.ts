@@ -465,10 +465,9 @@ export class Rota {
     if (old === code) return [];
     const wasActive = this.activeDates.has(date);
     const mgrBefore = this.day(date).tooFewManagers;
-    const monday = mondayOf(date);
-    // A breach the person already carries this week is not this choice's fault: the picker states it once
-    // at the top instead of printing the same sentence under all eight options.
-    const capBefore = this.weekTotal(s.id, monday);
+    // The week total is the same for every working option on this date, so it is stated once in the
+    // picker's header by weekState() rather than repeated under each choice. Only what this choice
+    // actually changes — rest, runs, managers — belongs in the per-choice notes.
     // A statement, not an expression: `a?.b() ?? c()` reads as a value and lint rightly called it out.
     const row = this.grid.get(s.id);
     if (row) row.set(date, code);
@@ -489,10 +488,6 @@ export class Rota {
       )
         run++;
       if (run > this.settings.maxConsecutiveDays) issues.push(`${run}-day run`);
-      const wk = this.weekTotal(s.id, monday);
-      if (wk > s.weeklyCapDays && capBefore <= s.weeklyCapDays) {
-        issues.push(`week ${wk}/${s.weeklyCapDays} days`);
-      }
     }
     if (!mgrBefore && this.day(date).tooFewManagers)
       issues.push("leaves too few managers");
@@ -504,7 +499,12 @@ export class Rota {
   /** Working days booked in the Mon–Sun week around a date, against the person's cap. */
   weekState(s: Staff, date: string) {
     const total = this.weekTotal(s.id, mondayOf(date));
-    return { total, cap: s.weeklyCapDays, over: total > s.weeklyCapDays };
+    return {
+      total,
+      cap: s.weeklyCapDays,
+      over: total > s.weeklyCapDays,
+      atCap: total >= s.weeklyCapDays,
+    };
   }
 
   /** Off-duty people who could cover this date without breaking rest or cap rules. */
