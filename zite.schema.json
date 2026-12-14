@@ -3550,6 +3550,15 @@
             "type": "single_line_text",
             "template": {}
           }
+        },
+        {
+          "id": "fx2V7XocW2B",
+          "sdkName": "locked",
+          "definition": {
+            "name": "Locked",
+            "type": "checkbox",
+            "template": {}
+          }
         }
       ]
     }

@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { ZitePdf } from 'zitejs/pdf';
 import { signedInFn, ZiteError } from 'zitejs/start';
 import { requireAdmin } from './data.server';
-import { BRANCHES, HEADS } from './petty-cash';
+import { BRANCHES, HEADS, cashPosition } from './petty-cash';
 import { pettyCashHtml } from './petty-cash-export';
 import {
   appendReceipt,
@@ -11,7 +11,9 @@ import {
   dropReceipt,
   loadCash,
   loadOpening,
+  monthOfEntry,
   saveOpening,
+  setLock,
   updateCash,
 } from './petty-cash.server';
 
@@ -21,6 +23,20 @@ import {
  */
 
 const iso = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Use a YYYY-MM-DD date.');
+
+/** A reconciled month is closed books: every write checks this, not just the buttons on the page. */
+async function assertUnlocked(ym: string) {
+  const opening = await loadOpening(ym);
+  if (opening.locked) {
+    throw new ZiteError('FORBIDDEN', ym + ' is locked. Reopen it before changing anything in it.');
+  }
+}
+
+async function assertEntryUnlocked(id: string) {
+  const ym = await monthOfEntry(id);
+  if (!ym) throw new ZiteError('NOT_FOUND', 'That entry no longer exists.');
+  await assertUnlocked(ym);
+}
 const month = z.string().regex(/^\d{4}-\d{2}$/, 'Use a YYYY-MM month.');
 
 export const getPettyCash = signedInFn({
@@ -32,7 +48,20 @@ export const getPettyCash = signedInFn({
     await requireAdmin(context.user);
     if (data.to < data.from) throw new ZiteError('BAD_REQUEST', 'The end date is before the start date.');
     const [entries, opening] = await Promise.all([loadCash(data.from, data.to), loadOpening(data.ym)]);
-    return { entries, opening };
+
+    // The opening that belongs here is last month's closing. Computed, never guessed: if the previous month has no
+    // opening of its own there is no figure to offer, and the page says so rather than proposing a zero.
+    const [y, m] = data.ym.split('-').map(Number);
+    const prevYm = new Date(Date.UTC(y, m - 2, 1)).toISOString().slice(0, 7);
+    const prevFrom = prevYm + '-01';
+    const prevTo = new Date(Date.UTC(y, m - 1, 0)).toISOString().slice(0, 10);
+    const [prevEntries, prevOpening] = await Promise.all([loadCash(prevFrom, prevTo), loadOpening(prevYm)]);
+    const previous = {
+      ym: prevYm,
+      closing: cashPosition(prevOpening.amount, prevEntries).closing,
+    };
+
+    return { entries, opening, previous };
   });
 
 const cashInput = z.object({
@@ -65,6 +94,7 @@ export const saveCashEntry = signedInFn({
   .handler(async ({ data, context }) => {
     await requireAdmin(context.user);
     movement(data);
+    await assertUnlocked(data.date.slice(0, 7));
     const input = {
       date: data.date,
       purpose: data.purpose,
@@ -89,6 +119,7 @@ export const deleteCashEntry = signedInFn({
   .validator(z.object({ id: z.string().min(1) }))
   .handler(async ({ data, context }) => {
     await requireAdmin(context.user);
+    await assertEntryUnlocked(data.id);
     await deleteCash(data.id);
   });
 
@@ -105,6 +136,7 @@ export const addCashReceipt = signedInFn({
   )
   .handler(async ({ data, context }) => {
     await requireAdmin(context.user);
+    await assertEntryUnlocked(data.id);
     // Only files this platform uploaded are accepted: an arbitrary URL would put a stranger's link in the books.
     if (!/^https:\/\/[a-z0-9-]+\.zite\.com\//i.test(data.url)) {
       throw new ZiteError('BAD_REQUEST', 'That is not an uploaded file.');
@@ -119,6 +151,7 @@ export const removeCashReceipt = signedInFn({
   .validator(z.object({ id: z.string().min(1), url: z.string().min(1) }))
   .handler(async ({ data, context }) => {
     await requireAdmin(context.user);
+    await assertEntryUnlocked(data.id);
     return { receipts: await dropReceipt(data.id, data.url) };
   });
 
@@ -129,6 +162,7 @@ export const setCashOpening = signedInFn({
   .validator(z.object({ ym: month, amount: z.number().min(0).max(10_000_000).nullable() }))
   .handler(async ({ data, context }) => {
     await requireAdmin(context.user);
+    await assertUnlocked(data.ym);
     await saveOpening(data.ym, data.amount);
   });
 
@@ -153,4 +187,15 @@ export const downloadPettyCashPdf = signedInFn({
       filename: 'Onelife_Petty_Cash_' + data.ym + '.pdf',
     });
     return { url };
+  });
+
+export const setCashLock = signedInFn({
+  method: 'POST',
+  description: 'Locks or reopens a month: a locked month refuses every write',
+})
+  .validator(z.object({ ym: month, locked: z.boolean() }))
+  .handler(async ({ data, context }) => {
+    await requireAdmin(context.user);
+    await setLock(data.ym, data.locked);
+    return { locked: data.locked };
   });

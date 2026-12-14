@@ -22,7 +22,7 @@ type CashRow = {
   created?: string;
 };
 
-type OpeningRow = { id: string; month?: string; opening?: number; note?: string };
+type OpeningRow = { id: string; month?: string; opening?: number; note?: string; locked?: boolean };
 
 // The table id, not the name: createTableClient resolves names through the generated schema map, and a table created
 // through the MCP tools is not in it yet. Ids work either way.
@@ -144,15 +144,39 @@ export async function dropReceipt(id: string, url: string): Promise<Receipt[]> {
 }
 
 /** The opening balance for a month, or null when nobody has set it — never a zero standing in for unknown. */
-export async function loadOpening(ym: string): Promise<{ id: string | null; amount: number | null; note: string | null }> {
+export async function loadOpening(ym: string): Promise<{
+  id: string | null;
+  amount: number | null;
+  note: string | null;
+  locked: boolean;
+}> {
   const { records } = await openingTable().findAll({ limit: 200 });
   const match = records.find(row => day(row.month).slice(0, 7) === ym);
-  if (!match) return { id: null, amount: null, note: null };
+  if (!match) return { id: null, amount: null, note: null, locked: false };
   return {
     id: match.id,
     amount: match.opening === undefined || match.opening === null ? null : Number(match.opening),
     note: match.note ? String(match.note) : null,
+    locked: !!match.locked,
   };
+}
+
+/** Which month a row belongs to, so a write can be refused when that month is locked. */
+export async function monthOfEntry(id: string): Promise<string | null> {
+  const record = await table().findOne({ id });
+  if (!record) return null;
+  const date = day((record as CashRow).date);
+  return date ? date.slice(0, 7) : null;
+}
+
+/** Locking is stored as a row on the opening table, created if that month has none yet. */
+export async function setLock(ym: string, locked: boolean): Promise<void> {
+  const existing = await loadOpening(ym);
+  if (existing.id) {
+    await openingTable().update({ id: existing.id, record: { locked } });
+    return;
+  }
+  await openingTable().create({ record: { month: ym + '-01', locked } });
 }
 
 export async function saveOpening(ym: string, amount: number | null): Promise<void> {

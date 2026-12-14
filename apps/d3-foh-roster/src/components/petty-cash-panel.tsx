@@ -8,6 +8,8 @@ import {
   Download,
   FileSpreadsheet,
   FileText,
+  Lock,
+  LockOpen,
   Paperclip,
   Pencil,
   Trash2,
@@ -36,6 +38,7 @@ import {
   money,
   needsReceipt,
   toCsv,
+  UNCATEGORISED,
   type Branch,
   type CashEntry,
   type Head,
@@ -48,6 +51,7 @@ import {
   getPettyCash,
   removeCashReceipt,
   saveCashEntry,
+  setCashLock,
   setCashOpening,
 } from '../lib/petty-cash.functions';
 
@@ -64,6 +68,9 @@ const dayLabel = (iso: string) => {
   return day.padStart(2, '0') + ' ' + MONTH_SHORT[Number(month) - 1];
 };
 
+/** Rows imported from the spreadsheet carry a note; it is the only way to tell them from rows keyed in here. */
+const isImported = (entry: CashEntry) => !!entry.note?.startsWith('Imported');
+
 type Direction = 'in' | 'out';
 
 /**
@@ -75,13 +82,20 @@ export function PettyCashPanel({ date }: { date: string }) {
   const [ym, setYm] = useState(() => date.slice(0, 7));
   const query = useQuery(cashQuery(ym));
   const [editing, setEditing] = useState<{ entry: CashEntry | null; direction: Direction } | null>(null);
+  const [headFilter, setHeadFilter] = useState<string | null>(null);
 
   const entries = (query.data?.entries ?? []) as CashEntry[];
   const opening = query.data?.opening.amount ?? null;
+  const locked = query.data?.opening.locked ?? false;
+  const previous = query.data?.previous ?? null;
   const rows = useMemo(() => ledger(entries, opening), [entries, opening]);
   const position = useMemo(() => cashPosition(opening, entries), [entries, opening]);
   const heads = useMemo(() => byHead(entries), [entries]);
   const missing = useMemo(() => needsReceipt(entries), [entries]);
+  const shown = useMemo(
+    () => (headFilter ? rows.filter(row => (row.head ?? UNCATEGORISED) === headFilter) : rows),
+    [rows, headFilter],
+  );
 
   const refresh = () => client.invalidateQueries({ queryKey: ['petty-cash'] });
 
@@ -99,6 +113,15 @@ export function PettyCashPanel({ date }: { date: string }) {
     onSuccess: () => {
       refresh();
       toast.success('Entry deleted');
+    },
+    onError: (error: Error) => toast.error(error.message),
+  });
+
+  const lock = useMutation({
+    mutationFn: (next: boolean) => setCashLock({ data: { ym, locked: next } }),
+    onSuccess: (_result, next) => {
+      refresh();
+      toast.success(next ? monthName(ym) + ' locked' : monthName(ym) + ' reopened');
     },
     onError: (error: Error) => toast.error(error.message),
   });
@@ -127,6 +150,18 @@ export function PettyCashPanel({ date }: { date: string }) {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <MonthNav ym={ym} onChange={setYm} />
         <div className="flex items-center gap-1.5">
+          <Button
+            variant="ghost"
+            size="sm"
+            className={cn('h-8 gap-1 px-2 text-xs', locked ? 'text-warning' : 'text-muted-foreground')}
+            onClick={() => lock.mutate(!locked)}
+            disabled={lock.isPending}
+            title={locked ? 'Reopen this month for edits' : 'Close the books: refuse every write'}
+            aria-pressed={locked}
+          >
+            {locked ? <Lock className="h-3.5 w-3.5" /> : <LockOpen className="h-3.5 w-3.5" />}
+            {locked ? 'Locked' : 'Lock'}
+          </Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="sm" className="h-8 gap-1 px-2.5 text-xs" disabled={!rows.length}>
@@ -138,7 +173,7 @@ export function PettyCashPanel({ date }: { date: string }) {
                 <FileSpreadsheet className="mr-2 h-3.5 w-3.5" /> Excel (.xlsx)
               </DropdownMenuItem>
               <DropdownMenuItem onSelect={() => pdf.mutate()} disabled={pdf.isPending}>
-                <FileText className="mr-2 h-3.5 w-3.5" /> {pdf.isPending ? 'Preparing PDF…' : ' PDF statement'}
+                <FileText className="mr-2 h-3.5 w-3.5" /> {pdf.isPending ? 'Preparing PDF…' : 'PDF statement'}
               </DropdownMenuItem>
               <DropdownMenuItem onSelect={exportCsv}>
                 <Download className="mr-2 h-3.5 w-3.5" /> CSV
@@ -149,7 +184,8 @@ export function PettyCashPanel({ date }: { date: string }) {
             size="sm"
             className="h-8 gap-1 px-2.5 text-xs"
             onClick={() => setEditing({ entry: null, direction: 'in' })}
-            title="Money added to the box"
+            disabled={locked}
+            title={locked ? 'This month is locked' : 'Money added to the box'}
           >
             <ArrowDownLeft className="h-3.5 w-3.5" /> Cash in
           </Button>
@@ -158,24 +194,37 @@ export function PettyCashPanel({ date }: { date: string }) {
             size="sm"
             className="h-8 gap-1 px-2.5 text-xs"
             onClick={() => setEditing({ entry: null, direction: 'out' })}
-            title="Money spent from the box"
+            disabled={locked}
+            title={locked ? 'This month is locked' : 'Money spent from the box'}
           >
             <ArrowUpRight className="h-3.5 w-3.5" /> Cash out
           </Button>
         </div>
       </div>
 
+      {locked && (
+        <div className="rounded-lg border border-warning-border/70 bg-warning-subtle px-3 py-2 text-xs text-warning">
+          {monthName(ym)} is locked. The ledger and its receipts are read-only until you reopen it.
+        </div>
+      )}
+
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <div className="rounded-lg border border-border bg-card px-3 py-2">
           <div className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Opening</div>
           {opening === null ? (
-            <OpeningEditor onSave={amount => setOpening.mutate(amount)} pending={setOpening.isPending} />
+            <OpeningEditor
+              onSave={amount => setOpening.mutate(amount)}
+              pending={setOpening.isPending}
+              locked={locked}
+              previous={previous}
+            />
           ) : (
             <button
               type="button"
-              className="mt-0.5 font-mono text-lg font-semibold tabular-nums underline decoration-dotted underline-offset-4"
+              className="mt-0.5 font-mono text-lg font-semibold tabular-nums underline decoration-dotted underline-offset-4 disabled:no-underline"
               onClick={() => setOpening.mutate(null)}
-              title="Clear the opening balance"
+              disabled={locked}
+              title={locked ? 'This month is locked' : 'Clear the opening balance'}
             >
               {money(opening)}
             </button>
@@ -192,19 +241,32 @@ export function PettyCashPanel({ date }: { date: string }) {
       </div>
 
       <div className="flex flex-wrap items-center gap-1.5">
+        {headFilter && (
+          <button
+            type="button"
+            onClick={() => setHeadFilter(null)}
+            className="rounded-full border border-primary bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary"
+          >
+            {headFilter} ×
+          </button>
+        )}
         {heads.map(head => (
-          <span
+          <button
+            type="button"
             key={head.head}
+            onClick={() => setHeadFilter(current => (current === head.head ? null : head.head))}
+            aria-pressed={headFilter === head.head}
             className={cn(
-              'rounded-full border px-2 py-0.5 text-[11px] tabular-nums',
-              head.head === 'Uncategorised'
+              'rounded-full border px-2 py-0.5 text-[11px] tabular-nums transition-colors',
+              head.head === UNCATEGORISED
                 ? 'border-warning/40 bg-warning/10 text-warning'
-                : 'border-border bg-card text-muted-foreground',
+                : 'border-border bg-card text-muted-foreground hover:border-foreground/30',
+              headFilter === head.head && 'ring-1 ring-foreground/40',
             )}
-            title={head.count + ' entries'}
+            title={'Show the ' + head.count + ' entries under ' + head.head}
           >
             {head.head} <span className="font-semibold text-foreground">{money(head.out)}</span>
-          </span>
+          </button>
         ))}
         {missing.length > 0 && (
           <span
@@ -214,9 +276,66 @@ export function PettyCashPanel({ date }: { date: string }) {
             {missing.length} missing receipt{missing.length === 1 ? '' : 's'}
           </span>
         )}
+        {headFilter && (
+          <span className="text-[11px] text-muted-foreground">
+            {shown.length} of {rows.length} rows
+          </span>
+        )}
       </div>
 
-      <div className="overflow-x-auto rounded-lg border border-border bg-card">
+      {/* Phones get cards: nine columns cannot be read at 360px, they can only be scrolled. */}
+      <div className="space-y-1.5 sm:hidden">
+        {shown.map(row => (
+          <div key={row.id} className="rounded-lg border border-border bg-card px-3 py-2">
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <div className="truncate text-xs font-medium">{row.purpose}</div>
+                <div className="mt-0.5 text-[10px] text-muted-foreground">
+                  {dayLabel(row.date)} · {row.head ?? 'Uncategorised'}
+                  {row.branch ? ' · ' + row.branch : ''}
+                  {isImported(row) && <span className="ml-1 text-[9px] uppercase tracking-wider">imported</span>}
+                </div>
+              </div>
+              <div className="shrink-0 text-right">
+                <div className={cn('font-mono text-sm font-semibold tabular-nums', row.in > 0 && 'text-success')}>
+                  {row.in > 0 ? '+' + money(row.in) : '−' + money(row.out)}
+                </div>
+                <div className="text-[10px] tabular-nums text-muted-foreground">
+                  {row.balance === null ? '—' : money(row.balance)}
+                </div>
+              </div>
+            </div>
+            <div className="mt-1.5 flex items-center justify-between">
+              <Receipts entry={row} onChanged={refresh} disabled={locked} />
+              {!locked && (
+                <div className="flex items-center gap-1">
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-7 w-7"
+                    aria-label={'Edit ' + row.purpose}
+                    onClick={() => setEditing({ entry: row, direction: row.in > 0 ? 'in' : 'out' })}
+                  >
+                    <Pencil className="h-3 w-3" />
+                  </Button>
+                  <ConfirmButton
+                    title={'Delete “' + row.purpose + '”?'}
+                    description={'This removes the entry and its ' + row.receipts.length + ' receipt(s).'}
+                    variant="ghost"
+                    ariaLabel={'Delete ' + row.purpose}
+                    className="h-7 w-7 p-0"
+                    onConfirm={() => remove.mutate(row.id)}
+                  >
+                    <Trash2 className="h-3 w-3" />
+                  </ConfirmButton>
+                </div>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="hidden overflow-x-auto rounded-lg border border-border bg-card sm:block">
         <table className="w-full table-fixed border-collapse text-[11px] tabular-nums">
           <thead>
             <tr className="border-b border-border text-left text-[10px] uppercase tracking-wider text-muted-foreground">
@@ -237,19 +356,26 @@ export function PettyCashPanel({ date }: { date: string }) {
                 <td colSpan={9} className="px-2 py-6 text-center text-muted-foreground">Loading the ledger…</td>
               </tr>
             )}
-            {!query.isLoading && !rows.length && (
+            {!query.isLoading && !shown.length && (
               <tr>
                 <td colSpan={9} className="px-2 py-8 text-center text-muted-foreground">
-                  Nothing recorded in {monthName(ym)}. Add the first entry, or set an opening balance.
+                  {rows.length
+                    ? 'No rows under ' + headFilter + '.'
+                    : 'Nothing recorded in ' + monthName(ym) + '. Add the first entry, or set an opening balance.'}
                 </td>
               </tr>
             )}
-            {rows.map(row => (
+            {shown.map(row => (
               <tr key={row.id} className="group h-8 border-b border-border/60 last:border-0 hover:bg-muted/40">
-                <td className="px-2 whitespace-nowrap text-muted-foreground">{dayLabel(row.date)}</td>
+                <td className="whitespace-nowrap px-2 text-muted-foreground">{dayLabel(row.date)}</td>
                 <td className="truncate px-2" title={row.purpose + (row.note ? ' — ' + row.note : '')}>
                   {row.purpose}
                   {row.paidTo && <span className="ml-1 text-muted-foreground">· {row.paidTo}</span>}
+                  {isImported(row) && (
+                    <span className="ml-1 text-[9px] uppercase tracking-wider text-muted-foreground" title={row.note ?? ''}>
+                      imp
+                    </span>
+                  )}
                 </td>
                 <td className="truncate px-2 text-muted-foreground">
                   {row.head ?? <span className="text-warning">Uncategorised</span>}
@@ -261,39 +387,42 @@ export function PettyCashPanel({ date }: { date: string }) {
                   {row.balance === null ? '—' : money(row.balance)}
                 </td>
                 <td className="px-1 text-center">
-                  <Receipts entry={row} onChanged={refresh} />
+                  <Receipts entry={row} onChanged={refresh} disabled={locked} />
                 </td>
                 <td className="px-1">
-                  <div className="flex items-center justify-end gap-0.5 opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-6 w-6"
-                      aria-label={'Edit ' + row.purpose}
-                      onClick={() => setEditing({ entry: row, direction: row.in > 0 ? 'in' : 'out' })}
-                    >
-                      <Pencil className="h-3 w-3" />
-                    </Button>
-                    <ConfirmButton
-                      title={'Delete “' + row.purpose + '”?'}
-                      description={'This removes the entry and its ' + row.receipts.length + ' receipt(s).'}
-                      variant="ghost"
-                      ariaLabel={'Delete ' + row.purpose}
-                      className="h-6 w-6 p-0"
-                      onConfirm={() => remove.mutate(row.id)}
-                    >
-                      <Trash2 className="h-3 w-3" />
-                    </ConfirmButton>
-                  </div>
+                  {!locked && (
+                    <div className="flex items-center justify-end gap-0.5 opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-6 w-6"
+                        aria-label={'Edit ' + row.purpose}
+                        onClick={() => setEditing({ entry: row, direction: row.in > 0 ? 'in' : 'out' })}
+                      >
+                        <Pencil className="h-3 w-3" />
+                      </Button>
+                      <ConfirmButton
+                        title={'Delete “' + row.purpose + '”?'}
+                        description={'This removes the entry and its ' + row.receipts.length + ' receipt(s).'}
+                        variant="ghost"
+                        ariaLabel={'Delete ' + row.purpose}
+                        className="h-6 w-6 p-0"
+                        onConfirm={() => remove.mutate(row.id)}
+                      >
+                        <Trash2 className="h-3 w-3" />
+                      </ConfirmButton>
+                    </div>
+                  )}
                 </td>
               </tr>
             ))}
           </tbody>
-          {rows.length > 0 && (
+          {shown.length > 0 && (
             <tfoot>
               <tr className="border-t border-border text-[11px] font-semibold">
                 <td className="px-2 py-1.5" colSpan={4}>
-                  {position.entries} entr{position.entries === 1 ? 'y' : 'ies'}
+                  {headFilter ? shown.length + ' of ' + position.entries : position.entries} entr
+                  {(headFilter ? shown.length : position.entries) === 1 ? 'y' : 'ies'}
                 </td>
                 <td className="px-2 text-right text-success">{money(position.in)}</td>
                 <td className="px-2 text-right">{money(position.out)}</td>
@@ -321,27 +450,53 @@ export function PettyCashPanel({ date }: { date: string }) {
   );
 }
 
-function OpeningEditor({ onSave, pending }: { onSave: (amount: number) => void; pending: boolean }) {
+function OpeningEditor({
+  onSave,
+  pending,
+  locked,
+  previous,
+}: {
+  onSave: (amount: number) => void;
+  pending: boolean;
+  locked: boolean;
+  previous: { ym: string; closing: number | null } | null;
+}) {
   const [value, setValue] = useState('');
   const parsed = Number(value.replace(/,/g, ''));
+  const carry = previous?.closing ?? null;
+
   return (
-    <div className="mt-0.5 flex items-center gap-1">
-      <Input
-        className="h-7 w-20 px-1.5 text-xs tabular-nums"
-        inputMode="decimal"
-        placeholder="0.00"
-        value={value}
-        onChange={event => setValue(event.target.value)}
-        aria-label="Opening balance for this month"
-      />
-      <Button
-        size="sm"
-        className="h-7 px-2 text-[11px]"
-        disabled={pending || !value || Number.isNaN(parsed)}
-        onClick={() => onSave(parsed)}
-      >
-        Set
-      </Button>
+    <div className="mt-0.5 space-y-1">
+      <div className="flex items-center gap-1">
+        <Input
+          className="h-7 w-20 px-1.5 text-xs tabular-nums"
+          inputMode="decimal"
+          placeholder="0.00"
+          value={value}
+          onChange={event => setValue(event.target.value)}
+          aria-label="Opening balance for this month"
+          disabled={locked}
+        />
+        <Button
+          size="sm"
+          className="h-7 px-2 text-[11px]"
+          disabled={locked || pending || !value || Number.isNaN(parsed)}
+          onClick={() => onSave(parsed)}
+        >
+          Set
+        </Button>
+      </div>
+      {carry !== null && (
+        <button
+          type="button"
+          className="text-[10px] text-primary underline decoration-dotted underline-offset-2 disabled:opacity-50"
+          disabled={locked || pending}
+          onClick={() => onSave(carry)}
+          title={'Opening = ' + (previous ? monthName(previous.ym) : 'last month') + ' closing'}
+        >
+          Carry forward {money(carry)} from {previous ? monthName(previous.ym) : 'last month'}
+        </button>
+      )}
     </div>
   );
 }
@@ -350,7 +505,7 @@ function OpeningEditor({ onSave, pending }: { onSave: (amount: number) => void; 
  * Receipts live in an attachments field, so a write replaces the whole list: the server reads the current files and
  * appends, and this popover only hands it one file at a time.
  */
-function Receipts({ entry, onChanged }: { entry: CashEntry; onChanged: () => void }) {
+function Receipts({ entry, onChanged, disabled }: { entry: CashEntry; onChanged: () => void; disabled?: boolean }) {
   const client = useQueryClient();
   const { upload, isUploading } = useUpload();
   const picker = useRef<HTMLInputElement>(null);
@@ -416,41 +571,48 @@ function Receipts({ entry, onChanged }: { entry: CashEntry; onChanged: () => voi
               >
                 {receipt.filename || 'receipt'}
               </a>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-6 w-6 shrink-0 text-muted-foreground"
-                aria-label={'Remove ' + (receipt.filename || 'receipt')}
-                disabled={drop.isPending}
-                onClick={() => drop.mutate(receipt.url)}
-              >
-                <X className="h-3 w-3" />
-              </Button>
+              {!disabled && (
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-6 w-6 shrink-0 text-muted-foreground"
+                  aria-label={'Remove ' + (receipt.filename || 'receipt')}
+                  disabled={drop.isPending}
+                  onClick={() => drop.mutate(receipt.url)}
+                >
+                  <X className="h-3 w-3" />
+                </Button>
+              )}
             </li>
           ))}
         </ul>
-        <input
-          ref={picker}
-          type="file"
-          accept="image/*,application/pdf"
-          multiple
-          className="hidden"
-          onChange={event => {
-            const files = Array.from(event.target.files ?? []);
-            for (const file of files) attach.mutate(file);
-            event.target.value = '';
-          }}
-        />
-        <Button
-          variant="outline"
-          size="sm"
-          className="h-7 w-full gap-1.5 text-[11px]"
-          disabled={isUploading || attach.isPending}
-          onClick={() => picker.current?.click()}
-        >
-          <Paperclip className="h-3 w-3" />
-          {isUploading || attach.isPending ? 'Uploading…' : 'Add a photo or PDF'}
-        </Button>
+        {!disabled && (
+          <>
+            <input
+              ref={picker}
+              type="file"
+              accept="image/*,application/pdf"
+              multiple
+              className="hidden"
+              onChange={event => {
+                const files = Array.from(event.target.files ?? []);
+                for (const file of files) attach.mutate(file);
+                event.target.value = '';
+              }}
+            />
+            <Button
+              variant="outline"
+              size="sm"
+              className="h-7 w-full gap-1.5 text-[11px]"
+              disabled={isUploading || attach.isPending}
+              onClick={() => picker.current?.click()}
+            >
+              <Paperclip className="h-3 w-3" />
+              {isUploading || attach.isPending ? 'Uploading…' : 'Add a photo or PDF'}
+            </Button>
+          </>
+        )}
+        {disabled && <p className="text-[10px] text-muted-foreground">This month is locked.</p>}
       </PopoverContent>
     </Popover>
   );

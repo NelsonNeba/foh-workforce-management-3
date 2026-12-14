@@ -968,6 +968,7 @@ export type PettyCashOpeningRecordType = {
   /** "Opening". Value is a raw number; display as currency with symbol "AED", 2 decimal places, format: local (e.g. 1,000,000.50) */
   opening?: number;
   note?: string;
+  locked?: boolean;
 };
 
 /** What you may write when creating or updating a record in the "Petty Cash Opening" table. */
@@ -975,6 +976,7 @@ export type PettyCashOpeningRecordInput = {
   month: string | Date | null;
   opening: string | number | null;
   note: string | null;
+  locked: string | boolean | null;
 };
 
 export interface ZiteAuthUser {
