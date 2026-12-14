@@ -1712,7 +1712,7 @@ export const acknowledgeRosterChanges = signedInFn({
 
 export const requestDayOff = signedInFn({
   method: 'POST',
-  description: 'Staff request a day off (Pending OFF for manager approval)',
+  description: 'Staff request a day off (Offset for manager approval)',
 })
   .validator(z.object({ date: iso, reason: z.string().max(200) }))
   .handler(async ({ data, context }) => {

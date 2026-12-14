@@ -122,14 +122,15 @@ export type DayStats = ReturnType<Rota['day']>;
 
 /** Hours a shift code counts for: its own clock times when it has them, break included. */
 /**
- * The day-off request code: staff write it, a manager clears it. The Shift Codes row is 'Pending OFF', so that is
- * the spelling the app writes. Matching stays case-insensitive because a request written under the older
- * 'Pending Off' spelling is still the same request.
+ * The day-off request code: staff write it, a manager clears it. The Shift Codes row is 'Offset', so that is the
+ * spelling the app writes. Matching stays case-insensitive, and 'Pending OFF' is still recognised, because a
+ * cell written before the rename is the same request.
  */
-export const PENDING_OFF = 'Pending OFF';
+export const PENDING_OFF = 'Offset';
 
 export function isPendingOff(code: string | undefined | null): boolean {
-  return (code ?? '').trim().toLowerCase() === 'pending off';
+  const c = (code ?? '').trim().toLowerCase();
+  return c === 'offset' || c === 'pending off';
 }
 
 /**

@@ -396,15 +396,15 @@ check('monthCap takes weekday holidays off the target', monthCap(dec, ['2026-12-
 check('monthCap ignores a holiday on a rest day', monthCap(dec, ['2026-12-05'], 5), 22);
 
 // A day-off request is a pseudo-code with no Shift Codes row: it must not block a save, in either spelling.
-check('canonical spelling is the codes row', PENDING_OFF, 'Pending OFF');
-check('pending off canonical', isPendingOff('Pending Off'), true);
-check('pending off legacy caps', isPendingOff('Pending OFF'), true);
+check('canonical spelling is the codes row', PENDING_OFF, 'Offset');
+check('pending off canonical', isPendingOff('Offset'), true);
+check('pending off legacy spelling still counts', isPendingOff('Pending OFF'), true);
 check('pending off not a shift', isPendingOff('Off'), false);
 check('pending off empty', isPendingOff(''), false);
 const knownCodes = ['Off', 'Sick', '07:00-18:00'];
 check('unknownCodes flags a deleted code', unknownCodes(['07:00-18:00', '09:00-20:00'], knownCodes), ['09:00-20:00']);
 check('unknownCodes accepts known', unknownCodes(['Off', 'Sick'], knownCodes), []);
-check('unknownCodes accepts pending off', unknownCodes(['Pending Off'], knownCodes), []);
+check('unknownCodes accepts offset', unknownCodes(['Offset'], knownCodes), []);
 check('unknownCodes accepts the legacy spelling', unknownCodes(['Pending OFF'], knownCodes), []);
 check('unknownCodes ignores blanks', unknownCodes(['', 'Off'], knownCodes), []);
 check('unknownCodes dedupes', unknownCodes(['Gone', 'Gone'], knownCodes), ['Gone']);
