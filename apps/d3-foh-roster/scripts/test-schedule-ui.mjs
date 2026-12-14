@@ -57,6 +57,9 @@ has("the picker prints short codes", read("components/shift-choices.tsx"), "shor
 ok('the picker has no Recent section', !read('lib/shift-choices.ts').includes("'Recent'"));
 has('work shift grid is four columns', read('components/shift-choices.tsx'), 'grid grid-cols-4');
 has('status grid is three columns', read('components/shift-choices.tsx'), 'grid grid-cols-3');
+has('work and status split on the configured flag', read('components/shift-choices.tsx'), 'isWorkingShift === true');
+ok('tinted chips carry their own ink token', read('components/shift-choices.tsx').includes('FILL_INK'));
+ok('the warning is still rendered as text', read('components/shift-choices.tsx').includes('{c.notes[0]}'));
 has('staff and date share the compact header', read('components/shift-choices.tsx'), '{staff.name} <span className="text-muted-foreground">· {shortDate(date)}</span>');
 has('clear X is accessible and names the person', read('components/shift-choices.tsx'), 'aria-label={`Clear ${staff.name}');
 has('clear X is accessible and names the date', read('components/shift-choices.tsx'), 'on ${shortDate(date)}`}');

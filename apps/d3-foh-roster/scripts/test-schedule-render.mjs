@@ -127,6 +127,9 @@ ok('the picker shows staff and date in one header', pickHtml.includes('Amina') &
 ok('the current code is presented as a badge', pickHtml.includes('aria-label="Current:') && pickHtml.includes('Off'));
 ok('the clear icon has an accessible name', pickHtml.includes('Clear Amina'));
 ok('the paid hours remain available in the tooltip', pickHtml.includes('11h'));
+ok('a warning still reads as text, not a bare marker', pickHtml.includes('5h rest before'));
+ok('tinted chips pin their ink instead of inheriting the theme', pickHtml.includes('color:#171717'));
+ok('the warning marker did not replace the note', !pickHtml.includes('>!<'));
 ok('the picker prints no placeholder text', clean(pickHtml));
 
 // The day panel reads the roster, not a mock.
