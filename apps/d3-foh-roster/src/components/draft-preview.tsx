@@ -270,7 +270,7 @@ export function DraftPreview({
                               {lock && code && <Lock size={9} className="absolute left-0 top-0 bg-card text-foreground" />}
                               {edits.has(k) && <span className="absolute right-0 top-0 size-2 rounded-full bg-primary" />}
                               {cell?.swapped && (
-                                <span className="absolute bottom-0 left-0 size-2 rounded-full bg-orange-500" />
+                                <span className="absolute bottom-0 left-0 size-2 rounded-full bg-warning" />
                               )}
                               {marks.length > 0 && (
                                 <span className="absolute bottom-0 right-0 bg-card text-[9px] font-bold leading-none text-danger">

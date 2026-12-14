@@ -234,7 +234,7 @@ export function CoveragePanel({
                 <span
                   className={cn(
                     'rounded-full bg-muted px-2.5 py-0.5 font-normal',
-                    dayStats.tooFewManagers && 'bg-red-100 font-semibold text-destructive',
+                    dayStats.tooFewManagers && 'bg-danger-subtle font-semibold text-destructive',
                   )}
                 >
                   Managers ({dayStats.mod.length}): {dayStats.mod.join(', ') || 'None'}

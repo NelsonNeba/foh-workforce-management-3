@@ -10,12 +10,12 @@ export type FlagKind = 'missing' | 'shortRest' | 'overCap' | 'longRun' | 'covera
 export type FlagGlyph = { kind: FlagKind; char: string; tone: string; label: string };
 
 const GLYPHS: Record<FlagKind, FlagGlyph> = {
-  missing: { kind: 'missing', char: '?', tone: 'text-orange-700', label: 'unassigned' },
-  shortRest: { kind: 'shortRest', char: '!', tone: 'text-red-700', label: 'short rest' },
-  overCap: { kind: 'overCap', char: '▲', tone: 'text-red-700', label: 'over weekly cap' },
+  missing: { kind: 'missing', char: '?', tone: 'text-warning', label: 'unassigned' },
+  shortRest: { kind: 'shortRest', char: '!', tone: 'text-danger', label: 'short rest' },
+  overCap: { kind: 'overCap', char: '▲', tone: 'text-danger', label: 'over weekly cap' },
   longRun: { kind: 'longRun', char: '→', tone: 'text-violet-700', label: 'long run' },
   // The only rule break the legend does not name yet: a day left with too few managers on it.
-  coverage: { kind: 'coverage', char: '⚑', tone: 'text-orange-700', label: 'too few managers' },
+  coverage: { kind: 'coverage', char: '⚑', tone: 'text-warning', label: 'too few managers' },
 };
 
 /** Most structural first, so two marks on one chip always read the same way round. */

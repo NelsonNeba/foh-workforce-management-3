@@ -39,9 +39,9 @@ export const Route = createFileRoute('/_app/appraisals/$id')({
 });
 
 const TONE_TEXT: Record<string, string> = {
-  good: 'text-emerald-600',
-  warn: 'text-amber-600',
-  bad: 'text-red-600',
+  good: 'text-success',
+  warn: 'text-warning',
+  bad: 'text-danger',
 };
 
 type CriterionView = { id: string; criterion: string; category: string; order: number; anchors: string[] };

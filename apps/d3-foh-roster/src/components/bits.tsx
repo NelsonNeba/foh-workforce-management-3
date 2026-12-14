@@ -530,7 +530,7 @@ export function Pill({ children, tone }: { children: ReactNode; tone: 'good' | '
       className={cn(
         'inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold uppercase tracking-wide',
         tone === 'good' && 'bg-success-subtle text-success',
-        tone === 'bad' && 'bg-red-100 text-red-800',
+        tone === 'bad' && 'bg-danger-subtle text-danger',
         tone === 'warn' && 'bg-warning-subtle text-warning',
         tone === 'muted' && 'bg-muted text-muted-foreground',
       )}

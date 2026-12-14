@@ -128,7 +128,7 @@ ok('the paid hours remain available in the tooltip', pickHtml.includes('11h'));
 ok('the reason is in the accessible name and tooltip', pickHtml.includes('5h rest before'));
 ok('tinted chips pin their ink instead of inheriting the theme', pickHtml.includes('color:#171717'));
 ok('a risky option wears the grid glyph plate', pickHtml.includes('rounded-[3px] bg-white px-0.5'));
-ok('the marker uses the grid tone', pickHtml.includes('text-red-700') || pickHtml.includes('text-orange-700'));
+ok('the marker uses a token tone, not a palette colour', /text-(danger|warning)/.test(pickHtml));
 ok('the picker chip matches the schedule cell height', pickHtml.includes('h-[30px]') && pickHtml.includes('lg:h-[24px]'));
 ok('the picker chip matches the schedule cell type', pickHtml.includes('lg:text-xs') && pickHtml.includes('text-[11px]'));
 ok('no 36px minimum is left on the chips', !pickHtml.includes('min-h-9'));

@@ -269,7 +269,7 @@ export function UnifiedApprovals({
                   <div className="mt-1.5 font-semibold text-foreground">{sw.summary}</div>
                   {sw.note && <div className="mt-0.5 italic text-muted-foreground">"{sw.note}"</div>}
                   {sw.issues.length > 0 && (
-                    <div className="mt-1 rounded-lg bg-red-50 px-2 py-0.5 text-xs font-semibold text-destructive">
+                    <div className="mt-1 rounded-lg bg-danger-subtle px-2 py-0.5 text-xs font-semibold text-destructive">
                       Rule warning: {sw.issues.join(' · ')}
                     </div>
                   )}

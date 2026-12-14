@@ -1512,7 +1512,7 @@ function ScheduleBody({
                         <div
                           className={cn(
                             'font-mono text-xs tabular-nums',
-                            isWeekend(d) && !isToday && 'font-bold text-red-600 dark:text-red-400',
+                            isWeekend(d) && !isToday && 'font-bold text-danger dark:text-danger',
                           )}
                         >
                           {Number(d.slice(8))}
@@ -1709,10 +1709,10 @@ function ScheduleBody({
 
 function Legend() {
   const items: { glyph?: string; tone?: string; swatch?: string; label: string }[] = [
-    { glyph: '!', tone: 'text-red-700', label: 'Rest under the minimum' },
-    { glyph: '▲', tone: 'text-red-700', label: 'Over the weekly cap' },
+    { glyph: '!', tone: 'text-danger', label: 'Rest under the minimum' },
+    { glyph: '▲', tone: 'text-danger', label: 'Over the weekly cap' },
     { glyph: '→', tone: 'text-violet-700', label: 'Run too long' },
-    { glyph: '?', tone: 'text-orange-700', label: 'Unassigned on an active day' },
+    { glyph: '?', tone: 'text-warning', label: 'Unassigned on an active day' },
     { swatch: 'bg-warning-subtle border border-warning-border', label: 'Public holiday' },
     { swatch: 'bg-primary/15 border border-primary/50', label: 'Today' },
   ];
@@ -2362,7 +2362,7 @@ function CellView(props: CellProps) {
     narrow ? 'h-[30px] px-0.5 text-[11px]' : 'h-[24px] px-1 text-xs',
     'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary',
     isSelected && 'outline outline-1 -outline-offset-1 outline-primary',
-    showFlags && f.missing && 'border-2 border-dashed border-orange-500',
+    showFlags && f.missing && 'border-2 border-dashed border-warning-border',
     showFlags && (f.shortRest || f.overCap) && 'ring-2 ring-inset ring-red-600',
     showFlags && f.longRun && 'outline outline-2 -outline-offset-2 outline-violet-600',
     !code && 'bg-transparent',
@@ -2692,7 +2692,7 @@ function CopyWeekDialog({
             </div>
 
             {simulation.conflicts.length > 0 ? (
-              <div className="mt-2 max-h-28 space-y-1 overflow-y-auto rounded-lg bg-red-50 p-2 text-xs text-destructive">
+              <div className="mt-2 max-h-28 space-y-1 overflow-y-auto rounded-lg bg-danger-subtle p-2 text-xs text-destructive">
                 <div className="font-semibold">
                   {simulation.conflicts.length} rule warning{simulation.conflicts.length === 1 ? '' : 's'}
                   {skipConflicts ? ' (will be skipped):' : ' (will be copied & flagged):'}

@@ -12,7 +12,7 @@ const TONE: Record<CheckKind, string> = {
   coverage: 'text-destructive',
   rest: 'text-destructive',
   cap: 'text-warning',
-  missing: 'text-orange-700 dark:text-orange-400',
+  missing: 'text-warning dark:text-warning',
   run: 'text-violet-700 dark:text-violet-400',
   skills: 'text-primary',
   cert: 'text-warning',

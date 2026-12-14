@@ -519,7 +519,7 @@ function AnalyticsPage() {
                   / elevated (&lt;+{1.5}h rest, &gt;96–110h/14d, &gt;25% flip, &gt;65% wknd)
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="inline-block h-3.5 w-5 rounded-lg bg-red-100 border border-red-300" /> Breach (&lt;{min}h
+                  <span className="inline-block h-3.5 w-5 rounded-lg bg-danger-subtle border border-danger-border" /> Breach (&lt;{min}h
                   rest, 2+ short rests, &gt;110h/14d, &gt;45% flip)
                 </span>
               </div>

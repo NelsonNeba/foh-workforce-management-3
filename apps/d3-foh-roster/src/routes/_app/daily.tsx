@@ -224,10 +224,10 @@ function DailyPage() {
 
       <p className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[11px] leading-relaxed text-muted-foreground">
         <span>
-          <strong className="text-red-700">!</strong> rest under {rota.settings.minRestHours}h
+          <strong className="text-danger">!</strong> rest under {rota.settings.minRestHours}h
         </span>
         <span>
-          <strong className="text-red-700">▲</strong> over the weekly cap
+          <strong className="text-danger">▲</strong> over the weekly cap
         </span>
         <span>
           <strong className="text-violet-700">→</strong> {rota.settings.maxConsecutiveDays + 1}th day in a row
@@ -316,10 +316,10 @@ function DayRow({
   const marks = [
     f.shortRest && {
       glyph: '!',
-      tone: 'text-red-700',
+      tone: 'text-danger',
       title: `Only ${Math.round(f.rest ?? 0)}h of rest since the last shift`,
     },
-    f.overCap && { glyph: '▲', tone: 'text-red-700', title: 'Over the weekly cap' },
+    f.overCap && { glyph: '▲', tone: 'text-danger', title: 'Over the weekly cap' },
     f.longRun && { glyph: '→', tone: 'text-violet-700', title: `${f.run} days in a row` },
   ].filter(Boolean) as { glyph: string; tone: string; title: string }[];
 
