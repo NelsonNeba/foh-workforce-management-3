@@ -18,8 +18,9 @@
     --popover: 48 45% 88%;
     --popover-foreground: 0 0% 4%;
 
-    /* L46 with white text: 4.76:1 as text on the card and 5.81:1 as a fill. L56 failed as text (3.49:1). */
-    --primary: 1 60% 46%;
+    /* Onelife brand red #C82028 = hsl(357 72% 46%): 4.66:1 as text on the card and 5.69:1 as a fill with
+       white, so the real hex clears both floors. The coral #E05848 is 3.04:1 as text and is fills-only. */
+    --primary: 357 72% 46%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 240 46% 23%;
@@ -42,9 +43,9 @@
 
     --border: 48 50% 86%;
     --input: 48 50% 86%;
-    --ring: 1 60% 46%;
+    --ring: 357 72% 46%;
 
-    --chart-1: 1 60% 46%;
+    --chart-1: 357 72% 46%;
     --chart-2: 72 70% 34%;
     --chart-3: 173 70% 35%;
     --chart-4: 197 70% 44%;
@@ -52,12 +53,12 @@
 
     --sidebar-background: 48 50% 96%;
     --sidebar-foreground: 0 0% 4%;
-    --sidebar-primary: 1 60% 46%;
+    --sidebar-primary: 357 72% 46%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 353 67% 38%;
     --sidebar-accent-foreground: 0 0% 98%;
     --sidebar-border: 48 50% 86%;
-    --sidebar-ring: 1 60% 46%;
+    --sidebar-ring: 357 72% 46%;
 
     /* matches the surfaces (rounded-lg, 8px). Chips are 6px; nothing was ever 20.8px. */
     --radius: 0.75rem;
@@ -92,7 +93,7 @@
     --popover: 0 0% 14.9020%;
     --popover-foreground: 0 0% 89.8039%;
 
-    --primary: 217.2193 91.2195% 59.8039%;
+    --primary: 357 75% 65%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 0 0% 14.9020%;
@@ -109,7 +110,7 @@
 
     --border: 0 0% 25.0980%;
     --input: 0 0% 25.0980%;
-    --ring: 217.2193 91.2195% 59.8039%;
+    --ring: 357 75% 65%;
 
     --chart-1: 213.1169 93.9024% 67.8431%;
     --chart-2: 217.2193 91.2195% 59.8039%;
@@ -119,12 +120,12 @@
 
     --sidebar-background: 0 0% 9.0196%;
     --sidebar-foreground: 0 0% 89.8039%;
-    --sidebar-primary: 217.2193 91.2195% 59.8039%;
+    --sidebar-primary: 357 75% 65%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 224.4444 64.2857% 32.9412%;
     --sidebar-accent-foreground: 213.3333 96.9231% 87.2549%;
     --sidebar-border: 0 0% 25.0980%;
-    --sidebar-ring: 217.2193 91.2195% 59.8039%;
+    --sidebar-ring: 357 75% 65%;
   }
 }
 

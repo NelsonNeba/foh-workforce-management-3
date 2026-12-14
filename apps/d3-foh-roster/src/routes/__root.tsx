@@ -5,10 +5,23 @@ import { Toaster } from '@project/components/ui/sonner';
 import appCss from '../index.css?url';
 import { InstallAppPopover } from '../components/install-app';
 
+// The Onelife mark as the workspace brand kit serves it, so the tab and the home screen match the sign-in page.
+const BRAND_LOGO = 'https://images.fillout.com/orgid-954432/flowpublicid-account/widgetid-branding-kit-logo/jWQ1vbxgb5tbuYdmrKCZJ2/logo-icon.png';
+
 export const Route = createRootRouteWithContext<ZiteRouterContext>()({
   head: () => ({
-    meta: [{ charSet: 'utf-8' }, { name: 'viewport', content: 'width=device-width, initial-scale=1' }],
-    links: [{ rel: 'stylesheet', href: appCss }],
+    meta: [
+      { charSet: 'utf-8' },
+      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+      // The brand red on the mobile browser bar, so the site does not wear the default chrome.
+      { name: 'theme-color', content: '#ca2129' },
+    ],
+    links: [
+      { rel: 'stylesheet', href: appCss },
+      // The workspace brand-kit mark (Onelife): the same file the sign-in page already serves.
+      { rel: 'icon', href: BRAND_LOGO },
+      { rel: 'apple-touch-icon', href: BRAND_LOGO },
+    ],
   }),
   component: Outlet,
   shellComponent: RootDocument,
