@@ -28,8 +28,6 @@
        reaches for bg-black and another "sometimes dark" band appears. */
     --chrome: 0 0% 0%;
     --chrome-foreground: 0 0% 100%;
-    /* Amber for the black app bar. --warning is tuned for white surfaces; on black it is 3.06:1. */
-    --warning-on-chrome: 48 96% 62%;
 
     --muted: 49 47% 81%;
     /* was identical to --foreground, so secondary text had no hierarchy: 5.87:1 on white */
@@ -63,8 +61,8 @@
     /* matches the surfaces (rounded-lg, 8px). Chips are 6px; nothing was ever 20.8px. */
     --radius: 1.3rem;
 
-    --font-sans: "Josefin Sans", sans-serif;
-    --font-mono: "Geist Mono", "Courier New", monospace;
+    --font-sans: 'Josefin Sans', sans-serif;
+    --font-mono: 'Geist Mono', 'Courier New', monospace;
     --shadow-x: 0px;
     --shadow-y: 0px;
     --shadow-blur: 0px;
@@ -73,61 +71,30 @@
     --shadow-color: #000000;
     --shadow-rgb: 0 0 0;
 
-    --shadow-2xs: var(--shadow-x) var(--shadow-y) var(--shadow-blur)
-      var(--shadow-spread)
-      rgb(var(--shadow-rgb) / calc(var(--shadow-opacity) * 0.5));
-    --shadow-xs: var(--shadow-x) var(--shadow-y) var(--shadow-blur)
-      var(--shadow-spread)
-      rgb(var(--shadow-rgb) / calc(var(--shadow-opacity) * 0.5));
-    --shadow-sm:
-      var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread)
-        rgb(var(--shadow-rgb) / var(--shadow-opacity)),
-      var(--shadow-x) calc(var(--shadow-y) / 4) calc(var(--shadow-blur) / 2)
-        calc(var(--shadow-spread) - 1px)
-        rgb(var(--shadow-rgb) / var(--shadow-opacity));
-    --shadow:
-      var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread)
-        rgb(var(--shadow-rgb) / var(--shadow-opacity)),
-      var(--shadow-x) calc(var(--shadow-y) / 2) calc(var(--shadow-blur) / 2)
-        calc(var(--shadow-spread) - 1px)
-        rgb(var(--shadow-rgb) / var(--shadow-opacity));
-    --shadow-md:
-      var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread)
-        rgb(var(--shadow-rgb) / var(--shadow-opacity)),
-      var(--shadow-x) calc(var(--shadow-y) / 2) calc(var(--shadow-blur) * 2)
-        calc(var(--shadow-spread) - 1px)
-        rgb(var(--shadow-rgb) / var(--shadow-opacity));
-    --shadow-lg:
-      var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread)
-        rgb(var(--shadow-rgb) / var(--shadow-opacity)),
-      var(--shadow-x) var(--shadow-y) calc(var(--shadow-blur) * 3)
-        calc(var(--shadow-spread) - 1px)
-        rgb(var(--shadow-rgb) / var(--shadow-opacity));
-    --shadow-xl:
-      var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread)
-        rgb(var(--shadow-rgb) / var(--shadow-opacity)),
-      var(--shadow-x) calc(var(--shadow-y) * 2) calc(var(--shadow-blur) * 5)
-        calc(var(--shadow-spread) - 1px)
-        rgb(var(--shadow-rgb) / var(--shadow-opacity));
-    --shadow-2xl: var(--shadow-x) var(--shadow-y) var(--shadow-blur)
-      var(--shadow-spread)
-      rgb(var(--shadow-rgb) / calc(var(--shadow-opacity) * 2.5));
+    --shadow-2xs: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / calc(var(--shadow-opacity) * 0.5));
+    --shadow-xs: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / calc(var(--shadow-opacity) * 0.5));
+    --shadow-sm: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / var(--shadow-opacity)), var(--shadow-x) calc(var(--shadow-y) / 4) calc(var(--shadow-blur) / 2) calc(var(--shadow-spread) - 1px) rgb(var(--shadow-rgb) / var(--shadow-opacity));
+    --shadow: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / var(--shadow-opacity)), var(--shadow-x) calc(var(--shadow-y) / 2) calc(var(--shadow-blur) / 2) calc(var(--shadow-spread) - 1px) rgb(var(--shadow-rgb) / var(--shadow-opacity));
+    --shadow-md: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / var(--shadow-opacity)), var(--shadow-x) calc(var(--shadow-y) / 2) calc(var(--shadow-blur) * 2) calc(var(--shadow-spread) - 1px) rgb(var(--shadow-rgb) / var(--shadow-opacity));
+    --shadow-lg: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / var(--shadow-opacity)), var(--shadow-x) var(--shadow-y) calc(var(--shadow-blur) * 3) calc(var(--shadow-spread) - 1px) rgb(var(--shadow-rgb) / var(--shadow-opacity));
+    --shadow-xl: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / var(--shadow-opacity)), var(--shadow-x) calc(var(--shadow-y) * 2) calc(var(--shadow-blur) * 5) calc(var(--shadow-spread) - 1px) rgb(var(--shadow-rgb) / var(--shadow-opacity));
+    --shadow-2xl: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) rgb(var(--shadow-rgb) / calc(var(--shadow-opacity) * 2.5));
   }
 
   .dark {
     --background: 0 0% 9.0196%;
     --foreground: 0 0% 89.8039%;
 
-    --card: 0 0% 14.902%;
+    --card: 0 0% 14.9020%;
     --card-foreground: 0 0% 89.8039%;
 
-    --popover: 0 0% 14.902%;
+    --popover: 0 0% 14.9020%;
     --popover-foreground: 0 0% 89.8039%;
 
     --primary: 217.2193 91.2195% 59.8039%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 0 0% 14.902%;
+    --secondary: 0 0% 14.9020%;
     --secondary-foreground: 0 0% 89.8039%;
 
     --muted: 0 0% 12.1569%;
@@ -139,15 +106,15 @@
     --destructive: 0 84% 67%;
     --destructive-foreground: 0 63% 10%;
 
-    --border: 0 0% 25.098%;
-    --input: 0 0% 25.098%;
+    --border: 0 0% 25.0980%;
+    --input: 0 0% 25.0980%;
     --ring: 217.2193 91.2195% 59.8039%;
 
     --chart-1: 213.1169 93.9024% 67.8431%;
     --chart-2: 217.2193 91.2195% 59.8039%;
     --chart-3: 221.2121 83.1933% 53.3333%;
     --chart-4: 224.2781 76.3265% 48.0392%;
-    --chart-5: 225.931 70.7317% 40.1961%;
+    --chart-5: 225.9310 70.7317% 40.1961%;
 
     --sidebar-background: 0 0% 9.0196%;
     --sidebar-foreground: 0 0% 89.8039%;
@@ -155,7 +122,7 @@
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 224.4444 64.2857% 32.9412%;
     --sidebar-accent-foreground: 213.3333 96.9231% 87.2549%;
-    --sidebar-border: 0 0% 25.098%;
+    --sidebar-border: 0 0% 25.0980%;
     --sidebar-ring: 217.2193 91.2195% 59.8039%;
   }
 }
@@ -207,7 +174,7 @@
   @media (pointer: coarse) {
     button.h-9,
     a.h-9,
-    [role="button"].h-9,
+    [role='button'].h-9,
     input.h-9 {
       min-height: 44px;
     }
@@ -261,18 +228,4 @@
 
 .cell-fill {
   box-shadow: inset 0 0 0 2px hsl(var(--primary) / 0.45);
-}
-
-/* Header icons: lucide's 2px stroke reads heavier than the 1px borders beside it. */
-.schedule-page svg {
-  stroke-width: 1.75;
-}
-
-/* 18px on the 44px phone controls. The Button base's [&_svg]:size-4 wins on specificity, so this is a
-   scoped rule rather than a utility on the icon. */
-@media (max-width: 639px) {
-  .schedule-page .touch-icon svg {
-    width: 18px;
-    height: 18px;
-  }
 }

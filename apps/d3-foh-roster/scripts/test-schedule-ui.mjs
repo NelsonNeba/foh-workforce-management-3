@@ -4,120 +4,68 @@
  * that are easy to lose in a refactor and expensive to lose in production — a publish that races its
  * own save, a filter reset that leaves a section on, a grid that quietly grew.
  */
-import { readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const src = join(here, "..", "src");
-const read = (p) => readFileSync(join(src, p), "utf8");
-const route = read("routes/_app/schedule.tsx");
-const health = read("components/schedule-health.tsx");
-const publish = read("components/schedule-publish.tsx");
+const src = join(here, '..', 'src');
+const read = p => readFileSync(join(src, p), 'utf8');
+const route = read('routes/_app/schedule.tsx');
+const health = read('components/schedule-health.tsx');
+const publish = read('components/schedule-publish.tsx');
 
 let passed = 0;
 const failures = [];
 const ok = (name, cond) => (cond ? passed++ : failures.push(name));
-const has = (name, haystack, needle) =>
-  ok(`${name} (${needle})`, haystack.includes(needle));
+const has = (name, haystack, needle) => ok(`${name} (${needle})`, haystack.includes(needle));
 
 // ── reliability ────────────────────────────────────────────────────────────
-ok(
-  "publishing no longer fires saves and publishes in the same tick",
-  !/flushSaves\(\);\s*publish\.mutate/.test(route),
-);
-has("publish is gated by the save queue", route, "drain={drainSaves}");
-has("a failed write is reported and retryable", route, "Save failed — retry");
-has("the queue serialises jobs", read("lib/save-queue.ts"), "async drain()");
-has("publish review reads the whole roster", publish, "previewPublish");
-ok(
-  "publish review blocks when a save failed",
-  /toast\.error\([\s\S]{0,60}?Some edits have not saved yet/.test(publish),
-);
+ok('publishing no longer fires saves and publishes in the same tick', !/flushSaves\(\);\s*publish\.mutate/.test(route));
+has('publish is gated by the save queue', route, 'drain={drainSaves}');
+has('a failed write is reported and retryable', route, 'Save failed — retry');
+has('the queue serialises jobs', read('lib/save-queue.ts'), 'async drain()');
+has('publish review reads the whole roster', publish, 'previewPublish');
+ok('publish review blocks when a save failed', publish.includes("toast.error('Some edits have not saved yet"));
 
 // ── filters and history ────────────────────────────────────────────────────
-ok(
-  "reset clears the section filter too",
-  /resetFilters[\s\S]{0,220}section: undefined/.test(route),
-);
-ok(
-  "reset clears the health filter too",
-  /resetFilters[\s\S]{0,260}setCheckFilter\(null\)/.test(route),
-);
-ok(
-  "the month change clears redo as well as undo",
-  /useEffect\(\(\) => \{\s*undoRef\.current = \[\];\s*redoRef\.current = \[\];/.test(
-    route,
-  ),
-);
-has("undo and redo sit together in the header", route, 'aria-label="Redo"');
+ok('reset clears the section filter too', /resetFilters[\s\S]{0,220}section: undefined/.test(route));
+ok('reset clears the health filter too', /resetFilters[\s\S]{0,260}setCheckFilter\(null\)/.test(route));
+ok('the month change clears redo as well as undo', /useEffect\(\(\) => \{\s*undoRef\.current = \[\];\s*redoRef\.current = \[\];/.test(route));
+has('undo and redo sit together in the header', route, 'aria-label="Redo"');
 
 // ── the grid that the user asked to keep ───────────────────────────────────
-has("mobile day column stays 42px", route, "compact ? 42 : 56");
-has("desktop shift height stays 24px", route, "h-[24px] px-1 text-xs");
-has("mobile shift height stays 30px", route, "h-[30px] px-0.5 text-[11px]");
-has("body cells keep p-0.5", route, "border-b border-border p-0.5");
-ok("no per-breakpoint padding crept back in", !route.includes("lg:p-1"));
+has('mobile day column stays 42px', route, 'compact ? 42 : 56');
+has('desktop shift height stays 24px', route, "h-[24px] px-1 text-xs");
+has('mobile shift height stays 30px', route, "h-[30px] px-0.5 text-[11px]");
+has('body cells keep p-0.5', route, 'border-b border-border p-0.5');
+ok('no per-breakpoint padding crept back in', !route.includes('lg:p-1'));
 
 // ── the new management surface ─────────────────────────────────────────────
-has("the health strip is mounted", route, "<ScheduleHealth");
-has("the issue navigator is mounted", route, "<IssueNavigator");
-has(
-  "coverage opens from the row and the strip",
-  route,
-  "setPanel(`date:${d}`)",
-);
-has("an employee panel opens from the name", route, "setPanel(`person:${id}`)");
-has("departments collapse", route, "aria-expanded={!collapsed}");
-ok("full screen exists", /setFull\(\(?\w+\)?\s*=>\s*!v\)/.test(route));
-has("the bulk bar assigns over a selection", route, "assignSelection(sc.code)");
-has(
-  "a bulk edit cannot overwrite a staff block",
-  route,
-  "absenceOn(person, date)",
-);
-has("the cell panel is the shared picker", route, "<ShiftChoices");
-ok("the old inline picker is gone", !route.includes("const renderCode = (sc:"));
-has(
-  "the picker warns before the tap",
-  read("lib/shift-choices.ts"),
-  "rota.previewIssues(staff, date, c.code)",
-);
+has('the health strip is mounted', route, '<ScheduleHealth');
+has('the issue navigator is mounted', route, '<IssueNavigator');
+has('coverage opens from the row and the strip', route, 'setPanel(`date:${d}`)');
+has('an employee panel opens from the name', route, 'setPanel(`person:${id}`)');
+has('departments collapse', route, 'aria-expanded={!collapsed}');
+ok('full screen exists', /setFull\(\(?\w+\)?\s*=>\s*!v\)/.test(route));
+has('the bulk bar assigns over a selection', route, 'assignSelection(sc.code)');
+has('a bulk edit cannot overwrite a staff block', route, 'absenceOn(person, date)');
+has('the cell panel is the shared picker', route, '<ShiftChoices');
+ok('the old inline picker is gone', !route.includes('const renderCode = (sc:'));
+has('the picker warns before the tap', read('lib/shift-choices.ts'), 'rota.previewIssues(staff, date, c.code)');
 
 // ── copy week ──────────────────────────────────────────────────────────────
-has(
-  "copy week protects every classified absence",
-  route,
-  "const kind = sim.kind(existing);",
-);
-ok(
-  "copy week defaults to filling empty cells only",
-  /useState\(true\);\s*const \[skipConflicts/.test(route),
-);
-has(
-  "copy week can target the selection",
-  route,
-  "Selected (${selectedIds.length})",
-);
+has('copy week protects every classified absence', route, "const kind = sim.kind(existing);");
+ok('copy week defaults to filling empty cells only', /useState\(true\);\s*const \[skipConflicts/.test(route));
+has('copy week can target the selection', route, 'Selected (${selectedIds.length})');
 
 // ── panels do not invent numbers ───────────────────────────────────────────
-ok(
-  "coverage panel reads the roster",
-  health.includes("const d = rota.day(date);"),
-);
-ok(
-  "person panel reads personMonth",
-  health.includes("personMonth(rota, staff, days)"),
-);
-ok(
-  "no placeholder metrics in the strip",
-  !/\b(12|24|36)\b on duty/.test(health),
-);
+ok('coverage panel reads the roster', health.includes('const d = rota.day(date);'));
+ok('person panel reads personMonth', health.includes('personMonth(rota, staff, days)'));
+ok('no placeholder metrics in the strip', !/\b(12|24|36)\b on duty/.test(health));
 
 if (failures.length) {
-  console.error(
-    `✗ ${failures.length} failed\n${failures.map((f) => `  ${f}`).join("\n")}`,
-  );
+  console.error(`✗ ${failures.length} failed\n${failures.map(f => `  ${f}`).join('\n')}`);
   process.exit(1);
 }
 console.log(`✓ schedule ui: ${passed} invariants`);
