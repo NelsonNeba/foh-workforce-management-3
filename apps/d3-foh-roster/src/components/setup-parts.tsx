@@ -661,7 +661,7 @@ function StaffDialog({ initial, rota, onClose }: { initial: Partial<Staff>; rota
           </F>
           {s.absenceKind && s.absenceFrom && (
             <p className="col-span-2 rounded-lg border border-border bg-muted/40 px-2.5 py-1.5 text-xs text-muted-foreground">
-              {s.absenceKind} leave from {s.absenceFrom} to {s.absenceTo || s.absenceFrom} — managed in Absence Log.
+              {s.absenceKind} leave from {s.absenceFrom} to {s.absenceTo || s.absenceFrom} - managed in Absence Log.
             </p>
           )}
           <F label="Notes">
@@ -759,7 +759,7 @@ function F({ label, children }: { label: string; children: React.ReactNode }) {
 type CodeSortKey = 'code' | 'label' | 'startTime' | 'breakMinutes' | 'paidHours' | 'isWorkingShift';
 type CodeTypeFilter = 'all' | 'working' | 'nonWorking';
 
-/** Opening balances, corrections, carry-overs and settlements — the lines behind a balance. */
+/** Opening balances, corrections, carry-overs and settlements - the lines behind a balance. */
 function LeaveLedger({ staff, rota }: { staff: Staff; rota: Rota }) {
   const [open, setOpen] = useState(false);
   const [date, setDate] = useState(todayIso());
@@ -858,7 +858,7 @@ function LeaveLedger({ staff, rota }: { staff: Staff; rota: Rota }) {
                   {a.days > 0 ? '+' : ''}
                   {a.days}d
                 </span>
-                {a.note && <span className="text-muted-foreground"> — {a.note}</span>}
+                {a.note && <span className="text-muted-foreground"> - {a.note}</span>}
               </span>
               <button
                 type="button"
@@ -1052,7 +1052,7 @@ function CodeDialog({ initial, count, onClose }: { initial: Partial<ShiftCode>; 
               {c.kind === 'Working' || c.isWorkingShift ? `${hoursForCode({ ...c, isWorkingShift: true })}h` : '—'}
             </div>
             <p className="text-xs text-muted-foreground">
-              From the shift times, break included — 07:00–18:00 with an hour is 11h.
+              From the shift times, break included - 07:00–18:00 with an hour is 11h.
             </p>
           </div>
           <F label="Colour">

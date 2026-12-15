@@ -110,11 +110,11 @@ export function CheckInForm({
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <div className="text-sm font-medium">{withVenue(prompt.prompt)}</div>
+                      <div className="text-sm font-semibold">{withVenue(prompt.prompt)}</div>
                       {prompt.definition && <p className="mt-0.5 text-xs text-muted-foreground">{prompt.definition}</p>}
                     </div>
                     {gap >= 2 && (
-                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-warning-subtle px-2 py-0.5 text-[11px] font-medium text-warning">
+                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-warning-subtle px-2 py-0.5 text-[11px] font-semibold text-warning">
                         <AlertTriangle className="size-3" /> {gap}-point gap
                       </span>
                     )}
@@ -123,13 +123,13 @@ export function CheckInForm({
                   {group.section === 'Question' ? (
                     <div className="mt-3 grid gap-2 md:grid-cols-2">
                       <div>
-                        <div className="mb-1 text-xs font-medium text-muted-foreground">{themLabel}</div>
+                        <div className="mb-1 text-xs font-semibold text-muted-foreground">{themLabel}</div>
                         <p className="min-h-[3.5rem] whitespace-pre-wrap rounded-lg border border-dashed border-border bg-background p-2 text-sm">
                           {theirComment || <span className="text-muted-foreground">No answer yet</span>}
                         </p>
                       </div>
                       <div>
-                        <div className="mb-1 text-xs font-medium text-muted-foreground">{meLabel}</div>
+                        <div className="mb-1 text-xs font-semibold text-muted-foreground">{meLabel}</div>
                         <Textarea
                           rows={2}
                           defaultValue={myComment}
@@ -150,7 +150,7 @@ export function CheckInForm({
                   ) : (
                     <div className="mt-3 grid gap-3 md:grid-cols-2">
                       <div>
-                        <div className="mb-1 text-xs font-medium text-muted-foreground">{themLabel}</div>
+                        <div className="mb-1 text-xs font-semibold text-muted-foreground">{themLabel}</div>
                         {theirs ? (
                           <Rating value={theirs} readOnly />
                         ) : (
@@ -158,7 +158,7 @@ export function CheckInForm({
                         )}
                       </div>
                       <div>
-                        <div className="mb-1 text-xs font-medium text-muted-foreground">{meLabel}</div>
+                        <div className="mb-1 text-xs font-semibold text-muted-foreground">{meLabel}</div>
                         <Rating
                           value={mine}
                           disabled={!editable}

@@ -102,7 +102,7 @@ export function ShiftChoices({
         </div>
         {currentChoice && (
           <span
-            className="shrink-0 rounded-md border border-border px-2 py-1 text-[11px] font-medium"
+            className="shrink-0 rounded-md border border-border px-2 py-1 text-[11px] font-semibold"
             style={{
               backgroundColor: rota.codes.get(current)?.colorHex,
               color: rota.codes.get(current)?.colorHex ? FILL_INK : undefined,
@@ -131,7 +131,7 @@ export function ShiftChoices({
         </section>
       )}
       {(hint || flagged.length > 0) && (
-        <p className={cn('text-[10px] leading-tight', hint ? 'font-medium text-warning' : 'text-muted-foreground')}>
+        <p className={cn('text-[10px] leading-tight', hint ? 'font-semibold text-warning' : 'text-muted-foreground')}>
           {hint ?? `${flagged.length} of ${choices.length} would break a rule`}
         </p>
       )}

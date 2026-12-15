@@ -28,7 +28,7 @@ export function TeamLeaveStrip({ rota, days }: { rota: Rota; days: string[] }) {
         <p className="text-xs text-muted-foreground">
           {busiest === 0
             ? 'Nobody is off this month.'
-            : `Busiest day: ${busiest} away${busiest >= 3 ? ' — check cover' : ''}.`}
+            : `Busiest day: ${busiest} away${busiest >= 3 ? ' - check cover' : ''}.`}
         </p>
       </div>
       <div className="grid grid-cols-7 gap-0.5 text-[10px] text-muted-foreground sm:gap-1">
@@ -85,7 +85,7 @@ export function CertWatch({ staff }: { staff: Staff[] }) {
   return (
     <section className="overflow-auto rounded-lg border border-border bg-card">
       <h2 className="border-b border-border px-4 py-2.5 text-xs font-semibold">
-        Certificates — expired or expiring within 30 days
+        Certificates - expired or expiring within 30 days
       </h2>
       {rows.length === 0 ? (
         <p className="px-4 py-3 text-xs text-muted-foreground">

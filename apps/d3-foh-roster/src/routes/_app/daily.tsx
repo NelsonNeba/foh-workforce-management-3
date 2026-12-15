@@ -9,7 +9,7 @@ import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
   AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from '@project/components/ui/alert-dialog';
-import { DayNav, GroupTabs, PageHeader, PageSkeleton, SectionFilter, Segmented, Stat } from '../../components/bits';
+import { DayNav, GroupTabs, PageHeader, PageSkeleton, RouteError, SectionFilter, Segmented, Stat } from '../../components/bits';
 import { dayBoardQuery, useDayBoardRota, useRosterMutation } from '../../lib/queries';
 import {
   HOURS,
@@ -44,6 +44,7 @@ export const Route = createFileRoute('/_app/daily')({
   loader: ({ context, deps }) => context.queryClient.ensureQueryData(dayBoardQuery(deps.ym)),
   head: () => ({ meta: [{ title: 'Day Board · D3 FOH' }] }),
   pendingComponent: PageSkeleton,
+  errorComponent: RouteError,
   component: DailyPage,
 });
 
@@ -267,7 +268,7 @@ function DailyPage() {
           <strong className="text-danger">▲</strong> over the weekly cap
         </span>
         <span>
-          <strong className="text-violet-700">→</strong> {rota.settings.maxConsecutiveDays + 1}th day in a row
+          <strong className="text-violet-700 dark:text-violet-400">→</strong> {rota.settings.maxConsecutiveDays + 1}th day in a row
         </span>
       </p>
       </div>
@@ -304,7 +305,7 @@ function Coverage({
           return (
             <div
               key={h}
-              title={`${String(h).padStart(2, '0')}:00 — ${n} on`}
+              title={`${String(h).padStart(2, '0')}:00 - ${n} on`}
               className={cn(
                 'flex-1 rounded-t-[2px]',
                 n === 0 ? 'bg-destructive/35' : 'bg-primary/55',
@@ -322,7 +323,7 @@ function Coverage({
       </div>
       {holes.length > 0 && (
         <p className="mt-1.5 text-[11px] text-destructive">
-          Nobody on at {holes.map(h => `${String(h).padStart(2, '0')}:00`).join(', ')} — the day has a gap.
+          Nobody on at {holes.map(h => `${String(h).padStart(2, '0')}:00`).join(', ')} - the day has a gap.
         </p>
       )}
     </div>
@@ -365,10 +366,10 @@ function DayRow({
       title: `Only ${Math.round(f.rest ?? 0)}h of rest since the last shift`,
     },
     f.overCap && { glyph: '▲', tone: 'text-danger', title: 'Over the weekly cap' },
-    f.longRun && { glyph: '→', tone: 'text-violet-700', title: `${f.run} days in a row` },
+    f.longRun && { glyph: '→', tone: 'text-violet-700 dark:text-violet-400', title: `${f.run} days in a row` },
   ].filter(Boolean) as { glyph: string; tone: string; title: string }[];
 
-  // One line that answers "when are they in?" — the thing the old board left out entirely.
+  // One line that answers "when are they in?" - the thing the old board left out entirely.
   const detail = working
     ? t
       ? `${hhmm(t.start)} – ${hhmm(t.end)} · ${rota.paid(code)}h${c?.breakMinutes ? ` · ${c.breakMinutes}m break` : ''}`

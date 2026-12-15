@@ -170,7 +170,7 @@ function useIsDesktop() {
 
 /**
  * Below lg, 31 day columns plus a sticky name column leave four days visible and clip the rest,
- * so the grid is not offered at all — the day board does the same job at a size that fits.
+ * so the grid is not offered at all - the day board does the same job at a size that fits.
  */
 
 function SchedulePage() {
@@ -468,8 +468,8 @@ function ScheduleBody({
     setSearch({ week: next, month: next.slice(0, 7), view: 'week' });
   };
 
-  // "7 – 13 Dec" inside one month, "28 Dec – 3 Jan" across two. The old label mixed formats — a bare day on
-  // the left, a weekday on the right — which read as a typo and spent 162px of the widest row on a phone.
+  // "7 – 13 Dec" inside one month, "28 Dec – 3 Jan" across two. The old label mixed formats - a bare day on
+  // the left, a weekday on the right - which read as a typo and spent 162px of the widest row on a phone.
   const rangeLabel = (() => {
     if (view !== 'week') return monthLabel(ym);
     const first = days[0];
@@ -590,7 +590,7 @@ function ScheduleBody({
   // arithmetic means no delta to cancel itself out.
   const unpublished = data.unpublished?.pending ?? 0;
 
-  const publish = useRosterMutation(() => publishRoster(), 'Published — My Shifts is up to date');
+  const publish = useRosterMutation(() => publishRoster(), 'Published - My Shifts is up to date');
 
   // One number per person, read once per roster change rather than once per cell. The week is the one
   // on screen when today is in view (so the badge matches the cap checks), otherwise the first visible day's.
@@ -694,7 +694,7 @@ function ScheduleBody({
   }, [selAnchor, selFocus]);
 
   /**
-   * Long-press on a name selects that person's week — the same Mon–Sun the day-count badge reports, so
+   * Long-press on a name selects that person's week - the same Mon–Sun the day-count badge reports, so
    * "assign 3/5" and the selection agree. Clamped to the columns on screen.
    */
   const selectWeekFor = useCallback(
@@ -843,7 +843,7 @@ function ScheduleBody({
     return () => window.removeEventListener('keydown', onKey);
   }, [undoBatch, redoBatch, copySelection, pasteSelection, clearSelection, selRect]);
 
-  /** Repeats the selected block across the dragged area — one batch, one undo step. */
+  /** Repeats the selected block across the dragged area - one batch, one undo step. */
   const applyFillTo = useCallback(
     (target: { r: number; c: number }) => {
       flushSaves();
@@ -1034,7 +1034,7 @@ function ScheduleBody({
   // than leaving 25 empty columns to be discovered by scrolling.
   // The notice is about the fortnight ahead, not the days on screen: a manager may be looking at last month and
   // still needs to know that Monday has nobody on it. The old version read the visible range, so the same state
-  // spoke differently in week and month view, and went silent when NOTHING was built — the case it exists for.
+  // spoke differently in week and month view, and went silent when NOTHING was built - the case it exists for.
   const ahead = useMemo(
     () => horizon(todayIso(), 14, addDays).map(d => ({ date: d, onDuty: rota.brief(d).onDuty })),
     [rota],
@@ -1043,11 +1043,11 @@ function ScheduleBody({
   const gapKey = gap.first ? gap.first + '|' + gap.blank.length : null;
 
   // One threshold for both. Two of them meant a tablet in portrait got the narrow header above a
-  // full-density grid — the worst of both layouts.
+  // full-density grid - the worst of both layouts.
   const compact = !isDesktop;
   const compactHeader = !isDesktop;
   // Review mode: one switch that arms nothing. Every path that writes a cell checks it, so a tap while
-  // reading the roster cannot change it. It is a guard rail, not a lock — the write is still permitted
+  // reading the roster cannot change it. It is a guard rail, not a lock - the write is still permitted
   // by the server for anyone who has edit rights.
   const locked = search.review !== false;
   const lockedRef = useRef(locked);
@@ -1191,8 +1191,8 @@ function ScheduleBody({
               variant="outline"
               onClick={() => setLocked(!locked)}
               aria-pressed={!locked}
-              aria-label={locked ? 'Roster locked — tap to start editing' : 'Editing is live — tap to lock'}
-              title={locked ? 'Locked — tap to start editing' : 'Editing is live — tap to lock'}
+              aria-label={locked ? 'Roster locked - tap to start editing' : 'Editing is live - tap to lock'}
+              title={locked ? 'Locked - tap to start editing' : 'Editing is live - tap to lock'}
               className={cn(
                 'h-11 w-11 shrink-0 rounded-full px-0',
                 locked
@@ -1210,7 +1210,7 @@ function ScheduleBody({
           subtitle={
             [
               freshLabel ? `${freshLabel.charAt(0).toUpperCase()}${freshLabel.slice(1)}.` : '',
-              stale ? 'Data may be stale — reload to confirm.' : '',
+              stale ? 'Data may be stale - reload to confirm.' : '',
             ]
               .filter(Boolean)
               .join(' ') || undefined
@@ -1244,8 +1244,8 @@ function ScheduleBody({
                 variant="outline"
                 onClick={() => setLocked(!locked)}
                 aria-pressed={!locked}
-                aria-label={locked ? 'Roster locked — tap to start editing' : 'Editing is live — tap to lock'}
-                title={locked ? 'Locked — tap to start editing' : 'Editing is live — tap to lock'}
+                aria-label={locked ? 'Roster locked - tap to start editing' : 'Editing is live - tap to lock'}
+                title={locked ? 'Locked - tap to start editing' : 'Editing is live - tap to lock'}
                 className={cn(
                   'h-11 w-11 rounded-full px-0 sm:h-9 sm:w-9',
                   locked
@@ -1279,7 +1279,7 @@ function ScheduleBody({
                   className="h-11 rounded-full border-destructive bg-card px-3 text-xs text-destructive sm:h-9"
                   title="Retry the edits that did not reach the database"
                 >
-                  <RefreshCw className="mr-1.5 h-3.5 w-3.5" /> Save failed — retry
+                  <RefreshCw className="mr-1.5 h-3.5 w-3.5" /> Save failed - retry
                 </Button>
               )}
               <div className="flex items-center rounded-full border border-border bg-card">
@@ -1433,7 +1433,7 @@ function ScheduleBody({
                 )}
               </ul>
               <p className="mt-1 text-xs text-warning/70 dark:text-warning/70">
-                Saved anyway — this is a warning, not a block.
+                Saved anyway - this is a warning, not a block.
               </p>
             </div>
             <button
@@ -1572,7 +1572,7 @@ function ScheduleBody({
                       <button
                         type="button"
                         onClick={() => setPanel(`date:${d}`)}
-                        title={`${shortDate(d)} — ${b.onDuty} on duty, ${b.target} needed${b.tooFewManagers ? ', no manager' : ''}`}
+                        title={`${shortDate(d)} - ${b.onDuty} on duty, ${b.target} needed${b.tooFewManagers ? ', no manager' : ''}`}
                         className={cn(
                           'flex h-[22px] w-full items-center justify-center rounded-md font-mono text-[10px] tabular-nums leading-none',
                           b.tooFewManagers
@@ -1728,7 +1728,7 @@ function Legend() {
   const items: { glyph?: string; tone?: string; swatch?: string; label: string }[] = [
     { glyph: '!', tone: 'text-danger', label: 'Rest under the minimum' },
     { glyph: '▲', tone: 'text-danger', label: 'Over the weekly cap' },
-    { glyph: '→', tone: 'text-violet-700', label: 'Run too long' },
+    { glyph: '→', tone: 'text-violet-700 dark:text-violet-400', label: 'Run too long' },
     { glyph: '?', tone: 'text-warning', label: 'Unassigned on an active day' },
     { swatch: 'bg-warning-subtle border border-warning-border', label: 'Public holiday' },
     { swatch: 'bg-primary/15 border border-primary/50', label: 'Today' },
@@ -1752,7 +1752,7 @@ function Legend() {
 }
 
 /** Filters. On a phone this used to be one horizontal strip, and the department tabs were the first thing pushed
- *  out of it — with no scrollbar to hint they were there, Floor / Coffee / Bar simply looked missing. Two rows
+ *  out of it - with no scrollbar to hint they were there, Floor / Coffee / Bar simply looked missing. Two rows
  *  that wrap instead, so nothing can be scrolled out of sight. */
 /** The phone's filter entry point: an icon in the black header, opening the same sheet. */
 function FilterSheetButton({
@@ -1873,7 +1873,7 @@ function IssuesButton({
       variant="outline"
       aria-pressed={issuesOnly}
       onClick={onIssues}
-      aria-label={`Issues only — ${flaggedCount} flagged`}
+      aria-label={`Issues only - ${flaggedCount} flagged`}
       className={cn(
         'relative h-11 w-11 shrink-0 rounded-full px-0 text-xs font-normal sm:h-9 sm:w-auto sm:px-3.5',
         dark
@@ -2143,7 +2143,7 @@ function NameButton({ person, onOpen, onSelectWeek }: { person: Staff; onOpen: (
   return (
     <button
       type="button"
-      title={`${person.name} — tap for the month, hold for the week`}
+      title={`${person.name} - tap for the month, hold for the week`}
       className="max-w-full truncate text-left underline-offset-2 hover:text-primary hover:underline"
       onPointerDown={e => {
         if (e.pointerType !== 'touch') return;
@@ -2385,7 +2385,7 @@ function CellView(props: CellProps) {
     !code && 'bg-transparent',
   );
   const cellStyle = { backgroundColor: code ? (c?.colorHex ?? 'hsl(var(--unassigned))') : undefined };
-  const label = `${staff.name}, ${shortDate(date)}: ${code || 'unassigned'}${tips.length ? ` — ${tips.join(', ')}` : ''}`;
+  const label = `${staff.name}, ${shortDate(date)}: ${code || 'unassigned'}${tips.length ? ` - ${tips.join(', ')}` : ''}`;
   const body = (
     <>
       {code ? formatShiftText(code, format) : null}
@@ -2579,7 +2579,7 @@ function CopyWeekDialog({
         const srcCode = sim.get(s.id, srcDate);
         if (!srcCode) continue;
         const existing = sim.get(s.id, dstDate);
-        // Any classified absence outranks a copy — not just the four codes that used to be listed
+        // Any classified absence outranks a copy - not just the four codes that used to be listed
         // here, so a custom Maternity or Bereavement code is preserved too.
         const kind = sim.kind(existing);
         const absence = kind !== 'Working' && kind !== 'Off';
@@ -2755,7 +2755,7 @@ function CopyWeekDialog({
 }
 
 /**
- * A locked grid swallows taps by design, so say why the first time one lands — otherwise the roster
+ * A locked grid swallows taps by design, so say why the first time one lands - otherwise the roster
  * looks broken. Throttled, because a frustrated thumb taps three times in a row.
  */
 let lastLockHint = 0;
@@ -2770,7 +2770,7 @@ function FooterRows({ rota, days, today }: { rota: Rota; days: string[]; today: 
   const stats = days.map(d => rota.day(d));
   const row = (label: string, render: (s: (typeof stats)[number]) => React.ReactNode, strong = false) => (
     <tr className={cn(strong && 'font-semibold')}>
-      <td className="sticky left-0 z-10 overflow-hidden text-ellipsis whitespace-nowrap border-b border-r border-border bg-muted px-2.5 py-1 text-xs font-medium text-foreground">
+      <td className="sticky left-0 z-10 overflow-hidden text-ellipsis whitespace-nowrap border-b border-r border-border bg-muted px-2.5 py-1 text-xs font-semibold text-foreground">
         {label}
       </td>
       {stats.map(s => (
@@ -2896,7 +2896,7 @@ function CoverGaps({
                 .slice(0, 3)
                 .map(u => shortDate(u.date))
                 .join(', ')}
-              {unplanned.length > 3 ? '...' : ''}). These are not counted as short — the roster simply has not been built
+              {unplanned.length > 3 ? '...' : ''}). These are not counted as short - the roster simply has not been built
               that far.
             </p>
           )}

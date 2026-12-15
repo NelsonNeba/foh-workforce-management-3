@@ -94,7 +94,7 @@ function MePage() {
   const [swapFilter, setSwapFilter] = useState<'active' | 'all'>('active');
 
   const cancelOff = useRosterMutation((date: string) => cancelDayOff({ data: { date } }), 'Day-off request withdrawn');
-  const ack = useRosterMutation(() => acknowledgeRosterChanges(), 'Thanks — marked as seen');
+  const ack = useRosterMutation(() => acknowledgeRosterChanges(), 'Thanks - marked as seen');
   const claim = useRosterMutation(
     (swapId: string) => claimOpenShift({ data: { swapId } }),
     'Shift claimed! Awaiting manager approval.',
@@ -182,7 +182,7 @@ function MePage() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <PageHeader title={`Hi ${data.me.name}`} subtitle={`${data.me.department} · ${data.me.role}`} />
+      <PageHeader title="My Shifts" subtitle={`Hi ${data.me.name} · ${data.me.department} · ${data.me.role}`} />
 
       {data.rosterChanges.length > 0 && (
         <div className="mb-4 rounded-lg border border-warning-border/40 bg-warning/5 p-3">
@@ -620,7 +620,7 @@ function MePage() {
                       )}
                       {hol.get(r.d) && <span className="ml-2 text-xs font-semibold text-warning">{hol.get(r.d)}</span>}
                       {!hol.get(r.d) && r.c?.kind === 'Holiday' && (
-                        <span className="ml-2 text-xs text-muted-foreground">PH lieu — day owed, taken</span>
+                        <span className="ml-2 text-xs text-muted-foreground">PH lieu - day owed, taken</span>
                       )}
                     </div>
                   </div>
@@ -683,7 +683,7 @@ function MePage() {
             </table>
           </div>
           <p className="mt-1 text-xs text-muted-foreground">
-            {monthTotals.hours}h paid over {monthTotals.days} days worked this month — public holidays are included.
+            {monthTotals.hours}h paid over {monthTotals.days} days worked this month - public holidays are included.
           </p>
         </div>
       )}
@@ -828,7 +828,7 @@ function LeaveDialog({
               {leaveType === 'Annual Vacation' && (
                 <span className="text-xs text-muted-foreground">
                   {plan.length === 0
-                    ? 'No leave months are open to you yet — ask your manager to assign one in Leave Plan.'
+                    ? 'No leave months are open to you yet - ask your manager to assign one in Leave Plan.'
                     : `You may book: ${plan
                         .slice(0, 6)
                         .map(x => `${monthLabel(x.month).split(' ')[0]}${x.days == null ? '' : ` (${x.days}d)`}`)
@@ -970,7 +970,7 @@ function SwapDialog({
             </div>
             {!canPostOpenShift && (
               <p className="text-xs text-muted-foreground">
-                Posting to the Open Shift board is paused until management approves — a 1-to-1 swap with a colleague still
+                Posting to the Open Shift board is paused until management approves - a 1-to-1 swap with a colleague still
                 works.
               </p>
             )}
@@ -1185,7 +1185,7 @@ function SickDialog({ onClose }: { onClose: () => void }) {
             />
           </label>
           <div className="space-y-1">
-            <Label className="text-xs">Note (optional — no medical details)</Label>
+            <Label className="text-xs">Note (optional - no medical details)</Label>
             <Input value={note} maxLength={300} onChange={e => setNote(e.target.value)} />
           </div>
         </div>

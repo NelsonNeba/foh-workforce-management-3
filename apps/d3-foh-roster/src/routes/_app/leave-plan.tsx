@@ -165,7 +165,7 @@ function LeavePlanPage() {
 
       <p className="mt-3 text-xs text-muted-foreground">
         Staff can only request Annual Vacation inside an assigned month, and only within its cap. A manager adds a month by
-        clicking the cell — that is the override, and it stays visible here.
+        clicking the cell - that is the override, and it stays visible here.
       </p>
 
       {edit && editingStaff && (

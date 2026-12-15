@@ -142,7 +142,7 @@ function WeeklyPage() {
               </Button>
             )}
             <ExportMenu
-              items={[{ label: 'Excel — this week (.xlsx)', onSelect: () => exportWeeklyRosterExcel(rota, week) }]}
+              items={[{ label: 'Excel - this week (.xlsx)', onSelect: () => exportWeeklyRosterExcel(rota, week) }]}
             />
           </>
         }

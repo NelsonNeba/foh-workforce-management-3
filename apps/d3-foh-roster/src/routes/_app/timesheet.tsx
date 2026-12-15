@@ -56,11 +56,11 @@ function TimesheetPage() {
             <ExportMenu
               items={[
                 {
-                  label: `This staff member — ${s.name.split(' ')[0]} (.xlsx)`,
+                  label: `This staff member - ${s.name.split(' ')[0]} (.xlsx)`,
                   onSelect: () => exportIndividualTimesheetExcel(rota, s, ym),
                 },
                 {
-                  label: `All staff — ${staff.length} timesheets (.xlsx)`,
+                  label: `All staff - ${staff.length} timesheets (.xlsx)`,
                   onSelect: () => exportBatchTimesheetsExcel(rota, ym),
                 },
               ]}
@@ -81,7 +81,7 @@ function TimesheetPage() {
           </div>
           <div className="text-right">
             {/* On screen the shell already shows the venue; on paper the shell is print:hidden, so this is the
-                only copy — printed, never doubled up on screen. */}
+                only copy - printed, never doubled up on screen. */}
             <div className="hidden text-xs font-semibold uppercase tracking-widest text-muted-foreground print:block print:text-[11px]">
               {VENUE_NAME}
             </div>
@@ -105,7 +105,7 @@ function TimesheetPage() {
             {!days.some(d => rota.get(s.id, d)) && (
               <tr>
                 <td colSpan={5} className="py-6 text-center text-sm text-muted-foreground">
-                  No shifts on the roster for {monthLabel(ym)} — nothing to invoice yet.
+                  No shifts on the roster for {monthLabel(ym)} - nothing to invoice yet.
                 </td>
               </tr>
             )}
@@ -140,13 +140,13 @@ function TimesheetPage() {
             </tr>
             <tr className="text-sm font-normal text-muted-foreground print:text-[11px]">
               <td colSpan={4} className="print:py-0.5">
-                Public holidays — {sum.ph.phNotWorked} paid, not worked · {sum.ph.phWorked} worked
+                Public holidays - {sum.ph.phNotWorked} paid, not worked · {sum.ph.phWorked} worked
               </td>
               <td className="text-right font-mono tabular-nums print:py-0.5">{sum.ph.phIdleHours}</td>
             </tr>
             <tr className="text-sm font-normal text-muted-foreground print:text-[11px]">
               <td colSpan={4} className="print:py-0.5">
-                PH lieu taken — {sum.ph.lieuDays} day(s), paid
+                PH lieu taken - {sum.ph.lieuDays} day(s), paid
               </td>
               <td className="text-right font-mono tabular-nums print:py-0.5">{sum.ph.lieuHours}</td>
             </tr>
@@ -173,7 +173,7 @@ function TimesheetPage() {
             </tr>
             <tr className="text-sm font-normal text-muted-foreground print:text-[11px]">
               <td colSpan={4} className="print:py-0.5">
-                Leave taken — {sum.leave.annual} annual · {sum.leave.sick} sick · {sum.leave.absence} absence ·{' '}
+                Leave taken - {sum.leave.annual} annual · {sum.leave.sick} sick · {sum.leave.absence} absence ·{' '}
                 {sum.leave.unauthorised} unauthorised
               </td>
               <td className="text-right font-mono tabular-nums print:py-0.5">

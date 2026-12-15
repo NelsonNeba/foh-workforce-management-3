@@ -40,7 +40,7 @@ import { DEPT_GROUP_FILTERS, GROUP_FILTERS, type DeptGroupFilter, type GroupFilt
 /**
  * A destructive action that asks first. The app's rule: reversible actions get Undo (the schedule has one),
  * irreversible ones confirm. Before this, cancelling a leave request was a single unconfirmed tap while
- * clearing a roster cell was undoable — the same act, two different conventions.
+ * clearing a roster cell was undoable - the same act, two different conventions.
  */
 export function ConfirmButton({
   children,
@@ -97,7 +97,7 @@ export function ConfirmButton({
 /**
  * Shared error screen for data routes. Without one, a failed read (a dropped request, a
  * FORBIDDEN from an expired session) replaces the page with the router's generic screen
- * and offers no way back — the visitor has to guess that reloading helps.
+ * and offers no way back - the visitor has to guess that reloading helps.
  */
 export function RouteError({ error, reset }: { error: Error; reset: () => void }) {
   return (
@@ -181,7 +181,7 @@ export function PageHeader({
   nav?: ReactNode;
   actions?: ReactNode;
 }) {
-  // Phone: one row — a 15px title and the time stepper beside it, no subtitle. Desktop keeps the
+  // Phone: one row - a 15px title and the time stepper beside it, no subtitle. Desktop keeps the
   // 22/26px title with its subtitle. The subtitle was 1–3 lines of grey explanation on every screen.
   return (
     <div className="mb-3 flex flex-col gap-1.5 sm:mb-5 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-3">
@@ -207,7 +207,7 @@ export function PageHeader({
   );
 }
 
-/** Day stepper for the day-scoped pages — the same pill as MonthNav, so time nav reads once. */
+/** Day stepper for the day-scoped pages - the same pill as MonthNav, so time nav reads once. */
 export function DayNav({ date, onChange }: { date: string; onChange: (d: string) => void }) {
   return (
     <div className="flex h-11 items-center rounded-full border border-border bg-card px-0.5 sm:h-9">
@@ -347,7 +347,7 @@ export function OptionTiles<T extends string>({
             aria-checked={on}
             onClick={() => onChange(o.value)}
             className={cn(
-              'flex h-12 items-center justify-center rounded-xl border text-[13px] font-medium tracking-[-0.01em] transition-colors',
+              'flex h-12 items-center justify-center rounded-xl border text-sm font-semibold tracking-[-0.01em] transition-colors',
               on
                 ? 'border-primary bg-primary text-primary-foreground'
                 : 'border-border bg-card text-foreground hover:bg-muted/60 active:bg-muted',
@@ -519,7 +519,7 @@ export function PageSkeleton() {
           <Skeleton key={i} className="h-20 rounded-lg" />
         ))}
       </div>
-      <Skeleton className="h-90 rounded-lg" />
+      <Skeleton className="h-80 rounded-lg" />
     </div>
   );
 }

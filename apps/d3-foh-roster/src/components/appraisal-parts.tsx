@@ -93,7 +93,7 @@ export function SignOff({ role, name, date, note }: { role: string; name: string
       )}
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{role}</span>
+        <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{role}</span>
         <span
           className={cn(
             'rounded-full px-2 py-0.5 text-[11px] font-semibold',
@@ -103,7 +103,7 @@ export function SignOff({ role, name, date, note }: { role: string; name: string
           {date ? 'Signed' : 'Waiting'}
         </span>
       </div>
-      <div className="mt-2 text-sm font-medium">{name || 'Not set'}</div>
+      <div className="mt-2 text-sm font-semibold">{name || 'Not set'}</div>
       <div className="text-xs text-muted-foreground">{date ? `Signed ${date}` : 'Not signed yet'}</div>
       {note && <p className="mt-2 whitespace-pre-wrap text-xs text-muted-foreground">“{note}”</p>}
     </div>

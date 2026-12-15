@@ -49,7 +49,7 @@ export function AwayBlocks({ staff }: { staff: Staff[] }) {
           <h2 className="text-xs font-semibold tracking-tight">Away on a block</h2>
           <p className="mt-0.5 text-xs text-muted-foreground">
             Maternity, parental and bereavement leave. Auto-schedule never drafts anyone inside a block, and a block wins
-            over the grid — press Paint to write it into the roster.
+            over the grid - press Paint to write it into the roster.
           </p>
         </div>
         <Button
@@ -175,17 +175,17 @@ function BlockDialog({ person, staff, onClose }: { person: Staff; staff: Staff[]
           {kind === 'Parental' && parentalLate && (
             <p className="col-span-2 text-xs text-warning">
               Parental leave has to be taken within six months of the birth
-              {birth ? ` — by ${parentalEnd}` : ' (no birth date on this record)'}.
+              {birth ? ` - by ${parentalEnd}` : ' (no birth date on this record)'}.
             </p>
           )}
           {overMaternity && (
             <p className="col-span-2 text-xs text-warning">
-              Maternity leave is {LEAVE_DEFAULT_DAYS.Maternity} days under Art. 30 — this block is {spanDays(from, to)}.
+              Maternity leave is {LEAVE_DEFAULT_DAYS.Maternity} days under Art. 30 - this block is {spanDays(from, to)}.
             </p>
           )}
           {overParental && (
             <p className="col-span-2 text-xs text-warning">
-              Parental leave is {LEAVE_DEFAULT_DAYS.Parental} working days under Art. 32 — this block covers {working}.
+              Parental leave is {LEAVE_DEFAULT_DAYS.Parental} working days under Art. 32 - this block covers {working}.
             </p>
           )}
           {from === '' && (

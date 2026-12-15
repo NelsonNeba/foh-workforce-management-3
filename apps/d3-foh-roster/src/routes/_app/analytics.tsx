@@ -339,10 +339,10 @@ function AnalyticsPage() {
         title="Insights"
         subtitle={
           tab === 'overview'
-            ? `Last ${period} days against the ${period} before it — hours, coverage and absence`
+            ? `Last ${period} days against the ${period} before it - hours, coverage and absence`
             : tab === 'coverage'
               ? `${monthLabel(ym)} · coverage, hourly staffing and relief`
-              : `Monthly hours, fatigue metrics & rule audit — ${monthLabel(ym)}`
+              : `Monthly hours, fatigue metrics & rule audit - ${monthLabel(ym)}`
         }
         nav={
           tab === 'overview' ? (
@@ -365,7 +365,7 @@ function AnalyticsPage() {
         actions={
           tab === 'totals' || tab === 'compliance' ? (
             <ExportMenu
-              items={[{ label: 'Excel — one row per staff member', onSelect: () => exportMonthlyTotalsExcel(rota, ym) }]}
+              items={[{ label: 'Excel - one row per staff member', onSelect: () => exportMonthlyTotalsExcel(rota, ym) }]}
             />
           ) : undefined
         }
@@ -673,7 +673,7 @@ function AnalyticsPage() {
         <TabsContent value="compliance" className="mt-0 space-y-2">
           <section className={frame}>
             <h2 className="border-b border-border px-4 py-2.5 text-xs font-semibold">
-              Compliance audit — weekly days vs cap
+              Compliance audit - weekly days vs cap
             </h2>
             <table className="w-full min-w-[760px] border-separate border-spacing-0 text-xs">
               <thead className="bg-muted text-xs text-muted-foreground">

@@ -47,10 +47,10 @@ export function InstallAppPopover() {
   };
 
   return (
-    <div className="fixed inset-x-3 bottom-20 z-50 flex items-start gap-3 rounded-xl border border-border bg-card p-3 shadow-lg sm:inset-x-auto sm:bottom-20 sm:right-4 sm:w-72 print:hidden">
+    <div className="fixed inset-x-3 bottom-[calc(3.5rem+env(safe-area-inset-bottom)+0.5rem)] z-50 flex items-start gap-3 rounded-xl border border-border bg-card p-3 shadow-lg sm:inset-x-auto sm:bottom-20 sm:right-4 sm:w-72 print:hidden">
       <div className="min-w-0 flex-1">
         <p className="text-sm font-semibold">Install this app</p>
-        <p className="mt-0.5 text-xs text-muted-foreground">Your shifts one tap away — full screen, no browser bar.</p>
+        <p className="mt-0.5 text-xs text-muted-foreground">Your shifts one tap away - full screen, no browser bar.</p>
         <p className="mt-1 text-xs text-muted-foreground">{hint}</p>
         <div className="mt-2.5 flex gap-2">
           {prompt && (

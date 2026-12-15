@@ -243,7 +243,7 @@ export function TeamPanel({
         <div className="grid gap-2 pb-3 lg:grid-cols-2">
           {' '}
           <Panel
-            title={`Birthdays — next ${o.window} days`}
+            title={`Birthdays - next ${o.window} days`}
             subtitle={o.canSeeBirthdays ? 'date of birth is manager-only' : undefined}
           >
             {!o.canSeeBirthdays ? (
@@ -251,7 +251,7 @@ export function TeamPanel({
             ) : o.birthdays.length === 0 ? (
               <p className="text-xs text-muted-foreground">
                 {o.coverage.birthDates === 0
-                  ? 'No birth dates recorded yet — add them in Setup.'
+                  ? 'No birth dates recorded yet - add them in Setup.'
                   : `None in the next ${o.window} days.`}
               </p>
             ) : (
@@ -267,11 +267,11 @@ export function TeamPanel({
               </ul>
             )}
           </Panel>
-          <Panel title={`Work anniversaries — next ${o.window} days`} subtitle="from hire dates">
+          <Panel title={`Work anniversaries - next ${o.window} days`} subtitle="from hire dates">
             {o.anniversaries.length === 0 ? (
               <p className="text-xs text-muted-foreground">
                 {o.coverage.hireDates === 0
-                  ? 'No hire dates recorded yet — add them in Setup.'
+                  ? 'No hire dates recorded yet - add them in Setup.'
                   : `None in the next ${o.window} days.`}
               </p>
             ) : (

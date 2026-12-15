@@ -146,7 +146,7 @@ function Editor({ ym }: { ym: string }) {
   });
   const undoApply = useRosterMutation(
     (payload: ApplyPayload) => saveEntries({ data: payload }),
-    'Draft undone — the roster is back to how it was',
+    'Draft undone - the roster is back to how it was',
   );
 
   const publish = useRosterMutation(
@@ -160,7 +160,7 @@ function Editor({ ym }: { ym: string }) {
           code: beforeByKey.get(`${e.staffId}|${e.date}`) ?? '',
         })),
       };
-      toast.success('Draft applied — empty cells filled, nothing overwritten', {
+      toast.success('Draft applied - empty cells filled, nothing overwritten', {
         duration: 12000,
         action: { label: 'Undo', onClick: () => undoApply.mutate(restore) },
       });
@@ -604,7 +604,7 @@ function Editor({ ym }: { ym: string }) {
 }
 const PAT_DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
-/** "07-18 Mon–Fri · Off Sat–Sun" — the rotation a reader can sanity-check at a glance. */
+/** "07-18 Mon–Fri · Off Sat–Sun" - the rotation a reader can sanity-check at a glance. */
 function patternSummary(pat: string[]): string {
   const out: string[] = [];
   let i = 0;

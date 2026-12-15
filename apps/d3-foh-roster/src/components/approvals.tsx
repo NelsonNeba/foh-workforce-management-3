@@ -65,7 +65,7 @@ function ApproveLeaveButton({ leaveId, pending, onApprove }: { leaveId: string; 
             {isFetching
               ? 'Checking what this replaces…'
               : list.length === 0
-                ? 'No working shifts fall inside these dates — the rota is untouched.'
+                ? 'No working shifts fall inside these dates - the rota is untouched.'
                 : `This replaces ${list.length} working shift${list.length === 1 ? '' : 's'}: ${list
                     .map(x => `${shortDate(x.date)} ${x.code}`)
                     .join(' · ')}.`}
@@ -80,7 +80,7 @@ function ApproveLeaveButton({ leaveId, pending, onApprove }: { leaveId: string; 
           )}
           {data && data.phDays > 0 && (
             <p className="text-xs text-muted-foreground">
-              {data.charged}d charged — {data.phDays} public holiday{data.phDays === 1 ? '' : 's'} fall inside these dates.
+              {data.charged}d charged - {data.phDays} public holiday{data.phDays === 1 ? '' : 's'} fall inside these dates.
             </p>
           )}
         </AlertDialogHeader>
@@ -121,13 +121,13 @@ export function UnifiedApprovals({
     res => {
       if (res?.overwritten?.length) {
         toast.warning(
-          `Approved — ${res.overwritten.length} rostered shift${res.overwritten.length === 1 ? '' : 's'} replaced (${res.overwritten.join(', ')})`,
+          `Approved - ${res.overwritten.length} rostered shift${res.overwritten.length === 1 ? '' : 's'} replaced (${res.overwritten.join(', ')})`,
         );
       }
       // The same rules the grid reports, checked again after an approval.
       const w = (res as { warnings?: { length: number } })?.warnings;
       if (w && w.length > 0) {
-        toast.warning(`${w.length} rule warning${w.length === 1 ? '' : 's'} after this approval — check the schedule`);
+        toast.warning(`${w.length} rule warning${w.length === 1 ? '' : 's'} after this approval - check the schedule`);
       }
     },
   );

@@ -12,7 +12,7 @@ import { Badge } from '@project/components/ui/badge';
 import { Progress } from '@project/components/ui/progress';
 import { Tabs, TabsList, TabsTrigger } from '@project/components/ui/tabs';
 import { cn } from '@project/components/lib/utils';
-import { PageHeader, PageSkeleton, RouteError } from '../../components/bits';
+import { ConfirmButton, PageHeader, PageSkeleton, RouteError } from '../../components/bits';
 import { ItemDialog, type ItemDraft } from '../../components/onboarding-item-dialog';
 import { addDefaultOnboarding, getOnboarding, removeOnboardingItem, toggleOnboardingStep } from '../../lib/onboarding.functions';
 
@@ -70,7 +70,7 @@ function OnboardingPage() {
         <EmptyChecklist />
       ) : (
         <div className="grid gap-4 lg:grid-cols-[300px_minmax(0,1fr)]">
-          <aside className="space-y-3 rounded-xl border bg-card p-3">
+          <aside className="space-y-3 rounded-lg border bg-card p-3">
             <Tabs value={scope} onValueChange={v => setScope(v as 'new' | 'all')}>
               <TabsList className="grid w-full grid-cols-2">
                 <TabsTrigger value="new">New hires</TabsTrigger>
@@ -95,7 +95,7 @@ function OnboardingPage() {
           {selected ? (
             <Checklist person={selected} items={data.items} done={done} progress={data.progress} onEdit={i => setEditing(i)} />
           ) : (
-            <div className="grid place-items-center rounded-xl border bg-card p-10 text-sm text-muted-foreground">Pick someone to see their checklist.</div>
+            <div className="grid place-items-center rounded-lg border bg-card p-10 text-sm text-muted-foreground">Pick someone to see their checklist.</div>
           )}
         </div>
       )}
@@ -108,7 +108,7 @@ function PersonRow({ person, done, total, active, onClick }: { person: Person; d
   const d = daysIn(person);
   return (
     <li>
-      <button type="button" onClick={onClick} className={cn('w-full rounded-lg px-3 py-2 text-left transition-colors', active ? 'bg-secondary text-secondary-foreground' : 'hover:bg-muted')}>
+      <button type="button" onClick={onClick} className={cn('w-full rounded-lg px-3 py-2 text-left transition-colors', active ? 'bg-primary/10 text-primary' : 'hover:bg-muted')}>
         <div className="flex items-center justify-between gap-2">
           <span className="min-w-0 truncate text-sm font-semibold">{person.name}</span>
           <span className="shrink-0 text-xs opacity-80">{done}/{total}</span>
@@ -127,15 +127,15 @@ function Checklist({ person, items, done, progress, onEdit }: { person: Person; 
   const count = items.filter(i => done.has(`${person.id}:${i.id}`)).length;
   const sections = [...new Set(items.map(i => i.section))];
   return (
-    <section className="rounded-xl border bg-card">
+    <section className="rounded-lg border bg-card">
       <header className="flex flex-wrap items-center gap-3 border-b p-4">
         <div className="grid h-10 w-10 place-items-center rounded-full bg-primary text-primary-foreground"><UserPlus className="h-5 w-5" /></div>
         <div className="min-w-0 flex-1">
-          <h2 className="truncate text-lg font-semibold">{person.name}</h2>
+          <h2 className="truncate text-sm font-semibold">{person.name}</h2>
           <p className="text-sm text-muted-foreground">{person.hireDate ? `Hired ${format(parseISO(person.hireDate), 'd MMM yyyy')}` : 'Add a hire date in Setup to see due dates'}</p>
         </div>
         <div className="w-full sm:w-48">
-          <div className="mb-1 text-right text-sm font-semibold">{count === total ? 'All done 🎉' : `${count} of ${total} done`}</div>
+          <div className="mb-1 text-right text-sm font-semibold">{count === total ? 'All done' : `${count} of ${total} done`}</div>
           <Progress value={total ? (count / total) * 100 : 0} className="h-2" />
         </div>
       </header>
@@ -180,8 +180,19 @@ function StepRow({ person, item, checked, info, onEdit }: { person: Person; item
       </label>
       {due && !shown && <Badge variant={overdue ? 'destructive' : 'outline'} className="shrink-0">{overdue ? 'Overdue' : `Due ${format(due, 'd MMM')}`}</Badge>}
       <div className="flex shrink-0 gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100">
-        <Button variant="ghost" size="icon" className="h-7 w-7" onClick={onEdit} aria-label="Edit step"><Pencil className="h-3.5 w-3.5" /></Button>
-        <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => remove.mutate()} disabled={remove.isPending} aria-label="Remove step"><Trash2 className="h-3.5 w-3.5" /></Button>
+        <Button variant="ghost" size="icon" className="h-11 w-11 sm:h-9 sm:w-9" onClick={onEdit} aria-label="Edit step"><Pencil className="h-3.5 w-3.5" /></Button>
+        <ConfirmButton
+          variant="ghost"
+          className="h-11 w-11 rounded-full p-0 sm:h-9 sm:w-9"
+          title="Remove this step?"
+          description={`"${item.title}" will be removed from every person's checklist.`}
+          confirmLabel="Remove step"
+          onConfirm={() => remove.mutate()}
+          disabled={remove.isPending}
+          ariaLabel="Remove step"
+        >
+          <Trash2 className="h-3.5 w-3.5" />
+        </ConfirmButton>
       </div>
     </li>
   );
@@ -195,9 +206,9 @@ function EmptyChecklist() {
     onError: e => toast.error(e.message),
   });
   return (
-    <div className="grid place-items-center gap-3 rounded-xl border bg-card p-10 text-center">
+    <div className="grid place-items-center gap-3 rounded-lg border bg-card p-10 text-center">
       <ListChecks className="h-8 w-8 text-muted-foreground" />
-      <h2 className="text-lg font-semibold">No onboarding checklist yet</h2>
+      <h2 className="text-sm font-semibold">No onboarding checklist yet</h2>
       <p className="max-w-md text-sm text-muted-foreground">Start with our FOH starter list (contract, visa copies, uniform, POS login, allergen walkthrough and more), then tweak it to fit.</p>
       <Button className="rounded-full" onClick={() => seed.mutate()} disabled={seed.isPending}>{seed.isPending ? 'Adding…' : 'Use the starter checklist'}</Button>
     </div>

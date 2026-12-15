@@ -89,6 +89,22 @@ const ADMIN_GROUPS: { label: string; items: NavItem[] }[] = [
 
 const ALL_ITEMS: NavItem[] = [...ADMIN_GROUPS.flatMap(g => g.items), { to: '/me', label: 'My Shifts', icon: Smartphone }];
 
+/** Tracks the browser's online state so the shell can say when the roster on screen may be stale. */
+function useOnline() {
+  const [online, setOnline] = useState(() => (typeof navigator === 'undefined' ? true : navigator.onLine));
+  useEffect(() => {
+    const up = () => setOnline(true);
+    const down = () => setOnline(false);
+    window.addEventListener('online', up);
+    window.addEventListener('offline', down);
+    return () => {
+      window.removeEventListener('online', up);
+      window.removeEventListener('offline', down);
+    };
+  }, []);
+  return online;
+}
+
 /** Light/dark, persisted per device. __root applies it before first paint so there is no flash. */
 function useTheme() {
   const [dark, setDark] = useState(false);
@@ -178,6 +194,7 @@ function Layout() {
     if (!me.isAdmin && path !== '/' && !path.startsWith('/me')) void navigate({ to: '/me' });
   }, [me.isAdmin, path, navigate]);
   const { dark, toggle: toggleTheme } = useTheme();
+  const online = useOnline();
   const { collapsed, toggle: toggleCollapsed } = useCollapsed();
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -299,7 +316,7 @@ function Layout() {
 
   return (
     <div className="flex min-h-screen flex-col bg-background lg:flex-row">
-      {/* Mobile / Tablet bar (< lg): one row, 56px — the same height as the tab bar below it. */}
+      {/* Mobile / Tablet bar (< lg): one row, 56px - the same height as the tab bar below it. */}
       <header className="sticky top-0 z-40 print:hidden lg:hidden">
         <div className="flex h-14 items-center gap-2 border-b border-white/10 bg-[hsl(var(--chrome))] px-2 text-white">
           <button
@@ -437,10 +454,18 @@ function Layout() {
 
       {/* Main Content Area */}
       <main className="min-w-0 flex-1 px-3.5 pb-28 pt-4 sm:px-5 md:p-6 lg:pb-8 print:p-0">
+        {!online && (
+          <div
+            role="status"
+            className="mb-3 rounded-lg border border-warning-border bg-warning-subtle px-3 py-2 text-xs text-warning print:hidden"
+          >
+            You're offline - showing the last loaded roster.
+          </div>
+        )}
         <Outlet />
       </main>
 
-      {/* Mobile Bottom Tab Bar (< lg) — always present, so the pb-28 above is always used. */}
+      {/* Mobile Bottom Tab Bar (< lg) - always present, so the pb-28 above is always used. */}
       <nav
         aria-label="Quick navigation"
         className="pb-safe fixed inset-x-0 bottom-0 z-40 flex h-14 items-center justify-around border-t border-border bg-background px-1.5 print:hidden lg:hidden"

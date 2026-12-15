@@ -208,7 +208,7 @@ function SickPage() {
     <div>
       <PageHeader
         title="Absence Log"
-        subtitle="One row per sickness episode per calendar month. Record status and evidence only — never the medical reason."
+        subtitle="One row per sickness episode per calendar month. Record status and evidence only - never the medical reason."
         nav={
           <div className="flex items-center gap-1.5">
             {viewSwitch}
@@ -238,7 +238,7 @@ function SickPage() {
       {yearRows.length > 0 && (
         <div className="mb-4 overflow-x-auto rounded-lg border border-border bg-card">
           <div className="border-b border-border px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            {ym.slice(0, 4)} to date — spells, days and Bradford
+            {ym.slice(0, 4)} to date - spells, days and Bradford
           </div>
           <table className="w-full min-w-[520px] text-xs">
             <thead className="text-[10px] uppercase tracking-wide text-muted-foreground">
@@ -250,7 +250,7 @@ function SickPage() {
                 <th className="px-2 py-1 text-right font-semibold">Days</th>
                 <th
                   className="px-3.5 py-1 text-right font-semibold"
-                  title="Spells squared x days — 100 is the usual trigger"
+                  title="Spells squared x days - 100 is the usual trigger"
                 >
                   Bradford
                 </th>
@@ -539,7 +539,7 @@ function SickDialog({ draft, rota, onClose }: { draft: Draft; rota: Rota; onClos
           )}
           {crosses && (
             <p className="rounded-lg bg-warning-subtle p-2 text-xs text-warning">
-              This episode crosses a month end — it will be saved as one row per calendar month.
+              This episode crosses a month end - it will be saved as one row per calendar month.
             </p>
           )}
           <div className="grid grid-cols-2 gap-2.5">

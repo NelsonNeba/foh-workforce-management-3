@@ -75,7 +75,7 @@ function CriteriaSection({
               const levels = levelsFor(criterion.anchors);
               return (
                 <div key={criterion.id} className="rounded-lg border border-border bg-card p-3">
-                  <div className="text-sm font-medium">{criterion.criterion}</div>
+                  <div className="text-sm font-semibold">{criterion.criterion}</div>
                   <Select
                     value={rating?.level || 'none'}
                     onValueChange={value => {
@@ -383,7 +383,7 @@ function AppraisalDetail() {
                 />
                 <div className="flex flex-wrap items-center gap-3 rounded-xl bg-accent/60 p-4">
                   <div>
-                    <div className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                    <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                       Overall job performance
                     </div>
                     <div className="mt-1 flex items-baseline gap-2">

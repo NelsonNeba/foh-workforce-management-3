@@ -76,7 +76,7 @@ export function MyReviews() {
           <div key={review.id} className="rounded-lg border border-border bg-card p-4">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <div className="text-sm font-medium">
+                <div className="text-sm font-semibold">
                   {review.kind === '90-day' ? '90-day check-in' : `${review.cycle} review`}
                 </div>
                 <div className="text-xs text-muted-foreground">
@@ -126,7 +126,7 @@ export function MyReviews() {
                 <Label htmlFor={`obj-${review.id}`}>Objectives for the next 12 months (optional)</Label>
                 <p className="text-xs text-muted-foreground">
                   One per line. The form says objectives are set jointly, so what you write here is what your manager reviews
-                  with you — nothing is agreed until you both sign it off.
+                  with you - nothing is agreed until you both sign it off.
                 </p>
                 <Textarea
                   id={`obj-${review.id}`}
@@ -158,7 +158,7 @@ export function MyReviews() {
                 {review.band && (
                   <div className="flex items-center gap-2 text-sm">
                     <span className="text-muted-foreground">Outcome</span>
-                    <span className="font-medium">{review.band}</span>
+                    <span className="font-semibold">{review.band}</span>
                     {review.goalMark && (
                       <span className="text-xs text-muted-foreground">· goals {review.goalMark.toLowerCase()}</span>
                     )}
@@ -229,7 +229,7 @@ export function MyReviews() {
                 ) : (
                   <p className="text-xs text-muted-foreground">
                     Acknowledged {review.acknowledgedOn || 'without a date'}
-                    {review.acknowledgeNote ? ` — “${review.acknowledgeNote}”` : ''}
+                    {review.acknowledgeNote ? ` - “${review.acknowledgeNote}”` : ''}
                   </p>
                 )}
               </div>

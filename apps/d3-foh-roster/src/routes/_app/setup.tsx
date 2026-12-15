@@ -138,7 +138,7 @@ function RulesTab({ rota }: { rota: Rota }) {
           <div>
             <Label className="text-sm font-normal">Venue UTC offset (hours, Dubai = 4)</Label>
             <p className="text-xs text-muted-foreground">
-              Decides when "today" turns over — for the server and for every browser.
+              Decides when "today" turns over - for the server and for every browser.
             </p>
           </div>
           <Input

@@ -36,7 +36,7 @@ export function ScheduleHealth({
   return (
     <div className="flex flex-wrap items-center gap-1 text-[11px] sm:text-xs" role="group" aria-label="Schedule checks">
       {total === 0 ? (
-        <span className="inline-flex items-center gap-1 rounded-md bg-success-subtle px-2 py-1 font-medium text-success">
+        <span className="inline-flex items-center gap-1 rounded-md bg-success-subtle px-2 py-1 font-semibold text-success">
           ✓ This week is clear
         </span>
       ) : (
@@ -82,7 +82,7 @@ export function IssueNavigator({
       <span className={cn('font-semibold', TONE[item.kind])}>{CHECK_LABEL[item.kind]}</span>
       <span className="min-w-0 flex-1 truncate">
         {item.staffName ? `${item.staffName} · ` : ''}
-        <span className="font-mono">{shortDate(item.date)}</span> — {item.reason}
+        <span className="font-mono">{shortDate(item.date)}</span> - {item.reason}
       </span>
       <span className="shrink-0 tabular-nums text-muted-foreground">
         {index + 1}/{checks.length}

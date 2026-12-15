@@ -37,7 +37,7 @@ export function SchedulePublish({
   publishing: boolean;
   warningCount: number;
   view: { from: string; to: string };
-  /** Bumped by anything outside this button — the health strip's Unpublished count — to open the review. */
+  /** Bumped by anything outside this button - the health strip's Unpublished count - to open the review. */
   className?: string;
 }) {
   const [open, setOpen] = useState(false);
@@ -48,7 +48,7 @@ export function SchedulePublish({
     setBusy(true);
     try {
       if (!(await drain())) {
-        toast.error('Some edits have not saved yet — retry the save, then publish.');
+        toast.error('Some edits have not saved yet - retry the save, then publish.');
         return;
       }
       setSummary(await previewPublish());

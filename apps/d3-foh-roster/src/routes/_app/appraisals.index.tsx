@@ -118,7 +118,7 @@ function AppraisalsPage() {
         >
           <ChevronLeft className="size-4" />
         </Button>
-        <span className="text-sm font-medium tabular-nums">{year}</span>
+        <span className="text-sm font-semibold tabular-nums">{year}</span>
         <Button variant="outline" size="sm" onClick={() => navigate({ search: { year: year + 1 } })} aria-label="Next year">
           <ChevronRight className="size-4" />
         </Button>
@@ -158,12 +158,12 @@ function AppraisalsPage() {
         <table className="w-full text-sm">
           <thead className="border-b border-border text-xs uppercase text-muted-foreground">
             <tr>
-              <th className="px-3 py-2 text-left font-medium">Name</th>
-              <th className="px-3 py-2 text-left font-medium">Group</th>
-              <th className="px-3 py-2 text-left font-medium">Kind</th>
-              <th className="px-3 py-2 text-left font-medium">Status</th>
-              <th className="px-3 py-2 text-left font-medium">Reviewer</th>
-              <th className="px-3 py-2 text-right font-medium">Due</th>
+              <th className="px-3 py-2 text-left font-semibold">Name</th>
+              <th className="px-3 py-2 text-left font-semibold">Group</th>
+              <th className="px-3 py-2 text-left font-semibold">Kind</th>
+              <th className="px-3 py-2 text-left font-semibold">Status</th>
+              <th className="px-3 py-2 text-left font-semibold">Reviewer</th>
+              <th className="px-3 py-2 text-right font-semibold">Due</th>
               <th className="px-3 py-2" />
             </tr>
           </thead>
@@ -199,7 +199,7 @@ function AppraisalsPage() {
                       <Link
                         to="/appraisals/$id"
                         params={{ id: review.id }}
-                        className="text-sm font-medium text-primary hover:underline"
+                        className="text-sm font-semibold text-primary hover:underline"
                       >
                         Review →
                       </Link>
