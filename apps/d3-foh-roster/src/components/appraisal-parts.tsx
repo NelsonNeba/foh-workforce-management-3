@@ -1,3 +1,4 @@
+import { VisualElement, VisualScope } from './visual-content';
 import { useState, type ReactNode } from 'react';
 import { Check, ChevronDown, FileDown, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
@@ -12,13 +13,13 @@ const STEPS = ['Self review', 'Manager review', 'Discussed', 'Acknowledged'] as 
 export function ReviewSteps({ status }: { status: string }) {
   const at = Math.max(0, STEPS.indexOf((status === 'Not started' ? 'Self review' : status) as (typeof STEPS)[number]));
   return (
-    <ol className="flex w-full items-center gap-1 sm:gap-2" aria-label="Appraisal progress">
+    <VisualElement as="ol" visualId="components-appraisal-parts-tsx-ol-15-4" className="flex w-full items-center gap-1 sm:gap-2" aria-label="Appraisal progress">
       {STEPS.map((step, i) => {
         const done = i < at || status === 'Acknowledged';
         const current = i === at && status !== 'Acknowledged';
         return (
-          <li key={step} className="flex flex-1 items-center gap-1 sm:gap-2">
-            <span
+          <VisualElement as="li" visualId="components-appraisal-parts-tsx-li-20-10" visualInstance={step} key={step} className="flex flex-1 items-center gap-1 sm:gap-2">
+            <VisualElement as="span" visualId="components-appraisal-parts-tsx-span-21-12"
               className={cn(
                 'flex size-6 shrink-0 items-center justify-center rounded-full border text-xs font-semibold',
                 done && 'border-primary bg-primary text-primary-foreground',
@@ -27,15 +28,15 @@ export function ReviewSteps({ status }: { status: string }) {
               )}
             >
               {done ? <Check className="size-3.5" /> : i + 1}
-            </span>
-            <span className={cn('hidden text-xs sm:inline', current ? 'font-semibold' : 'text-muted-foreground')}>
+            </VisualElement>
+            <VisualElement as="span" visualId="components-appraisal-parts-tsx-span-31-12" className={cn('hidden text-xs sm:inline', current ? 'font-semibold' : 'text-muted-foreground')}>
               {step}
-            </span>
-            {i < STEPS.length - 1 && <span className={cn('h-px flex-1', done ? 'bg-primary' : 'bg-border')} />}
-          </li>
+            </VisualElement>
+            {i < STEPS.length - 1 && <VisualElement as="span" visualId="components-appraisal-parts-tsx-span-34-37" className={cn('h-px flex-1', done ? 'bg-primary' : 'bg-border')} />}
+          </VisualElement>
         );
       })}
-    </ol>
+    </VisualElement>
   );
 }
 
@@ -57,56 +58,56 @@ export function FormSection({
 }) {
   const [open, setOpen] = useState(defaultOpen);
   return (
-    <section className="rounded-xl border border-border bg-background">
-      <button
+    <VisualElement as="section" visualId="components-appraisal-parts-tsx-section-60-4" className="rounded-xl border border-border bg-background">
+      <VisualElement as="button" visualId="components-appraisal-parts-tsx-button-61-6"
         type="button"
         onClick={() => setOpen(o => !o)}
         className="flex w-full items-center gap-3 px-4 py-3 text-left active:scale-100"
         aria-expanded={open}
       >
         {number !== undefined && (
-          <span
+          <VisualElement as="span" visualId="components-appraisal-parts-tsx-span-68-10"
             className={cn(
               'flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold',
               done ? 'bg-success-subtle text-success' : 'bg-accent text-accent-foreground',
             )}
           >
             {done ? <Check className="size-4" /> : number}
-          </span>
+          </VisualElement>
         )}
-        <span className="flex-1 text-base font-semibold">{title}</span>
-        {status && <span className="text-xs text-muted-foreground">{status}</span>}
+        <VisualElement as="span" visualId="components-appraisal-parts-tsx-span-77-8" className="flex-1 text-base font-semibold">{title}</VisualElement>
+        {status && <VisualElement as="span" visualId="components-appraisal-parts-tsx-span-78-19" className="text-xs text-muted-foreground">{status}</VisualElement>}
         <ChevronDown className={cn('size-4 text-muted-foreground transition-transform', open && 'rotate-180')} />
-      </button>
-      {open && <div className="space-y-4 border-t border-border px-4 py-4">{children}</div>}
-    </section>
+      </VisualElement>
+      {open && <VisualElement as="div" visualId="components-appraisal-parts-tsx-div-81-15" className="space-y-4 border-t border-border px-4 py-4">{children}</VisualElement>}
+    </VisualElement>
   );
 }
 
 /** One signature box: who signs, when, and whether it is done. */
 export function SignOff({ role, name, date, note }: { role: string; name: string; date: string; note?: string }) {
   return (
-    <div
+    <VisualElement as="div" visualId="components-appraisal-parts-tsx-div-89-4"
       className={cn(
         'rounded-xl border p-3',
         date ? 'border-success-border bg-success-subtle/40' : 'border-dashed border-border',
       )}
     >
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{role}</span>
-        <span
+      <VisualElement as="div" visualId="components-appraisal-parts-tsx-div-95-6" className="flex items-center justify-between gap-2">
+        <VisualElement as="span" visualId="components-appraisal-parts-tsx-span-96-8" className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{role}</VisualElement>
+        <VisualElement as="span" visualId="components-appraisal-parts-tsx-span-97-8"
           className={cn(
             'rounded-full px-2 py-0.5 text-[11px] font-semibold',
             date ? 'bg-success-subtle text-success' : 'bg-muted text-muted-foreground',
           )}
         >
           {date ? 'Signed' : 'Waiting'}
-        </span>
-      </div>
-      <div className="mt-2 text-sm font-semibold">{name || 'Not set'}</div>
-      <div className="text-xs text-muted-foreground">{date ? `Signed ${date}` : 'Not signed yet'}</div>
-      {note && <p className="mt-2 whitespace-pre-wrap text-xs text-muted-foreground">“{note}”</p>}
-    </div>
+        </VisualElement>
+      </VisualElement>
+      <VisualElement as="div" visualId="components-appraisal-parts-tsx-div-106-6" className="mt-2 text-sm font-semibold">{name || 'Not set'}</VisualElement>
+      <VisualElement as="div" visualId="components-appraisal-parts-tsx-div-107-6" className="text-xs text-muted-foreground">{date ? `Signed ${date}` : 'Not signed yet'}</VisualElement>
+      {note && <VisualElement as="p" visualId="components-appraisal-parts-tsx-p-108-15" className="mt-2 whitespace-pre-wrap text-xs text-muted-foreground">“{note}”</VisualElement>}
+    </VisualElement>
   );
 }
 
@@ -121,9 +122,9 @@ export function PdfButton({ appraisalId }: { appraisalId: string }) {
     onError: (e: Error) => toast.error(e.message),
   });
   return (
-    <Button variant="outline" size="sm" onClick={() => pdf.mutate()} disabled={pdf.isPending}>
+    <VisualElement as={Button} visualId="components-appraisal-parts-tsx-Button-124-4" variant="outline" size="sm" onClick={() => pdf.mutate()} disabled={pdf.isPending}>
       {pdf.isPending ? <Loader2 className="size-4 animate-spin" /> : <FileDown className="size-4" />}
       {pdf.isPending ? 'Preparing PDF…' : 'Print / PDF'}
-    </Button>
+    </VisualElement>
   );
 }

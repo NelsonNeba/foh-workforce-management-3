@@ -1,3 +1,4 @@
+import { VisualElement, VisualScope } from '../../components/visual-content';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
@@ -110,36 +111,36 @@ function PhPage() {
   const hasFilters = filter !== 'All' || statusFilter !== 'All' || q.trim() !== '' || sort !== null;
 
   return (
-    <div className="flex flex-col">
-      <PageHeader
+    <VisualElement as="div" visualId="routes--app-ph-tsx-div-113-4" className="flex flex-col">
+      <VisualScope visualId="routes--app-ph-tsx-PageHeader-114-6"><PageHeader
         title="PH & Lieu Ledger"
         subtitle={`Working a public holiday earns ${data.settings.phLieuRate.toFixed(1)} day in lieu. Balance = b/f + earned + adjustments − taken.`}
-        nav={<RouteMonthNav ym={ym} />}
+        nav={<VisualScope visualId="routes--app-ph-tsx-RouteMonthNav-117-13"><RouteMonthNav ym={ym} /></VisualScope>}
         actions={
           <>
-            <Button className="h-9 rounded-full px-5 text-xs font-normal" onClick={() => setLieuOpen(true)}>
+            <VisualElement as={Button} visualId="routes--app-ph-tsx-Button-120-12" className="h-9 rounded-full px-5 text-xs font-normal" onClick={() => setLieuOpen(true)}>
               <Plus className="mr-1.5 h-3.5 w-3.5" />
               Ledger entry
-            </Button>
+            </VisualElement>
           </>
         }
-      />
-      <div className="mb-6 grid grid-cols-2 gap-4 md:grid-cols-5" data-foh-element="summary" style={{ order: visualBlocks.indexOf('summary') }}>
-        <Stat label="PH days on calendar" value={data.holidays.length} />
-        <Stat label="PH worked (staff-days)" value={total('phWorked')} />
-        <Stat label="Lieu earned" value={total('earned').toFixed(1)} />
-        <Stat label="Lieu taken" value={total('taken').toFixed(1)} />
-        <Stat
+      /></VisualScope>
+      <VisualElement as="div" visualId="routes--app-ph-tsx-div-127-6" className="mb-6 grid grid-cols-2 gap-4 md:grid-cols-5" data-foh-element="summary" style={{ order: visualBlocks.indexOf('summary') }}>
+        <VisualScope visualId="routes--app-ph-tsx-Stat-128-8"><Stat label="PH days on calendar" value={data.holidays.length} /></VisualScope>
+        <VisualScope visualId="routes--app-ph-tsx-Stat-129-8"><Stat label="PH worked (staff-days)" value={total('phWorked')} /></VisualScope>
+        <VisualScope visualId="routes--app-ph-tsx-Stat-130-8"><Stat label="Lieu earned" value={total('earned').toFixed(1)} /></VisualScope>
+        <VisualScope visualId="routes--app-ph-tsx-Stat-131-8"><Stat label="Lieu taken" value={total('taken').toFixed(1)} /></VisualScope>
+        <VisualScope visualId="routes--app-ph-tsx-Stat-132-8"><Stat
           label={`Staff over ${alert.toFixed(1)} days`}
           value={rows.filter(r => r.l.balance > alert).length}
           tone={rows.some(r => r.l.balance > alert) ? 'bad' : 'good'}
-        />
-      </div>
-      <div data-foh-element="holidays" style={{ order: visualBlocks.indexOf('holidays') }}><HolidayCalendar rota={rota} /></div>
+        /></VisualScope>
+      </VisualElement>
+      <VisualElement as="div" visualId="routes--app-ph-tsx-div-138-6" data-foh-element="holidays" style={{ order: visualBlocks.indexOf('holidays') }}><VisualScope visualId="routes--app-ph-tsx-HolidayCalendar-138-91"><HolidayCalendar rota={rota} /></VisualScope></VisualElement>
 
       {/* Unified Department/Group & Search Toolbar */}
-      <div className="mb-5 flex flex-wrap items-center gap-2.5 rounded-lg border border-border bg-card p-3" data-foh-element="filters" style={{ order: visualBlocks.indexOf('filters') }}>
-        <DeptGroupTabs value={filter} onChange={v => setSearch({ filter: v === 'All' ? undefined : v })} />
+      <VisualElement as="div" visualId="routes--app-ph-tsx-div-141-6" className="mb-5 flex flex-wrap items-center gap-2.5 rounded-lg border border-border bg-card p-3" data-foh-element="filters" style={{ order: visualBlocks.indexOf('filters') }}>
+        <VisualScope visualId="routes--app-ph-tsx-DeptGroupTabs-142-8"><DeptGroupTabs value={filter} onChange={v => setSearch({ filter: v === 'All' ? undefined : v })} /></VisualScope>
         <Select value={statusFilter} onValueChange={v => setSearch({ status: v === 'All' ? undefined : v })}>
           <SelectTrigger className="h-9 w-44 rounded-full text-sm font-normal">
             <SelectValue placeholder="All statuses" />
@@ -152,9 +153,9 @@ function PhPage() {
             <SelectItem value="Clear">Clear</SelectItem>
           </SelectContent>
         </Select>
-        <SearchInput value={q} onChange={v => setSearch({ q: v || undefined })} placeholder="Search staff…" />
+        <VisualScope visualId="routes--app-ph-tsx-SearchInput-155-8"><SearchInput value={q} onChange={v => setSearch({ q: v || undefined })} placeholder="Search staff…" /></VisualScope>
         {hasFilters && (
-          <Button
+          <VisualElement as={Button} visualId="routes--app-ph-tsx-Button-157-10"
             type="button"
             variant="ghost"
             onClick={() => {
@@ -164,15 +165,15 @@ function PhPage() {
             className="h-9 rounded-full px-4 text-sm font-normal text-primary hover:bg-primary/5"
           >
             Reset ({visibleRows.length}/{rows.length})
-          </Button>
+          </VisualElement>
         )}
-      </div>
+      </VisualElement>
 
-      <div className="mb-8 overflow-auto rounded-lg border border-border bg-card" data-foh-element="balances" style={{ order: visualBlocks.indexOf('balances') }}>
-        <table className="w-full text-sm">
-          <thead className="bg-muted text-xs text-muted-foreground">
-            <tr>
-              <SortableHeader
+      <VisualElement as="div" visualId="routes--app-ph-tsx-div-171-6" className="mb-8 overflow-auto rounded-lg border border-border bg-card" data-foh-element="balances" style={{ order: visualBlocks.indexOf('balances') }}>
+        <VisualElement as="table" visualId="routes--app-ph-tsx-table-172-8" className="w-full text-sm">
+          <VisualElement as="thead" visualId="routes--app-ph-tsx-thead-173-10" className="bg-muted text-xs text-muted-foreground">
+            <VisualElement as="tr" visualId="routes--app-ph-tsx-tr-174-12">
+              <VisualScope visualId="routes--app-ph-tsx-SortableHeader-175-14"><SortableHeader
                 label="Name"
                 sortKey="name"
                 sort={sort}
@@ -180,47 +181,47 @@ function PhPage() {
                 defaultDir="asc"
                 align="left"
                 className="px-4"
-              />
+              /></VisualScope>
               {data.holidays.map(h => (
-                <th key={h.id} className="px-2 text-center font-semibold">
-                  <div className="text-warning">{h.name}</div>
+                <VisualElement as="th" visualId="routes--app-ph-tsx-th-185-16" visualInstance={h.id} key={h.id} className="px-2 text-center font-semibold">
+                  <VisualElement as="div" visualId="routes--app-ph-tsx-div-186-18" className="text-warning">{h.name}</VisualElement>
                   {shortDate(h.date)}
-                </th>
+                </VisualElement>
               ))}
-              <SortableHeader label="PH worked" sortKey="phWorked" sort={sort} onSort={setSort} />
-              <SortableHeader label="Earned" sortKey="earned" sort={sort} onSort={setSort} />
-              <SortableHeader label="b/f" sortKey="bf" sort={sort} onSort={setSort} />
-              <SortableHeader label="Adjust" sortKey="adjust" sort={sort} onSort={setSort} />
-              <SortableHeader label="Taken" sortKey="taken" sort={sort} onSort={setSort} />
-              <SortableHeader label="Balance" sortKey="balance" sort={sort} onSort={setSort} />
-              <th className="px-2 font-semibold">Status</th>
-            </tr>
-          </thead>
-          <tbody>
+              <VisualScope visualId="routes--app-ph-tsx-SortableHeader-190-14"><SortableHeader label="PH worked" sortKey="phWorked" sort={sort} onSort={setSort} /></VisualScope>
+              <VisualScope visualId="routes--app-ph-tsx-SortableHeader-191-14"><SortableHeader label="Earned" sortKey="earned" sort={sort} onSort={setSort} /></VisualScope>
+              <VisualScope visualId="routes--app-ph-tsx-SortableHeader-192-14"><SortableHeader label="b/f" sortKey="bf" sort={sort} onSort={setSort} /></VisualScope>
+              <VisualScope visualId="routes--app-ph-tsx-SortableHeader-193-14"><SortableHeader label="Adjust" sortKey="adjust" sort={sort} onSort={setSort} /></VisualScope>
+              <VisualScope visualId="routes--app-ph-tsx-SortableHeader-194-14"><SortableHeader label="Taken" sortKey="taken" sort={sort} onSort={setSort} /></VisualScope>
+              <VisualScope visualId="routes--app-ph-tsx-SortableHeader-195-14"><SortableHeader label="Balance" sortKey="balance" sort={sort} onSort={setSort} /></VisualScope>
+              <VisualElement as="th" visualId="routes--app-ph-tsx-th-196-14" className="px-2 font-semibold">Status</VisualElement>
+            </VisualElement>
+          </VisualElement>
+          <VisualElement as="tbody" visualId="routes--app-ph-tsx-tbody-199-10">
             {visibleRows.length === 0 ? (
-              <tr>
-                <td colSpan={data.holidays.length + 8} className="px-6 py-8 text-center text-sm text-muted-foreground">
+              <VisualElement as="tr" visualId="routes--app-ph-tsx-tr-201-14">
+                <VisualElement as="td" visualId="routes--app-ph-tsx-td-202-16" colSpan={data.holidays.length + 8} className="px-6 py-8 text-center text-sm text-muted-foreground">
                   No staff match the current filters.
-                </td>
-              </tr>
+                </VisualElement>
+              </VisualElement>
             ) : (
               visibleRows.map(({ s, l }) => (
-                <tr key={s.id} className="border-t border-border hover:bg-muted/20">
-                  <td className="px-4 py-2 font-semibold">
+                <VisualElement as="tr" visualId="routes--app-ph-tsx-tr-208-16" visualInstance={s.id} key={s.id} className="border-t border-border hover:bg-muted/20">
+                  <VisualElement as="td" visualId="routes--app-ph-tsx-td-209-18" className="px-4 py-2 font-semibold">
                     {s.name}
-                    <span className="ml-2 text-xs font-normal text-muted-foreground">{s.department}</span>
-                  </td>
+                    <VisualElement as="span" visualId="routes--app-ph-tsx-span-211-20" className="ml-2 text-xs font-normal text-muted-foreground">{s.department}</VisualElement>
+                  </VisualElement>
                   {data.holidays.map(h => (
-                    <td key={h.id} className="px-2 text-center">
-                      <ShiftChip code={hCode.get(`${s.id}|${h.date}`) ?? ''} rota={rota} />
-                    </td>
+                    <VisualElement as="td" visualId="routes--app-ph-tsx-td-214-20" visualInstance={h.id} key={h.id} className="px-2 text-center">
+                      <VisualScope visualId="routes--app-ph-tsx-ShiftChip-215-22"><ShiftChip code={hCode.get(`${s.id}|${h.date}`) ?? ''} rota={rota} /></VisualScope>
+                    </VisualElement>
                   ))}
-                  <td className="text-center font-mono tabular-nums">{l.phWorked}</td>
-                  <td className="text-center font-mono tabular-nums">{l.earned.toFixed(1)}</td>
-                  <td className="text-center font-mono tabular-nums">{l.bf.toFixed(1)}</td>
-                  <td className="text-center font-mono tabular-nums">{l.adjust.toFixed(1)}</td>
-                  <td className="text-center font-mono tabular-nums">{l.taken.toFixed(1)}</td>
-                  <td
+                  <VisualElement as="td" visualId="routes--app-ph-tsx-td-218-18" className="text-center font-mono tabular-nums">{l.phWorked}</VisualElement>
+                  <VisualElement as="td" visualId="routes--app-ph-tsx-td-219-18" className="text-center font-mono tabular-nums">{l.earned.toFixed(1)}</VisualElement>
+                  <VisualElement as="td" visualId="routes--app-ph-tsx-td-220-18" className="text-center font-mono tabular-nums">{l.bf.toFixed(1)}</VisualElement>
+                  <VisualElement as="td" visualId="routes--app-ph-tsx-td-221-18" className="text-center font-mono tabular-nums">{l.adjust.toFixed(1)}</VisualElement>
+                  <VisualElement as="td" visualId="routes--app-ph-tsx-td-222-18" className="text-center font-mono tabular-nums">{l.taken.toFixed(1)}</VisualElement>
+                  <VisualElement as="td" visualId="routes--app-ph-tsx-td-223-18"
                     className={cn(
                       'text-center font-mono font-semibold tabular-nums',
                       l.balance > alert && 'text-destructive',
@@ -228,28 +229,28 @@ function PhPage() {
                     )}
                   >
                     {l.balance.toFixed(1)}
-                  </td>
-                  <td className="text-center">
+                  </VisualElement>
+                  <VisualElement as="td" visualId="routes--app-ph-tsx-td-232-18" className="text-center">
                     {l.balance > alert ? (
-                      <Pill tone="bad">Schedule lieu</Pill>
+                      <VisualScope visualId="routes--app-ph-tsx-Pill-234-22"><Pill tone="bad">Schedule lieu</Pill></VisualScope>
                     ) : l.balance < 0 ? (
-                      <Pill tone="bad">Negative</Pill>
+                      <VisualScope visualId="routes--app-ph-tsx-Pill-236-22"><Pill tone="bad">Negative</Pill></VisualScope>
                     ) : l.balance > 0 ? (
-                      <Pill tone="warn">Lieu owed</Pill>
+                      <VisualScope visualId="routes--app-ph-tsx-Pill-238-22"><Pill tone="warn">Lieu owed</Pill></VisualScope>
                     ) : (
-                      <Pill tone="muted">Clear</Pill>
+                      <VisualScope visualId="routes--app-ph-tsx-Pill-240-22"><Pill tone="muted">Clear</Pill></VisualScope>
                     )}
-                  </td>
-                </tr>
+                  </VisualElement>
+                </VisualElement>
               ))
             )}
-          </tbody>
-        </table>
-      </div>
-      <section className="overflow-x-auto rounded-lg border border-border bg-card" data-foh-element="ledger" style={{ order: visualBlocks.indexOf('ledger') }}>
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-5 py-3.5">
-          <h2 className="text-sm font-semibold">PH log (b/f, adjustments, lieu taken)</h2>
-          <div className="flex flex-wrap items-center gap-2">
+          </VisualElement>
+        </VisualElement>
+      </VisualElement>
+      <VisualElement as="section" visualId="routes--app-ph-tsx-section-249-6" className="overflow-x-auto rounded-lg border border-border bg-card" data-foh-element="ledger" style={{ order: visualBlocks.indexOf('ledger') }}>
+        <VisualElement as="div" visualId="routes--app-ph-tsx-div-250-8" className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-5 py-3.5">
+          <VisualElement as="h2" visualId="routes--app-ph-tsx-h2-251-10" className="text-sm font-semibold">PH log (b/f, adjustments, lieu taken)</VisualElement>
+          <VisualElement as="div" visualId="routes--app-ph-tsx-div-252-10" className="flex flex-wrap items-center gap-2">
             <Select value={logStaff} onValueChange={v => setSearch({ logStaff: v === 'All' ? undefined : v })}>
               <SelectTrigger className="h-9 w-44 rounded-full text-xs">
                 <SelectValue placeholder="All staff" />
@@ -276,24 +277,24 @@ function PhPage() {
                 ))}
               </SelectContent>
             </Select>
-          </div>
-        </div>
-        <table className="w-full min-w-[560px] text-sm">
-          <tbody>
+          </VisualElement>
+        </VisualElement>
+        <VisualElement as="table" visualId="routes--app-ph-tsx-table-281-8" className="w-full min-w-[560px] text-sm">
+          <VisualElement as="tbody" visualId="routes--app-ph-tsx-tbody-282-10">
             {visibleLog.map(l => (
-              <tr key={l.id} className="border-t border-border first:border-t-0 hover:bg-muted/20">
-                <td className="px-5 py-2.5">{l.date ? shortDate(l.date) : '—'}</td>
-                <td className="font-semibold">{data.staff.find(s => s.id === l.staffId)?.name ?? 'Unknown'}</td>
-                <td>
-                  <Pill tone={l.type === 'PH taken' ? 'warn' : 'muted'}>{l.type}</Pill>
-                </td>
-                <td className="font-mono tabular-nums">
+              <VisualElement as="tr" visualId="routes--app-ph-tsx-tr-284-14" visualInstance={l.id} key={l.id} className="border-t border-border first:border-t-0 hover:bg-muted/20">
+                <VisualElement as="td" visualId="routes--app-ph-tsx-td-285-16" className="px-5 py-2.5">{l.date ? shortDate(l.date) : '—'}</VisualElement>
+                <VisualElement as="td" visualId="routes--app-ph-tsx-td-286-16" className="font-semibold">{data.staff.find(s => s.id === l.staffId)?.name ?? 'Unknown'}</VisualElement>
+                <VisualElement as="td" visualId="routes--app-ph-tsx-td-287-16">
+                  <VisualScope visualId="routes--app-ph-tsx-Pill-288-18"><Pill tone={l.type === 'PH taken' ? 'warn' : 'muted'}>{l.type}</Pill></VisualScope>
+                </VisualElement>
+                <VisualElement as="td" visualId="routes--app-ph-tsx-td-290-16" className="font-mono tabular-nums">
                   {l.amount > 0 ? '+' : ''}
                   {l.amount}
-                </td>
-                <td className="text-xs text-muted-foreground">{l.description}</td>
-                <td className="pr-3 text-right">
-                  <ConfirmButton
+                </VisualElement>
+                <VisualElement as="td" visualId="routes--app-ph-tsx-td-294-16" className="text-xs text-muted-foreground">{l.description}</VisualElement>
+                <VisualElement as="td" visualId="routes--app-ph-tsx-td-295-16" className="pr-3 text-right">
+                  <VisualScope visualId="routes--app-ph-tsx-ConfirmButton-296-18"><ConfirmButton
                     variant="ghost"
                     ariaLabel="Delete ledger row"
                     className="h-11 w-11 rounded-full sm:h-9 sm:w-9"
@@ -303,24 +304,24 @@ function PhPage() {
                     onConfirm={() => removeLieu.mutate(l.id)}
                   >
                     <Trash2 className="h-3.5 w-3.5" />
-                  </ConfirmButton>
-                </td>
-              </tr>
+                  </ConfirmButton></VisualScope>
+                </VisualElement>
+              </VisualElement>
             ))}
             {visibleLog.length === 0 && (
-              <tr>
-                <td className="p-6 text-center text-muted-foreground">
+              <VisualElement as="tr" visualId="routes--app-ph-tsx-tr-311-14">
+                <VisualElement as="td" visualId="routes--app-ph-tsx-td-312-16" className="p-6 text-center text-muted-foreground">
                   {data.lieu.length === 0
                     ? 'No ledger entries yet. Add a “PH taken” row when someone takes a lieu day.'
                     : 'No ledger entries match the current filters.'}
-                </td>
-              </tr>
+                </VisualElement>
+              </VisualElement>
             )}
-          </tbody>
-        </table>
-      </section>
-      {lieuOpen && <LieuDialog rota={rota} onClose={() => setLieuOpen(false)} />}
-    </div>
+          </VisualElement>
+        </VisualElement>
+      </VisualElement>
+      {lieuOpen && <VisualScope visualId="routes--app-ph-tsx-LieuDialog-322-19"><LieuDialog rota={rota} onClose={() => setLieuOpen(false)} /></VisualScope>}
+    </VisualElement>
   );
 }
 
@@ -347,17 +348,17 @@ function HolidayCalendar({ rota }: { rota: Rota }) {
       ),
   );
   return (
-    <section className="mb-6 rounded-lg border border-border bg-card p-5">
-      <h2 className="mb-3 text-sm font-semibold">Public holiday calendar</h2>
-      <div className="mb-3 flex flex-wrap gap-2">
+    <VisualElement as="section" visualId="routes--app-ph-tsx-section-350-4" className="mb-6 rounded-lg border border-border bg-card p-5">
+      <VisualElement as="h2" visualId="routes--app-ph-tsx-h2-351-6" className="mb-3 text-sm font-semibold">Public holiday calendar</VisualElement>
+      <VisualElement as="div" visualId="routes--app-ph-tsx-div-352-6" className="mb-3 flex flex-wrap gap-2">
         {rota.data.holidays.map(h => (
-          <span
+          <VisualElement as="span" visualId="routes--app-ph-tsx-span-354-10" visualInstance={h.id}
             key={h.id}
             className="flex items-center gap-2 rounded-full border border-warning-border bg-warning-subtle px-3 py-1 text-xs"
           >
-            <span className="font-semibold">{h.name}</span>
+            <VisualElement as="span" visualId="routes--app-ph-tsx-span-358-12" className="font-semibold">{h.name}</VisualElement>
             {shortDate(h.date)}
-            <ConfirmButton
+            <VisualScope visualId="routes--app-ph-tsx-ConfirmButton-360-12"><ConfirmButton
               variant="ghost"
               ariaLabel={`Delete ${h.name}`}
               className="h-9 w-9 rounded-full p-0 text-muted-foreground hover:text-destructive"
@@ -367,24 +368,24 @@ function HolidayCalendar({ rota }: { rota: Rota }) {
               onConfirm={() => remove.mutate(h.id)}
             >
               <Trash2 className="h-3.5 w-3.5" />
-            </ConfirmButton>
-          </span>
+            </ConfirmButton></VisualScope>
+          </VisualElement>
         ))}
-      </div>
-      <div className="flex flex-wrap gap-2.5">
-        <Input
+      </VisualElement>
+      <VisualElement as="div" visualId="routes--app-ph-tsx-div-374-6" className="flex flex-wrap gap-2.5">
+        <VisualElement as={Input} visualId="routes--app-ph-tsx-Input-375-8"
           placeholder="Holiday name"
           value={name}
           onChange={e => setName(e.target.value)}
           className="h-9 w-56 rounded-full px-4"
         />
-        <input
+        <VisualElement as="input" visualId="routes--app-ph-tsx-input-381-8"
           type="date"
           value={date}
           onChange={e => setDate(e.target.value)}
           className="h-9 rounded-full border border-border bg-background px-4 text-sm"
         />
-        <Button
+        <VisualElement as={Button} visualId="routes--app-ph-tsx-Button-387-8"
           variant="outline"
           className="h-9 rounded-full border-primary px-5 text-sm font-normal text-primary hover:bg-primary/5"
           disabled={!name || !date || add.isPending}
@@ -399,19 +400,19 @@ function HolidayCalendar({ rota }: { rota: Rota }) {
           }
         >
           Add holiday
-        </Button>
-      </div>
-      <div className="mt-3">
-        <button
+        </VisualElement>
+      </VisualElement>
+      <VisualElement as="div" visualId="routes--app-ph-tsx-div-404-6" className="mt-3">
+        <VisualElement as="button" visualId="routes--app-ph-tsx-button-405-8"
           type="button"
           onClick={() => setBulkOpen(o => !o)}
           className="text-xs text-muted-foreground underline-offset-2 hover:underline"
         >
           {bulkOpen ? 'Hide bulk import' : 'Paste a list instead'}
-        </button>
+        </VisualElement>
         {bulkOpen && (
-          <div className="mt-2 space-y-2">
-            <textarea
+          <VisualElement as="div" visualId="routes--app-ph-tsx-div-413-10" className="mt-2 space-y-2">
+            <VisualElement as="textarea" visualId="routes--app-ph-tsx-textarea-414-12"
               value={bulk}
               onChange={e => setBulk(e.target.value)}
               rows={5}
@@ -419,25 +420,25 @@ function HolidayCalendar({ rota }: { rota: Rota }) {
               aria-label="One holiday per line: the date, then the name"
               className="w-full rounded-lg border border-border bg-background p-3 font-mono text-xs"
             />
-            <div className="flex flex-wrap items-center gap-2">
-              <Button
+            <VisualElement as="div" visualId="routes--app-ph-tsx-div-422-12" className="flex flex-wrap items-center gap-2">
+              <VisualElement as={Button} visualId="routes--app-ph-tsx-Button-423-14"
                 className="h-9 rounded-full px-5 text-sm font-normal"
                 disabled={parsed.length === 0 || imp.isPending}
                 title={parsed.length === 0 ? 'Paste at least one line with a date in it' : undefined}
                 onClick={() => imp.mutate(undefined, { onSuccess: () => setBulk('') })}
               >
                 Import {parsed.length} holiday{parsed.length === 1 ? '' : 's'}
-              </Button>
-              <span className="text-xs text-muted-foreground">
+              </VisualElement>
+              <VisualElement as="span" visualId="routes--app-ph-tsx-span-431-14" className="text-xs text-muted-foreground">
                 A date already on the calendar is renamed, not duplicated.
-              </span>
-            </div>
-          </div>
+              </VisualElement>
+            </VisualElement>
+          </VisualElement>
         )}
-      </div>
-      <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-border pt-3">
-        <span className="text-xs text-muted-foreground">Or fetch a country’s calendar:</span>
-        <Input
+      </VisualElement>
+      <VisualElement as="div" visualId="routes--app-ph-tsx-div-438-6" className="mt-3 flex flex-wrap items-center gap-2 border-t border-border pt-3">
+        <VisualElement as="span" visualId="routes--app-ph-tsx-span-439-8" className="text-xs text-muted-foreground">Or fetch a country’s calendar:</VisualElement>
+        <VisualElement as={Input} visualId="routes--app-ph-tsx-Input-440-8"
           value={country}
           onChange={e =>
             setCountry(
@@ -451,13 +452,13 @@ function HolidayCalendar({ rota }: { rota: Rota }) {
           aria-label="Country code, two letters"
           className="h-11 sm:h-9 w-16 rounded-full px-3 text-center font-mono text-xs uppercase"
         />
-        <Input
+        <VisualElement as={Input} visualId="routes--app-ph-tsx-Input-454-8"
           value={year}
           onChange={e => setYear(e.target.value.replace(/\D/g, '').slice(0, 4))}
           aria-label="Year"
           className="h-11 sm:h-9 w-20 rounded-full px-3 text-center font-mono text-xs"
         />
-        <Button
+        <VisualElement as={Button} visualId="routes--app-ph-tsx-Button-460-8"
           variant="outline"
           className="h-11 sm:h-9 rounded-full px-4 text-xs font-normal"
           disabled={!/^[A-Z]{2}$/.test(country) || year.length !== 4 || feed.isPending}
@@ -474,10 +475,10 @@ function HolidayCalendar({ rota }: { rota: Rota }) {
           }}
         >
           Fetch
-        </Button>
-        {feedNote && <span className="text-xs text-muted-foreground">{feedNote}</span>}
-      </div>
-    </section>
+        </VisualElement>
+        {feedNote && <VisualElement as="span" visualId="routes--app-ph-tsx-span-478-21" className="text-xs text-muted-foreground">{feedNote}</VisualElement>}
+      </VisualElement>
+    </VisualElement>
   );
 }
 
@@ -516,9 +517,9 @@ function LieuDialog({ rota, onClose }: { rota: Rota; onClose: () => void }) {
         <DialogHeader>
           <DialogTitle>Add PH ledger entry</DialogTitle>
         </DialogHeader>
-        <div className="grid gap-4">
-          <div className="space-y-1.5">
-            <Label>Staff member</Label>
+        <VisualElement as="div" visualId="routes--app-ph-tsx-div-519-8" className="grid gap-4">
+          <VisualElement as="div" visualId="routes--app-ph-tsx-div-520-10" className="space-y-1.5">
+            <VisualElement as={Label} visualId="routes--app-ph-tsx-Label-521-12">Staff member</VisualElement>
             <Select value={v.staffId} onValueChange={x => setV({ ...v, staffId: x })}>
               <SelectTrigger>
                 <SelectValue placeholder="Choose…" />
@@ -531,10 +532,10 @@ function LieuDialog({ rota, onClose }: { rota: Rota; onClose: () => void }) {
                 ))}
               </SelectContent>
             </Select>
-          </div>
-          <div className="grid grid-cols-3 gap-3">
-            <div className="space-y-1.5">
-              <Label>Type</Label>
+          </VisualElement>
+          <VisualElement as="div" visualId="routes--app-ph-tsx-div-535-10" className="grid grid-cols-3 gap-3">
+            <VisualElement as="div" visualId="routes--app-ph-tsx-div-536-12" className="space-y-1.5">
+              <VisualElement as={Label} visualId="routes--app-ph-tsx-Label-537-14">Type</VisualElement>
               <Select value={v.type} onValueChange={x => setV({ ...v, type: x as typeof v.type })}>
                 <SelectTrigger>
                   <SelectValue />
@@ -547,41 +548,41 @@ function LieuDialog({ rota, onClose }: { rota: Rota; onClose: () => void }) {
                   ))}
                 </SelectContent>
               </Select>
-            </div>
-            <div className="space-y-1.5">
-              <Label>Date</Label>
-              <input
+            </VisualElement>
+            <VisualElement as="div" visualId="routes--app-ph-tsx-div-551-12" className="space-y-1.5">
+              <VisualElement as={Label} visualId="routes--app-ph-tsx-Label-552-14">Date</VisualElement>
+              <VisualElement as="input" visualId="routes--app-ph-tsx-input-553-14"
                 type="date"
                 value={v.date}
                 onChange={e => setV({ ...v, date: e.target.value })}
                 className="h-9 w-full rounded-lg border border-border bg-background px-2 text-sm"
               />
-            </div>
-            <div className="space-y-1.5">
-              <Label>Days</Label>
-              <Input type="number" step="0.5" value={v.amount} onChange={e => setV({ ...v, amount: e.target.value })} />
-            </div>
-          </div>
+            </VisualElement>
+            <VisualElement as="div" visualId="routes--app-ph-tsx-div-560-12" className="space-y-1.5">
+              <VisualElement as={Label} visualId="routes--app-ph-tsx-Label-561-14">Days</VisualElement>
+              <VisualElement as={Input} visualId="routes--app-ph-tsx-Input-562-14" type="number" step="0.5" value={v.amount} onChange={e => setV({ ...v, amount: e.target.value })} />
+            </VisualElement>
+          </VisualElement>
           {v.type !== 'PH adjustment' && amount < 0 && (
-            <p className="text-xs text-destructive">Use a positive number of days.</p>
+            <VisualElement as="p" visualId="routes--app-ph-tsx-p-566-12" className="text-xs text-destructive">Use a positive number of days.</VisualElement>
           )}
-          <div className="space-y-1.5">
-            <Label>Note</Label>
-            <Input value={v.note} onChange={e => setV({ ...v, note: e.target.value })} />
-          </div>
-        </div>
+          <VisualElement as="div" visualId="routes--app-ph-tsx-div-568-10" className="space-y-1.5">
+            <VisualElement as={Label} visualId="routes--app-ph-tsx-Label-569-12">Note</VisualElement>
+            <VisualElement as={Input} visualId="routes--app-ph-tsx-Input-570-12" value={v.note} onChange={e => setV({ ...v, note: e.target.value })} />
+          </VisualElement>
+        </VisualElement>
         <DialogFooter>
-          <Button variant="outline" className="h-9 rounded-full" onClick={onClose}>
+          <VisualElement as={Button} visualId="routes--app-ph-tsx-Button-574-10" variant="outline" className="h-9 rounded-full" onClick={onClose}>
             Cancel
-          </Button>
-          <Button
+          </VisualElement>
+          <VisualElement as={Button} visualId="routes--app-ph-tsx-Button-577-10"
             className="h-9 rounded-full"
             disabled={!v.staffId || !v.date || !Number.isFinite(amount) || amount === 0 || save.isPending}
             title={!v.staffId ? 'Choose a staff member' : undefined}
             onClick={() => save.mutate(undefined, { onSuccess: onClose })}
           >
             Save
-          </Button>
+          </VisualElement>
         </DialogFooter>
       </DialogContent>
     </Dialog>

@@ -1,3 +1,4 @@
+import { VisualElement, VisualScope } from '../../components/visual-content';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { useState } from 'react';
@@ -79,62 +80,62 @@ function AppraisalsPage() {
   const rows = sortStaff(data.staff).filter(s => s.active && !s.leftOn);
 
   return (
-    <div className="flex flex-col">
-      <PageHeader
+    <VisualElement as="div" visualId="routes--app-appraisals-index-tsx-div-82-4" className="flex flex-col">
+      <VisualScope visualId="routes--app-appraisals-index-tsx-PageHeader-83-6"><PageHeader
         title="Appraisals"
         subtitle={`${cycle.cycle} cycle · due ${cycle.due} · ${done} acknowledged of ${open.length || rows.length}`}
-      />
+      /></VisualScope>
 
-      <div data-foh-element="summary" style={{ order: visualBlocks.indexOf('summary') }}><StatRow>
-        <Stat label="Reviews" value={String(open.length)} hint={`of ${rows.length} active staff`} />
-        <Stat
+      <VisualElement as="div" visualId="routes--app-appraisals-index-tsx-div-88-6" data-foh-element="summary" style={{ order: visualBlocks.indexOf('summary') }}><VisualScope visualId="routes--app-appraisals-index-tsx-StatRow-88-89"><StatRow>
+        <VisualScope visualId="routes--app-appraisals-index-tsx-Stat-89-8"><Stat label="Reviews" value={String(open.length)} hint={`of ${rows.length} active staff`} /></VisualScope>
+        <VisualScope visualId="routes--app-appraisals-index-tsx-Stat-90-8"><Stat
           label="Awaiting self-review"
           value={String(waiting)}
           hint="not yet written"
           tone={waiting ? 'warn' : undefined}
-        />
-        <Stat
+        /></VisualScope>
+        <VisualScope visualId="routes--app-appraisals-index-tsx-Stat-96-8"><Stat
           label="Acknowledged"
           value={String(done)}
           hint="signed by the person"
           tone={done === open.length && open.length > 0 ? 'good' : undefined}
-        />
-        <Stat
+        /></VisualScope>
+        <VisualScope visualId="routes--app-appraisals-index-tsx-Stat-102-8"><Stat
           label="Not created"
           value={String(missing.length)}
           hint={missing.length ? 'open the cycle' : 'everyone has one'}
-        />
-      </StatRow></div>
+        /></VisualScope>
+      </StatRow></VisualScope></VisualElement>
 
       {banded.length > 0 && (
-        <p className="mb-3 text-xs text-muted-foreground">
+        <VisualElement as="p" visualId="routes--app-appraisals-index-tsx-p-110-8" className="mb-3 text-xs text-muted-foreground">
           Outcomes so far: {banded.map(b => `${b.n} ${b.band.toLowerCase()}`).join(' · ')}
-        </p>
+        </VisualElement>
       )}
 
-      <Toolbar data-foh-element="cycle" style={{ order: visualBlocks.indexOf('cycle') }}>
-        <Button
+      <VisualScope visualId="routes--app-appraisals-index-tsx-Toolbar-115-6"><Toolbar data-foh-element="cycle" style={{ order: visualBlocks.indexOf('cycle') }}>
+        <VisualElement as={Button} visualId="routes--app-appraisals-index-tsx-Button-116-8"
           variant="outline"
           size="sm"
           onClick={() => navigate({ search: { year: year - 1 } })}
           aria-label="Previous year"
         >
           <ChevronLeft className="size-4" />
-        </Button>
-        <span className="text-sm font-semibold tabular-nums">{year}</span>
-        <Button variant="outline" size="sm" onClick={() => navigate({ search: { year: year + 1 } })} aria-label="Next year">
+        </VisualElement>
+        <VisualElement as="span" visualId="routes--app-appraisals-index-tsx-span-124-8" className="text-sm font-semibold tabular-nums">{year}</VisualElement>
+        <VisualElement as={Button} visualId="routes--app-appraisals-index-tsx-Button-125-8" variant="outline" size="sm" onClick={() => navigate({ search: { year: year + 1 } })} aria-label="Next year">
           <ChevronRight className="size-4" />
-        </Button>
-        <span className="flex-1" />
+        </VisualElement>
+        <VisualElement as="span" visualId="routes--app-appraisals-index-tsx-span-128-8" className="flex-1" />
         {missing.length > 0 && (
-          <Button size="sm" onClick={() => create.mutate()} disabled={create.isPending}>
+          <VisualElement as={Button} visualId="routes--app-appraisals-index-tsx-Button-130-10" size="sm" onClick={() => create.mutate()} disabled={create.isPending}>
             <ClipboardCheck className="size-4" />
             {create.isPending ? 'Creating…' : `Create ${year} reviews for ${missing.length}`}
-          </Button>
+          </VisualElement>
         )}
-        <Button variant="outline" size="sm" onClick={() => checkIns.mutate()} disabled={checkIns.isPending}>
+        <VisualElement as={Button} visualId="routes--app-appraisals-index-tsx-Button-135-8" variant="outline" size="sm" onClick={() => checkIns.mutate()} disabled={checkIns.isPending}>
           {checkIns.isPending ? 'Checking…' : 'Open due check-ins'}
-        </Button>
+        </VisualElement>
         <Select value={pick} onValueChange={setPick}>
           <SelectTrigger className="w-40">
             <SelectValue placeholder="Check-in for…" />
@@ -147,35 +148,35 @@ function AppraisalsPage() {
             ))}
           </SelectContent>
         </Select>
-        <Button
+        <VisualElement as={Button} visualId="routes--app-appraisals-index-tsx-Button-150-8"
           variant="outline"
           size="sm"
           disabled={!pick || startCheckIn.isPending}
           onClick={() => startCheckIn.mutate(pick)}
         >
           {startCheckIn.isPending ? 'Opening…' : 'Open check-in'}
-        </Button>
-      </Toolbar>
+        </VisualElement>
+      </Toolbar></VisualScope>
 
-      <div className="overflow-auto rounded-lg border border-border bg-card" style={{ order: visualBlocks.indexOf('reviews') }}>
-        <table className="w-full text-sm">
-          <thead className="border-b border-border text-xs uppercase text-muted-foreground">
-            <tr>
-              <th className="px-3 py-2 text-left font-semibold">Name</th>
-              <th className="px-3 py-2 text-left font-semibold">Group</th>
-              <th className="px-3 py-2 text-left font-semibold">Kind</th>
-              <th className="px-3 py-2 text-left font-semibold">Status</th>
-              <th className="px-3 py-2 text-left font-semibold">Reviewer</th>
-              <th className="px-3 py-2 text-right font-semibold">Due</th>
-              <th className="px-3 py-2" />
-            </tr>
-          </thead>
-          <tbody>
+      <VisualElement as="div" visualId="routes--app-appraisals-index-tsx-div-160-6" className="overflow-auto rounded-lg border border-border bg-card" style={{ order: visualBlocks.indexOf('reviews') }}>
+        <VisualElement as="table" visualId="routes--app-appraisals-index-tsx-table-161-8" className="w-full text-sm">
+          <VisualElement as="thead" visualId="routes--app-appraisals-index-tsx-thead-162-10" className="border-b border-border text-xs uppercase text-muted-foreground">
+            <VisualElement as="tr" visualId="routes--app-appraisals-index-tsx-tr-163-12">
+              <VisualElement as="th" visualId="routes--app-appraisals-index-tsx-th-164-14" className="px-3 py-2 text-left font-semibold">Name</VisualElement>
+              <VisualElement as="th" visualId="routes--app-appraisals-index-tsx-th-165-14" className="px-3 py-2 text-left font-semibold">Group</VisualElement>
+              <VisualElement as="th" visualId="routes--app-appraisals-index-tsx-th-166-14" className="px-3 py-2 text-left font-semibold">Kind</VisualElement>
+              <VisualElement as="th" visualId="routes--app-appraisals-index-tsx-th-167-14" className="px-3 py-2 text-left font-semibold">Status</VisualElement>
+              <VisualElement as="th" visualId="routes--app-appraisals-index-tsx-th-168-14" className="px-3 py-2 text-left font-semibold">Reviewer</VisualElement>
+              <VisualElement as="th" visualId="routes--app-appraisals-index-tsx-th-169-14" className="px-3 py-2 text-right font-semibold">Due</VisualElement>
+              <VisualElement as="th" visualId="routes--app-appraisals-index-tsx-th-170-14" className="px-3 py-2" />
+            </VisualElement>
+          </VisualElement>
+          <VisualElement as="tbody" visualId="routes--app-appraisals-index-tsx-tbody-173-10">
             {rows.map(person => {
               const review = byStaff.get(person.id);
               return (
-                <tr key={person.id} className="border-b border-border/60 last:border-0">
-                  <td className="px-3 py-2">
+                <VisualElement as="tr" visualId="routes--app-appraisals-index-tsx-tr-177-16" visualInstance={person.id} key={person.id} className="border-b border-border/60 last:border-0">
+                  <VisualElement as="td" visualId="routes--app-appraisals-index-tsx-td-178-18" className="px-3 py-2">
                     {review ? (
                       <Link to="/appraisals/$id" params={{ id: review.id }} className="hover:underline">
                         {person.name}
@@ -183,21 +184,21 @@ function AppraisalsPage() {
                     ) : (
                       person.name
                     )}
-                  </td>
-                  <td className="px-3 py-2 text-muted-foreground">{person.filterGroup || person.role}</td>
-                  <td className="px-3 py-2 text-xs text-muted-foreground">{review?.kind || '—'}</td>
-                  <td className="px-3 py-2">
+                  </VisualElement>
+                  <VisualElement as="td" visualId="routes--app-appraisals-index-tsx-td-187-18" className="px-3 py-2 text-muted-foreground">{person.filterGroup || person.role}</VisualElement>
+                  <VisualElement as="td" visualId="routes--app-appraisals-index-tsx-td-188-18" className="px-3 py-2 text-xs text-muted-foreground">{review?.kind || '—'}</VisualElement>
+                  <VisualElement as="td" visualId="routes--app-appraisals-index-tsx-td-189-18" className="px-3 py-2">
                     {review ? (
-                      <Pill tone={TONE[review.status] ?? 'muted'}>{review.status}</Pill>
+                      <VisualScope visualId="routes--app-appraisals-index-tsx-Pill-191-22"><Pill tone={TONE[review.status] ?? 'muted'}>{review.status}</Pill></VisualScope>
                     ) : (
-                      <span className="text-muted-foreground">Not created</span>
+                      <VisualElement as="span" visualId="routes--app-appraisals-index-tsx-span-193-22" className="text-muted-foreground">Not created</VisualElement>
                     )}
-                  </td>
-                  <td className="px-3 py-2 text-muted-foreground">
+                  </VisualElement>
+                  <VisualElement as="td" visualId="routes--app-appraisals-index-tsx-td-196-18" className="px-3 py-2 text-muted-foreground">
                     {review?.reviewerId ? (staffName.get(review.reviewerId) ?? '—') : '—'}
-                  </td>
-                  <td className="px-3 py-2 text-right tabular-nums text-muted-foreground">{review?.dueDate || '—'}</td>
-                  <td className="px-3 py-2 text-right">
+                  </VisualElement>
+                  <VisualElement as="td" visualId="routes--app-appraisals-index-tsx-td-199-18" className="px-3 py-2 text-right tabular-nums text-muted-foreground">{review?.dueDate || '—'}</VisualElement>
+                  <VisualElement as="td" visualId="routes--app-appraisals-index-tsx-td-200-18" className="px-3 py-2 text-right">
                     {review ? (
                       <Link
                         to="/appraisals/$id"
@@ -207,17 +208,17 @@ function AppraisalsPage() {
                         Review →
                       </Link>
                     ) : null}
-                  </td>
-                </tr>
+                  </VisualElement>
+                </VisualElement>
               );
             })}
-          </tbody>
-        </table>
-      </div>
+          </VisualElement>
+        </VisualElement>
+      </VisualElement>
 
-      <p className="mt-3 text-xs text-muted-foreground">
+      <VisualElement as="p" visualId="routes--app-appraisals-index-tsx-p-218-6" className="mt-3 text-xs text-muted-foreground">
         A review is only ever what was written in it. Nothing here is scored from attendance.
-      </p>
-    </div>
+      </VisualElement>
+    </VisualElement>
   );
 }

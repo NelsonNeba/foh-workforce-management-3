@@ -1,3 +1,4 @@
+import { VisualElement, VisualScope } from './visual-content';
 import { useMemo, useState } from 'react';
 import { Bar, CartesianGrid, Cell, ComposedChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { CalendarCheck2, ChevronLeft, ChevronRight, UserPlus } from 'lucide-react';
@@ -60,61 +61,61 @@ export function CoveragePanel({
   const dayStats = rota.day(selectedDate, filter);
 
   return (
-    <div>
-      <div className="mb-2 grid grid-cols-2 gap-2 md:grid-cols-4">
-        <button className="text-left" onClick={() => changeMode(true)}>
-          <Stat label="Avg on duty" value={stats.length ? avg.toFixed(1) : '—'} hint={`${stats.length} rostered days`} />
-        </button>
-        <button className="text-left" disabled={!lowest} onClick={() => lowest && selectDate(lowest.date)}>
-          <Stat label="Lowest day" value={lowest?.onDuty ?? '—'} hint={lowest ? shortDate(lowest.date) : undefined} />
-        </button>
+    <VisualElement as="div" visualId="components-insights-coverage-tsx-div-63-4">
+      <VisualElement as="div" visualId="components-insights-coverage-tsx-div-64-6" className="mb-2 grid grid-cols-2 gap-2 md:grid-cols-4">
+        <VisualElement as="button" visualId="components-insights-coverage-tsx-button-65-8" className="text-left" onClick={() => changeMode(true)}>
+          <VisualScope visualId="components-insights-coverage-tsx-Stat-66-10"><Stat label="Avg on duty" value={stats.length ? avg.toFixed(1) : '—'} hint={`${stats.length} rostered days`} /></VisualScope>
+        </VisualElement>
+        <VisualElement as="button" visualId="components-insights-coverage-tsx-button-68-8" className="text-left" disabled={!lowest} onClick={() => lowest && selectDate(lowest.date)}>
+          <VisualScope visualId="components-insights-coverage-tsx-Stat-69-10"><Stat label="Lowest day" value={lowest?.onDuty ?? '—'} hint={lowest ? shortDate(lowest.date) : undefined} /></VisualScope>
+        </VisualElement>
         {(['belowTarget', 'tooFewManagers'] as const).map(k => {
           const dates = stats.filter(s => s[k]);
           const count = k === 'belowTarget' ? below : fewMgr;
           return (
-            <button
+            <VisualElement as="button" visualId="components-insights-coverage-tsx-button-75-12" visualInstance={k}
               key={k}
               className="text-left"
               disabled={!dates.length}
               onClick={() => selectDate(dates[(dates.findIndex(s => s.date === selectedDate) + 1) % dates.length].date)}
             >
-              <Stat
+              <VisualScope visualId="components-insights-coverage-tsx-Stat-81-14"><Stat
                 label={k === 'belowTarget' ? 'Below target' : 'Manager shortfalls'}
                 value={stats.length ? count : '—'}
                 hint={count ? 'Next affected day →' : undefined}
                 tone={count ? 'bad' : undefined}
-              />
-            </button>
+              /></VisualScope>
+            </VisualElement>
           );
         })}
-      </div>
-      <div className="mb-2 flex gap-1 text-xs">
+      </VisualElement>
+      <VisualElement as="div" visualId="components-insights-coverage-tsx-div-91-6" className="mb-2 flex gap-1 text-xs">
         {['Daily coverage', 'Monthly analysis'].map((label, i) => (
-          <button
+          <VisualElement as="button" visualId="components-insights-coverage-tsx-button-93-10" visualInstance={label}
             key={label}
             aria-pressed={monthly === Boolean(i)}
             className="min-h-11 rounded-full px-3 aria-pressed:bg-primary aria-pressed:text-primary-foreground"
             onClick={() => changeMode(Boolean(i))}
           >
             {label}
-          </button>
+          </VisualElement>
         ))}
-      </div>
+      </VisualElement>
       {monthly ? (
         <>
           {/* Monthly Daily Staffing Chart + Heatmap */}
           {activeDays.length === 0 ? (
-            <p className="mb-4 rounded-lg border border-border bg-card p-6 text-center text-xs text-muted-foreground">
+            <VisualElement as="p" visualId="components-insights-coverage-tsx-p-107-12" className="mb-4 rounded-lg border border-border bg-card p-6 text-center text-xs text-muted-foreground">
               No shifts rostered in {monthLabel(ym)} yet.
-            </p>
+            </VisualElement>
           ) : (
-            <div className="mb-5 grid gap-4 xl:grid-cols-[1.15fr_1fr]">
-              <div className="rounded-lg border border-border bg-card p-4">
-                <div className="mb-2 flex items-center justify-between">
-                  <h2 className="text-xs font-semibold">Daily staffing vs minimum cover</h2>
-                  <span className="text-xs text-muted-foreground">Click any bar to inspect day</span>
-                </div>
-                <div className="h-52">
+            <VisualElement as="div" visualId="components-insights-coverage-tsx-div-111-12" className="mb-5 grid gap-4 xl:grid-cols-[1.15fr_1fr]">
+              <VisualElement as="div" visualId="components-insights-coverage-tsx-div-112-14" className="rounded-lg border border-border bg-card p-4">
+                <VisualElement as="div" visualId="components-insights-coverage-tsx-div-113-16" className="mb-2 flex items-center justify-between">
+                  <VisualElement as="h2" visualId="components-insights-coverage-tsx-h2-114-18" className="text-xs font-semibold">Daily staffing vs minimum cover</VisualElement>
+                  <VisualElement as="span" visualId="components-insights-coverage-tsx-span-115-18" className="text-xs text-muted-foreground">Click any bar to inspect day</VisualElement>
+                </VisualElement>
+                <VisualElement as="div" visualId="components-insights-coverage-tsx-div-117-16" className="h-52">
                   <ResponsiveContainer width="100%" height="100%">
                     <ComposedChart
                       data={chart}
@@ -144,30 +145,30 @@ export function CoveragePanel({
                       <Line dataKey="target" name="Target" stroke="currentColor" strokeWidth={2} dot={false} type="step" />
                     </ComposedChart>
                   </ResponsiveContainer>
-                </div>
-              </div>
+                </VisualElement>
+              </VisualElement>
 
-              <div className="overflow-auto rounded-lg border border-border bg-card p-4">
-                <div className="mb-2 flex items-center justify-between">
-                  <h2 className="text-xs font-semibold">Hourly staffing heatmap</h2>
-                  <span className="text-xs text-muted-foreground">Click row to drill down</span>
-                </div>
-                <table className="w-full border-collapse text-xs">
-                  <thead>
-                    <tr>
-                      <th />
+              <VisualElement as="div" visualId="components-insights-coverage-tsx-div-150-14" className="overflow-auto rounded-lg border border-border bg-card p-4">
+                <VisualElement as="div" visualId="components-insights-coverage-tsx-div-151-16" className="mb-2 flex items-center justify-between">
+                  <VisualElement as="h2" visualId="components-insights-coverage-tsx-h2-152-18" className="text-xs font-semibold">Hourly staffing heatmap</VisualElement>
+                  <VisualElement as="span" visualId="components-insights-coverage-tsx-span-153-18" className="text-xs text-muted-foreground">Click row to drill down</VisualElement>
+                </VisualElement>
+                <VisualElement as="table" visualId="components-insights-coverage-tsx-table-155-16" className="w-full border-collapse text-xs">
+                  <VisualElement as="thead" visualId="components-insights-coverage-tsx-thead-156-18">
+                    <VisualElement as="tr" visualId="components-insights-coverage-tsx-tr-157-20">
+                      <VisualElement as="th" visualId="components-insights-coverage-tsx-th-158-22" />
                       {HOURS.map(h => (
-                        <th key={h} className="min-w-[22px] font-mono font-normal text-muted-foreground">
+                        <VisualElement as="th" visualId="components-insights-coverage-tsx-th-160-24" visualInstance={h} key={h} className="min-w-[22px] font-mono font-normal text-muted-foreground">
                           {String(h).padStart(2, '0')}
-                        </th>
+                        </VisualElement>
                       ))}
-                    </tr>
-                  </thead>
-                  <tbody>
+                    </VisualElement>
+                  </VisualElement>
+                  <VisualElement as="tbody" visualId="components-insights-coverage-tsx-tbody-166-18">
                     {stats.map(s => {
                       const isSelected = s.date === selectedDate;
                       return (
-                        <tr
+                        <VisualElement as="tr" visualId="components-insights-coverage-tsx-tr-170-24" visualInstance={s.date}
                           key={s.date}
                           onClick={() => selectDate(s.date)}
                           className={cn(
@@ -175,14 +176,14 @@ export function CoveragePanel({
                             isSelected && 'bg-primary/10 ring-1 ring-inset ring-primary/40',
                           )}
                         >
-                          <td
+                          <VisualElement as="td" visualId="components-insights-coverage-tsx-td-178-26"
                             className={cn(
                               'whitespace-nowrap py-0.5 pr-2 font-semibold',
                               rota.isHoliday(s.date) && 'text-warning',
                               isSelected && 'text-primary',
                             )}
                           >
-                            <button
+                            <VisualElement as="button" visualId="components-insights-coverage-tsx-button-185-28"
                               className="min-h-11 min-w-11"
                               onClick={e => {
                                 e.stopPropagation();
@@ -190,70 +191,70 @@ export function CoveragePanel({
                               }}
                             >
                               {DOW[dow(s.date)]} {Number(s.date.slice(8))}
-                            </button>
-                          </td>
+                            </VisualElement>
+                          </VisualElement>
                           {s.hourly.map((n, i) => (
-                            <td key={i} className="p-px">
-                              <div
+                            <VisualElement as="td" visualId="components-insights-coverage-tsx-td-196-28" visualInstance={i} key={i} className="p-px">
+                              <VisualElement as="div" visualId="components-insights-coverage-tsx-div-197-30"
                                 className="grid h-4 place-items-center rounded-lg font-mono text-xs tabular-nums"
                                 style={{
                                   backgroundColor: `hsl(var(--chart-1) / ${n ? 0.12 + (n / maxHourly) * 0.78 : 0.03})`,
                                 }}
                               >
                                 {n || ''}
-                              </div>
-                            </td>
+                              </VisualElement>
+                            </VisualElement>
                           ))}
-                        </tr>
+                        </VisualElement>
                       );
                     })}
-                  </tbody>
-                </table>
-              </div>
-            </div>
+                  </VisualElement>
+                </VisualElement>
+              </VisualElement>
+            </VisualElement>
           )}
         </>
       ) : (
         <>
           {/* Selected Day Drill-Down Header & Controls */}
-          <div className="mb-2 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-card px-4 py-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <div>
-                <div className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Day Drill-Down</div>
-                <div className="flex items-center gap-2 text-base font-semibold tracking-[-0.02em]">
-                  <span>{shortDate(selectedDate)}</span>
-                  {selectedDate === today && <Pill tone="good">Today</Pill>}
-                  {rota.isHoliday(selectedDate) && <Pill tone="warn">Public Holiday</Pill>}
-                </div>
-              </div>
-              <div className="flex items-center gap-1.5 text-xs">
-                <span className="rounded-full bg-muted px-2.5 py-0.5 font-mono font-semibold tabular-nums">
+          <VisualElement as="div" visualId="components-insights-coverage-tsx-div-219-10" className="mb-2 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-card px-4 py-3">
+            <VisualElement as="div" visualId="components-insights-coverage-tsx-div-220-12" className="flex flex-wrap items-center gap-2">
+              <VisualElement as="div" visualId="components-insights-coverage-tsx-div-221-14">
+                <VisualElement as="div" visualId="components-insights-coverage-tsx-div-222-16" className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Day Drill-Down</VisualElement>
+                <VisualElement as="div" visualId="components-insights-coverage-tsx-div-223-16" className="flex items-center gap-2 text-base font-semibold tracking-[-0.02em]">
+                  <VisualElement as="span" visualId="components-insights-coverage-tsx-span-224-18">{shortDate(selectedDate)}</VisualElement>
+                  {selectedDate === today && <VisualScope visualId="components-insights-coverage-tsx-Pill-225-45"><Pill tone="good">Today</Pill></VisualScope>}
+                  {rota.isHoliday(selectedDate) && <VisualScope visualId="components-insights-coverage-tsx-Pill-226-51"><Pill tone="warn">Public Holiday</Pill></VisualScope>}
+                </VisualElement>
+              </VisualElement>
+              <VisualElement as="div" visualId="components-insights-coverage-tsx-div-229-14" className="flex items-center gap-1.5 text-xs">
+                <VisualElement as="span" visualId="components-insights-coverage-tsx-span-230-16" className="rounded-full bg-muted px-2.5 py-0.5 font-mono font-semibold tabular-nums">
                   {dayStats.onDuty}/{dayStats.target} on duty · Shortfall {Math.max(0, -dayStats.gap)}
-                </span>
-                {dayStats.belowTarget ? <Pill tone="bad">Below target</Pill> : <Pill tone="good">At / above target</Pill>}
-                <span
+                </VisualElement>
+                {dayStats.belowTarget ? <VisualScope visualId="components-insights-coverage-tsx-Pill-233-40"><Pill tone="bad">Below target</Pill></VisualScope> : <VisualScope visualId="components-insights-coverage-tsx-Pill-233-79"><Pill tone="good">At / above target</Pill></VisualScope>}
+                <VisualElement as="span" visualId="components-insights-coverage-tsx-span-234-16"
                   className={cn(
                     'rounded-full bg-muted px-2.5 py-0.5 font-normal',
                     dayStats.tooFewManagers && 'bg-danger-subtle font-semibold text-destructive',
                   )}
                 >
                   Managers ({dayStats.mod.length}): {dayStats.mod.join(', ') || 'None'}
-                </span>
-              </div>
-            </div>
+                </VisualElement>
+              </VisualElement>
+            </VisualElement>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <VisualElement as="div" visualId="components-insights-coverage-tsx-div-245-12" className="flex flex-wrap items-center gap-2">
               {selectedDate !== today && (
-                <Button
+                <VisualElement as={Button} visualId="components-insights-coverage-tsx-Button-247-16"
                   variant="outline"
                   className="h-11 rounded-full border-primary bg-card px-3.5 text-xs font-normal text-primary hover:bg-primary/5"
                   onClick={() => selectDate(today)}
                 >
                   <CalendarCheck2 className="mr-1.5 h-3.5 w-3.5" /> Today
-                </Button>
+                </VisualElement>
               )}
-              <div className="flex h-11 items-center rounded-full border border-border bg-background px-0.5">
-                <Button
+              <VisualElement as="div" visualId="components-insights-coverage-tsx-div-255-14" className="flex h-11 items-center rounded-full border border-border bg-background px-0.5">
+                <VisualElement as={Button} visualId="components-insights-coverage-tsx-Button-256-16"
                   variant="ghost"
                   size="icon"
                   className="h-11 w-11 rounded-full"
@@ -261,14 +262,14 @@ export function CoveragePanel({
                   aria-label="Previous day"
                 >
                   <ChevronLeft className="h-3.5 w-3.5" />
-                </Button>
-                <div className="w-36">
+                </VisualElement>
+                <VisualElement as="div" visualId="components-insights-coverage-tsx-div-265-16" className="w-36">
                   <DatePicker
                     value={new Date(`${selectedDate}T12:00:00Z`)}
                     onChange={d => d && selectDate(toIso(new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()))))}
                   />
-                </div>
-                <Button
+                </VisualElement>
+                <VisualElement as={Button} visualId="components-insights-coverage-tsx-Button-271-16"
                   variant="ghost"
                   size="icon"
                   className="h-11 w-11 rounded-full"
@@ -276,16 +277,16 @@ export function CoveragePanel({
                   aria-label="Next day"
                 >
                   <ChevronRight className="h-3.5 w-3.5" />
-                </Button>
-              </div>
-            </div>
-          </div>
+                </VisualElement>
+              </VisualElement>
+            </VisualElement>
+          </VisualElement>
 
-          <Timeline st={dayStats} rota={rota} date={selectedDate} />
-          <Relief date={selectedDate} filter={filter} rota={rota} />
+          <VisualScope visualId="components-insights-coverage-tsx-Timeline-284-10"><Timeline st={dayStats} rota={rota} date={selectedDate} /></VisualScope>
+          <VisualScope visualId="components-insights-coverage-tsx-Relief-285-10"><Relief date={selectedDate} filter={filter} rota={rota} /></VisualScope>
         </>
       )}
-    </div>
+    </VisualElement>
   );
 }
 
@@ -303,52 +304,52 @@ function Timeline({
   );
   const max = Math.max(1, ...st.hourly);
   return (
-    <div className="mb-4 overflow-auto rounded-lg border border-border bg-card p-4">
-      <h2 className="mb-2.5 text-xs font-semibold">Hour-by-hour coverage · {shortDate(date)} (05:00 – 00:00)</h2>
-      <table className="w-full border-collapse text-xs">
-        <thead>
-          <tr>
-            <th className="w-40 text-left" />
+    <VisualElement as="div" visualId="components-insights-coverage-tsx-div-306-4" className="mb-4 overflow-auto rounded-lg border border-border bg-card p-4">
+      <VisualElement as="h2" visualId="components-insights-coverage-tsx-h2-307-6" className="mb-2.5 text-xs font-semibold">Hour-by-hour coverage · {shortDate(date)} (05:00 – 00:00)</VisualElement>
+      <VisualElement as="table" visualId="components-insights-coverage-tsx-table-308-6" className="w-full border-collapse text-xs">
+        <VisualElement as="thead" visualId="components-insights-coverage-tsx-thead-309-8">
+          <VisualElement as="tr" visualId="components-insights-coverage-tsx-tr-310-10">
+            <VisualElement as="th" visualId="components-insights-coverage-tsx-th-311-12" className="w-40 text-left" />
             {HOURS.map(h => (
-              <th key={h} className="min-w-[26px] text-center font-mono text-xs font-normal text-muted-foreground">
+              <VisualElement as="th" visualId="components-insights-coverage-tsx-th-313-14" visualInstance={h} key={h} className="min-w-[26px] text-center font-mono text-xs font-normal text-muted-foreground">
                 {String(h).padStart(2, '0')}
-              </th>
+              </VisualElement>
             ))}
-          </tr>
-        </thead>
-        <tbody>
+          </VisualElement>
+        </VisualElement>
+        <VisualElement as="tbody" visualId="components-insights-coverage-tsx-tbody-319-8">
           {people.map(s => (
-            <tr key={s.id}>
-              <td className="py-0.5 pr-2">
-                <span className="font-semibold">{s.name}</span>{' '}
-                <span className="text-xs text-muted-foreground">{s.department}</span>
-              </td>
+            <VisualElement as="tr" visualId="components-insights-coverage-tsx-tr-321-12" visualInstance={s.id} key={s.id}>
+              <VisualElement as="td" visualId="components-insights-coverage-tsx-td-322-14" className="py-0.5 pr-2">
+                <VisualElement as="span" visualId="components-insights-coverage-tsx-span-323-16" className="font-semibold">{s.name}</VisualElement>{' '}
+                <VisualElement as="span" visualId="components-insights-coverage-tsx-span-324-16" className="text-xs text-muted-foreground">{s.department}</VisualElement>
+              </VisualElement>
               {HOURS.map(h => (
-                <td key={h} className="p-px">
-                  <div className={cn('h-4 rounded-lg', rota.covers(s.id, date, h) ? 'bg-primary' : 'bg-muted/60')} />
-                </td>
+                <VisualElement as="td" visualId="components-insights-coverage-tsx-td-327-16" visualInstance={h} key={h} className="p-px">
+                  <VisualElement as="div" visualId="components-insights-coverage-tsx-div-328-18" className={cn('h-4 rounded-lg', rota.covers(s.id, date, h) ? 'bg-primary' : 'bg-muted/60')} />
+                </VisualElement>
               ))}
-            </tr>
+            </VisualElement>
           ))}
-          <tr className="border-t border-border">
-            <td className="pt-1.5 font-semibold">Staff per hour</td>
+          <VisualElement as="tr" visualId="components-insights-coverage-tsx-tr-333-10" className="border-t border-border">
+            <VisualElement as="td" visualId="components-insights-coverage-tsx-td-334-12" className="pt-1.5 font-semibold">Staff per hour</VisualElement>
             {st.hourly.map((n, i) => (
-              <td key={i} className="p-px pt-1.5">
-                <div
+              <VisualElement as="td" visualId="components-insights-coverage-tsx-td-336-14" visualInstance={i} key={i} className="p-px pt-1.5">
+                <VisualElement as="div" visualId="components-insights-coverage-tsx-div-337-16"
                   className="grid h-6 place-items-center rounded-lg font-mono text-xs font-semibold tabular-nums"
                   style={{ backgroundColor: `hsl(var(--chart-1) / ${0.12 + (n / max) * 0.75})` }}
                 >
                   {n}
-                </div>
-              </td>
+                </VisualElement>
+              </VisualElement>
             ))}
-          </tr>
-        </tbody>
-      </table>
+          </VisualElement>
+        </VisualElement>
+      </VisualElement>
       {people.length === 0 && (
-        <p className="py-4 text-center text-xs text-muted-foreground">Nobody is rostered for this day yet.</p>
+        <VisualElement as="p" visualId="components-insights-coverage-tsx-p-349-8" className="py-4 text-center text-xs text-muted-foreground">Nobody is rostered for this day yet.</VisualElement>
       )}
-    </div>
+    </VisualElement>
   );
 }
 
@@ -385,20 +386,20 @@ function Relief({
   });
 
   return (
-    <div className="rounded-lg border border-border bg-card p-4">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-xs font-semibold">
+    <VisualElement as="div" visualId="components-insights-coverage-tsx-div-388-4" className="rounded-lg border border-border bg-card p-4">
+      <VisualElement as="div" visualId="components-insights-coverage-tsx-div-389-6" className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <VisualElement as="h2" visualId="components-insights-coverage-tsx-h2-390-8" className="text-xs font-semibold">
           Relief candidates · {shortDate(date)} ({eligibleCount} eligible)
-        </h2>
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="flex h-11 items-center gap-2 rounded-full border border-border px-3">
+        </VisualElement>
+        <VisualElement as="div" visualId="components-insights-coverage-tsx-div-393-8" className="flex flex-wrap items-center gap-2">
+          <VisualElement as="div" visualId="components-insights-coverage-tsx-div-394-10" className="flex h-11 items-center gap-2 rounded-full border border-border px-3">
             <Switch id="eligible-only" checked={eligibleOnly} onCheckedChange={setEligibleOnly} />
-            <Label htmlFor="eligible-only" className="cursor-pointer text-xs font-normal text-muted-foreground">
+            <VisualElement as={Label} visualId="components-insights-coverage-tsx-Label-396-12" htmlFor="eligible-only" className="cursor-pointer text-xs font-normal text-muted-foreground">
               Eligible only
-            </Label>
-          </div>
-          <SearchInput value={q} onChange={setQ} placeholder="Search candidate…" className="w-44" />
-          <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+            </VisualElement>
+          </VisualElement>
+          <VisualScope visualId="components-insights-coverage-tsx-SearchInput-400-10"><SearchInput value={q} onChange={setQ} placeholder="Search candidate…" className="w-44" /></VisualScope>
+          <VisualElement as="div" visualId="components-insights-coverage-tsx-div-401-10" className="flex items-center gap-1.5 text-xs text-muted-foreground">
             Cover shift
             <Select value={code} onValueChange={setCode}>
               <SelectTrigger className="h-9 w-36 rounded-full text-xs">
@@ -412,24 +413,24 @@ function Relief({
                 ))}
               </SelectContent>
             </Select>
-          </div>
-        </div>
-      </div>
-      <div className="divide-y divide-border">
+          </VisualElement>
+        </VisualElement>
+      </VisualElement>
+      <VisualElement as="div" visualId="components-insights-coverage-tsx-div-418-6" className="divide-y divide-border">
         {list.map(c => (
-          <div key={c.staff.id} className="flex flex-wrap items-center gap-2 py-2 text-xs">
-            <div className="w-32 font-semibold">{c.staff.name}</div>
-            <div className="w-24 text-muted-foreground">{c.staff.department}</div>
-            <ShiftChip code={c.current} rota={rota} />
-            <div className="text-muted-foreground tabular-nums">
+          <VisualElement as="div" visualId="components-insights-coverage-tsx-div-420-10" visualInstance={c.staff.id} key={c.staff.id} className="flex flex-wrap items-center gap-2 py-2 text-xs">
+            <VisualElement as="div" visualId="components-insights-coverage-tsx-div-421-12" className="w-32 font-semibold">{c.staff.name}</VisualElement>
+            <VisualElement as="div" visualId="components-insights-coverage-tsx-div-422-12" className="w-24 text-muted-foreground">{c.staff.department}</VisualElement>
+            <VisualScope visualId="components-insights-coverage-tsx-ShiftChip-423-12"><ShiftChip code={c.current} rota={rota} /></VisualScope>
+            <VisualElement as="div" visualId="components-insights-coverage-tsx-div-424-12" className="text-muted-foreground tabular-nums">
               Week → {c.weekDays}/{c.staff.weeklyCapDays}
-            </div>
+            </VisualElement>
             {c.eligible ? (
-              <Pill tone="good">Eligible</Pill>
+              <VisualScope visualId="components-insights-coverage-tsx-Pill-428-14"><Pill tone="good">Eligible</Pill></VisualScope>
             ) : (
-              <span className="text-destructive">{c.issues.join(' · ')}</span>
+              <VisualElement as="span" visualId="components-insights-coverage-tsx-span-430-14" className="text-destructive">{c.issues.join(' · ')}</VisualElement>
             )}
-            <Button
+            <VisualElement as={Button} visualId="components-insights-coverage-tsx-Button-432-12"
               size="sm"
               variant={c.eligible ? 'default' : 'outline'}
               className={cn(
@@ -441,17 +442,17 @@ function Relief({
               onClick={() => assign.mutate(c.staff.id)}
             >
               <UserPlus className="mr-1 h-3 w-3" /> Assign
-            </Button>
-          </div>
+            </VisualElement>
+          </VisualElement>
         ))}
         {list.length === 0 && (
-          <p className="py-3 text-center text-xs text-muted-foreground">
+          <VisualElement as="p" visualId="components-insights-coverage-tsx-p-448-10" className="py-3 text-center text-xs text-muted-foreground">
             {rawList.length === 0
               ? 'Everyone in this group is already working or absent.'
               : 'No relief candidates match the current filters.'}
-          </p>
+          </VisualElement>
         )}
-      </div>
-    </div>
+      </VisualElement>
+    </VisualElement>
   );
 }

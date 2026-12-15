@@ -1,3 +1,4 @@
+import { VisualElement, VisualScope } from './visual-content';
 import { useNavigate } from '@tanstack/react-router';
 import {
   AlertTriangle,
@@ -68,9 +69,9 @@ export function ConfirmButton({
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
-        <Button variant={variant} disabled={disabled} aria-label={ariaLabel} title={title} className={className}>
+        <VisualElement as={Button} visualId="components-bits-tsx-Button-71-8" variant={variant} disabled={disabled} aria-label={ariaLabel} title={title} className={className}>
           {children}
-        </Button>
+        </VisualElement>
       </AlertDialogTrigger>
       <AlertDialogContent className="rounded-lg">
         <AlertDialogHeader>
@@ -101,14 +102,14 @@ export function ConfirmButton({
  */
 export function RouteError({ error, reset }: { error: Error; reset: () => void }) {
   return (
-    <div className="flex min-h-[60vh] flex-col items-center justify-center gap-2 p-8 text-center">
+    <VisualElement as="div" visualId="components-bits-tsx-div-104-4" className="flex min-h-[60vh] flex-col items-center justify-center gap-2 p-8 text-center">
       <AlertTriangle className="h-6 w-6 text-warning" />
-      <p className="text-sm font-semibold text-foreground">This page couldn't load</p>
-      <p className="max-w-md text-xs text-muted-foreground">{error.message}</p>
-      <Button variant="outline" className="mt-1 h-9 rounded-full" onClick={reset}>
+      <VisualElement as="p" visualId="components-bits-tsx-p-106-6" className="text-sm font-semibold text-foreground">This page couldn't load</VisualElement>
+      <VisualElement as="p" visualId="components-bits-tsx-p-107-6" className="max-w-md text-xs text-muted-foreground">{error.message}</VisualElement>
+      <VisualElement as={Button} visualId="components-bits-tsx-Button-108-6" variant="outline" className="mt-1 h-9 rounded-full" onClick={reset}>
         Try again
-      </Button>
-    </div>
+      </VisualElement>
+    </VisualElement>
   );
 }
 
@@ -143,7 +144,7 @@ export function SortableHeader<K extends string>({
   const active = sort?.key === sortKey;
   const Icon = !active ? ArrowUpDown : sort.dir === 'asc' ? ArrowUp : ArrowDown;
   return (
-    <th
+    <VisualElement as="th" visualId="components-bits-tsx-th-146-4"
       title={title}
       aria-sort={active ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none'}
       className={cn(
@@ -154,7 +155,7 @@ export function SortableHeader<K extends string>({
         className,
       )}
     >
-      <button
+      <VisualElement as="button" visualId="components-bits-tsx-button-157-6"
         type="button"
         onClick={() => onSort(nextSort(sort, sortKey, defaultDir))}
         className={cn(
@@ -162,10 +163,10 @@ export function SortableHeader<K extends string>({
           active && 'font-semibold text-primary',
         )}
       >
-        <span>{label}</span>
+        <VisualElement as="span" visualId="components-bits-tsx-span-165-8">{label}</VisualElement>
         <Icon className={cn('h-3 w-3 shrink-0', active ? 'text-primary' : 'opacity-45')} />
-      </button>
-    </th>
+      </VisualElement>
+    </VisualElement>
   );
 }
 
@@ -188,34 +189,34 @@ export function PageHeader({
   // Phone: one row - a 15px title and the time stepper beside it, no subtitle. Desktop keeps the
   // 22/26px title with its subtitle. The subtitle was 1–3 lines of grey explanation on every screen.
   return (
-    <div data-foh-element={element} style={style} className="mb-3 flex flex-col gap-1.5 sm:mb-5 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-3">
-      <div className="flex min-w-0 items-center gap-2 sm:flex-wrap sm:items-end sm:gap-x-3 sm:gap-y-2">
-        <div className="min-w-0 flex-1 sm:flex-none">
-          <h1 data-foh-element="page-title" className="truncate text-[15px] font-semibold leading-tight tracking-[-0.014em] text-foreground sm:whitespace-normal sm:text-[22px] sm:leading-[1.15] sm:tracking-[-0.022em] lg:text-[26px]">
+    <VisualElement as="div" visualId="components-bits-tsx-div-191-4" data-foh-element={element} style={style} className="mb-3 flex flex-col gap-1.5 sm:mb-5 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-3">
+      <VisualElement as="div" visualId="components-bits-tsx-div-192-6" className="flex min-w-0 items-center gap-2 sm:flex-wrap sm:items-end sm:gap-x-3 sm:gap-y-2">
+        <VisualElement as="div" visualId="components-bits-tsx-div-193-8" className="min-w-0 flex-1 sm:flex-none">
+          <VisualElement as="h1" visualId="components-bits-tsx-h1-194-10" data-foh-element="page-title" className="truncate text-[15px] font-semibold leading-tight tracking-[-0.014em] text-foreground sm:whitespace-normal sm:text-[22px] sm:leading-[1.15] sm:tracking-[-0.022em] lg:text-[26px]">
             {title}
-          </h1>
+          </VisualElement>
           {subtitle && (
-            <p className="mt-0.5 hidden text-xs font-normal leading-[1.4] tracking-[-0.016em] text-muted-foreground sm:block sm:text-sm">
+            <VisualElement as="p" visualId="components-bits-tsx-p-198-12" className="mt-0.5 hidden text-xs font-normal leading-[1.4] tracking-[-0.016em] text-muted-foreground sm:block sm:text-sm">
               {subtitle}
-            </p>
+            </VisualElement>
           )}
-        </div>
-        {nav && <div className="shrink-0 print:hidden">{nav}</div>}
-      </div>
+        </VisualElement>
+        {nav && <VisualElement as="div" visualId="components-bits-tsx-div-203-16" className="shrink-0 print:hidden">{nav}</VisualElement>}
+      </VisualElement>
       {actions && (
-        <div className="no-scrollbar -mx-0.5 flex items-center gap-1.5 overflow-x-auto px-0.5 print:hidden sm:flex-wrap sm:overflow-visible sm:gap-2">
+        <VisualElement as="div" visualId="components-bits-tsx-div-206-8" className="no-scrollbar -mx-0.5 flex items-center gap-1.5 overflow-x-auto px-0.5 print:hidden sm:flex-wrap sm:overflow-visible sm:gap-2">
           {actions}
-        </div>
+        </VisualElement>
       )}
-    </div>
+    </VisualElement>
   );
 }
 
 /** Day stepper for the day-scoped pages - the same pill as MonthNav, so time nav reads once. */
 export function DayNav({ date, onChange }: { date: string; onChange: (d: string) => void }) {
   return (
-    <div className="flex h-11 items-center rounded-full border border-border bg-card px-0.5 sm:h-9">
-      <Button
+    <VisualElement as="div" visualId="components-bits-tsx-div-217-4" className="flex h-11 items-center rounded-full border border-border bg-card px-0.5 sm:h-9">
+      <VisualElement as={Button} visualId="components-bits-tsx-Button-218-6"
         variant="ghost"
         size="icon"
         className="h-10 w-10 rounded-full sm:h-9 sm:w-9"
@@ -223,9 +224,9 @@ export function DayNav({ date, onChange }: { date: string; onChange: (d: string)
         aria-label="Previous day"
       >
         <ChevronLeft className="h-3.5 w-3.5" />
-      </Button>
-      <span className="min-w-[116px] text-center text-xs font-semibold tracking-[-0.014em]">{shortDate(date)}</span>
-      <Button
+      </VisualElement>
+      <VisualElement as="span" visualId="components-bits-tsx-span-227-6" className="min-w-[116px] text-center text-xs font-semibold tracking-[-0.014em]">{shortDate(date)}</VisualElement>
+      <VisualElement as={Button} visualId="components-bits-tsx-Button-228-6"
         variant="ghost"
         size="icon"
         className="h-10 w-10 rounded-full sm:h-9 sm:w-9"
@@ -233,15 +234,15 @@ export function DayNav({ date, onChange }: { date: string; onChange: (d: string)
         aria-label="Next day"
       >
         <ChevronRight className="h-3.5 w-3.5" />
-      </Button>
-    </div>
+      </VisualElement>
+    </VisualElement>
   );
 }
 
 export function MonthNav({ ym, onChange, full }: { ym: string; onChange: (ym: string) => void; full?: boolean }) {
   return (
-    <div className={cn('flex h-11 items-center rounded-full border border-border bg-card px-0.5 sm:h-9', full && 'w-full')}>
-      <Button
+    <VisualElement as="div" visualId="components-bits-tsx-div-243-4" className={cn('flex h-11 items-center rounded-full border border-border bg-card px-0.5 sm:h-9', full && 'w-full')}>
+      <VisualElement as={Button} visualId="components-bits-tsx-Button-244-6"
         variant="ghost"
         size="icon"
         className="h-10 w-10 rounded-full sm:h-9 sm:w-9"
@@ -249,16 +250,16 @@ export function MonthNav({ ym, onChange, full }: { ym: string; onChange: (ym: st
         aria-label="Previous month"
       >
         <ChevronLeft className="h-3.5 w-3.5" />
-      </Button>
-      <span
+      </VisualElement>
+      <VisualElement as="span" visualId="components-bits-tsx-span-253-6"
         className={cn(
           'text-center text-xs font-semibold tracking-[-0.014em]',
           full ? 'flex-1' : 'min-w-[116px] sm:min-w-[126px]',
         )}
       >
         {monthLabel(ym)}
-      </span>
-      <Button
+      </VisualElement>
+      <VisualElement as={Button} visualId="components-bits-tsx-Button-261-6"
         variant="ghost"
         size="icon"
         className="h-10 w-10 rounded-full sm:h-9 sm:w-9"
@@ -266,8 +267,8 @@ export function MonthNav({ ym, onChange, full }: { ym: string; onChange: (ym: st
         aria-label="Next month"
       >
         <ChevronRight className="h-3.5 w-3.5" />
-      </Button>
-    </div>
+      </VisualElement>
+    </VisualElement>
   );
 }
 
@@ -275,11 +276,11 @@ export function MonthNav({ ym, onChange, full }: { ym: string; onChange: (ym: st
 export function RouteMonthNav({ ym, full }: { ym: string; full?: boolean }) {
   const navigate = useNavigate();
   return (
-    <MonthNav
+    <VisualScope visualId="components-bits-tsx-MonthNav-278-4"><MonthNav
       full={full}
       ym={ym}
       onChange={m => navigate({ to: '.', search: (s: Record<string, unknown>) => ({ ...s, month: m }) })}
-    />
+    /></VisualScope>
   );
 }
 
@@ -296,14 +297,14 @@ export function Segmented<T extends string>({
   gap?: boolean;
 }) {
   return (
-    <div
+    <VisualElement as="div" visualId="components-bits-tsx-div-299-4"
       className={cn(
         'no-scrollbar flex h-11 max-w-full shrink-0 items-center overflow-x-auto rounded-full border border-border bg-card p-0.5 sm:h-9',
         gap && 'gap-0.5',
       )}
     >
       {options.map(o => (
-        <button
+        <VisualElement as="button" visualId="components-bits-tsx-button-306-8" visualInstance={o.value}
           key={o.value}
           type="button"
           aria-pressed={value === o.value}
@@ -314,9 +315,9 @@ export function Segmented<T extends string>({
           )}
         >
           {o.label}
-        </button>
+        </VisualElement>
       ))}
-    </div>
+    </VisualElement>
   );
 }
 
@@ -336,7 +337,7 @@ export function OptionTiles<T extends string>({
   columns?: 2 | 3;
 }) {
   return (
-    <div
+    <VisualElement as="div" visualId="components-bits-tsx-div-339-4"
       role="radiogroup"
       aria-label={ariaLabel}
       className={cn('grid gap-2', columns === 3 ? 'grid-cols-3' : 'grid-cols-2')}
@@ -344,7 +345,7 @@ export function OptionTiles<T extends string>({
       {options.map(o => {
         const on = value === o.value;
         return (
-          <button
+          <VisualElement as="button" visualId="components-bits-tsx-button-347-10" visualInstance={o.value}
             key={o.value}
             type="button"
             role="radio"
@@ -358,15 +359,15 @@ export function OptionTiles<T extends string>({
             )}
           >
             {o.label}
-          </button>
+          </VisualElement>
         );
       })}
-    </div>
+    </VisualElement>
   );
 }
 
 export function GroupTabs({ value, onChange }: { value: GroupFilter; onChange: (g: GroupFilter) => void }) {
-  return <Segmented options={GROUP_FILTERS.map(g => ({ value: g, label: g }))} value={value} onChange={onChange} />;
+  return <VisualScope visualId="components-bits-tsx-Segmented-369-9"><Segmented options={GROUP_FILTERS.map(g => ({ value: g, label: g }))} value={value} onChange={onChange} /></VisualScope>;
 }
 
 const DEPT_GROUP_LABELS: Record<DeptGroupFilter, string> = {
@@ -378,12 +379,12 @@ const DEPT_GROUP_LABELS: Record<DeptGroupFilter, string> = {
 
 export function DeptGroupTabs({ value, onChange }: { value: DeptGroupFilter; onChange: (v: DeptGroupFilter) => void }) {
   return (
-    <Segmented
+    <VisualScope visualId="components-bits-tsx-Segmented-381-4"><Segmented
       gap
       options={DEPT_GROUP_FILTERS.map(d => ({ value: d, label: DEPT_GROUP_LABELS[d] }))}
       value={value}
       onChange={onChange}
-    />
+    /></VisualScope>
   );
 }
 
@@ -399,25 +400,25 @@ export function SearchInput({
   className?: string;
 }) {
   return (
-    <div className={cn('relative w-full sm:w-52', className)}>
+    <VisualElement as="div" visualId="components-bits-tsx-div-402-4" className={cn('relative w-full sm:w-52', className)}>
       <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
-      <Input
+      <VisualElement as={Input} visualId="components-bits-tsx-Input-404-6"
         value={value}
         onChange={e => onChange(e.target.value)}
         placeholder={placeholder}
         className="h-11 rounded-full border-border bg-card pl-8 pr-7 text-xs tracking-[-0.014em] focus-visible:ring-2 focus-visible:ring-ring sm:h-9"
       />
       {value && (
-        <button
+        <VisualElement as="button" visualId="components-bits-tsx-button-411-8"
           type="button"
           onClick={() => onChange('')}
           aria-label="Clear search"
           className="absolute right-2 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
         >
           <X className="h-3 w-3" />
-        </button>
+        </VisualElement>
       )}
-    </div>
+    </VisualElement>
   );
 }
 
@@ -427,15 +428,15 @@ export function SearchInput({
  */
 export function Toolbar({ children, className, style, 'data-foh-element': element }: { children: ReactNode; className?: string; style?: React.CSSProperties; 'data-foh-element'?: string }) {
   return (
-    <div data-foh-element={element} style={style} className={cn('mb-3.5 flex flex-wrap items-center gap-2 rounded-lg border border-border bg-card p-2', className)}>
+    <VisualElement as="div" visualId="components-bits-tsx-div-430-4" data-foh-element={element} style={style} className={cn('mb-3.5 flex flex-wrap items-center gap-2 rounded-lg border border-border bg-card p-2', className)}>
       {children}
-    </div>
+    </VisualElement>
   );
 }
 
 /** A row of Stat tiles: two across on a phone, four from sm up. */
 export function StatRow({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn('mb-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4', className)}>{children}</div>;
+  return <VisualElement as="div" visualId="components-bits-tsx-div-438-9" className={cn('mb-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4', className)}>{children}</VisualElement>;
 }
 
 export function Stat({
@@ -450,11 +451,11 @@ export function Stat({
   tone?: 'good' | 'bad' | 'warn';
 }) {
   return (
-    <div className="flex h-full min-w-0 flex-col rounded-lg border border-border bg-card px-4 py-3">
-      <div className="truncate text-xs font-semibold uppercase tracking-wider text-muted-foreground" title={label}>
+    <VisualElement as="div" visualId="components-bits-tsx-div-453-4" className="flex h-full min-w-0 flex-col rounded-lg border border-border bg-card px-4 py-3">
+      <VisualElement as="div" visualId="components-bits-tsx-div-454-6" className="truncate text-xs font-semibold uppercase tracking-wider text-muted-foreground" title={label}>
         {label}
-      </div>
-      <div
+      </VisualElement>
+      <VisualElement as="div" visualId="components-bits-tsx-div-457-6"
         className={cn(
           'mt-1 font-mono text-xl font-semibold leading-tight tracking-[-0.02em] tabular-nums sm:text-2xl',
           tone === 'good' && 'text-success',
@@ -463,17 +464,17 @@ export function Stat({
         )}
       >
         {value}
-      </div>
-      {hint && <div className="mt-0.5 text-xs tracking-[-0.014em] text-muted-foreground">{hint}</div>}
-    </div>
+      </VisualElement>
+      {hint && <VisualElement as="div" visualId="components-bits-tsx-div-467-15" className="mt-0.5 text-xs tracking-[-0.014em] text-muted-foreground">{hint}</VisualElement>}
+    </VisualElement>
   );
 }
 
 export function ShiftChip({ code, rota, className }: { code: string; rota: Rota; className?: string }) {
   const c = rota.codes.get(code);
-  if (!code) return <span className="text-muted-foreground">—</span>;
+  if (!code) return <VisualElement as="span" visualId="components-bits-tsx-span-474-20" className="text-muted-foreground">—</VisualElement>;
   return (
-    <span
+    <VisualElement as="span" visualId="components-bits-tsx-span-476-4"
       className={cn(
         'inline-block whitespace-nowrap rounded-full px-2 py-0.5 font-mono text-xs font-semibold text-neutral-800',
         className,
@@ -481,7 +482,7 @@ export function ShiftChip({ code, rota, className }: { code: string; rota: Rota;
       style={{ backgroundColor: c?.colorHex ?? 'hsl(var(--unassigned))' }}
     >
       {code}
-    </span>
+    </VisualElement>
   );
 }
 
@@ -493,13 +494,13 @@ export function ExportMenu({ items }: { items: { label: string; onSelect: () => 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button
+        <VisualElement as={Button} visualId="components-bits-tsx-Button-496-8"
           variant="outline"
           className="h-9 rounded-full border-primary bg-card px-3.5 text-xs font-normal text-primary hover:bg-primary/5 hover:text-primary print:hidden"
         >
           <Download className="mr-1.5 h-3.5 w-3.5" /> Export
           <ChevronDown className="ml-1 h-3 w-3 opacity-70" />
-        </Button>
+        </VisualElement>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-52">
         {items.map(item => (
@@ -516,21 +517,21 @@ export function ExportMenu({ items }: { items: { label: string; onSelect: () => 
 
 export function PageSkeleton() {
   return (
-    <div className="space-y-4">
+    <VisualElement as="div" visualId="components-bits-tsx-div-519-4" className="space-y-4">
       <Skeleton className="h-11 sm:h-9 w-64 rounded-full" />
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+      <VisualElement as="div" visualId="components-bits-tsx-div-521-6" className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {Array.from({ length: 4 }).map((_, i) => (
           <Skeleton key={i} className="h-20 rounded-lg" />
         ))}
-      </div>
+      </VisualElement>
       <Skeleton className="h-80 rounded-lg" />
-    </div>
+    </VisualElement>
   );
 }
 
 export function Pill({ children, tone }: { children: ReactNode; tone: 'good' | 'bad' | 'warn' | 'muted' }) {
   return (
-    <span
+    <VisualElement as="span" visualId="components-bits-tsx-span-533-4"
       className={cn(
         'inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold uppercase tracking-wide',
         tone === 'good' && 'bg-success-subtle text-success',
@@ -540,7 +541,7 @@ export function Pill({ children, tone }: { children: ReactNode; tone: 'good' | '
       )}
     >
       {children}
-    </span>
+    </VisualElement>
   );
 }
 
@@ -554,13 +555,13 @@ export function SectionFilter({
 }) {
   const options: ('All' | 'Opening' | 'Closing')[] = ['All', 'Opening', 'Closing'];
   return (
-    <div
+    <VisualElement as="div" visualId="components-bits-tsx-div-557-4"
       role="group"
       aria-label="Filter by part of day"
       className="flex h-11 shrink-0 items-center rounded-full border border-border bg-card p-0.5 sm:h-9"
     >
       {options.map(o => (
-        <button
+        <VisualElement as="button" visualId="components-bits-tsx-button-563-8" visualInstance={o}
           key={o}
           type="button"
           aria-pressed={value === o}
@@ -573,8 +574,8 @@ export function SectionFilter({
           )}
         >
           {o}
-        </button>
+        </VisualElement>
       ))}
-    </div>
+    </VisualElement>
   );
 }

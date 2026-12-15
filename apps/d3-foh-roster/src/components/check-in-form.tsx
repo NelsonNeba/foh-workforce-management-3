@@ -1,3 +1,4 @@
+import { VisualElement, VisualScope } from './visual-content';
 import { Textarea } from '@project/components/ui/textarea';
 import { cn } from '@project/components/lib/utils';
 import { AlertTriangle } from 'lucide-react';
@@ -27,11 +28,11 @@ function Rating({
   readOnly?: boolean;
 }) {
   return (
-    <div className="grid grid-cols-5 gap-1" role="radiogroup">
+    <VisualElement as="div" visualId="components-check-in-form-tsx-div-30-4" className="grid grid-cols-5 gap-1" role="radiogroup">
       {ASCENDING.map(s => {
         const on = value === s.value;
         return (
-          <button
+          <VisualElement as="button" visualId="components-check-in-form-tsx-button-34-10" visualInstance={s.value}
             key={s.value}
             type="button"
             role="radio"
@@ -47,16 +48,16 @@ function Rating({
               readOnly && 'cursor-default',
             )}
           >
-            <span className="text-base font-semibold tabular-nums leading-none">{s.value}</span>
-            <span
+            <VisualElement as="span" visualId="components-check-in-form-tsx-span-50-12" className="text-base font-semibold tabular-nums leading-none">{s.value}</VisualElement>
+            <VisualElement as="span" visualId="components-check-in-form-tsx-span-51-12"
               className={cn('mt-1 text-[10px] leading-tight', on ? 'text-primary-foreground/90' : 'text-muted-foreground')}
             >
               {s.label}
-            </span>
-          </button>
+            </VisualElement>
+          </VisualElement>
         );
       })}
-    </div>
+    </VisualElement>
   );
 }
 
@@ -87,11 +88,11 @@ export function CheckInForm({
   const meLabel = mode === 'employee' ? 'You' : 'Supervisor (you)';
   const themLabel = mode === 'employee' ? 'Supervisor' : 'Employee';
   return (
-    <div className="space-y-6">
+    <VisualElement as="div" visualId="components-check-in-form-tsx-div-90-4" className="space-y-6">
       {groupPrompts(prompts).map(group => (
-        <section key={group.section}>
-          <h3 className="mb-2 text-sm font-semibold">{SECTION_TITLE[group.section] ?? group.section}</h3>
-          <div className="space-y-2">
+        <VisualElement as="section" visualId="components-check-in-form-tsx-section-92-8" visualInstance={group.section} key={group.section}>
+          <VisualElement as="h3" visualId="components-check-in-form-tsx-h3-93-10" className="mb-2 text-sm font-semibold">{SECTION_TITLE[group.section] ?? group.section}</VisualElement>
+          <VisualElement as="div" visualId="components-check-in-form-tsx-div-94-10" className="space-y-2">
             {group.items.map(prompt => {
               const answer = byPrompt.get(prompt.id);
               const mine = mode === 'employee' ? (answer?.employeeRating ?? null) : (answer?.supervisorRating ?? null);
@@ -101,36 +102,36 @@ export function CheckInForm({
               const gap = mine && theirs ? Math.abs(mine - theirs) : 0;
 
               return (
-                <div
+                <VisualElement as="div" visualId="components-check-in-form-tsx-div-104-16" visualInstance={prompt.id}
                   key={prompt.id}
                   className={cn(
                     'rounded-xl border bg-card p-3 sm:p-4',
                     gap >= 2 ? 'border-warning-border' : 'border-border',
                   )}
                 >
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <div className="text-sm font-semibold">{withVenue(prompt.prompt)}</div>
-                      {prompt.definition && <p className="mt-0.5 text-xs text-muted-foreground">{prompt.definition}</p>}
-                    </div>
+                  <VisualElement as="div" visualId="components-check-in-form-tsx-div-111-18" className="flex items-start justify-between gap-2">
+                    <VisualElement as="div" visualId="components-check-in-form-tsx-div-112-20">
+                      <VisualElement as="div" visualId="components-check-in-form-tsx-div-113-22" className="text-sm font-semibold">{withVenue(prompt.prompt)}</VisualElement>
+                      {prompt.definition && <VisualElement as="p" visualId="components-check-in-form-tsx-p-114-44" className="mt-0.5 text-xs text-muted-foreground">{prompt.definition}</VisualElement>}
+                    </VisualElement>
                     {gap >= 2 && (
-                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-warning-subtle px-2 py-0.5 text-[11px] font-semibold text-warning">
+                      <VisualElement as="span" visualId="components-check-in-form-tsx-span-117-22" className="inline-flex shrink-0 items-center gap-1 rounded-full bg-warning-subtle px-2 py-0.5 text-[11px] font-semibold text-warning">
                         <AlertTriangle className="size-3" /> {gap}-point gap
-                      </span>
+                      </VisualElement>
                     )}
-                  </div>
+                  </VisualElement>
 
                   {group.section === 'Question' ? (
-                    <div className="mt-3 grid gap-2 md:grid-cols-2">
-                      <div>
-                        <div className="mb-1 text-xs font-semibold text-muted-foreground">{themLabel}</div>
-                        <p className="min-h-[3.5rem] whitespace-pre-wrap rounded-lg border border-dashed border-border bg-background p-2 text-sm">
-                          {theirComment || <span className="text-muted-foreground">No answer yet</span>}
-                        </p>
-                      </div>
-                      <div>
-                        <div className="mb-1 text-xs font-semibold text-muted-foreground">{meLabel}</div>
-                        <Textarea
+                    <VisualElement as="div" visualId="components-check-in-form-tsx-div-124-20" className="mt-3 grid gap-2 md:grid-cols-2">
+                      <VisualElement as="div" visualId="components-check-in-form-tsx-div-125-22">
+                        <VisualElement as="div" visualId="components-check-in-form-tsx-div-126-24" className="mb-1 text-xs font-semibold text-muted-foreground">{themLabel}</VisualElement>
+                        <VisualElement as="p" visualId="components-check-in-form-tsx-p-127-24" className="min-h-[3.5rem] whitespace-pre-wrap rounded-lg border border-dashed border-border bg-background p-2 text-sm">
+                          {theirComment || <VisualElement as="span" visualId="components-check-in-form-tsx-span-128-43" className="text-muted-foreground">No answer yet</VisualElement>}
+                        </VisualElement>
+                      </VisualElement>
+                      <VisualElement as="div" visualId="components-check-in-form-tsx-div-131-22">
+                        <VisualElement as="div" visualId="components-check-in-form-tsx-div-132-24" className="mb-1 text-xs font-semibold text-muted-foreground">{meLabel}</VisualElement>
+                        <VisualElement as={Textarea} visualId="components-check-in-form-tsx-Textarea-133-24"
                           rows={2}
                           defaultValue={myComment}
                           disabled={!editable}
@@ -145,21 +146,21 @@ export function CheckInForm({
                             );
                           }}
                         />
-                      </div>
-                    </div>
+                      </VisualElement>
+                    </VisualElement>
                   ) : (
-                    <div className="mt-3 grid gap-3 md:grid-cols-2">
-                      <div>
-                        <div className="mb-1 text-xs font-semibold text-muted-foreground">{themLabel}</div>
+                    <VisualElement as="div" visualId="components-check-in-form-tsx-div-151-20" className="mt-3 grid gap-3 md:grid-cols-2">
+                      <VisualElement as="div" visualId="components-check-in-form-tsx-div-152-22">
+                        <VisualElement as="div" visualId="components-check-in-form-tsx-div-153-24" className="mb-1 text-xs font-semibold text-muted-foreground">{themLabel}</VisualElement>
                         {theirs ? (
-                          <Rating value={theirs} readOnly />
+                          <VisualScope visualId="components-check-in-form-tsx-Rating-155-26"><Rating value={theirs} readOnly /></VisualScope>
                         ) : (
-                          <p className="text-xs text-muted-foreground">Not rated yet</p>
+                          <VisualElement as="p" visualId="components-check-in-form-tsx-p-157-26" className="text-xs text-muted-foreground">Not rated yet</VisualElement>
                         )}
-                      </div>
-                      <div>
-                        <div className="mb-1 text-xs font-semibold text-muted-foreground">{meLabel}</div>
-                        <Rating
+                      </VisualElement>
+                      <VisualElement as="div" visualId="components-check-in-form-tsx-div-160-22">
+                        <VisualElement as="div" visualId="components-check-in-form-tsx-div-161-24" className="mb-1 text-xs font-semibold text-muted-foreground">{meLabel}</VisualElement>
+                        <VisualScope visualId="components-check-in-form-tsx-Rating-162-24"><Rating
                           value={mine}
                           disabled={!editable}
                           onChange={n =>
@@ -169,16 +170,16 @@ export function CheckInForm({
                                 : { promptId: prompt.id, supervisorRating: n },
                             )
                           }
-                        />
-                      </div>
-                    </div>
+                        /></VisualScope>
+                      </VisualElement>
+                    </VisualElement>
                   )}
-                </div>
+                </VisualElement>
               );
             })}
-          </div>
-        </section>
+          </VisualElement>
+        </VisualElement>
       ))}
-    </div>
+    </VisualElement>
   );
 }

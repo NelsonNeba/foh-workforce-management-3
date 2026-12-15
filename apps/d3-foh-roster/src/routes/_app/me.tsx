@@ -1,3 +1,4 @@
+import { VisualElement, VisualScope } from '../../components/visual-content';
 import { createFileRoute } from '@tanstack/react-router';
 import { z } from 'zod';
 import { queryOptions, useSuspenseQuery } from '@tanstack/react-query';
@@ -107,20 +108,20 @@ function MePage() {
 
   if (!data)
     return (
-      <div className="mx-auto max-w-md rounded-lg border border-border bg-card p-6 text-center">
-        <h1 className="text-xl font-semibold">Almost there</h1>
-        <p className="mt-2 text-xs text-muted-foreground">
+      <VisualElement as="div" visualId="routes--app-me-tsx-div-110-6" className="mx-auto max-w-md rounded-lg border border-border bg-card p-6 text-center">
+        <VisualElement as="h1" visualId="routes--app-me-tsx-h1-111-8" className="text-xl font-semibold">Almost there</VisualElement>
+        <VisualElement as="p" visualId="routes--app-me-tsx-p-112-8" className="mt-2 text-xs text-muted-foreground">
           Your sign-in email isn't linked to a staff profile yet. Ask your manager to add it to your profile in Setup.
-        </p>
-        <Button
+        </VisualElement>
+        <VisualElement as={Button} visualId="routes--app-me-tsx-Button-115-8"
           variant="outline"
           className="mt-4 h-9 rounded-full border-primary px-5 text-xs text-primary"
           onClick={() => logout()}
         >
           <LogOut className="mr-1.5 h-3.5 w-3.5" />
           Sign out
-        </Button>
-      </div>
+        </VisualElement>
+      </VisualElement>
     );
 
   const codes = new Map(data.codes.map(c => [c.code, c]));
@@ -181,14 +182,14 @@ function MePage() {
   };
 
   return (
-    <div className="mx-auto max-w-2xl">
-      <PageHeader title="My Shifts" subtitle={`Hi ${data.me.name} · ${data.me.department} · ${data.me.role}`} />
+    <VisualElement as="div" visualId="routes--app-me-tsx-div-184-4" className="mx-auto max-w-2xl">
+      <VisualScope visualId="routes--app-me-tsx-PageHeader-185-6"><PageHeader title="My Shifts" subtitle={`Hi ${data.me.name} · ${data.me.department} · ${data.me.role}`} /></VisualScope>
 
       {data.rosterChanges.length > 0 && (
-        <div className="mb-4 rounded-lg border border-warning-border/40 bg-warning/5 p-3">
-          <div className="mb-1.5 flex items-center justify-between gap-2">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-warning">Your roster changed</h2>
-            <Button
+        <VisualElement as="div" visualId="routes--app-me-tsx-div-188-8" className="mb-4 rounded-lg border border-warning-border/40 bg-warning/5 p-3">
+          <VisualElement as="div" visualId="routes--app-me-tsx-div-189-10" className="mb-1.5 flex items-center justify-between gap-2">
+            <VisualElement as="h2" visualId="routes--app-me-tsx-h2-190-12" className="text-xs font-semibold uppercase tracking-wider text-warning">Your roster changed</VisualElement>
+            <VisualElement as={Button} visualId="routes--app-me-tsx-Button-191-12"
               size="sm"
               variant="ghost"
               className="h-11 px-3 text-xs sm:h-9"
@@ -196,148 +197,148 @@ function MePage() {
               onClick={() => ack.mutate(undefined)}
             >
               Got it
-            </Button>
-          </div>
-          <ul className="space-y-1 text-xs">
+            </VisualElement>
+          </VisualElement>
+          <VisualElement as="ul" visualId="routes--app-me-tsx-ul-201-10" className="space-y-1 text-xs">
             {data.rosterChanges.slice(0, 4).map(c => (
-              <li key={c.id} className="flex flex-wrap items-center gap-1.5">
-                <span className="font-mono tabular-nums">{shortDate(c.date)}</span>
-                <span className="text-muted-foreground line-through">{c.fromCode}</span>
-                <span className="text-muted-foreground">→</span>
-                <span className="font-semibold">{c.toCode}</span>
-              </li>
+              <VisualElement as="li" visualId="routes--app-me-tsx-li-203-14" visualInstance={c.id} key={c.id} className="flex flex-wrap items-center gap-1.5">
+                <VisualElement as="span" visualId="routes--app-me-tsx-span-204-16" className="font-mono tabular-nums">{shortDate(c.date)}</VisualElement>
+                <VisualElement as="span" visualId="routes--app-me-tsx-span-205-16" className="text-muted-foreground line-through">{c.fromCode}</VisualElement>
+                <VisualElement as="span" visualId="routes--app-me-tsx-span-206-16" className="text-muted-foreground">→</VisualElement>
+                <VisualElement as="span" visualId="routes--app-me-tsx-span-207-16" className="font-semibold">{c.toCode}</VisualElement>
+              </VisualElement>
             ))}
-          </ul>
+          </VisualElement>
           {data.rosterChanges.length > 4 && (
-            <p className="mt-1 text-xs text-muted-foreground">+{data.rosterChanges.length - 4} more</p>
+            <VisualElement as="p" visualId="routes--app-me-tsx-p-212-12" className="mt-1 text-xs text-muted-foreground">+{data.rosterChanges.length - 4} more</VisualElement>
           )}
-        </div>
+        </VisualElement>
       )}
 
       {view === 'month' && (
         <>
-          <StatRow>
-            <Stat
+          <VisualScope visualId="routes--app-me-tsx-StatRow-219-10"><StatRow>
+            <VisualScope visualId="routes--app-me-tsx-Stat-220-12"><Stat
               label="Next shift"
-              value={<span className="text-sm">{next ? byDate.get(next)!.code : '—'}</span>}
+              value={<VisualElement as="span" visualId="routes--app-me-tsx-span-222-21" className="text-sm">{next ? byDate.get(next)!.code : '—'}</VisualElement>}
               hint={next ? `${shortDate(next)} · ${codes.get(byDate.get(next)!.code)?.paidHours ?? 0}h` : 'Nothing rostered'}
-            />
-            <Stat
+            /></VisualScope>
+            <VisualScope visualId="routes--app-me-tsx-Stat-225-12"><Stat
               label="Annual leave"
               value={`${data.leaveSummary.available.toFixed(1)}d`}
               hint={`${data.leaveSummary.accruedThisYear.toFixed(1)} accrued · ${data.leaveSummary.takenThisYear}d used · ${data.leaveSummary.pendingThisYear}d pend`}
               tone={data.leaveSummary.available <= 0 ? 'bad' : undefined}
-            />
-            <Stat label="PH lieu balance" value={data.lieu.balance.toFixed(1)} hint="days owed" />
-            <Stat
+            /></VisualScope>
+            <VisualScope visualId="routes--app-me-tsx-Stat-231-12"><Stat label="PH lieu balance" value={data.lieu.balance.toFixed(1)} hint="days owed" /></VisualScope>
+            <VisualScope visualId="routes--app-me-tsx-Stat-232-12"><Stat
               label={`Worked · ${monthLabel(ym).split(' ')[0]}`}
               value={`${worked}/${cap}`}
               hint={`days vs cap (PH excluded) · ${data.hours.month}h paid this month · ${data.hours.week}h this week`}
               tone={worked > cap ? 'bad' : undefined}
-            />
-          </StatRow>
+            /></VisualScope>
+          </StatRow></VisualScope>
 
           {upcomingHolidays.length > 0 && (
-            <p className="mb-4 text-xs text-muted-foreground">
-              Next public holiday: <span className="font-semibold text-foreground">{upcomingHolidays[0].name}</span> on{' '}
+            <VisualElement as="p" visualId="routes--app-me-tsx-p-241-12" className="mb-4 text-xs text-muted-foreground">
+              Next public holiday: <VisualElement as="span" visualId="routes--app-me-tsx-span-242-35" className="font-semibold text-foreground">{upcomingHolidays[0].name}</VisualElement> on{' '}
               {shortDate(upcomingHolidays[0].date)} · working a PH earns a lieu day
-            </p>
+            </VisualElement>
           )}
         </>
       )}
 
       {view === 'requests' && (
         <>
-          <div className="mb-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
-            <Button
+          <VisualElement as="div" visualId="routes--app-me-tsx-div-251-10" className="mb-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <VisualElement as={Button} visualId="routes--app-me-tsx-Button-252-12"
               className="h-9 justify-start rounded-full px-3.5 text-xs font-normal sm:justify-center"
               onClick={() => openSwapForDate(undefined)}
             >
               <ArrowLeftRight className="mr-1.5 h-3.5 w-3.5 shrink-0" />
-              <span>Offer / Swap</span>
-            </Button>
-            <Button
+              <VisualElement as="span" visualId="routes--app-me-tsx-span-257-14">Offer / Swap</VisualElement>
+            </VisualElement>
+            <VisualElement as={Button} visualId="routes--app-me-tsx-Button-259-12"
               variant="outline"
               className="h-9 justify-start rounded-full border-primary bg-card px-3.5 text-xs font-normal text-primary hover:bg-primary/5 hover:text-primary sm:justify-center"
               onClick={() => setDialog('leave')}
             >
               <Palmtree className="mr-1.5 h-3.5 w-3.5 shrink-0" />
-              <span>Vacation / Leave</span>
-            </Button>
-            <Button
+              <VisualElement as="span" visualId="routes--app-me-tsx-span-265-14">Vacation / Leave</VisualElement>
+            </VisualElement>
+            <VisualElement as={Button} visualId="routes--app-me-tsx-Button-267-12"
               variant="outline"
               className="h-9 justify-start rounded-full border-primary bg-card px-3.5 text-xs font-normal text-primary hover:bg-primary/5 hover:text-primary sm:justify-center"
               onClick={() => setDialog('off')}
             >
               <CalendarOff className="mr-1.5 h-3.5 w-3.5 shrink-0" />
-              <span>Day off</span>
-            </Button>
-            <Button
+              <VisualElement as="span" visualId="routes--app-me-tsx-span-273-14">Day off</VisualElement>
+            </VisualElement>
+            <VisualElement as={Button} visualId="routes--app-me-tsx-Button-275-12"
               variant="outline"
               className="h-9 justify-start rounded-full border-primary bg-card px-3.5 text-xs font-normal text-primary hover:bg-primary/5 hover:text-primary sm:justify-center"
               onClick={() => setDialog('sick')}
             >
               <Stethoscope className="mr-1.5 h-3.5 w-3.5 shrink-0" />
-              <span>Sick cert</span>
-            </Button>
-          </div>
+              <VisualElement as="span" visualId="routes--app-me-tsx-span-281-14">Sick cert</VisualElement>
+            </VisualElement>
+          </VisualElement>
 
           {(data.me.skills.length > 0 || data.me.certExpiryDate) && (
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-card px-4 py-2.5 text-xs">
-              <div className="flex flex-wrap items-center gap-1.5">
+            <VisualElement as="div" visualId="routes--app-me-tsx-div-286-12" className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-card px-4 py-2.5 text-xs">
+              <VisualElement as="div" visualId="routes--app-me-tsx-div-287-14" className="flex flex-wrap items-center gap-1.5">
                 <Award className="h-3.5 w-3.5 text-primary" />
-                <span className="font-semibold">Skills:</span>
+                <VisualElement as="span" visualId="routes--app-me-tsx-span-289-16" className="font-semibold">Skills:</VisualElement>
                 {data.me.skills.length > 0 ? (
                   data.me.skills.map(sk => (
-                    <span key={sk} className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">
+                    <VisualElement as="span" visualId="routes--app-me-tsx-span-292-20" visualInstance={sk} key={sk} className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">
                       {sk}
-                    </span>
+                    </VisualElement>
                   ))
                 ) : (
-                  <span className="text-muted-foreground">None tagged</span>
+                  <VisualElement as="span" visualId="routes--app-me-tsx-span-297-18" className="text-muted-foreground">None tagged</VisualElement>
                 )}
-              </div>
+              </VisualElement>
               {data.me.certExpiryDate && (
-                <span className="font-mono text-xs text-muted-foreground">Cert exp: {data.me.certExpiryDate}</span>
+                <VisualElement as="span" visualId="routes--app-me-tsx-span-301-16" className="font-mono text-xs text-muted-foreground">Cert exp: {data.me.certExpiryDate}</VisualElement>
               )}
-            </div>
+            </VisualElement>
           )}
 
           {data.openShifts.length > 0 && (
-            <section className="mb-5 rounded-lg border border-primary/25 bg-card p-4">
-              <div className="mb-2 flex items-center justify-between">
-                <h2 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-primary">
+            <VisualElement as="section" visualId="routes--app-me-tsx-section-307-12" className="mb-5 rounded-lg border border-primary/25 bg-card p-4">
+              <VisualElement as="div" visualId="routes--app-me-tsx-div-308-14" className="mb-2 flex items-center justify-between">
+                <VisualElement as="h2" visualId="routes--app-me-tsx-h2-309-16" className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-primary">
                   <HandHelping className="h-3.5 w-3.5" /> Open Shift Board ({data.me.filterGroup})
-                </h2>
-                <span className="text-xs text-muted-foreground">{data.openShifts.length} available</span>
-              </div>
-              <div className="space-y-2">
+                </VisualElement>
+                <VisualElement as="span" visualId="routes--app-me-tsx-span-312-16" className="text-xs text-muted-foreground">{data.openShifts.length} available</VisualElement>
+              </VisualElement>
+              <VisualElement as="div" visualId="routes--app-me-tsx-div-314-14" className="space-y-2">
                 {data.openShifts.map(sw => {
                   const sc = codes.get(sw.requesterShiftCode);
                   const isMine = sw.requesterId === data.me.id;
                   return (
-                    <div
+                    <VisualElement as="div" visualId="routes--app-me-tsx-div-319-20" visualInstance={sw.id}
                       key={sw.id}
                       className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-background/60 px-3 py-2 text-xs"
                     >
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-semibold">{shortDate(sw.requesterDate)}</span>
-                          <span
+                      <VisualElement as="div" visualId="routes--app-me-tsx-div-323-22" className="min-w-0 flex-1">
+                        <VisualElement as="div" visualId="routes--app-me-tsx-div-324-24" className="flex flex-wrap items-center gap-2">
+                          <VisualElement as="span" visualId="routes--app-me-tsx-span-325-26" className="font-semibold">{shortDate(sw.requesterDate)}</VisualElement>
+                          <VisualElement as="span" visualId="routes--app-me-tsx-span-326-26"
                             className="rounded-full px-2 py-0.5 font-mono text-xs text-neutral-800"
                             style={{ backgroundColor: sc?.colorHex ?? 'hsl(var(--muted))' }}
                           >
                             {sc ? `${sc.startTime} – ${sc.endTime}` : sw.requesterShiftCode}
-                          </span>
-                          <span className="text-muted-foreground">from {isMine ? 'you' : sw.requesterName}</span>
-                        </div>
-                        {sw.note && <div className="mt-0.5 italic text-muted-foreground">"{sw.note}"</div>}
+                          </VisualElement>
+                          <VisualElement as="span" visualId="routes--app-me-tsx-span-332-26" className="text-muted-foreground">from {isMine ? 'you' : sw.requesterName}</VisualElement>
+                        </VisualElement>
+                        {sw.note && <VisualElement as="div" visualId="routes--app-me-tsx-div-334-36" className="mt-0.5 italic text-muted-foreground">"{sw.note}"</VisualElement>}
                         {!isMine && !sw.eligible && (
-                          <div className="mt-0.5 text-xs font-semibold text-destructive">{sw.issues.join(' · ')}</div>
+                          <VisualElement as="div" visualId="routes--app-me-tsx-div-336-26" className="mt-0.5 text-xs font-semibold text-destructive">{sw.issues.join(' · ')}</VisualElement>
                         )}
-                      </div>
+                      </VisualElement>
                       {isMine ? (
-                        <Button
+                        <VisualElement as={Button} visualId="routes--app-me-tsx-Button-340-24"
                           size="sm"
                           variant="ghost"
                           className="h-11 rounded-full px-3 text-xs text-destructive hover:bg-destructive/5 sm:h-9"
@@ -346,9 +347,9 @@ function MePage() {
                           onClick={() => cancel.mutate(sw.id)}
                         >
                           Withdraw
-                        </Button>
+                        </VisualElement>
                       ) : (
-                        <Button
+                        <VisualElement as={Button} visualId="routes--app-me-tsx-Button-351-24"
                           size="sm"
                           className="h-11 rounded-full px-3 text-xs font-normal sm:h-9"
                           disabled={!sw.eligible || claim.isPending}
@@ -356,37 +357,37 @@ function MePage() {
                           title={sw.eligible ? 'Claim shift for manager approval' : sw.issues.join(' · ')}
                         >
                           Claim shift
-                        </Button>
+                        </VisualElement>
                       )}
-                    </div>
+                    </VisualElement>
                   );
                 })}
-              </div>
-            </section>
+              </VisualElement>
+            </VisualElement>
           )}
 
           {data.myLeave.length > 0 && (
-            <section className="mb-5">
+            <VisualElement as="section" visualId="routes--app-me-tsx-section-369-12" className="mb-5">
               {pendingOffs.length > 0 && (
-                <div className="mb-4">
-                  <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                <VisualElement as="div" visualId="routes--app-me-tsx-div-371-16" className="mb-4">
+                  <VisualElement as="h2" visualId="routes--app-me-tsx-h2-372-18" className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     My day-off requests
-                  </h2>
-                  <div className="divide-y divide-border rounded-lg border border-border bg-card text-xs">
+                  </VisualElement>
+                  <VisualElement as="div" visualId="routes--app-me-tsx-div-375-18" className="divide-y divide-border rounded-lg border border-border bg-card text-xs">
                     {pendingOffs.map(e => (
-                      <div key={e.date} className="flex items-center justify-between gap-2 px-3 py-2">
-                        <div className="min-w-0">
-                          <span className="font-mono tabular-nums">{shortDate(e.date)}</span>
-                          <span className="ml-2 rounded-full bg-warning/15 px-1.5 py-0.5 text-[10px] font-semibold text-warning">
+                      <VisualElement as="div" visualId="routes--app-me-tsx-div-377-22" visualInstance={e.date} key={e.date} className="flex items-center justify-between gap-2 px-3 py-2">
+                        <VisualElement as="div" visualId="routes--app-me-tsx-div-378-24" className="min-w-0">
+                          <VisualElement as="span" visualId="routes--app-me-tsx-span-379-26" className="font-mono tabular-nums">{shortDate(e.date)}</VisualElement>
+                          <VisualElement as="span" visualId="routes--app-me-tsx-span-380-26" className="ml-2 rounded-full bg-warning/15 px-1.5 py-0.5 text-[10px] font-semibold text-warning">
                             Pending
-                          </span>
+                          </VisualElement>
                           {e.note && (
-                            <span className="ml-2 text-muted-foreground">
+                            <VisualElement as="span" visualId="routes--app-me-tsx-span-384-28" className="ml-2 text-muted-foreground">
                               {e.note.replace(/\[Prior:[^\]]*\]/, '').trim()}
-                            </span>
+                            </VisualElement>
                           )}
-                        </div>
-                        <Button
+                        </VisualElement>
+                        <VisualElement as={Button} visualId="routes--app-me-tsx-Button-389-24"
                           size="sm"
                           variant="ghost"
                           className="h-11 shrink-0 px-3 text-xs sm:h-9"
@@ -394,27 +395,27 @@ function MePage() {
                           onClick={() => cancelOff.mutate(e.date)}
                         >
                           Withdraw
-                        </Button>
-                      </div>
+                        </VisualElement>
+                      </VisualElement>
                     ))}
-                  </div>
-                </div>
+                  </VisualElement>
+                </VisualElement>
               )}
 
-              <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <VisualElement as="h2" visualId="routes--app-me-tsx-h2-404-14" className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 My leave requests
-              </h2>
-              <div className="divide-y divide-border rounded-lg border border-border bg-card text-xs">
+              </VisualElement>
+              <VisualElement as="div" visualId="routes--app-me-tsx-div-407-14" className="divide-y divide-border rounded-lg border border-border bg-card text-xs">
                 {data.myLeave.map(lr => (
-                  <div key={lr.id} className="flex items-center justify-between gap-2 px-4 py-2.5">
-                    <div className="min-w-0 flex-1">
-                      <div className="font-semibold">
+                  <VisualElement as="div" visualId="routes--app-me-tsx-div-409-18" visualInstance={lr.id} key={lr.id} className="flex items-center justify-between gap-2 px-4 py-2.5">
+                    <VisualElement as="div" visualId="routes--app-me-tsx-div-410-20" className="min-w-0 flex-1">
+                      <VisualElement as="div" visualId="routes--app-me-tsx-div-411-22" className="font-semibold">
                         {lr.leaveType} · {lr.totalDays}d ({shortDate(lr.fromDate)} → {shortDate(lr.toDate)})
-                      </div>
-                      {lr.reason && <div className="truncate text-xs text-muted-foreground">{lr.reason}</div>}
-                    </div>
-                    <div className="flex shrink-0 items-center gap-2">
-                      <Pill
+                      </VisualElement>
+                      {lr.reason && <VisualElement as="div" visualId="routes--app-me-tsx-div-414-36" className="truncate text-xs text-muted-foreground">{lr.reason}</VisualElement>}
+                    </VisualElement>
+                    <VisualElement as="div" visualId="routes--app-me-tsx-div-416-20" className="flex shrink-0 items-center gap-2">
+                      <VisualScope visualId="routes--app-me-tsx-Pill-417-22"><Pill
                         tone={
                           lr.status === 'Approved'
                             ? 'good'
@@ -426,9 +427,9 @@ function MePage() {
                         }
                       >
                         {lr.status}
-                      </Pill>
+                      </Pill></VisualScope>
                       {lr.status === 'Pending' && (
-                        <Button
+                        <VisualElement as={Button} visualId="routes--app-me-tsx-Button-431-24"
                           aria-label="Cancel leave request"
                           size="icon"
                           variant="ghost"
@@ -438,27 +439,27 @@ function MePage() {
                           onClick={() => cancelLeave.mutate(lr.id)}
                         >
                           <X className="h-3.5 w-3.5" />
-                        </Button>
+                        </VisualElement>
                       )}
-                    </div>
-                  </div>
+                    </VisualElement>
+                  </VisualElement>
                 ))}
-              </div>
-            </section>
+              </VisualElement>
+            </VisualElement>
           )}
 
           {data.mySwaps.length > 0 && (
-            <section className="mb-5">
-              <div className="mb-2 flex items-center justify-between gap-2">
-                <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">My swap requests</h2>
-                <div className="flex rounded-full border border-border bg-card p-0.5">
+            <VisualElement as="section" visualId="routes--app-me-tsx-section-451-12" className="mb-5">
+              <VisualElement as="div" visualId="routes--app-me-tsx-div-452-14" className="mb-2 flex items-center justify-between gap-2">
+                <VisualElement as="h2" visualId="routes--app-me-tsx-h2-453-16" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">My swap requests</VisualElement>
+                <VisualElement as="div" visualId="routes--app-me-tsx-div-454-16" className="flex rounded-full border border-border bg-card p-0.5">
                   {(
                     [
                       ['active', 'Active'],
                       ['all', `All (${data.mySwaps.length})`],
                     ] as const
                   ).map(([k, lbl]) => (
-                    <button
+                    <VisualElement as="button" visualId="routes--app-me-tsx-button-461-20" visualInstance={k}
                       key={k}
                       type="button"
                       aria-pressed={swapFilter === k}
@@ -471,32 +472,32 @@ function MePage() {
                       )}
                     >
                       {lbl}
-                    </button>
+                    </VisualElement>
                   ))}
-                </div>
-              </div>
+                </VisualElement>
+              </VisualElement>
               {visibleSwaps.length === 0 ? (
-                <div className="rounded-lg border border-border bg-card px-4 py-4 text-center text-xs text-muted-foreground">
+                <VisualElement as="div" visualId="routes--app-me-tsx-div-479-16" className="rounded-lg border border-border bg-card px-4 py-4 text-center text-xs text-muted-foreground">
                   No active swap requests. Switch to{' '}
-                  <button
+                  <VisualElement as="button" visualId="routes--app-me-tsx-button-481-18"
                     type="button"
                     onClick={() => setSwapFilter('all')}
                     className="font-semibold text-primary hover:underline"
                   >
                     All
-                  </button>{' '}
+                  </VisualElement>{' '}
                   to view history.
-                </div>
+                </VisualElement>
               ) : (
-                <div className="divide-y divide-border rounded-lg border border-border bg-card text-xs">
+                <VisualElement as="div" visualId="routes--app-me-tsx-div-491-16" className="divide-y divide-border rounded-lg border border-border bg-card text-xs">
                   {visibleSwaps.map(sw => (
-                    <div key={sw.id} className="flex items-center justify-between gap-2 px-4 py-2.5">
-                      <div className="min-w-0 flex-1">
-                        <div className="truncate font-semibold">{sw.summary}</div>
-                        {sw.note && <div className="truncate text-xs text-muted-foreground">{sw.note}</div>}
-                      </div>
-                      <div className="flex shrink-0 items-center gap-2">
-                        <Pill
+                    <VisualElement as="div" visualId="routes--app-me-tsx-div-493-20" visualInstance={sw.id} key={sw.id} className="flex items-center justify-between gap-2 px-4 py-2.5">
+                      <VisualElement as="div" visualId="routes--app-me-tsx-div-494-22" className="min-w-0 flex-1">
+                        <VisualElement as="div" visualId="routes--app-me-tsx-div-495-24" className="truncate font-semibold">{sw.summary}</VisualElement>
+                        {sw.note && <VisualElement as="div" visualId="routes--app-me-tsx-div-496-36" className="truncate text-xs text-muted-foreground">{sw.note}</VisualElement>}
+                      </VisualElement>
+                      <VisualElement as="div" visualId="routes--app-me-tsx-div-498-22" className="flex shrink-0 items-center gap-2">
+                        <VisualScope visualId="routes--app-me-tsx-Pill-499-24"><Pill
                           tone={
                             sw.status === 'Approved'
                               ? 'good'
@@ -508,9 +509,9 @@ function MePage() {
                           }
                         >
                           {sw.status}
-                        </Pill>
+                        </Pill></VisualScope>
                         {['Open', 'Awaiting Manager'].includes(sw.status) && (
-                          <Button
+                          <VisualElement as={Button} visualId="routes--app-me-tsx-Button-513-26"
                             aria-label="Cancel request"
                             size="icon"
                             variant="ghost"
@@ -520,29 +521,29 @@ function MePage() {
                             onClick={() => cancel.mutate(sw.id)}
                           >
                             <X className="h-3.5 w-3.5" />
-                          </Button>
+                          </VisualElement>
                         )}
-                      </div>
-                    </div>
+                      </VisualElement>
+                    </VisualElement>
                   ))}
-                </div>
+                </VisualElement>
               )}
-            </section>
+            </VisualElement>
           )}
         </>
       )}
 
       {view === 'month' && (
-        <div className="mb-5">
-          <div className="mb-2 flex items-end justify-between gap-2">
-            <div className="min-w-0">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{weekHeading}</h2>
-              <p className="mt-0.5 text-xs text-muted-foreground">
+        <VisualElement as="div" visualId="routes--app-me-tsx-div-536-8" className="mb-5">
+          <VisualElement as="div" visualId="routes--app-me-tsx-div-537-10" className="mb-2 flex items-end justify-between gap-2">
+            <VisualElement as="div" visualId="routes--app-me-tsx-div-538-12" className="min-w-0">
+              <VisualElement as="h2" visualId="routes--app-me-tsx-h2-539-14" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{weekHeading}</VisualElement>
+              <VisualElement as="p" visualId="routes--app-me-tsx-p-540-14" className="mt-0.5 text-xs text-muted-foreground">
                 {weekRange} · {weekHours}h paid · {weekRows.filter(r => r.worked).length} days worked
-              </p>
-            </div>
-            <div className="flex shrink-0 items-center gap-1">
-              <Button
+              </VisualElement>
+            </VisualElement>
+            <VisualElement as="div" visualId="routes--app-me-tsx-div-544-12" className="flex shrink-0 items-center gap-1">
+              <VisualElement as={Button} visualId="routes--app-me-tsx-Button-545-14"
                 variant="outline"
                 size="icon"
                 className="h-11 w-11 sm:h-9 sm:w-9"
@@ -550,8 +551,8 @@ function MePage() {
                 onClick={() => goWeek(-1)}
               >
                 <ChevronLeft className="h-4 w-4" />
-              </Button>
-              <Button
+              </VisualElement>
+              <VisualElement as={Button} visualId="routes--app-me-tsx-Button-554-14"
                 variant="outline"
                 size="icon"
                 className="h-11 w-11 sm:h-9 sm:w-9"
@@ -559,169 +560,169 @@ function MePage() {
                 onClick={() => goWeek(1)}
               >
                 <ChevronRight className="h-4 w-4" />
-              </Button>
-            </div>
-          </div>
+              </VisualElement>
+            </VisualElement>
+          </VisualElement>
 
-          <div className="grid grid-cols-7 gap-0.5 sm:gap-1">
+          <VisualElement as="div" visualId="routes--app-me-tsx-div-566-10" className="grid grid-cols-7 gap-0.5 sm:gap-1">
             {weekRows.map(r => (
-              <div
+              <VisualElement as="div" visualId="routes--app-me-tsx-div-568-14" visualInstance={r.d}
                 key={r.d}
                 className={cn(
                   'rounded-lg border px-1 py-1.5 text-center',
                   r.d === today ? 'border-primary bg-primary/5' : 'border-border bg-card',
                 )}
               >
-                <div className="text-[10px] uppercase tracking-wide text-muted-foreground">{DOW[dow(r.d)].slice(0, 3)}</div>
-                <div className={cn('font-mono text-xs font-semibold tabular-nums', r.d === today && 'text-primary')}>
+                <VisualElement as="div" visualId="routes--app-me-tsx-div-575-16" className="text-[10px] uppercase tracking-wide text-muted-foreground">{DOW[dow(r.d)].slice(0, 3)}</VisualElement>
+                <VisualElement as="div" visualId="routes--app-me-tsx-div-576-16" className={cn('font-mono text-xs font-semibold tabular-nums', r.d === today && 'text-primary')}>
                   {Number(r.d.slice(8, 10))}
-                </div>
-                <div className="mt-1 truncate text-[10px] leading-tight">
+                </VisualElement>
+                <VisualElement as="div" visualId="routes--app-me-tsx-div-579-16" className="mt-1 truncate text-[10px] leading-tight">
                   {r.c?.isWorkingShift ? r.c.startTime : (r.e?.code ?? '\u2014')}
-                </div>
-                <div className="font-mono text-[10px] text-muted-foreground">{r.hours ? `${r.hours}h` : ''}</div>
-              </div>
+                </VisualElement>
+                <VisualElement as="div" visualId="routes--app-me-tsx-div-582-16" className="font-mono text-[10px] text-muted-foreground">{r.hours ? `${r.hours}h` : ''}</VisualElement>
+              </VisualElement>
             ))}
-          </div>
+          </VisualElement>
 
-          <div className="mb-2 mt-3 flex items-center justify-end gap-2">
+          <VisualElement as="div" visualId="routes--app-me-tsx-div-587-10" className="mb-2 mt-3 flex items-center justify-end gap-2">
             <Switch id="working-only" checked={workingOnly} onCheckedChange={setWorkingOnly} />
-            <Label htmlFor="working-only" className="cursor-pointer text-xs font-normal text-muted-foreground">
+            <VisualElement as={Label} visualId="routes--app-me-tsx-Label-589-12" htmlFor="working-only" className="cursor-pointer text-xs font-normal text-muted-foreground">
               Working shifts only
-            </Label>
-          </div>
+            </VisualElement>
+          </VisualElement>
 
-          <div className="divide-y divide-border rounded-lg border border-border bg-card text-xs">
+          <VisualElement as="div" visualId="routes--app-me-tsx-div-594-10" className="divide-y divide-border rounded-lg border border-border bg-card text-xs">
             {weekList.length === 0 ? (
-              <div className="px-4 py-6 text-center text-muted-foreground">Nothing rostered this week.</div>
+              <VisualElement as="div" visualId="routes--app-me-tsx-div-596-14" className="px-4 py-6 text-center text-muted-foreground">Nothing rostered this week.</VisualElement>
             ) : (
               weekList.map(r => (
-                <div
+                <VisualElement as="div" visualId="routes--app-me-tsx-div-599-16" visualInstance={r.d}
                   key={r.d}
                   className={cn(
                     'flex flex-wrap items-center justify-between gap-2 px-4 py-2',
                     r.d === today && 'border-l-2 border-primary bg-primary/5 pl-[14px]',
                   )}
                 >
-                  <div className="flex min-w-0 flex-1 items-center gap-2.5">
-                    <div className={cn('w-24 shrink-0 font-semibold', r.d === today && 'text-primary')}>
+                  <VisualElement as="div" visualId="routes--app-me-tsx-div-606-18" className="flex min-w-0 flex-1 items-center gap-2.5">
+                    <VisualElement as="div" visualId="routes--app-me-tsx-div-607-20" className={cn('w-24 shrink-0 font-semibold', r.d === today && 'text-primary')}>
                       {shortDate(r.d)}
-                    </div>
-                    <div className="min-w-0 flex-1">
+                    </VisualElement>
+                    <VisualElement as="div" visualId="routes--app-me-tsx-div-610-20" className="min-w-0 flex-1">
                       {r.e?.code ? (
-                        <span
+                        <VisualElement as="span" visualId="routes--app-me-tsx-span-612-24"
                           className="inline-block rounded-full px-2 py-0.5 font-mono text-xs text-neutral-800"
                           style={{ backgroundColor: r.c?.colorHex }}
                         >
                           {r.c?.isWorkingShift ? `${r.c.startTime} \u2013 ${r.c.endTime}` : r.e.code}
-                        </span>
+                        </VisualElement>
                       ) : (
-                        <span className="text-muted-foreground">Not rostered yet</span>
+                        <VisualElement as="span" visualId="routes--app-me-tsx-span-619-24" className="text-muted-foreground">Not rostered yet</VisualElement>
                       )}
-                      {hol.get(r.d) && <span className="ml-2 text-xs font-semibold text-warning">{hol.get(r.d)}</span>}
+                      {hol.get(r.d) && <VisualElement as="span" visualId="routes--app-me-tsx-span-621-39" className="ml-2 text-xs font-semibold text-warning">{hol.get(r.d)}</VisualElement>}
                       {!hol.get(r.d) && r.c?.kind === 'Holiday' && (
-                        <span className="ml-2 text-xs text-muted-foreground">PH lieu - day owed, taken</span>
+                        <VisualElement as="span" visualId="routes--app-me-tsx-span-623-24" className="ml-2 text-xs text-muted-foreground">PH lieu - day owed, taken</VisualElement>
                       )}
-                    </div>
-                  </div>
-                  <div className="flex shrink-0 items-center gap-2">
-                    {isPendingOff(r.e?.code) && <Pill tone="warn">Awaiting approval</Pill>}
+                    </VisualElement>
+                  </VisualElement>
+                  <VisualElement as="div" visualId="routes--app-me-tsx-div-627-18" className="flex shrink-0 items-center gap-2">
+                    {isPendingOff(r.e?.code) && <VisualScope visualId="routes--app-me-tsx-Pill-628-48"><Pill tone="warn">Awaiting approval</Pill></VisualScope>}
                     {r.c?.isWorkingShift && (
                       <>
-                        <span className="hidden text-xs text-muted-foreground sm:inline">{r.c.label}</span>
-                        <Button
+                        <VisualElement as="span" visualId="routes--app-me-tsx-span-631-24" className="hidden text-xs text-muted-foreground sm:inline">{r.c.label}</VisualElement>
+                        <VisualElement as={Button} visualId="routes--app-me-tsx-Button-632-24"
                           size="sm"
                           variant="ghost"
                           className="h-11 rounded-full px-3 text-xs text-primary hover:bg-primary/10 hover:text-primary sm:h-9"
                           onClick={() => openSwapForDate(r.d)}
                         >
                           Swap
-                        </Button>
+                        </VisualElement>
                       </>
                     )}
-                  </div>
-                </div>
+                  </VisualElement>
+                </VisualElement>
               ))
             )}
-          </div>
-        </div>
+          </VisualElement>
+        </VisualElement>
       )}
 
       {view === 'reviews' && (
-        <div className="mb-5">
-          <MyReviews />
-        </div>
+        <VisualElement as="div" visualId="routes--app-me-tsx-div-651-8" className="mb-5">
+          <VisualScope visualId="routes--app-me-tsx-MyReviews-652-10"><MyReviews /></VisualScope>
+        </VisualElement>
       )}
 
       {view === 'records' && (
-        <div className="mb-5">
-          <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+        <VisualElement as="div" visualId="routes--app-me-tsx-div-657-8" className="mb-5">
+          <VisualElement as="h2" visualId="routes--app-me-tsx-h2-658-10" className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             {monthLabel(ym)} timesheet
-          </h2>
-          <div className="overflow-auto rounded-lg border border-border bg-card">
-            <table className="w-full text-xs">
-              <thead className="text-[10px] uppercase tracking-wide text-muted-foreground">
-                <tr className="border-b border-border">
-                  <th className="px-3 py-1.5 text-left font-semibold">Date</th>
-                  <th className="px-2 py-1.5 text-left font-semibold">Shift</th>
-                  <th className="px-2 py-1.5 text-right font-semibold">Hours</th>
-                  <th className="px-2 py-1.5 text-right font-semibold">Worked</th>
-                </tr>
-              </thead>
-              <tbody>
+          </VisualElement>
+          <VisualElement as="div" visualId="routes--app-me-tsx-div-661-10" className="overflow-auto rounded-lg border border-border bg-card">
+            <VisualElement as="table" visualId="routes--app-me-tsx-table-662-12" className="w-full text-xs">
+              <VisualElement as="thead" visualId="routes--app-me-tsx-thead-663-14" className="text-[10px] uppercase tracking-wide text-muted-foreground">
+                <VisualElement as="tr" visualId="routes--app-me-tsx-tr-664-16" className="border-b border-border">
+                  <VisualElement as="th" visualId="routes--app-me-tsx-th-665-18" className="px-3 py-1.5 text-left font-semibold">Date</VisualElement>
+                  <VisualElement as="th" visualId="routes--app-me-tsx-th-666-18" className="px-2 py-1.5 text-left font-semibold">Shift</VisualElement>
+                  <VisualElement as="th" visualId="routes--app-me-tsx-th-667-18" className="px-2 py-1.5 text-right font-semibold">Hours</VisualElement>
+                  <VisualElement as="th" visualId="routes--app-me-tsx-th-668-18" className="px-2 py-1.5 text-right font-semibold">Worked</VisualElement>
+                </VisualElement>
+              </VisualElement>
+              <VisualElement as="tbody" visualId="routes--app-me-tsx-tbody-671-14">
                 {monthRows.map(r => (
-                  <tr key={r.d} className="border-b border-dashed border-border last:border-0">
-                    <td className="px-3 py-1 font-mono tabular-nums">{shortDate(r.d)}</td>
-                    <td className="px-2 py-1">
+                  <VisualElement as="tr" visualId="routes--app-me-tsx-tr-673-18" visualInstance={r.d} key={r.d} className="border-b border-dashed border-border last:border-0">
+                    <VisualElement as="td" visualId="routes--app-me-tsx-td-674-20" className="px-3 py-1 font-mono tabular-nums">{shortDate(r.d)}</VisualElement>
+                    <VisualElement as="td" visualId="routes--app-me-tsx-td-675-20" className="px-2 py-1">
                       {r.c?.isWorkingShift ? `${r.c.startTime}–${r.c.endTime}` : (r.c?.label ?? '—')}
-                    </td>
-                    <td className="px-2 py-1 text-right font-mono tabular-nums">{r.hours ?? ''}</td>
-                    <td className="px-2 py-1 text-right font-mono">{r.worked}</td>
-                  </tr>
+                    </VisualElement>
+                    <VisualElement as="td" visualId="routes--app-me-tsx-td-678-20" className="px-2 py-1 text-right font-mono tabular-nums">{r.hours ?? ''}</VisualElement>
+                    <VisualElement as="td" visualId="routes--app-me-tsx-td-679-20" className="px-2 py-1 text-right font-mono">{r.worked}</VisualElement>
+                  </VisualElement>
                 ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-1 text-xs text-muted-foreground">
+              </VisualElement>
+            </VisualElement>
+          </VisualElement>
+          <VisualElement as="p" visualId="routes--app-me-tsx-p-685-10" className="mt-1 text-xs text-muted-foreground">
             {monthTotals.hours}h paid over {monthTotals.days} days worked this month - public holidays are included.
-          </p>
-        </div>
+          </VisualElement>
+        </VisualElement>
       )}
 
       {view === 'records' && data.sick.length === 0 && (
-        <p className="text-xs text-muted-foreground">No sickness recorded on your profile.</p>
+        <VisualElement as="p" visualId="routes--app-me-tsx-p-692-8" className="text-xs text-muted-foreground">No sickness recorded on your profile.</VisualElement>
       )}
       {view === 'records' && data.sick.length > 0 && (
         <>
-          <h2 className="mb-2 mt-5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">My sick records</h2>
-          <div className="divide-y divide-border rounded-lg border border-border bg-card text-xs">
+          <VisualElement as="h2" visualId="routes--app-me-tsx-h2-696-10" className="mb-2 mt-5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">My sick records</VisualElement>
+          <VisualElement as="div" visualId="routes--app-me-tsx-div-697-10" className="divide-y divide-border rounded-lg border border-border bg-card text-xs">
             {data.sick.map(s => (
-              <div key={s.id} className="flex items-center justify-between px-4 py-2">
-                <span>
+              <VisualElement as="div" visualId="routes--app-me-tsx-div-699-14" visualInstance={s.id} key={s.id} className="flex items-center justify-between px-4 py-2">
+                <VisualElement as="span" visualId="routes--app-me-tsx-span-700-16">
                   {shortDate(s.fromDate)} → {shortDate(s.toDate)}
-                </span>
-                <Pill tone={s.status === 'Justified' ? 'good' : s.status === 'Unjustified' ? 'bad' : 'warn'}>
+                </VisualElement>
+                <VisualScope visualId="routes--app-me-tsx-Pill-703-16"><Pill tone={s.status === 'Justified' ? 'good' : s.status === 'Unjustified' ? 'bad' : 'warn'}>
                   {s.status}
-                </Pill>
-              </div>
+                </Pill></VisualScope>
+              </VisualElement>
             ))}
-          </div>
+          </VisualElement>
         </>
       )}
 
-      {dialog === 'off' && <DayOffDialog onClose={() => setDialog(null)} />}
+      {dialog === 'off' && <VisualScope visualId="routes--app-me-tsx-DayOffDialog-712-27"><DayOffDialog onClose={() => setDialog(null)} /></VisualScope>}
       {dialog === 'leave' && (
-        <LeaveDialog
+        <VisualScope visualId="routes--app-me-tsx-LeaveDialog-714-8"><LeaveDialog
           remainingLeave={data.leaveSummary.available}
           allowance={data.leaveSummary.allowance}
           nextAccrual={data.leaveSummary.nextAccrual}
           plan={data.leavePlan.map(p => ({ month: p.month, days: p.days }))}
           onClose={() => setDialog(null)}
-        />
+        /></VisualScope>
       )}
-      {dialog === 'sick' && <SickDialog onClose={() => setDialog(null)} />}
+      {dialog === 'sick' && <VisualScope visualId="routes--app-me-tsx-SickDialog-722-28"><SickDialog onClose={() => setDialog(null)} /></VisualScope>}
       {dialog === 'swap' && (
-        <SwapDialog
+        <VisualScope visualId="routes--app-me-tsx-SwapDialog-724-8"><SwapDialog
           initialDate={swapInitialDate}
           canPostOpenShift={data.canPostSwaps}
           myEntries={data.entries}
@@ -729,9 +730,9 @@ function MePage() {
           peers={data.peers}
           peerShifts={data.peerShifts}
           onClose={() => setDialog(null)}
-        />
+        /></VisualScope>
       )}
-    </div>
+    </VisualElement>
   );
 }
 
@@ -777,9 +778,9 @@ function LeaveDialog({
         <DialogHeader>
           <DialogTitle>Request vacation or leave</DialogTitle>
         </DialogHeader>
-        <div className="space-y-3 text-xs">
-          <div className="space-y-1">
-            <Label className="text-xs">Leave type</Label>
+        <VisualElement as="div" visualId="routes--app-me-tsx-div-780-8" className="space-y-3 text-xs">
+          <VisualElement as="div" visualId="routes--app-me-tsx-div-781-10" className="space-y-1">
+            <VisualElement as={Label} visualId="routes--app-me-tsx-Label-782-12" className="text-xs">Leave type</VisualElement>
             <Select
               value={leaveType}
               onValueChange={v => {
@@ -799,66 +800,66 @@ function LeaveDialog({
                 ))}
               </SelectContent>
             </Select>
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1">
-              <Label className="text-xs">From</Label>
+          </VisualElement>
+          <VisualElement as="div" visualId="routes--app-me-tsx-div-803-10" className="grid grid-cols-2 gap-3">
+            <VisualElement as="div" visualId="routes--app-me-tsx-div-804-12" className="space-y-1">
+              <VisualElement as={Label} visualId="routes--app-me-tsx-Label-805-14" className="text-xs">From</VisualElement>
               <DatePicker value={new Date(`${fromDate}T00:00:00`)} onChange={d => d && setStart(format(d, 'yyyy-MM-dd'))} />
-            </div>
-            <div className="space-y-1">
-              <Label className="text-xs">To</Label>
+            </VisualElement>
+            <VisualElement as="div" visualId="routes--app-me-tsx-div-808-12" className="space-y-1">
+              <VisualElement as={Label} visualId="routes--app-me-tsx-Label-809-14" className="text-xs">To</VisualElement>
               <DatePicker value={new Date(`${toDate}T00:00:00`)} onChange={d => d && setToDate(format(d, 'yyyy-MM-dd'))} />
-            </div>
-          </div>
-          {LEAVE_LAW_NOTES[leaveType] && <p className="text-xs text-muted-foreground">{LEAVE_LAW_NOTES[leaveType]}</p>}
+            </VisualElement>
+          </VisualElement>
+          {LEAVE_LAW_NOTES[leaveType] && <VisualElement as="p" visualId="routes--app-me-tsx-p-813-41" className="text-xs text-muted-foreground">{LEAVE_LAW_NOTES[leaveType]}</VisualElement>}
           {daysCount > 0 && (
-            <div className="flex items-center justify-between rounded-lg bg-muted px-3 py-1.5 text-xs">
-              <span>
-                Duration: <strong className="font-mono">{daysCount}</strong> day{daysCount === 1 ? '' : 's'}
-              </span>
+            <VisualElement as="div" visualId="routes--app-me-tsx-div-815-12" className="flex items-center justify-between rounded-lg bg-muted px-3 py-1.5 text-xs">
+              <VisualElement as="span" visualId="routes--app-me-tsx-span-816-14">
+                Duration: <VisualElement as="strong" visualId="routes--app-me-tsx-strong-817-26" className="font-mono">{daysCount}</VisualElement> day{daysCount === 1 ? '' : 's'}
+              </VisualElement>
               {leaveType === 'Annual Vacation' && (
-                <span className={cn(daysCount > remainingLeave && 'font-semibold text-destructive')}>
-                  Available: <strong className="font-mono">{remainingLeave.toFixed(1)}d</strong>
-                  <span className="opacity-70">
+                <VisualElement as="span" visualId="routes--app-me-tsx-span-820-16" className={cn(daysCount > remainingLeave && 'font-semibold text-destructive')}>
+                  Available: <VisualElement as="strong" visualId="routes--app-me-tsx-strong-821-29" className="font-mono">{remainingLeave.toFixed(1)}d</VisualElement>
+                  <VisualElement as="span" visualId="routes--app-me-tsx-span-822-18" className="opacity-70">
                     {' '}
                     of {allowance}/yr{nextAccrual ? ` · next credit ${shortDate(nextAccrual)}` : ''}
-                  </span>
-                </span>
+                  </VisualElement>
+                </VisualElement>
               )}
               {leaveType === 'Annual Vacation' && (
-                <span className="text-xs text-muted-foreground">
+                <VisualElement as="span" visualId="routes--app-me-tsx-span-829-16" className="text-xs text-muted-foreground">
                   {plan.length === 0
                     ? 'No leave months are open to you yet - ask your manager to assign one in Leave Plan.'
                     : `You may book: ${plan
                         .slice(0, 6)
                         .map(x => `${monthLabel(x.month).split(' ')[0]}${x.days == null ? '' : ` (${x.days}d)`}`)
                         .join(', ')}`}
-                </span>
+                </VisualElement>
               )}
-            </div>
+            </VisualElement>
           )}
-          <div className="space-y-1">
-            <Label className="text-xs">Reason / notes (optional)</Label>
-            <Input
+          <VisualElement as="div" visualId="routes--app-me-tsx-div-840-10" className="space-y-1">
+            <VisualElement as={Label} visualId="routes--app-me-tsx-Label-841-12" className="text-xs">Reason / notes (optional)</VisualElement>
+            <VisualElement as={Input} visualId="routes--app-me-tsx-Input-842-12"
               value={reason}
               maxLength={300}
               placeholder="e.g. Family trip, planned holiday"
               onChange={e => setReason(e.target.value)}
             />
-          </div>
-        </div>
+          </VisualElement>
+        </VisualElement>
         <DialogFooter>
-          <Button variant="outline" className="h-9 rounded-full px-4 text-xs font-normal" onClick={onClose}>
+          <VisualElement as={Button} visualId="routes--app-me-tsx-Button-851-10" variant="outline" className="h-9 rounded-full px-4 text-xs font-normal" onClick={onClose}>
             Cancel
-          </Button>
-          <Button
+          </VisualElement>
+          <VisualElement as={Button} visualId="routes--app-me-tsx-Button-854-10"
             className="h-9 rounded-full px-4 text-xs font-normal"
             disabled={!valid || send.isPending}
             title={!valid ? 'Complete the required fields first' : undefined}
             onClick={() => send.mutate(undefined, { onSuccess: onClose })}
           >
             {send.isPending ? 'Submitting…' : 'Submit request'}
-          </Button>
+          </VisualElement>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -945,11 +946,11 @@ function SwapDialog({
           <DialogTitle>Offer or swap a shift</DialogTitle>
         </DialogHeader>
         {myUpcomingShifts.length === 0 ? (
-          <p className="text-xs text-muted-foreground">You don't have any upcoming working shifts rostered yet.</p>
+          <VisualElement as="p" visualId="routes--app-me-tsx-p-948-10" className="text-xs text-muted-foreground">You don't have any upcoming working shifts rostered yet.</VisualElement>
         ) : (
-          <div className="space-y-3 text-xs">
-            <div className="grid grid-cols-2 gap-2">
-              <Button
+          <VisualElement as="div" visualId="routes--app-me-tsx-div-950-10" className="space-y-3 text-xs">
+            <VisualElement as="div" visualId="routes--app-me-tsx-div-951-12" className="grid grid-cols-2 gap-2">
+              <VisualElement as={Button} visualId="routes--app-me-tsx-Button-952-14"
                 type="button"
                 className="h-9 rounded-full text-xs"
                 variant={type === 'Open Shift' ? 'default' : 'outline'}
@@ -958,25 +959,25 @@ function SwapDialog({
                 onClick={() => setType('Open Shift')}
               >
                 Post as Open Shift
-              </Button>
-              <Button
+              </VisualElement>
+              <VisualElement as={Button} visualId="routes--app-me-tsx-Button-962-14"
                 type="button"
                 className="h-9 rounded-full text-xs"
                 variant={type === 'Direct Swap' ? 'default' : 'outline'}
                 onClick={() => setType('Direct Swap')}
               >
                 1-to-1 Direct Swap
-              </Button>
-            </div>
+              </VisualElement>
+            </VisualElement>
             {!canPostOpenShift && (
-              <p className="text-xs text-muted-foreground">
+              <VisualElement as="p" visualId="routes--app-me-tsx-p-972-14" className="text-xs text-muted-foreground">
                 Posting to the Open Shift board is paused until management approves - a 1-to-1 swap with a colleague still
                 works.
-              </p>
+              </VisualElement>
             )}
 
-            <div className="space-y-1">
-              <Label className="text-xs">Your shift to give up</Label>
+            <VisualElement as="div" visualId="routes--app-me-tsx-div-978-12" className="space-y-1">
+              <VisualElement as={Label} visualId="routes--app-me-tsx-Label-979-14" className="text-xs">Your shift to give up</VisualElement>
               <Select value={requesterDate} onValueChange={setRequesterDate}>
                 <SelectTrigger className="h-9 rounded-full text-xs" aria-label="Choose your shift…">
                   <SelectValue placeholder="Choose your shift…" />
@@ -992,12 +993,12 @@ function SwapDialog({
                   })}
                 </SelectContent>
               </Select>
-            </div>
+            </VisualElement>
 
             {type === 'Direct Swap' && (
               <>
-                <div className="space-y-1">
-                  <Label className="text-xs">Swap with teammate</Label>
+                <VisualElement as="div" visualId="routes--app-me-tsx-div-999-16" className="space-y-1">
+                  <VisualElement as={Label} visualId="routes--app-me-tsx-Label-1000-18" className="text-xs">Swap with teammate</VisualElement>
                   <Select value={targetStaffId} onValueChange={handlePeerChange}>
                     <SelectTrigger className="h-9 rounded-full text-xs" aria-label="Choose teammate…">
                       <SelectValue placeholder="Choose teammate…" />
@@ -1010,14 +1011,14 @@ function SwapDialog({
                       ))}
                     </SelectContent>
                   </Select>
-                </div>
+                </VisualElement>
 
-                <div className="space-y-1">
-                  <Label className="text-xs">Teammate's shift you will take</Label>
+                <VisualElement as="div" visualId="routes--app-me-tsx-div-1015-16" className="space-y-1">
+                  <VisualElement as={Label} visualId="routes--app-me-tsx-Label-1016-18" className="text-xs">Teammate's shift you will take</VisualElement>
                   {teammateShifts.length === 0 ? (
-                    <p className="text-xs text-muted-foreground">
+                    <VisualElement as="p" visualId="routes--app-me-tsx-p-1018-20" className="text-xs text-muted-foreground">
                       No upcoming shifts or days off rostered for this teammate.
-                    </p>
+                    </VisualElement>
                   ) : (
                     <>
                       <Select value={targetDate} onValueChange={setTargetDate}>
@@ -1040,45 +1041,45 @@ function SwapDialog({
                         </SelectContent>
                       </Select>
                       {targetKind === 'Off' && (
-                        <p className="text-xs text-muted-foreground">
+                        <VisualElement as="p" visualId="routes--app-me-tsx-p-1043-24" className="text-xs text-muted-foreground">
                           Their day off: they work your shift and you take the rest day.
-                        </p>
+                        </VisualElement>
                       )}
                       {targetKind === 'Holiday' && (
-                        <p className="text-xs text-muted-foreground">
+                        <VisualElement as="p" visualId="routes--app-me-tsx-p-1048-24" className="text-xs text-muted-foreground">
                           A public holiday: they work your shift and the paid holiday moves to you.
-                        </p>
+                        </VisualElement>
                       )}
                     </>
                   )}
-                </div>
+                </VisualElement>
               </>
             )}
 
-            <div className="space-y-1">
-              <Label className="text-xs">Note (optional)</Label>
-              <Input
+            <VisualElement as="div" visualId="routes--app-me-tsx-div-1058-12" className="space-y-1">
+              <VisualElement as={Label} visualId="routes--app-me-tsx-Label-1059-14" className="text-xs">Note (optional)</VisualElement>
+              <VisualElement as={Input} visualId="routes--app-me-tsx-Input-1060-14"
                 value={note}
                 maxLength={200}
                 placeholder="e.g. Family commitment, can cover next week"
                 onChange={e => setNote(e.target.value)}
               />
-            </div>
-          </div>
+            </VisualElement>
+          </VisualElement>
         )}
         <DialogFooter>
-          <Button variant="outline" className="h-9 rounded-full px-4 text-xs font-normal" onClick={onClose}>
+          <VisualElement as={Button} visualId="routes--app-me-tsx-Button-1070-10" variant="outline" className="h-9 rounded-full px-4 text-xs font-normal" onClick={onClose}>
             Cancel
-          </Button>
+          </VisualElement>
           {myUpcomingShifts.length > 0 && (
-            <Button
+            <VisualElement as={Button} visualId="routes--app-me-tsx-Button-1074-12"
               className="h-9 rounded-full px-4 text-xs font-normal"
               disabled={!valid || send.isPending}
               title={!valid ? 'Complete the required fields first' : undefined}
               onClick={() => send.mutate(undefined, { onSuccess: onClose })}
             >
               {send.isPending ? 'Submitting…' : type === 'Open Shift' ? 'Post Open Shift' : 'Request Swap'}
-            </Button>
+            </VisualElement>
           )}
         </DialogFooter>
       </DialogContent>
@@ -1097,29 +1098,29 @@ function DayOffDialog({ onClose }: { onClose: () => void }) {
         <DialogHeader>
           <DialogTitle>Request a day off</DialogTitle>
         </DialogHeader>
-        <div className="space-y-3 text-xs">
-          <div className="space-y-1">
-            <Label className="text-xs">Date</Label>
+        <VisualElement as="div" visualId="routes--app-me-tsx-div-1100-8" className="space-y-3 text-xs">
+          <VisualElement as="div" visualId="routes--app-me-tsx-div-1101-10" className="space-y-1">
+            <VisualElement as={Label} visualId="routes--app-me-tsx-Label-1102-12" className="text-xs">Date</VisualElement>
             <DatePicker value={new Date(`${date}T00:00:00`)} onChange={d => d && setDate(format(d, 'yyyy-MM-dd'))} />
-          </div>
-          {!valid && <p className="text-xs text-destructive">Pick today or a future date.</p>}
-          <div className="space-y-1">
-            <Label className="text-xs">Reason (optional)</Label>
-            <Input value={reason} maxLength={200} onChange={e => setReason(e.target.value)} />
-          </div>
-        </div>
+          </VisualElement>
+          {!valid && <VisualElement as="p" visualId="routes--app-me-tsx-p-1105-21" className="text-xs text-destructive">Pick today or a future date.</VisualElement>}
+          <VisualElement as="div" visualId="routes--app-me-tsx-div-1106-10" className="space-y-1">
+            <VisualElement as={Label} visualId="routes--app-me-tsx-Label-1107-12" className="text-xs">Reason (optional)</VisualElement>
+            <VisualElement as={Input} visualId="routes--app-me-tsx-Input-1108-12" value={reason} maxLength={200} onChange={e => setReason(e.target.value)} />
+          </VisualElement>
+        </VisualElement>
         <DialogFooter>
-          <Button variant="outline" className="h-9 rounded-full px-4 text-xs font-normal" onClick={onClose}>
+          <VisualElement as={Button} visualId="routes--app-me-tsx-Button-1112-10" variant="outline" className="h-9 rounded-full px-4 text-xs font-normal" onClick={onClose}>
             Cancel
-          </Button>
-          <Button
+          </VisualElement>
+          <VisualElement as={Button} visualId="routes--app-me-tsx-Button-1115-10"
             className="h-9 rounded-full px-4 text-xs font-normal"
             disabled={!valid || send.isPending}
             title={!valid ? 'Complete the required fields first' : undefined}
             onClick={() => send.mutate(undefined, { onSuccess: onClose })}
           >
             Send request
-          </Button>
+          </VisualElement>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -1154,53 +1155,53 @@ function SickDialog({ onClose }: { onClose: () => void }) {
         <DialogHeader>
           <DialogTitle>Submit a sick certificate</DialogTitle>
         </DialogHeader>
-        <div className="space-y-3 text-xs">
-          <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1">
-              <Label className="text-xs">From</Label>
+        <VisualElement as="div" visualId="routes--app-me-tsx-div-1157-8" className="space-y-3 text-xs">
+          <VisualElement as="div" visualId="routes--app-me-tsx-div-1158-10" className="grid grid-cols-2 gap-3">
+            <VisualElement as="div" visualId="routes--app-me-tsx-div-1159-12" className="space-y-1">
+              <VisualElement as={Label} visualId="routes--app-me-tsx-Label-1160-14" className="text-xs">From</VisualElement>
               <DatePicker value={new Date(`${from}T00:00:00`)} onChange={d => d && setFrom(format(d, 'yyyy-MM-dd'))} />
-            </div>
-            <div className="space-y-1">
-              <Label className="text-xs">To</Label>
+            </VisualElement>
+            <VisualElement as="div" visualId="routes--app-me-tsx-div-1163-12" className="space-y-1">
+              <VisualElement as={Label} visualId="routes--app-me-tsx-Label-1164-14" className="text-xs">To</VisualElement>
               <DatePicker value={new Date(`${to}T00:00:00`)} onChange={d => d && setTo(format(d, 'yyyy-MM-dd'))} />
-            </div>
-          </div>
-          {tooLong && <p className="text-xs text-destructive">Submit at most 60 days at once.</p>}
-          {to < from && <p className="text-xs text-destructive">The To date must be on or after From.</p>}
-          <label className="flex cursor-pointer flex-col items-center gap-1 rounded-lg border-2 border-dashed border-border p-4 text-xs text-muted-foreground hover:border-primary">
+            </VisualElement>
+          </VisualElement>
+          {tooLong && <VisualElement as="p" visualId="routes--app-me-tsx-p-1168-22" className="text-xs text-destructive">Submit at most 60 days at once.</VisualElement>}
+          {to < from && <VisualElement as="p" visualId="routes--app-me-tsx-p-1169-24" className="text-xs text-destructive">The To date must be on or after From.</VisualElement>}
+          <VisualElement as="label" visualId="routes--app-me-tsx-label-1170-10" className="flex cursor-pointer flex-col items-center gap-1 rounded-lg border-2 border-dashed border-border p-4 text-xs text-muted-foreground hover:border-primary">
             <FileUp className="h-4 w-4" />
             {isUploading ? (
               'Uploading…'
             ) : file ? (
-              <span className="font-semibold text-foreground">{file.filename}</span>
+              <VisualElement as="span" visualId="routes--app-me-tsx-span-1175-14" className="font-semibold text-foreground">{file.filename}</VisualElement>
             ) : (
               'Attach certificate (photo or PDF)'
             )}
-            <input
+            <VisualElement as="input" visualId="routes--app-me-tsx-input-1179-12"
               type="file"
               accept="image/*,application/pdf"
               className="hidden"
               onChange={onFile}
               disabled={isUploading}
             />
-          </label>
-          <div className="space-y-1">
-            <Label className="text-xs">Note (optional - no medical details)</Label>
-            <Input value={note} maxLength={300} onChange={e => setNote(e.target.value)} />
-          </div>
-        </div>
+          </VisualElement>
+          <VisualElement as="div" visualId="routes--app-me-tsx-div-1187-10" className="space-y-1">
+            <VisualElement as={Label} visualId="routes--app-me-tsx-Label-1188-12" className="text-xs">Note (optional - no medical details)</VisualElement>
+            <VisualElement as={Input} visualId="routes--app-me-tsx-Input-1189-12" value={note} maxLength={300} onChange={e => setNote(e.target.value)} />
+          </VisualElement>
+        </VisualElement>
         <DialogFooter>
-          <Button variant="outline" className="h-9 rounded-full px-4 text-xs font-normal" onClick={onClose}>
+          <VisualElement as={Button} visualId="routes--app-me-tsx-Button-1193-10" variant="outline" className="h-9 rounded-full px-4 text-xs font-normal" onClick={onClose}>
             Cancel
-          </Button>
-          <Button
+          </VisualElement>
+          <VisualElement as={Button} visualId="routes--app-me-tsx-Button-1196-10"
             className="h-9 rounded-full px-4 text-xs font-normal"
             disabled={!valid || send.isPending || isUploading}
             title={!valid ? 'Complete the required fields first' : isUploading ? 'Uploading the certificate…' : undefined}
             onClick={() => send.mutate(undefined, { onSuccess: onClose })}
           >
             Submit
-          </Button>
+          </VisualElement>
         </DialogFooter>
       </DialogContent>
     </Dialog>

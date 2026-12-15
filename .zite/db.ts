@@ -995,6 +995,26 @@ export type VisualLayoutsRecordInput = {
   updatedBy: string | null;
 };
 
+/** A record in the "Page Blocks" table, as it is read back. */
+export type PageBlocksRecordType = {
+  id: string;
+  /** Primary field. "Block Key" */
+  blockKey?: string;
+  screen?: string;
+  blockId?: string;
+  contentJson?: string;
+  updatedBy?: string;
+};
+
+/** What you may write when creating or updating a record in the "Page Blocks" table. */
+export type PageBlocksRecordInput = {
+  blockKey: string | null;
+  screen: string | null;
+  blockId: string | null;
+  contentJson: string | null;
+  updatedBy: string | null;
+};
+
 export interface ZiteAuthUser {
   id: string;
   name: string;
@@ -1034,6 +1054,7 @@ export const zite = {
   pettyCash: createTableClient<PettyCashRecordType, PettyCashRecordInput>('PettyCash'), // "Petty Cash"
   pettyCashOpening: createTableClient<PettyCashOpeningRecordType, PettyCashOpeningRecordInput>('PettyCashOpening'), // "Petty Cash Opening"
   visualLayouts: createTableClient<VisualLayoutsRecordType, VisualLayoutsRecordInput>('VisualLayouts'), // "Visual Layouts"
+  pageBlocks: createTableClient<PageBlocksRecordType, PageBlocksRecordInput>('PageBlocks'), // "Page Blocks"
   sql: createSqlClient(),
   auth: createAuthClient<ZiteAuthUser>(),
 };

@@ -1,3 +1,4 @@
+import { VisualElement, VisualScope } from './visual-content';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { Button } from '@project/components/ui/button';
@@ -75,7 +76,7 @@ export function SchedulePublish({
 
   return (
     <>
-      <Button
+      <VisualElement as={Button} visualId="components-schedule-publish-tsx-Button-78-6"
         variant="outline"
         className={className}
         disabled={pending === 0 || publishing || busy}
@@ -84,11 +85,11 @@ export function SchedulePublish({
       >
         {busy || publishing ? 'Publishing…' : 'Publish'}
         {pending > 0 && (
-          <span className="ml-1.5 rounded-full bg-primary px-1.5 text-[10px] font-semibold tabular-nums text-primary-foreground">
+          <VisualElement as="span" visualId="components-schedule-publish-tsx-span-87-10" className="ml-1.5 rounded-full bg-primary px-1.5 text-[10px] font-semibold tabular-nums text-primary-foreground">
             {pending > 99 ? '99+' : pending}
-          </span>
+          </VisualElement>
         )}
-      </Button>
+      </VisualElement>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent aria-describedby={undefined} className="max-w-md">
           <DialogHeader>
@@ -96,7 +97,7 @@ export function SchedulePublish({
             <DialogDescription>Staff see these changes in My Shifts as soon as you publish.</DialogDescription>
           </DialogHeader>
           {summary && (
-            <dl className="space-y-1.5 text-xs">
+            <VisualElement as="dl" visualId="components-schedule-publish-tsx-dl-99-12" className="space-y-1.5 text-xs">
               {[
                 ['Shifts changed', String(summary.shifts)],
                 ['Days affected', String(summary.days)],
@@ -111,31 +112,31 @@ export function SchedulePublish({
                 ],
                 ['Rule warnings in this view', String(warningCount)],
               ].map(([label, value]) => (
-                <div key={label} className="flex items-baseline justify-between gap-3">
-                  <dt className="text-muted-foreground">{label}</dt>
-                  <dd className="font-mono tabular-nums">{value}</dd>
-                </div>
+                <VisualElement as="div" visualId="components-schedule-publish-tsx-div-114-16" visualInstance={label} key={label} className="flex items-baseline justify-between gap-3">
+                  <VisualElement as="dt" visualId="components-schedule-publish-tsx-dt-115-18" className="text-muted-foreground">{label}</VisualElement>
+                  <VisualElement as="dd" visualId="components-schedule-publish-tsx-dd-116-18" className="font-mono tabular-nums">{value}</VisualElement>
+                </VisualElement>
               ))}
-            </dl>
+            </VisualElement>
           )}
           {outside && (
-            <p className="rounded-md border border-warning-border bg-warning-subtle px-2 py-1.5 text-xs text-warning">
+            <VisualElement as="p" visualId="components-schedule-publish-tsx-p-122-12" className="rounded-md border border-warning-border bg-warning-subtle px-2 py-1.5 text-xs text-warning">
               This includes changes outside the dates on screen ({shortDate(summary!.from!)} → {shortDate(summary!.to!)}).
               Publishing covers every pending change on the roster.
-            </p>
+            </VisualElement>
           )}
           {warningCount > 0 && (
-            <p className="text-xs text-muted-foreground">
+            <VisualElement as="p" visualId="components-schedule-publish-tsx-p-128-12" className="text-xs text-muted-foreground">
               Warnings are advice, not blocks: they are counted for the dates in view only and publishing will not stop.
-            </p>
+            </VisualElement>
           )}
           <DialogFooter>
-            <Button variant="ghost" onClick={() => setOpen(false)} disabled={busy || publishing}>
+            <VisualElement as={Button} visualId="components-schedule-publish-tsx-Button-133-12" variant="ghost" onClick={() => setOpen(false)} disabled={busy || publishing}>
               Cancel
-            </Button>
-            <Button onClick={() => void confirm()} disabled={busy || publishing || !summary?.shifts}>
+            </VisualElement>
+            <VisualElement as={Button} visualId="components-schedule-publish-tsx-Button-136-12" onClick={() => void confirm()} disabled={busy || publishing || !summary?.shifts}>
               {publishing || busy ? 'Publishing…' : `Publish ${summary?.shifts ?? ''}`}
-            </Button>
+            </VisualElement>
           </DialogFooter>
         </DialogContent>
       </Dialog>

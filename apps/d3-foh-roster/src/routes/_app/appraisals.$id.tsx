@@ -1,3 +1,4 @@
+import { VisualElement, VisualScope } from '../../components/visual-content';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useMutation, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
@@ -62,20 +63,20 @@ function CriteriaSection({
 }) {
   const byCriterion = new Map(ratings.map(r => [r.criterionId, r]));
   return (
-    <div className="space-y-5">
+    <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-65-4" className="space-y-5">
       {groupCriteria(criteria).map(group => (
-        <div key={group.category}>
-          <h3 className="text-xs uppercase tracking-wide text-muted-foreground">{group.category}</h3>
+        <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-67-8" visualInstance={group.category} key={group.category}>
+          <VisualElement as="h3" visualId="routes--app-appraisals--id-tsx-h3-68-10" className="text-xs uppercase tracking-wide text-muted-foreground">{group.category}</VisualElement>
           {CATEGORY_DEFINITIONS[group.category] && (
-            <p className="mb-2 text-xs text-muted-foreground">{CATEGORY_DEFINITIONS[group.category]}</p>
+            <VisualElement as="p" visualId="routes--app-appraisals--id-tsx-p-70-12" className="mb-2 text-xs text-muted-foreground">{CATEGORY_DEFINITIONS[group.category]}</VisualElement>
           )}
-          <div className="space-y-2">
+          <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-72-10" className="space-y-2">
             {group.items.map(criterion => {
               const rating = byCriterion.get(criterion.id);
               const levels = levelsFor(criterion.anchors);
               return (
-                <div key={criterion.id} className="rounded-lg border border-border bg-card p-3">
-                  <div className="text-sm font-semibold">{criterion.criterion}</div>
+                <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-77-16" visualInstance={criterion.id} key={criterion.id} className="rounded-lg border border-border bg-card p-3">
+                  <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-78-18" className="text-sm font-semibold">{criterion.criterion}</VisualElement>
                   <Select
                     value={rating?.level || 'none'}
                     onValueChange={value => {
@@ -96,9 +97,9 @@ function CriteriaSection({
                     </SelectContent>
                   </Select>
                   {rating?.level && (
-                    <p className="mt-1 text-xs text-muted-foreground">{anchorFor(criterion, rating.level)}</p>
+                    <VisualElement as="p" visualId="routes--app-appraisals--id-tsx-p-99-20" className="mt-1 text-xs text-muted-foreground">{anchorFor(criterion, rating.level)}</VisualElement>
                   )}
-                  <Input
+                  <VisualElement as={Input} visualId="routes--app-appraisals--id-tsx-Input-101-18"
                     className="mt-2"
                     defaultValue={rating?.comment ?? ''}
                     placeholder="Evidence or example (optional)"
@@ -108,13 +109,13 @@ function CriteriaSection({
                       onRate(criterion.id, rating.level, next, rating.id);
                     }}
                   />
-                </div>
+                </VisualElement>
               );
             })}
-          </div>
-        </div>
+          </VisualElement>
+        </VisualElement>
       ))}
-    </div>
+    </VisualElement>
   );
 }
 
@@ -131,11 +132,11 @@ function Measure({
   tone?: 'good' | 'warn' | 'bad';
 }) {
   return (
-    <div className="rounded-lg border border-border bg-card p-3">
-      <div className="text-xs uppercase tracking-wide text-muted-foreground">{label}</div>
-      <div className={`mt-1 text-xl font-semibold tabular-nums ${tone ? TONE_TEXT[tone] : ''}`}>{value}</div>
-      {hint && <div className="text-xs text-muted-foreground">{hint}</div>}
-    </div>
+    <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-134-4" className="rounded-lg border border-border bg-card p-3">
+      <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-135-6" className="text-xs uppercase tracking-wide text-muted-foreground">{label}</VisualElement>
+      <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-136-6" className={`mt-1 text-xl font-semibold tabular-nums ${tone ? TONE_TEXT[tone] : ''}`}>{value}</VisualElement>
+      {hint && <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-137-15" className="text-xs text-muted-foreground">{hint}</VisualElement>}
+    </VisualElement>
   );
 }
 
@@ -311,7 +312,7 @@ function AppraisalDetail() {
           : 'muted';
 
   return (
-    <div className="pb-24">
+    <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-314-4" className="pb-24">
       <Link
         to="/appraisals"
         className="mb-3 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
@@ -319,90 +320,90 @@ function AppraisalDetail() {
         <ArrowLeft className="size-4" /> All appraisals
       </Link>
 
-      <PageHeader
+      <VisualScope visualId="routes--app-appraisals--id-tsx-PageHeader-322-6"><PageHeader
         title={person.name}
         subtitle={`${isCheckIn ? `${appraisal.kind === '90-day' ? '30/60/90 day check-in' : 'Probation check-in'}` : `${appraisal.kind || 'Annual'} appraisal`} · ${niceDate(appraisal.periodFrom)} – ${niceDate(appraisal.periodTo)} · ${VENUE_NAME}`}
-        actions={<PdfButton appraisalId={appraisal.id} />}
-      />
+        actions={<VisualScope visualId="routes--app-appraisals--id-tsx-PdfButton-325-17"><PdfButton appraisalId={appraisal.id} /></VisualScope>}
+      /></VisualScope>
 
-      <div className="mb-5 rounded-xl border border-border bg-card p-4">
-        <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-          <span>
-            <span className="text-muted-foreground">Reviewer</span>{' '}
-            <strong className="font-semibold">{reviewerName || 'Not set'}</strong>
-          </span>
+      <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-328-6" className="mb-5 rounded-xl border border-border bg-card p-4">
+        <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-329-8" className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+          <VisualElement as="span" visualId="routes--app-appraisals--id-tsx-span-330-10">
+            <VisualElement as="span" visualId="routes--app-appraisals--id-tsx-span-331-12" className="text-muted-foreground">Reviewer</VisualElement>{' '}
+            <VisualElement as="strong" visualId="routes--app-appraisals--id-tsx-strong-332-12" className="font-semibold">{reviewerName || 'Not set'}</VisualElement>
+          </VisualElement>
           {person.role && (
-            <span>
-              <span className="text-muted-foreground">Role</span> <strong className="font-semibold">{person.role}</strong>
-            </span>
+            <VisualElement as="span" visualId="routes--app-appraisals--id-tsx-span-335-12">
+              <VisualElement as="span" visualId="routes--app-appraisals--id-tsx-span-336-14" className="text-muted-foreground">Role</VisualElement> <VisualElement as="strong" visualId="routes--app-appraisals--id-tsx-strong-336-66" className="font-semibold">{person.role}</VisualElement>
+            </VisualElement>
           )}
           {person.hireDate && (
-            <span>
-              <span className="text-muted-foreground">Hired</span>{' '}
-              <strong className="font-semibold">{niceDate(person.hireDate)}</strong>
-            </span>
+            <VisualElement as="span" visualId="routes--app-appraisals--id-tsx-span-340-12">
+              <VisualElement as="span" visualId="routes--app-appraisals--id-tsx-span-341-14" className="text-muted-foreground">Hired</VisualElement>{' '}
+              <VisualElement as="strong" visualId="routes--app-appraisals--id-tsx-strong-342-14" className="font-semibold">{niceDate(person.hireDate)}</VisualElement>
+            </VisualElement>
           )}
-          {appraisal.acknowledgeNote.startsWith('Disagrees') && <Pill tone="bad">Disagreed</Pill>}
-        </div>
-        <ReviewSteps status={appraisal.status} />
-      </div>
+          {appraisal.acknowledgeNote.startsWith('Disagrees') && <VisualScope visualId="routes--app-appraisals--id-tsx-Pill-345-64"><Pill tone="bad">Disagreed</Pill></VisualScope>}
+        </VisualElement>
+        <VisualScope visualId="routes--app-appraisals--id-tsx-ReviewSteps-347-8"><ReviewSteps status={appraisal.status} /></VisualScope>
+      </VisualElement>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_21rem]">
-        <div className="space-y-4">
+      <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-350-6" className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_21rem]">
+        <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-351-8" className="space-y-4">
           {isCheckIn ? (
-            <FormSection
+            <VisualScope visualId="routes--app-appraisals--id-tsx-FormSection-353-12"><FormSection
               number={1}
               title="Check-in"
               status={`${data.answers.filter(a => a.supervisorRating || a.supervisorComment.trim()).length} of ${data.prompts.length} answered by you`}
             >
-              <p className="text-xs text-muted-foreground">
+              <VisualElement as="p" visualId="routes--app-appraisals--id-tsx-p-358-14" className="text-xs text-muted-foreground">
                 The employee&apos;s answer sits beside yours. A highlighted gap of 2 or more points is worth talking through.
-              </p>
-              <CheckInForm
+              </VisualElement>
+              <VisualScope visualId="routes--app-appraisals--id-tsx-CheckInForm-361-14"><CheckInForm
                 mode="supervisor"
                 editable
                 prompts={data.prompts}
                 answers={data.answers}
                 onSave={patch => checkIn.mutate(patch)}
-              />
-            </FormSection>
+              /></VisualScope>
+            </FormSection></VisualScope>
           ) : (
             <>
-              <FormSection
+              <VisualScope visualId="routes--app-appraisals--id-tsx-FormSection-371-14"><FormSection
                 number={1}
                 title="Performance ratings"
                 status={`${data.summary.rated} of ${data.summary.of} answered`}
                 done={data.summary.of > 0 && data.summary.rated === data.summary.of}
               >
-                <CriteriaSection
+                <VisualScope visualId="routes--app-appraisals--id-tsx-CriteriaSection-377-16"><CriteriaSection
                   criteria={data.criteria}
                   ratings={data.ratings}
                   onRate={(criterionId, level, comment, ratingId) =>
                     rate.mutate({ criterionId, level, comment, id: ratingId })
                   }
-                />
-                <div className="flex flex-wrap items-center gap-3 rounded-xl bg-accent/60 p-4">
-                  <div>
-                    <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                /></VisualScope>
+                <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-384-16" className="flex flex-wrap items-center gap-3 rounded-xl bg-accent/60 p-4">
+                  <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-385-18">
+                    <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-386-20" className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                       Overall job performance
-                    </div>
-                    <div className="mt-1 flex items-baseline gap-2">
-                      <Pill tone={bandTone}>{data.overall.band || 'Not rated yet'}</Pill>
+                    </VisualElement>
+                    <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-389-20" className="mt-1 flex items-baseline gap-2">
+                      <VisualScope visualId="routes--app-appraisals--id-tsx-Pill-390-22"><Pill tone={bandTone}>{data.overall.band || 'Not rated yet'}</Pill></VisualScope>
                       {data.overall.complete && (
-                        <span className="text-2xl font-semibold tabular-nums">{data.overall.average.toFixed(1)}</span>
+                        <VisualElement as="span" visualId="routes--app-appraisals--id-tsx-span-392-24" className="text-2xl font-semibold tabular-nums">{data.overall.average.toFixed(1)}</VisualElement>
                       )}
-                    </div>
-                  </div>
-                  <p className="basis-full text-xs text-muted-foreground">
+                    </VisualElement>
+                  </VisualElement>
+                  <VisualElement as="p" visualId="routes--app-appraisals--id-tsx-p-396-18" className="basis-full text-xs text-muted-foreground">
                     {data.overall.complete
                       ? `Worked out from ${data.overall.rated} answers.`
                       : `Appears once all answers are in (${data.overall.rated} of ${data.overall.of}).`}{' '}
                     Excellent 4.5+ · Good 3.5+ · Adequate 2.5+ · Unsatisfactory below.
-                  </p>
-                </div>
+                  </VisualElement>
+                </VisualElement>
                 {needsSecond && (
-                  <div>
-                    <Label htmlFor="second">Second reviewer (required)</Label>
+                  <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-404-18">
+                    <VisualElement as={Label} visualId="routes--app-appraisals--id-tsx-Label-405-20" htmlFor="second">Second reviewer (required)</VisualElement>
                     <Select value={second} onValueChange={setSecond}>
                       <SelectTrigger id="second" aria-label="Pick a manager">
                         <SelectValue placeholder="Pick a manager" />
@@ -418,64 +419,64 @@ function AppraisalDetail() {
                           ))}
                       </SelectContent>
                     </Select>
-                    <p className="mt-1 text-xs text-muted-foreground">
+                    <VisualElement as="p" visualId="routes--app-appraisals--id-tsx-p-421-20" className="mt-1 text-xs text-muted-foreground">
                       An Excellent or an Unsatisfactory is not one manager&apos;s call.
-                    </p>
-                  </div>
+                    </VisualElement>
+                  </VisualElement>
                 )}
-              </FormSection>
+              </FormSection></VisualScope>
 
-              <FormSection number={2} title="Summary" status={`${summaryDone} of 3 written`} done={summaryDone === 3}>
-                <div>
-                  <Label htmlFor="strengths">What are the employee&rsquo;s outstanding and strongest points?</Label>
-                  <Textarea
+              <VisualScope visualId="routes--app-appraisals--id-tsx-FormSection-428-14"><FormSection number={2} title="Summary" status={`${summaryDone} of 3 written`} done={summaryDone === 3}>
+                <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-429-16">
+                  <VisualElement as={Label} visualId="routes--app-appraisals--id-tsx-Label-430-18" htmlFor="strengths">What are the employee&rsquo;s outstanding and strongest points?</VisualElement>
+                  <VisualElement as={Textarea} visualId="routes--app-appraisals--id-tsx-Textarea-431-18"
                     id="strengths"
                     rows={3}
                     value={strengths}
                     onChange={e => setStrengths(e.target.value)}
                     placeholder="What they do well, with an example"
                   />
-                </div>
-                <div>
-                  <Label htmlFor="development">
+                </VisualElement>
+                <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-439-16">
+                  <VisualElement as={Label} visualId="routes--app-appraisals--id-tsx-Label-440-18" htmlFor="development">
                     What are the employee&rsquo;s most serious shortcomings and weaknesses and what is being done to improve
                     them?
-                  </Label>
-                  <Textarea
+                  </VisualElement>
+                  <VisualElement as={Textarea} visualId="routes--app-appraisals--id-tsx-Textarea-444-18"
                     id="development"
                     rows={3}
                     value={development}
                     onChange={e => setDevelopment(e.target.value)}
                     placeholder="What needs to change, and the plan"
                   />
-                </div>
-                <div>
-                  <Label htmlFor="accomplishments">
+                </VisualElement>
+                <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-452-16">
+                  <VisualElement as={Label} visualId="routes--app-appraisals--id-tsx-Label-453-18" htmlFor="accomplishments">
                     List specific accomplishments and progress since last review (or date of employment, if new employee):
-                  </Label>
-                  <Textarea
+                  </VisualElement>
+                  <VisualElement as={Textarea} visualId="routes--app-appraisals--id-tsx-Textarea-456-18"
                     id="accomplishments"
                     rows={3}
                     value={accomplishments}
                     onChange={e => setAccomplishments(e.target.value)}
                     placeholder="What they actually delivered"
                   />
-                </div>
-              </FormSection>
+                </VisualElement>
+              </FormSection></VisualScope>
 
-              <FormSection
+              <VisualScope visualId="routes--app-appraisals--id-tsx-FormSection-466-14"><FormSection
                 number={3}
                 title="Objectives for the next 12 months"
                 status={`${data.goals.length} agreed`}
                 done={data.goals.length > 0}
               >
-                <p className="text-xs text-muted-foreground">To be completed by supervisor and employee jointly.</p>
+                <VisualElement as="p" visualId="routes--app-appraisals--id-tsx-p-472-16" className="text-xs text-muted-foreground">To be completed by supervisor and employee jointly.</VisualElement>
 
                 {appraisal.proposedGoals && (
-                  <div className="rounded-lg border border-dashed border-border p-2">
-                    <div className="text-xs uppercase tracking-wide text-muted-foreground">Proposed by {person.name}</div>
-                    <p className="whitespace-pre-wrap text-sm">{appraisal.proposedGoals}</p>
-                    <Button
+                  <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-475-18" className="rounded-lg border border-dashed border-border p-2">
+                    <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-476-20" className="text-xs uppercase tracking-wide text-muted-foreground">Proposed by {person.name}</VisualElement>
+                    <VisualElement as="p" visualId="routes--app-appraisals--id-tsx-p-477-20" className="whitespace-pre-wrap text-sm">{appraisal.proposedGoals}</VisualElement>
+                    <VisualElement as={Button} visualId="routes--app-appraisals--id-tsx-Button-478-20"
                       size="sm"
                       variant="outline"
                       className="mt-2"
@@ -489,21 +490,21 @@ function AppraisalDetail() {
                       }
                     >
                       Use the first line as an objective
-                    </Button>
-                  </div>
+                    </VisualElement>
+                  </VisualElement>
                 )}
 
                 {data.goals.length ? (
-                  <ul className="space-y-2 text-sm">
+                  <VisualElement as="ul" visualId="routes--app-appraisals--id-tsx-ul-497-18" className="space-y-2 text-sm">
                     {data.goals.map(g => (
-                      <li key={g.id} className="flex flex-wrap items-center justify-between gap-2">
-                        <span className={g.status === 'Dropped' ? 'text-muted-foreground line-through' : ''}>{g.title}</span>
-                        <span className="flex items-center gap-2 text-xs text-muted-foreground">
+                      <VisualElement as="li" visualId="routes--app-appraisals--id-tsx-li-499-22" visualInstance={g.id} key={g.id} className="flex flex-wrap items-center justify-between gap-2">
+                        <VisualElement as="span" visualId="routes--app-appraisals--id-tsx-span-500-24" className={g.status === 'Dropped' ? 'text-muted-foreground line-through' : ''}>{g.title}</VisualElement>
+                        <VisualElement as="span" visualId="routes--app-appraisals--id-tsx-span-501-24" className="flex items-center gap-2 text-xs text-muted-foreground">
                           {g.dueDate ? `due ${niceDate(g.dueDate)}` : 'no date'}
-                          <Pill tone={g.status === 'Done' ? 'good' : g.status === 'Dropped' ? 'muted' : 'warn'}>
+                          <VisualScope visualId="routes--app-appraisals--id-tsx-Pill-503-26"><Pill tone={g.status === 'Done' ? 'good' : g.status === 'Dropped' ? 'muted' : 'warn'}>
                             {g.status}
-                          </Pill>
-                          <Button
+                          </Pill></VisualScope>
+                          <VisualElement as={Button} visualId="routes--app-appraisals--id-tsx-Button-506-26"
                             size="sm"
                             variant="ghost"
                             onClick={() =>
@@ -516,40 +517,40 @@ function AppraisalDetail() {
                             }
                           >
                             {g.status === 'Done' ? 'Reopen' : 'Mark done'}
-                          </Button>
-                        </span>
-                      </li>
+                          </VisualElement>
+                        </VisualElement>
+                      </VisualElement>
                     ))}
-                  </ul>
+                  </VisualElement>
                 ) : (
-                  <p className="text-xs text-muted-foreground">No agreed objectives yet.</p>
+                  <VisualElement as="p" visualId="routes--app-appraisals--id-tsx-p-525-18" className="text-xs text-muted-foreground">No agreed objectives yet.</VisualElement>
                 )}
 
-                <div className="flex flex-wrap items-end gap-2">
-                  <div className="min-w-[10rem] flex-1">
-                    <Label htmlFor="goal">New objective</Label>
-                    <Input
+                <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-528-16" className="flex flex-wrap items-end gap-2">
+                  <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-529-18" className="min-w-[10rem] flex-1">
+                    <VisualElement as={Label} visualId="routes--app-appraisals--id-tsx-Label-530-20" htmlFor="goal">New objective</VisualElement>
+                    <VisualElement as={Input} visualId="routes--app-appraisals--id-tsx-Input-531-20"
                       id="goal"
                       value={goalTitle}
                       onChange={e => setGoalTitle(e.target.value)}
                       placeholder="e.g. sign off on bar alone"
                     />
-                  </div>
-                  <div>
-                    <Label htmlFor="goaldue">Due</Label>
-                    <Input id="goaldue" type="date" value={goalDue} onChange={e => setGoalDue(e.target.value)} />
-                  </div>
-                  <Button
+                  </VisualElement>
+                  <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-538-18">
+                    <VisualElement as={Label} visualId="routes--app-appraisals--id-tsx-Label-539-20" htmlFor="goaldue">Due</VisualElement>
+                    <VisualElement as={Input} visualId="routes--app-appraisals--id-tsx-Input-540-20" id="goaldue" type="date" value={goalDue} onChange={e => setGoalDue(e.target.value)} />
+                  </VisualElement>
+                  <VisualElement as={Button} visualId="routes--app-appraisals--id-tsx-Button-542-18"
                     size="sm"
                     onClick={() => addGoal.mutate()}
                     disabled={addGoal.isPending || goalTitle.trim().length < 2}
                   >
                     Add
-                  </Button>
-                </div>
+                  </VisualElement>
+                </VisualElement>
 
-                <div>
-                  <Label htmlFor="goals">Last cycle&apos;s objectives</Label>
+                <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-551-16">
+                  <VisualElement as={Label} visualId="routes--app-appraisals--id-tsx-Label-552-18" htmlFor="goals">Last cycle&apos;s objectives</VisualElement>
                   <Select value={goalMark || 'none'} onValueChange={v => setGoalMark(v === 'none' ? '' : v)}>
                     <SelectTrigger id="goals" aria-label="Not decided">
                       <SelectValue placeholder="Not decided" />
@@ -563,70 +564,70 @@ function AppraisalDetail() {
                       ))}
                     </SelectContent>
                   </Select>
-                </div>
-              </FormSection>
+                </VisualElement>
+              </FormSection></VisualScope>
             </>
           )}
 
-          <FormSection number={isCheckIn ? 2 : 4} title="Sign-off" done={appraisal.status === 'Acknowledged'}>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <SignOff role="Supervisor" name={reviewerName} date={niceDate(appraisal.discussedOn)} />
-              <SignOff
+          <VisualScope visualId="routes--app-appraisals--id-tsx-FormSection-571-10"><FormSection number={isCheckIn ? 2 : 4} title="Sign-off" done={appraisal.status === 'Acknowledged'}>
+            <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-572-12" className="grid gap-3 sm:grid-cols-2">
+              <VisualScope visualId="routes--app-appraisals--id-tsx-SignOff-573-14"><SignOff role="Supervisor" name={reviewerName} date={niceDate(appraisal.discussedOn)} /></VisualScope>
+              <VisualScope visualId="routes--app-appraisals--id-tsx-SignOff-574-14"><SignOff
                 role="Employee"
                 name={person.name}
                 date={appraisal.status === 'Acknowledged' ? niceDate(appraisal.acknowledgedOn) : ''}
                 note={appraisal.acknowledgeNote || undefined}
-              />
-            </div>
-            <p className="text-xs text-muted-foreground">
-              The supervisor signs by pressing <em>Mark as discussed</em> after the conversation. The employee then signs in
+              /></VisualScope>
+            </VisualElement>
+            <VisualElement as="p" visualId="routes--app-appraisals--id-tsx-p-581-12" className="text-xs text-muted-foreground">
+              The supervisor signs by pressing <VisualElement as="em" visualId="routes--app-appraisals--id-tsx-em-582-47">Mark as discussed</VisualElement> after the conversation. The employee then signs in
               My Shifts.
-            </p>
-          </FormSection>
-        </div>
+            </VisualElement>
+          </FormSection></VisualScope>
+        </VisualElement>
 
-        <aside className="space-y-4">
-          <section className="rounded-xl border border-border bg-card p-3">
-            <h2 className="mb-2 text-sm font-semibold">Evidence for this period</h2>
-            <div className="grid grid-cols-2 gap-2">
-              <Measure
+        <VisualElement as="aside" visualId="routes--app-appraisals--id-tsx-aside-588-8" className="space-y-4">
+          <VisualElement as="section" visualId="routes--app-appraisals--id-tsx-section-589-10" className="rounded-xl border border-border bg-card p-3">
+            <VisualElement as="h2" visualId="routes--app-appraisals--id-tsx-h2-590-12" className="mb-2 text-sm font-semibold">Evidence for this period</VisualElement>
+            <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-591-12" className="grid grid-cols-2 gap-2">
+              <VisualScope visualId="routes--app-appraisals--id-tsx-Measure-592-14"><Measure
                 label="Worked days"
                 value={String(evidence.workedDays)}
                 hint={`of ${evidence.rosteredDays} rostered`}
-              />
-              <Measure label="Hours on site" value={`${evidence.hours}h`} hint="including paid breaks" />
-              <Measure
+              /></VisualScope>
+              <VisualScope visualId="routes--app-appraisals--id-tsx-Measure-597-14"><Measure label="Hours on site" value={`${evidence.hours}h`} hint="including paid breaks" /></VisualScope>
+              <VisualScope visualId="routes--app-appraisals--id-tsx-Measure-598-14"><Measure
                 label="Sick"
                 value={`${evidence.sickDays}d`}
                 hint={`${evidence.sickSpells} spell${evidence.sickSpells === 1 ? '' : 's'}`}
                 tone={evidence.sickDays > 0 ? 'warn' : undefined}
-              />
-              <Measure
+              /></VisualScope>
+              <VisualScope visualId="routes--app-appraisals--id-tsx-Measure-604-14"><Measure
                 label="Stations"
                 value={evidence.stationsTotal ? `${evidence.stationsSignedOff}/${evidence.stationsTotal}` : 'None'}
                 hint={evidence.stationsTotal ? 'signed off' : 'nothing signed off yet'}
                 tone={evidence.stationsTotal && evidence.stationsSignedOff === evidence.stationsTotal ? 'good' : undefined}
-              />
-              <Measure
+              /></VisualScope>
+              <VisualScope visualId="routes--app-appraisals--id-tsx-Measure-610-14"><Measure
                 label="Late / no-show"
                 value={`${evidence.lateArrivals} / ${evidence.noShows}`}
                 hint={evidence.lateMinutes ? `${evidence.lateMinutes} min late in total` : 'nothing recorded'}
                 tone={evidence.lateArrivals + evidence.noShows > 0 ? 'warn' : undefined}
-              />
-              <Measure
+              /></VisualScope>
+              <VisualScope visualId="routes--app-appraisals--id-tsx-Measure-616-14"><Measure
                 label="Guest moments"
                 value={`${evidence.praise + evidence.extraMile} / ${evidence.complaints}`}
                 hint="praise / complaints"
                 tone={evidence.complaints > evidence.praise ? 'warn' : undefined}
-              />
-              <Measure
+              /></VisualScope>
+              <VisualScope visualId="routes--app-appraisals--id-tsx-Measure-622-14"><Measure
                 label="Covered for others"
                 value={String(evidence.swapsGiven)}
                 hint="shifts picked up"
                 tone={evidence.swapsGiven ? 'good' : undefined}
-              />
-              <Measure label="Swaps given away" value={String(evidence.swapsTaken)} hint="requests raised" />
-              <Measure
+              /></VisualScope>
+              <VisualScope visualId="routes--app-appraisals--id-tsx-Measure-628-14"><Measure label="Swaps given away" value={String(evidence.swapsTaken)} hint="requests raised" /></VisualScope>
+              <VisualScope visualId="routes--app-appraisals--id-tsx-Measure-629-14"><Measure
                 label="Certificate"
                 value={evidence.certExpiryDate || 'Not recorded'}
                 hint={
@@ -637,58 +638,58 @@ function AppraisalDetail() {
                       : `${evidence.certDaysLeft} days left`
                 }
                 tone={certTone}
-              />
-              <Measure
+              /></VisualScope>
+              <VisualScope visualId="routes--app-appraisals--id-tsx-Measure-641-14"><Measure
                 label="Last cycle goals"
                 value={evidence.goalsTotal ? `${evidence.goalsMet}/${evidence.goalsTotal}` : 'None'}
                 hint={evidence.goalsTotal ? 'met' : 'no goals were set'}
-              />
-            </div>
+              /></VisualScope>
+            </VisualElement>
 
             {evidence.protectedKind && (
-              <p className="mt-3 rounded-lg border border-border bg-muted/40 p-3 text-xs text-muted-foreground">
+              <VisualElement as="p" visualId="routes--app-appraisals--id-tsx-p-649-14" className="mt-3 rounded-lg border border-border bg-muted/40 p-3 text-xs text-muted-foreground">
                 Context: {evidence.protectedKind.toLowerCase()} leave of {evidence.protectedDays} day
                 {evidence.protectedDays === 1 ? '' : 's'} in this period. An entitlement, not absence to be held against
                 them.
-              </p>
+              </VisualElement>
             )}
-          </section>
+          </VisualElement>
 
-          <section>
-            <h2 className="mb-2 text-sm font-semibold">Self review</h2>
-            <div className="rounded-xl border border-border bg-card p-3 text-sm">
+          <VisualElement as="section" visualId="routes--app-appraisals--id-tsx-section-657-10">
+            <VisualElement as="h2" visualId="routes--app-appraisals--id-tsx-h2-658-12" className="mb-2 text-sm font-semibold">Self review</VisualElement>
+            <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-659-12" className="rounded-xl border border-border bg-card p-3 text-sm">
               {appraisal.selfReview ? (
                 <>
-                  <p className="whitespace-pre-wrap">{appraisal.selfReview}</p>
-                  <p className="mt-2 text-xs text-muted-foreground">
+                  <VisualElement as="p" visualId="routes--app-appraisals--id-tsx-p-662-18" className="whitespace-pre-wrap">{appraisal.selfReview}</VisualElement>
+                  <VisualElement as="p" visualId="routes--app-appraisals--id-tsx-p-663-18" className="mt-2 text-xs text-muted-foreground">
                     Submitted {niceDate(appraisal.selfSubmitted) || 'without a date'}
-                  </p>
+                  </VisualElement>
                 </>
               ) : (
-                <p className="text-muted-foreground">Not written yet.</p>
+                <VisualElement as="p" visualId="routes--app-appraisals--id-tsx-p-668-16" className="text-muted-foreground">Not written yet.</VisualElement>
               )}
-            </div>
-          </section>
+            </VisualElement>
+          </VisualElement>
 
-          <FormSection title="Stations" status={`${data.stations.length} signed off`} defaultOpen={false}>
-            <div className="rounded-lg border border-border bg-card p-3 text-sm">
+          <VisualScope visualId="routes--app-appraisals--id-tsx-FormSection-673-10"><FormSection title="Stations" status={`${data.stations.length} signed off`} defaultOpen={false}>
+            <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-674-12" className="rounded-lg border border-border bg-card p-3 text-sm">
               {data.stations.length ? (
-                <ul className="mb-3 space-y-1.5">
+                <VisualElement as="ul" visualId="routes--app-appraisals--id-tsx-ul-676-16" className="mb-3 space-y-1.5">
                   {data.stations.map(s => (
-                    <li key={s.id} className="flex items-center justify-between gap-2">
-                      <span>{s.station}</span>
-                      <span className="text-xs text-muted-foreground">
+                    <VisualElement as="li" visualId="routes--app-appraisals--id-tsx-li-678-20" visualInstance={s.id} key={s.id} className="flex items-center justify-between gap-2">
+                      <VisualElement as="span" visualId="routes--app-appraisals--id-tsx-span-679-22">{s.station}</VisualElement>
+                      <VisualElement as="span" visualId="routes--app-appraisals--id-tsx-span-680-22" className="text-xs text-muted-foreground">
                         {s.level} · {niceDate(s.assessedOn) || 'no date'}
-                      </span>
-                    </li>
+                      </VisualElement>
+                    </VisualElement>
                   ))}
-                </ul>
+                </VisualElement>
               ) : (
-                <p className="mb-3 text-muted-foreground">Nothing signed off yet.</p>
+                <VisualElement as="p" visualId="routes--app-appraisals--id-tsx-p-687-16" className="mb-3 text-muted-foreground">Nothing signed off yet.</VisualElement>
               )}
-              <div className="flex flex-wrap items-end gap-2">
-                <div className="min-w-[12rem] flex-1">
-                  <Label>Station</Label>
+              <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-689-14" className="flex flex-wrap items-end gap-2">
+                <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-690-16" className="min-w-[12rem] flex-1">
+                  <VisualElement as={Label} visualId="routes--app-appraisals--id-tsx-Label-691-18">Station</VisualElement>
                   <Select value={station} onValueChange={setStation}>
                     <SelectTrigger>
                       <SelectValue />
@@ -701,9 +702,9 @@ function AppraisalDetail() {
                       ))}
                     </SelectContent>
                   </Select>
-                </div>
-                <div>
-                  <Label>Level</Label>
+                </VisualElement>
+                <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-705-16">
+                  <VisualElement as={Label} visualId="routes--app-appraisals--id-tsx-Label-706-18">Level</VisualElement>
                   <Select value={level} onValueChange={setLevel}>
                     <SelectTrigger className="w-40">
                       <SelectValue />
@@ -716,35 +717,35 @@ function AppraisalDetail() {
                       ))}
                     </SelectContent>
                   </Select>
-                </div>
-                <Button size="sm" onClick={() => addSignoff.mutate()} disabled={addSignoff.isPending}>
+                </VisualElement>
+                <VisualElement as={Button} visualId="routes--app-appraisals--id-tsx-Button-720-16" size="sm" onClick={() => addSignoff.mutate()} disabled={addSignoff.isPending}>
                   <Plus className="size-4" /> Sign off
-                </Button>
-              </div>
-            </div>
-          </FormSection>
+                </VisualElement>
+              </VisualElement>
+            </VisualElement>
+          </FormSection></VisualScope>
 
-          <FormSection title="Shift notes" status={`${data.shiftNotes.length} this period`} defaultOpen={false}>
-            <div className="rounded-lg border border-border bg-card p-3 text-sm">
+          <VisualScope visualId="routes--app-appraisals--id-tsx-FormSection-727-10"><FormSection title="Shift notes" status={`${data.shiftNotes.length} this period`} defaultOpen={false}>
+            <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-728-12" className="rounded-lg border border-border bg-card p-3 text-sm">
               {data.shiftNotes.length ? (
-                <ul className="mb-3 space-y-1.5">
+                <VisualElement as="ul" visualId="routes--app-appraisals--id-tsx-ul-730-16" className="mb-3 space-y-1.5">
                   {data.shiftNotes.slice(0, 8).map(n => (
-                    <li key={n.id} className="flex items-start justify-between gap-2">
-                      <span>
+                    <VisualElement as="li" visualId="routes--app-appraisals--id-tsx-li-732-20" visualInstance={n.id} key={n.id} className="flex items-start justify-between gap-2">
+                      <VisualElement as="span" visualId="routes--app-appraisals--id-tsx-span-733-22">
                         {n.kind}
                         {n.minutes ? ` · ${n.minutes} min` : ''}
                         {n.note ? ` · ${n.note}` : ''}
-                      </span>
-                      <span className="shrink-0 text-xs text-muted-foreground">{niceDate(n.date)}</span>
-                    </li>
+                      </VisualElement>
+                      <VisualElement as="span" visualId="routes--app-appraisals--id-tsx-span-738-22" className="shrink-0 text-xs text-muted-foreground">{niceDate(n.date)}</VisualElement>
+                    </VisualElement>
                   ))}
-                </ul>
+                </VisualElement>
               ) : (
-                <p className="mb-3 text-muted-foreground">Nothing logged for this period.</p>
+                <VisualElement as="p" visualId="routes--app-appraisals--id-tsx-p-743-16" className="mb-3 text-muted-foreground">Nothing logged for this period.</VisualElement>
               )}
-              <div className="flex flex-wrap items-end gap-2">
-                <div>
-                  <Label>Kind</Label>
+              <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-745-14" className="flex flex-wrap items-end gap-2">
+                <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-746-16">
+                  <VisualElement as={Label} visualId="routes--app-appraisals--id-tsx-Label-747-18">Kind</VisualElement>
                   <Select value={noteKind} onValueChange={setNoteKind}>
                     <SelectTrigger className="w-40">
                       <SelectValue />
@@ -757,38 +758,38 @@ function AppraisalDetail() {
                       ))}
                     </SelectContent>
                   </Select>
-                </div>
-                <div>
-                  <Label>Date</Label>
-                  <Input type="date" value={noteDate} onChange={e => setNoteDate(e.target.value)} className="w-40" />
-                </div>
+                </VisualElement>
+                <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-761-16">
+                  <VisualElement as={Label} visualId="routes--app-appraisals--id-tsx-Label-762-18">Date</VisualElement>
+                  <VisualElement as={Input} visualId="routes--app-appraisals--id-tsx-Input-763-18" type="date" value={noteDate} onChange={e => setNoteDate(e.target.value)} className="w-40" />
+                </VisualElement>
                 {noteKind === 'Late arrival' && (
-                  <div>
-                    <Label>Minutes</Label>
-                    <Input
+                  <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-766-18">
+                    <VisualElement as={Label} visualId="routes--app-appraisals--id-tsx-Label-767-20">Minutes</VisualElement>
+                    <VisualElement as={Input} visualId="routes--app-appraisals--id-tsx-Input-768-20"
                       value={noteMinutes}
                       onChange={e => setNoteMinutes(e.target.value)}
                       inputMode="numeric"
                       className="w-20"
                     />
-                  </div>
+                  </VisualElement>
                 )}
-                <div className="min-w-[10rem] flex-1">
-                  <Label>Note</Label>
-                  <Input value={noteText} onChange={e => setNoteText(e.target.value)} placeholder="one line, factual" />
-                </div>
-                <Button size="sm" onClick={() => addNote.mutate()} disabled={addNote.isPending}>
+                <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-776-16" className="min-w-[10rem] flex-1">
+                  <VisualElement as={Label} visualId="routes--app-appraisals--id-tsx-Label-777-18">Note</VisualElement>
+                  <VisualElement as={Input} visualId="routes--app-appraisals--id-tsx-Input-778-18" value={noteText} onChange={e => setNoteText(e.target.value)} placeholder="one line, factual" />
+                </VisualElement>
+                <VisualElement as={Button} visualId="routes--app-appraisals--id-tsx-Button-780-16" size="sm" onClick={() => addNote.mutate()} disabled={addNote.isPending}>
                   <Plus className="size-4" /> Log
-                </Button>
-              </div>
-            </div>
-          </FormSection>
-        </aside>
-      </div>
+                </VisualElement>
+              </VisualElement>
+            </VisualElement>
+          </FormSection></VisualScope>
+        </VisualElement>
+      </VisualElement>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 backdrop-blur print:hidden">
-        <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-3">
-          <span className="mr-auto hidden text-xs text-muted-foreground sm:block">
+      <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-789-6" className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 backdrop-blur print:hidden">
+        <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-790-8" className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-3">
+          <VisualElement as="span" visualId="routes--app-appraisals--id-tsx-span-791-10" className="mr-auto hidden text-xs text-muted-foreground sm:block">
             {busy
               ? 'Saving…'
               : save.isSuccess
@@ -796,21 +797,21 @@ function AppraisalDetail() {
                 : isCheckIn
                   ? 'Check-in answers save as you go'
                   : 'Ratings save as you go · press Save for the written parts'}
-          </span>
+          </VisualElement>
           {!isCheckIn && (
-            <Button className="flex-1 sm:flex-none" variant="outline" onClick={() => save.mutate(undefined)} disabled={busy}>
+            <VisualElement as={Button} visualId="routes--app-appraisals--id-tsx-Button-801-12" className="flex-1 sm:flex-none" variant="outline" onClick={() => save.mutate(undefined)} disabled={busy}>
               {busy ? 'Saving…' : 'Save draft'}
-            </Button>
+            </VisualElement>
           )}
-          <Button
+          <VisualElement as={Button} visualId="routes--app-appraisals--id-tsx-Button-805-10"
             className="flex-1 sm:flex-none"
             onClick={() => save.mutate('Discussed')}
             disabled={busy || appraisal.status === 'Acknowledged'}
           >
             Mark as discussed
-          </Button>
-        </div>
-      </div>
-    </div>
+          </VisualElement>
+        </VisualElement>
+      </VisualElement>
+    </VisualElement>
   );
 }

@@ -3596,6 +3596,59 @@
           }
         }
       ]
+    },
+    {
+      "id": "t3N9wyigWJh",
+      "sdkName": "pageBlocks",
+      "name": "Page Blocks",
+      "primaryFieldId": "ftLPhxoU2ei",
+      "fields": [
+        {
+          "id": "ftLPhxoU2ei",
+          "sdkName": "blockKey",
+          "definition": {
+            "name": "Block Key",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fmnvq12f6bi",
+          "sdkName": "screen",
+          "definition": {
+            "name": "Screen",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fkfhkYQXwpb",
+          "sdkName": "blockId",
+          "definition": {
+            "name": "Block ID",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "figYZ4TZFYg",
+          "sdkName": "contentJson",
+          "definition": {
+            "name": "Content JSON",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f6vCc2GNLiZ",
+          "sdkName": "updatedBy",
+          "definition": {
+            "name": "Updated By",
+            "type": "email",
+            "template": {}
+          }
+        }
+      ]
     }
   ]
 }

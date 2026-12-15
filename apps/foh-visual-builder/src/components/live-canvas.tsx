@@ -3,6 +3,7 @@ import { Monitor, RotateCw, Smartphone, Tablet } from 'lucide-react';
 import { cn } from '@project/components/lib/utils';
 import { NAV_IDS, editableElements, type VisualLayout, type VisualScreen } from '../lib/visual-design';
 
+import type { PageContent,ElementSelection } from '../lib/page-content';
 const APP_ORIGIN = 'https://emg2lpskct.zite.so';
 export const SCREEN_ROUTES: Record<VisualScreen, string> = {
   'day-board':'/daily',schedule:'/schedule','weekly-roster':'/weekly','auto-schedule':'/auto-schedule',
@@ -10,10 +11,10 @@ export const SCREEN_ROUTES: Record<VisualScreen, string> = {
   appraisals:'/appraisals',insights:'/analytics',setup:'/setup','my-shifts':'/me',navigation:'/schedule',
 };
 const DEVICES = {phone:375,tablet:768,desktop:1280} as const;
-type Selection = { screen: VisualScreen; id: string; kind: 'element' | 'navigation' };
+export type Selection = { screen: VisualScreen; id: string; kind: 'element' | 'navigation' | 'inner'; label?: string; tag?: string; selection?:ElementSelection };
 
-type Props = { screen:VisualScreen; layout:VisualLayout; selected:string; dirty:boolean; title:string; onSelect:(selection:Selection)=>void };
-export function LiveCanvas({ screen, layout, selected, dirty, title, onSelect }: Props) {
+type Props = { screen:VisualScreen; layout:VisualLayout; selected:string; pageContent:PageContent; dirty:boolean; title:string; onSelect:(selection:Selection)=>void };
+export function LiveCanvas({ screen, layout, selected, pageContent, dirty, title, onSelect }: Props) {
   const [device,setDevice]=useState<keyof typeof DEVICES>('phone');
   const [editMode,setEditMode]=useState(true);
   const [status,setStatus]=useState<'connecting'|'ready'|'waiting'>('connecting');
@@ -25,11 +26,11 @@ export function LiveCanvas({ screen, layout, selected, dirty, title, onSelect }:
   // Selecting navigation keeps the currently displayed page and scroll position.
   const previewScreen=screen==='navigation'?lastPage.current:screen;
   const src=APP_ORIGIN+SCREEN_ROUTES[previewScreen]+'?visualBuilderCanvas=1&canvasRevision='+revision;
-  const current=useRef({screen,layout,selected,editMode,onSelect});
-  current.current={screen,layout,selected,editMode,onSelect};
+  const current=useRef({screen,layout,selected,pageContent,editMode,onSelect});
+  current.current={screen,layout,selected,pageContent,editMode,onSelect};
   const sendDraft=()=>{
     const value=current.current;
-    frame.current?.contentWindow?.postMessage({type:'foh-canvas-draft',session,screen:value.screen,layout:value.layout,selected:value.selected,editMode:value.editMode},APP_ORIGIN);
+    frame.current?.contentWindow?.postMessage({type:'foh-canvas-draft',session,screen:value.screen,layout:value.layout,selected:value.selected,editMode:value.editMode,pageContent:value.pageContent},APP_ORIGIN);
   };
   const hello=()=>frame.current?.contentWindow?.postMessage({type:'foh-canvas-hello',session},APP_ORIGIN);
 
@@ -42,10 +43,9 @@ export function LiveCanvas({ screen, layout, selected, dirty, title, onSelect }:
         setStatus('ready');
         sendDraft();
       }else if(message.type==='foh-canvas-select'){
-        if(message.kind==='navigation'&&(NAV_IDS as readonly string[]).includes(message.id))
-          current.current.onSelect({screen:'navigation',id:message.id,kind:'navigation'});
-        else if(message.kind==='element'&&message.screen===previewScreen&&editableElements(previewScreen).includes(message.id))
-          current.current.onSelect({screen:previewScreen,id:message.id,kind:'element'});
+        if(message.kind==='navigation'&&(NAV_IDS as readonly string[]).includes(message.id)) current.current.onSelect({screen:'navigation',id:message.id,kind:'navigation'});
+        else if(message.kind==='element'&&message.screen===previewScreen&&editableElements(previewScreen).includes(message.id)) current.current.onSelect({screen:previewScreen,id:message.id,kind:'element'});
+        else if(message.kind==='inner'&&message.screen===previewScreen&&message.selection&&typeof message.selection.id==='string'&&Array.isArray(message.selection.parents)) current.current.onSelect({screen:previewScreen,id:message.selection.id,kind:'inner',selection:message.selection});
       }
     };
     window.addEventListener('message',receive);
@@ -59,7 +59,7 @@ export function LiveCanvas({ screen, layout, selected, dirty, title, onSelect }:
     const timer=window.setInterval(()=>{hello();if(++attempts>=20){setStatus(value=>value==='ready'?value:'waiting');window.clearInterval(timer);}},1000);
     return()=>window.clearInterval(timer);
   },[src]);
-  useEffect(()=>{if(status==='ready')sendDraft();},[screen,layout,selected,editMode,status]);
+  useEffect(()=>{if(status==='ready')sendDraft();},[screen,layout,selected,pageContent,editMode,status]);
 
   return <section className="order-1 min-w-0 rounded-2xl border bg-[#e9edf2] p-3 md:p-5 xl:order-2">
     <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -77,7 +77,7 @@ export function LiveCanvas({ screen, layout, selected, dirty, title, onSelect }:
       </div>
     </div>
     <div className="mt-3 flex flex-wrap justify-between gap-2 text-[11px] text-slate-600"><span>{DEVICES[device]}px · {editMode?'Click an element to edit its appearance':'Browse the app normally'}</span><span>{dirty?'Unsaved design · visible only in this canvas':'Saved design'}</span></div>
-    <p className="mt-2 text-xs text-slate-500">Changes appear as you edit. Save to D3 FOH when ready. {status!=='ready'&&<>Sign in inside the canvas, or <a href={APP_ORIGIN+SCREEN_ROUTES[previewScreen]} target="_blank" rel="noreferrer" className="underline">open D3 FOH to sign in</a> and refresh the canvas.</>}</p>
-    {editMode&&<p className="mt-2 text-[11px] text-slate-500">Appearance controls edit the selected registered section or element type. Use Browse for app actions and navigation.</p>}
+    <p className="mt-2 text-xs text-slate-500">Changes appear as you edit. Content changes autosave. Save layout and navigation changes when ready. {status!=='ready'&&<>Sign in inside the canvas, or <a href={APP_ORIGIN+SCREEN_ROUTES[previewScreen]} target="_blank" rel="noreferrer" className="underline">open D3 FOH to sign in</a> and refresh the canvas.</>}</p>
+    {editMode&&<p className="mt-2 text-[11px] text-slate-500">Click any heading, paragraph, button, image, card, or section to edit that exact item. Use Browse for app actions.</p>}
   </section>;
 }

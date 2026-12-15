@@ -1,3 +1,4 @@
+import { VisualElement, VisualScope } from './visual-content';
 import { useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
@@ -91,112 +92,112 @@ export function StationBoard({ rota, date }: { rota: Rota; date: string }) {
     });
   };
   return (
-    <div className="rounded-xl border border-border bg-card">
-      <div className="flex items-center justify-between gap-2 border-b border-border px-3 py-2">
-        <span className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">Stations</span>
-        <Button variant="outline" size="sm" className="h-7 px-2 text-[11px]" onClick={() => { setText(''); setPlan(null); setPasteOpen(true); }}>
+    <VisualElement as="div" visualId="components-station-board-tsx-div-94-4" className="rounded-xl border border-border bg-card">
+      <VisualElement as="div" visualId="components-station-board-tsx-div-95-6" className="flex items-center justify-between gap-2 border-b border-border px-3 py-2">
+        <VisualElement as="span" visualId="components-station-board-tsx-span-96-8" className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">Stations</VisualElement>
+        <VisualElement as={Button} visualId="components-station-board-tsx-Button-97-8" variant="outline" size="sm" className="h-7 px-2 text-[11px]" onClick={() => { setText(''); setPlan(null); setPasteOpen(true); }}>
           Paste sections
-        </Button>
-      </div>
-      <ul className="divide-y divide-border">
+        </VisualElement>
+      </VisualElement>
+      <VisualElement as="ul" visualId="components-station-board-tsx-ul-101-6" className="divide-y divide-border">
         {STATIONS.map(station => {
           const held = rows.filter(r => r.station === station);
           const free = onDuty.filter(s => !held.some(h => h.staffId === s.id));
           return (
-            <li key={station} className="flex items-center gap-2 px-3 py-1.5">
-              <span className="w-24 shrink-0 truncate text-[11px] font-semibold">{station}</span>
-              <span className="flex min-w-0 flex-1 flex-wrap items-center gap-1">
-                {held.length === 0 && <span className="text-[11px] text-muted-foreground">nobody</span>}
+            <VisualElement as="li" visualId="components-station-board-tsx-li-106-12" visualInstance={station} key={station} className="flex items-center gap-2 px-3 py-1.5">
+              <VisualElement as="span" visualId="components-station-board-tsx-span-107-14" className="w-24 shrink-0 truncate text-[11px] font-semibold">{station}</VisualElement>
+              <VisualElement as="span" visualId="components-station-board-tsx-span-108-14" className="flex min-w-0 flex-1 flex-wrap items-center gap-1">
+                {held.length === 0 && <VisualElement as="span" visualId="components-station-board-tsx-span-109-38" className="text-[11px] text-muted-foreground">nobody</VisualElement>}
                 {held.map(h => (
-                  <span key={h.staffId} className="inline-flex items-center gap-1 rounded-md border border-border bg-muted px-1.5 py-0.5 text-[11px]">
+                  <VisualElement as="span" visualId="components-station-board-tsx-span-111-18" visualInstance={h.staffId} key={h.staffId} className="inline-flex items-center gap-1 rounded-md border border-border bg-muted px-1.5 py-0.5 text-[11px]">
                     {nameOf(h.staffId)}
-                    <button type="button" onClick={() => save.mutate(withoutHolder(rows, station, h.staffId))} aria-label={'Remove ' + nameOf(h.staffId) + ' from ' + station} className="text-muted-foreground hover:text-foreground">x</button>
-                  </span>
+                    <VisualElement as="button" visualId="components-station-board-tsx-button-113-20" type="button" onClick={() => save.mutate(withoutHolder(rows, station, h.staffId))} aria-label={'Remove ' + nameOf(h.staffId) + ' from ' + station} className="text-muted-foreground hover:text-foreground">x</VisualElement>
+                  </VisualElement>
                 ))}
-              </span>
+              </VisualElement>
               {free.length > 0 && (
                 <Popover>
                   <PopoverTrigger asChild>
-                    <button type="button" aria-label={'Add someone to ' + station} className="shrink-0 rounded-md border border-dashed border-border px-1.5 py-0.5 text-[11px] text-muted-foreground hover:bg-muted">+</button>
+                    <VisualElement as="button" visualId="components-station-board-tsx-button-120-20" type="button" aria-label={'Add someone to ' + station} className="shrink-0 rounded-md border border-dashed border-border px-1.5 py-0.5 text-[11px] text-muted-foreground hover:bg-muted">+</VisualElement>
                   </PopoverTrigger>
                   <PopoverContent className="max-h-64 w-48 overflow-auto p-1" align="end">
                     {free.map(s => (
-                      <button key={s.id} type="button" onClick={() => save.mutate(withHolder(rows, station, s.id))} className="flex w-full items-center gap-1 rounded px-1.5 py-1 text-left text-[11px] hover:bg-muted">
+                      <VisualElement as="button" visualId="components-station-board-tsx-button-124-22" visualInstance={s.id} key={s.id} type="button" onClick={() => save.mutate(withHolder(rows, station, s.id))} className="flex w-full items-center gap-1 rounded px-1.5 py-1 text-left text-[11px] hover:bg-muted">
                         {s.name}
-                      </button>
+                      </VisualElement>
                     ))}
                   </PopoverContent>
                 </Popover>
               )}
-            </li>
+            </VisualElement>
           );
         })}
-      </ul>
-      <div className="border-t border-border p-2">
-        <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
-          <span className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">Message</span>
-          <div className="flex items-center gap-1">
-            <Button variant="ghost" size="sm" className="h-7 px-2 text-[11px]" onClick={() => setDraft(null)}>
+      </VisualElement>
+      <VisualElement as="div" visualId="components-station-board-tsx-div-135-6" className="border-t border-border p-2">
+        <VisualElement as="div" visualId="components-station-board-tsx-div-136-8" className="mb-1 flex flex-wrap items-center justify-between gap-2">
+          <VisualElement as="span" visualId="components-station-board-tsx-span-137-10" className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">Message</VisualElement>
+          <VisualElement as="div" visualId="components-station-board-tsx-div-138-10" className="flex items-center gap-1">
+            <VisualElement as={Button} visualId="components-station-board-tsx-Button-139-12" variant="ghost" size="sm" className="h-7 px-2 text-[11px]" onClick={() => setDraft(null)}>
               Regenerate
-            </Button>
-            <Button variant="outline" size="sm" className="h-7 px-2 text-[11px]" onClick={copyMessage}>
+            </VisualElement>
+            <VisualElement as={Button} visualId="components-station-board-tsx-Button-142-12" variant="outline" size="sm" className="h-7 px-2 text-[11px]" onClick={copyMessage}>
               Copy
-            </Button>
-            <Button variant="outline" size="sm" className="h-7 px-2 text-[11px]" onClick={downloadMessage}>
+            </VisualElement>
+            <VisualElement as={Button} visualId="components-station-board-tsx-Button-145-12" variant="outline" size="sm" className="h-7 px-2 text-[11px]" onClick={downloadMessage}>
               Download
-            </Button>
+            </VisualElement>
             {canShare && (
-              <Button variant="outline" size="sm" className="h-7 px-2 text-[11px]" onClick={shareMessage}>
+              <VisualElement as={Button} visualId="components-station-board-tsx-Button-149-14" variant="outline" size="sm" className="h-7 px-2 text-[11px]" onClick={shareMessage}>
                 Share
-              </Button>
+              </VisualElement>
             )}
-          </div>
-        </div>
-        <textarea
+          </VisualElement>
+        </VisualElement>
+        <VisualElement as="textarea" visualId="components-station-board-tsx-textarea-155-8"
           value={message}
           onChange={e => setDraft(e.target.value)}
           rows={7}
           aria-label="Sections message"
           className="w-full resize-y rounded-md border border-border bg-background p-2 font-mono text-[11px]"
         />
-      </div>
+      </VisualElement>
       <Dialog open={pasteOpen} onOpenChange={setPasteOpen}>
         <DialogContent className="max-w-lg">
           <DialogTitle className="text-sm font-semibold">Paste today sections</DialogTitle>
-          <textarea
+          <VisualElement as="textarea" visualId="components-station-board-tsx-textarea-166-10"
             value={text}
             onChange={e => setText(e.target.value)}
             rows={8}
             placeholder="SECTIONS TODAY"
             className="mt-2 w-full resize-y rounded-md border border-border bg-background p-2 font-mono text-[11px]"
           />
-          <div className="mt-2 flex items-center justify-between gap-2">
-            <Button variant="outline" size="sm" onClick={readPaste} disabled={!text.trim()}>
+          <VisualElement as="div" visualId="components-station-board-tsx-div-173-10" className="mt-2 flex items-center justify-between gap-2">
+            <VisualElement as={Button} visualId="components-station-board-tsx-Button-174-12" variant="outline" size="sm" onClick={readPaste} disabled={!text.trim()}>
               Read
-            </Button>
-            <Button size="sm" onClick={applyPaste} disabled={!plan || plan.rows.length === 0}>
+            </VisualElement>
+            <VisualElement as={Button} visualId="components-station-board-tsx-Button-177-12" size="sm" onClick={applyPaste} disabled={!plan || plan.rows.length === 0}>
               {"Apply " + (plan ? plan.rows.length : 0)}
-            </Button>
-          </div>
+            </VisualElement>
+          </VisualElement>
           {plan && (
-            <div className="mt-2 space-y-1 text-[11px]">
+            <VisualElement as="div" visualId="components-station-board-tsx-div-182-12" className="mt-2 space-y-1 text-[11px]">
               {plan.lines.map(line => (
-                <div key={line.station}>
-                  <span className="font-semibold">{line.station}</span>{' '}
-                  <span className="text-muted-foreground">
+                <VisualElement as="div" visualId="components-station-board-tsx-div-184-16" visualInstance={line.station} key={line.station}>
+                  <VisualElement as="span" visualId="components-station-board-tsx-span-185-18" className="font-semibold">{line.station}</VisualElement>{' '}
+                  <VisualElement as="span" visualId="components-station-board-tsx-span-186-18" className="text-muted-foreground">
                     {line.matched.length > 0 ? line.matched.map(m => m.name).join(', ') : 'nobody matched'}
                     {line.offDuty.length > 0 ? ' - off that day: ' + line.offDuty.map(m => m.name).join(', ') : ''}
                     {line.unresolved.length > 0 ? ' - unknown: ' + line.unresolved.length : ''}
-                  </span>
-                </div>
+                  </VisualElement>
+                </VisualElement>
               ))}
               {plan.announcements.length > 0 && (
-                <p className="pt-1 text-muted-foreground">{plan.announcements.length} announcement lines ignored</p>
+                <VisualElement as="p" visualId="components-station-board-tsx-p-194-16" className="pt-1 text-muted-foreground">{plan.announcements.length} announcement lines ignored</VisualElement>
               )}
-            </div>
+            </VisualElement>
           )}
         </DialogContent>
       </Dialog>
-    </div>
+    </VisualElement>
   );
 }

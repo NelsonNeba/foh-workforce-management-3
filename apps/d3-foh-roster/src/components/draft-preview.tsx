@@ -1,3 +1,4 @@
+import { VisualElement, VisualScope } from './visual-content';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { Lock, Search } from 'lucide-react';
 import { Dialog, DialogContent, DialogTitle } from '@project/components/ui/dialog';
@@ -122,14 +123,14 @@ export function DraftPreview({
   );
   const ordered = groups.flatMap(g => g.rows);
   return (
-    <div className="min-w-0 [--staff-col:80px] [--day-col:42px] lg:[--staff-col:124px] lg:[--day-col:56px]">
-      <div className="flex flex-wrap items-center gap-1">
+    <VisualElement as="div" visualId="components-draft-preview-tsx-div-125-4" className="min-w-0 [--staff-col:80px] [--day-col:42px] lg:[--staff-col:124px] lg:[--day-col:56px]">
+      <VisualElement as="div" visualId="components-draft-preview-tsx-div-126-6" className="flex flex-wrap items-center gap-1">
         {DEPT_GROUP_FILTERS.map(d => (
-          <button className={btn} key={d} aria-pressed={dept === d} onClick={() => D(d)}>
+          <VisualElement as="button" visualId="components-draft-preview-tsx-button-128-10" visualInstance={d} className={btn} key={d} aria-pressed={dept === d} onClick={() => D(d)}>
             {d}
-          </button>
+          </VisualElement>
         ))}
-        <button
+        <VisualElement as="button" visualId="components-draft-preview-tsx-button-132-8"
           aria-label="Search staff"
           aria-expanded={search}
           className={btn + ' min-w-11'}
@@ -139,9 +140,9 @@ export function DraftPreview({
           }}
         >
           <Search className="mx-auto" size={15} />
-        </button>
+        </VisualElement>
         {search && (
-          <input
+          <VisualElement as="input" visualId="components-draft-preview-tsx-input-144-10"
             type="search"
             aria-label="Employee name"
             className="min-h-11 w-40 rounded-full border bg-card px-3"
@@ -150,22 +151,22 @@ export function DraftPreview({
             onChange={e => Q(e.target.value)}
           />
         )}
-        <div className="flex max-w-full flex-wrap rounded-lg border bg-card sm:ml-auto">
+        <VisualElement as="div" visualId="components-draft-preview-tsx-div-153-8" className="flex max-w-full flex-wrap rounded-lg border bg-card sm:ml-auto">
           {['All', 'Drafted', 'Issues', 'Edited', 'Existing'].map(v => (
-            <button aria-label={'Preview ' + v} className={btn} key={v} aria-pressed={view === v} onClick={() => V(v)}>
+            <VisualElement as="button" visualId="components-draft-preview-tsx-button-155-12" visualInstance={v} aria-label={'Preview ' + v} className={btn} key={v} aria-pressed={view === v} onClick={() => V(v)}>
               {v}
-            </button>
+            </VisualElement>
           ))}
-        </div>
-      </div>
-      <div className={'mt-1 sticky z-10 flex rounded-t-lg border bg-card ' + (full ? 'top-0' : 'top-14 lg:top-0')}>
-        <div ref={head} className="w-full overflow-hidden">
-          <div style={grid} className="grid w-max">
-            <strong className="sticky left-0 bg-card whitespace-nowrap px-1.5 py-1.5 lg:px-2.5 lg:py-2">
+        </VisualElement>
+      </VisualElement>
+      <VisualElement as="div" visualId="components-draft-preview-tsx-div-161-6" className={'mt-1 sticky z-10 flex rounded-t-lg border bg-card ' + (full ? 'top-0' : 'top-14 lg:top-0')}>
+        <VisualElement as="div" visualId="components-draft-preview-tsx-div-162-8" ref={head} className="w-full overflow-hidden">
+          <VisualElement as="div" visualId="components-draft-preview-tsx-div-163-10" style={grid} className="grid w-max">
+            <VisualElement as="strong" visualId="components-draft-preview-tsx-strong-164-12" className="sticky left-0 bg-card whitespace-nowrap px-1.5 py-1.5 lg:px-2.5 lg:py-2">
               Staff · {people.length}
-            </strong>
+            </VisualElement>
             {days.map(d => (
-              <div
+              <VisualElement as="div" visualId="components-draft-preview-tsx-div-168-14" visualInstance={d}
                 key={d}
                 className={
                   'border-l py-1 text-center text-[10px] lg:text-xs ' +
@@ -179,50 +180,50 @@ export function DraftPreview({
                         : '')
                 }
               >
-                <div>
+                <VisualElement as="div" visualId="components-draft-preview-tsx-div-182-16">
                   {shortDate(d).slice(0, 3)}
                   {dates.has(d) && '!'}
-                </div>
-                <strong className={d === today ? 'rounded-full bg-primary px-1 text-primary-foreground' : ''}>
+                </VisualElement>
+                <VisualElement as="strong" visualId="components-draft-preview-tsx-strong-186-16" className={d === today ? 'rounded-full bg-primary px-1 text-primary-foreground' : ''}>
                   {d.slice(8)}
                   {sim.isHoliday(d) && ' PH'}
-                </strong>
-              </div>
+                </VisualElement>
+              </VisualElement>
             ))}
-          </div>
-        </div>
-      </div>
-      <div ref={body} onScroll={sync} className="overflow-x-auto rounded-b-lg border border-t-0 bg-card">
-        {!groups.length && <p className="p-3">No staff match this preview. Try All or clear search.</p>}
-        <div className="w-max">
+          </VisualElement>
+        </VisualElement>
+      </VisualElement>
+      <VisualElement as="div" visualId="components-draft-preview-tsx-div-195-6" ref={body} onScroll={sync} className="overflow-x-auto rounded-b-lg border border-t-0 bg-card">
+        {!groups.length && <VisualElement as="p" visualId="components-draft-preview-tsx-p-196-27" className="p-3">No staff match this preview. Try All or clear search.</VisualElement>}
+        <VisualElement as="div" visualId="components-draft-preview-tsx-div-197-8" className="w-max">
           {groups.map(({ dep, rows }) => (
             <Fragment key={dep}>
-              <div className="bg-muted">
-                <button
+              <VisualElement as="div" visualId="components-draft-preview-tsx-div-200-14" className="bg-muted">
+                <VisualElement as="button" visualId="components-draft-preview-tsx-button-201-16"
                   className="sticky left-0 min-h-6 px-2.5 font-semibold uppercase tracking-widest"
                   aria-expanded={!closed.includes(dep)}
                   onClick={() => C(closed.includes(dep) ? closed.filter(x => x !== dep) : [...closed, dep])}
                 >
                   {closed.includes(dep) ? '›' : '⌄'} {dep} · {rows.length}
-                </button>
-              </div>
+                </VisualElement>
+              </VisualElement>
               {!closed.includes(dep) &&
                 rows.map(s => (
-                  <div key={s.id} style={grid} className="grid min-h-[35px] border-b lg:min-h-[29px]">
-                    <div className="sticky left-0 z-[1] flex items-center justify-between border-r bg-card px-1.5 font-semibold lg:px-2.5">
-                      <span className="truncate" title={s.name}>
+                  <VisualElement as="div" visualId="components-draft-preview-tsx-div-211-18" visualInstance={s.id} key={s.id} style={grid} className="grid min-h-[35px] border-b lg:min-h-[29px]">
+                    <VisualElement as="div" visualId="components-draft-preview-tsx-div-212-20" className="sticky left-0 z-[1] flex items-center justify-between border-r bg-card px-1.5 font-semibold lg:px-2.5">
+                      <VisualElement as="span" visualId="components-draft-preview-tsx-span-213-22" className="truncate" title={s.name}>
                         {s.name}
-                      </span>
+                      </VisualElement>
                       {edited.has(s.id) && (
-                        <button
+                        <VisualElement as="button" visualId="components-draft-preview-tsx-button-217-24"
                           aria-label={'Reset ' + s.name}
                           className="h-7 w-6 shrink-0 text-primary"
                           onClick={() => onReset(s.id)}
                         >
                           ↺
-                        </button>
+                        </VisualElement>
                       )}
-                    </div>
+                    </VisualElement>
                     {days.map((d, c) => {
                       const k = s.id + '|' + d;
                       const cell = draft.cells.get(k);
@@ -240,7 +241,7 @@ export function DraftPreview({
                           parseInt(color.slice(5), 16) * 0.114 <
                           140;
                       return (
-                        <div
+                        <VisualElement as="div" visualId="components-draft-preview-tsx-div-243-24" visualInstance={d}
                           key={d}
                           className={
                             'flex items-center p-0.5 ' +
@@ -249,7 +250,7 @@ export function DraftPreview({
                           }
                         >
                           {pass(s.id, d) && (
-                            <button
+                            <VisualElement as="button" visualId="components-draft-preview-tsx-button-252-28"
                               data-pos={`${ordered.indexOf(s)}-${c}`}
                               data-target={hit ? 'yes' : undefined}
                               aria-disabled={lock}
@@ -268,41 +269,41 @@ export function DraftPreview({
                             >
                               {isPendingOff(code) ? 'Pend.' : code?.replace(/:00/g, '') || '–'}
                               {lock && code && <Lock size={9} className="absolute left-0 top-0 bg-card text-foreground" />}
-                              {edits.has(k) && <span className="absolute right-0 top-0 size-2 rounded-full bg-primary" />}
+                              {edits.has(k) && <VisualElement as="span" visualId="components-draft-preview-tsx-span-271-47" className="absolute right-0 top-0 size-2 rounded-full bg-primary" />}
                               {cell?.swapped && (
-                                <span className="absolute bottom-0 left-0 size-2 rounded-full bg-warning" />
+                                <VisualElement as="span" visualId="components-draft-preview-tsx-span-273-32" className="absolute bottom-0 left-0 size-2 rounded-full bg-warning" />
                               )}
                               {marks.length > 0 && (
-                                <span className="absolute bottom-0 right-0 bg-card text-[9px] font-bold leading-none text-danger">
+                                <VisualElement as="span" visualId="components-draft-preview-tsx-span-276-32" className="absolute bottom-0 right-0 bg-card text-[9px] font-bold leading-none text-danger">
                                   {marks.map(i => (i.kind === 'Skills' ? '△' : i.kind === 'Cap' ? 'C' : '!')).join('')}
-                                </span>
+                                </VisualElement>
                               )}
-                            </button>
+                            </VisualElement>
                           )}
-                        </div>
+                        </VisualElement>
                       );
                     })}
-                  </div>
+                  </VisualElement>
                 ))}
             </Fragment>
           ))}
-          <div className="grid bg-muted py-1 text-center text-[11px] font-semibold lg:text-xs" style={grid}>
-            <span className="sticky left-0 bg-muted">Duty / target</span>
+          <VisualElement as="div" visualId="components-draft-preview-tsx-div-289-10" className="grid bg-muted py-1 text-center text-[11px] font-semibold lg:text-xs" style={grid}>
+            <VisualElement as="span" visualId="components-draft-preview-tsx-span-290-12" className="sticky left-0 bg-muted">Duty / target</VisualElement>
             {days.map(d => {
               const st = sim.day(d);
               return (
-                <span className={dates.has(d) ? 'text-danger' : ''} key={d}>
+                <VisualElement as="span" visualId="components-draft-preview-tsx-span-294-16" visualInstance={d} className={dates.has(d) ? 'text-danger' : ''} key={d}>
                   {st.onDuty}/{st.target}
-                </span>
+                </VisualElement>
               );
             })}
-          </div>
-        </div>
-      </div>
-      <p className="text-muted-foreground">
+          </VisualElement>
+        </VisualElement>
+      </VisualElement>
+      <VisualElement as="p" visualId="components-draft-preview-tsx-p-302-6" className="text-muted-foreground">
         Lock: protected · Blue dot: edited · Orange: adjusted · ! rest · C cap · △ skill · Totals cover all staff
-      </p>
-    </div>
+      </VisualElement>
+    </VisualElement>
   );
 }
 
@@ -351,39 +352,39 @@ export function DraftPicker({
         <DialogTitle>
           {s.name} · {shortDate(date)}
         </DialogTitle>
-        <p className="text-xs">
+        <VisualElement as="p" visualId="components-draft-preview-tsx-p-354-8" className="text-xs">
           Current: {cell.code || 'Empty'} · Minimum rest {sim.settings.minRestHours}h
-        </p>
+        </VisualElement>
         {['Opening', 'Mid', 'Closing', 'Other', 'Non-working'].map(g => {
           const items = choices.filter(x => x.group === g);
           return items.length ? (
-            <section key={g}>
-              <h3 className="mb-1 text-xs font-semibold">{g}</h3>
-              <div className="grid grid-cols-2 gap-2">
+            <VisualElement as="section" visualId="components-draft-preview-tsx-section-360-12" visualInstance={g} key={g}>
+              <VisualElement as="h3" visualId="components-draft-preview-tsx-h3-361-14" className="mb-1 text-xs font-semibold">{g}</VisualElement>
+              <VisualElement as="div" visualId="components-draft-preview-tsx-div-362-14" className="grid grid-cols-2 gap-2">
                 {items.map(({ c, notes }) => (
-                  <button
+                  <VisualElement as="button" visualId="components-draft-preview-tsx-button-364-18" visualInstance={c.id}
                     key={c.id}
                     className="min-h-11 rounded-lg border p-2 text-left text-xs aria-pressed:ring-2 aria-pressed:ring-primary"
                     aria-pressed={c.code === cell.code}
                     onClick={() => onChange(c.code)}
                   >
-                    <span style={{ backgroundColor: c.colorHex }} className="mr-1 inline-block size-2 rounded-full" />
+                    <VisualElement as="span" visualId="components-draft-preview-tsx-span-370-20" style={{ backgroundColor: c.colorHex }} className="mr-1 inline-block size-2 rounded-full" />
                     {c.code} {sim.isWork(c.code) ? `· ${sim.paid(c.code)}h` : ''}
-                    {notes.length > 0 && <span className="block text-warning">{notes.join(' · ')}</span>}
-                  </button>
+                    {notes.length > 0 && <VisualElement as="span" visualId="components-draft-preview-tsx-span-372-41" className="block text-warning">{notes.join(' · ')}</VisualElement>}
+                  </VisualElement>
                 ))}
-              </div>
-            </section>
+              </VisualElement>
+            </VisualElement>
           ) : null;
         })}
-        <div className="flex justify-between text-xs">
-          <button className="min-h-11" onClick={() => onChange('')}>
+        <VisualElement as="div" visualId="components-draft-preview-tsx-div-379-8" className="flex justify-between text-xs">
+          <VisualElement as="button" visualId="components-draft-preview-tsx-button-380-10" className="min-h-11" onClick={() => onChange('')}>
             Clear cell
-          </button>
-          <button className="min-h-11 text-primary" onClick={() => onChange(null)}>
+          </VisualElement>
+          <VisualElement as="button" visualId="components-draft-preview-tsx-button-383-10" className="min-h-11 text-primary" onClick={() => onChange(null)}>
             Revert to generated
-          </button>
-        </div>
+          </VisualElement>
+        </VisualElement>
       </DialogContent>
     </Dialog>
   );

@@ -1,3 +1,4 @@
+import { VisualElement, VisualScope } from '../../components/visual-content';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
@@ -182,124 +183,124 @@ function SickPage() {
 
   const setView = (v: 'blocks' | 'sickness') => navigate({ to: '/sick', search: prev => ({ ...prev, view: v }) });
   const viewSwitch = (
-    <Segmented
+    <VisualScope visualId="routes--app-sick-tsx-Segmented-185-4"><Segmented
       options={[
         { value: 'blocks', label: 'Blocks' },
         { value: 'sickness', label: 'Sickness' },
       ]}
       value={view}
       onChange={setView}
-    />
+    /></VisualScope>
   );
 
   // The two halves have different scope: a block ignores the month, so the month picker, the stats and the
   // status filters belong to the sickness view only.
   if (view === 'blocks') {
     return (
-      <div>
-        <PageHeader
+      <VisualElement as="div" visualId="routes--app-sick-tsx-div-199-6">
+        <VisualScope visualId="routes--app-sick-tsx-PageHeader-200-8"><PageHeader
           title="Absence Log"
           subtitle="Maternity and parental blocks. Auto-schedule never drafts anyone inside one, and a block wins over the grid."
           nav={viewSwitch}
-        />
-        <AwayBlocks staff={sortStaff(rota.allStaff.filter(s => s.active || s.absenceKind))} />
-      </div>
+        /></VisualScope>
+        <VisualScope visualId="routes--app-sick-tsx-AwayBlocks-205-8"><AwayBlocks staff={sortStaff(rota.allStaff.filter(s => s.active || s.absenceKind))} /></VisualScope>
+      </VisualElement>
     );
   }
 
   return (
-    <div className="flex flex-col">
-      <PageHeader
+    <VisualElement as="div" visualId="routes--app-sick-tsx-div-211-4" className="flex flex-col">
+      <VisualScope visualId="routes--app-sick-tsx-PageHeader-212-6"><PageHeader
         title="Absence Log"
         subtitle="One row per sickness episode per calendar month. Record status and evidence only - never the medical reason."
         nav={
-          <div className="flex items-center gap-1.5">
+          <VisualElement as="div" visualId="routes--app-sick-tsx-div-216-10" className="flex items-center gap-1.5">
             {viewSwitch}
-            <RouteMonthNav ym={ym} />
-          </div>
+            <VisualScope visualId="routes--app-sick-tsx-RouteMonthNav-218-12"><RouteMonthNav ym={ym} /></VisualScope>
+          </VisualElement>
         }
         actions={
           <>
-            <Button className="h-9 rounded-full px-3.5 text-xs font-normal" onClick={() => open()}>
+            <VisualElement as={Button} visualId="routes--app-sick-tsx-Button-223-12" className="h-9 rounded-full px-3.5 text-xs font-normal" onClick={() => open()}>
               <Plus className="mr-1.5 h-3.5 w-3.5" />
               Log episode
-            </Button>
+            </VisualElement>
           </>
         }
-      />
-      <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4" data-foh-element="summary" style={{ order: visualBlocks.indexOf('summary') }}>
-        <Stat label="Justified days" value={count('Justified')} tone="good" />
-        <Stat label="Unjustified days" value={count('Unjustified')} tone={count('Unjustified') ? 'bad' : undefined} />
-        <Stat label="Pending days" value={count('Pending')} tone={count('Pending') ? 'warn' : undefined} />
-        <Stat
+      /></VisualScope>
+      <VisualElement as="div" visualId="routes--app-sick-tsx-div-230-6" className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4" data-foh-element="summary" style={{ order: visualBlocks.indexOf('summary') }}>
+        <VisualScope visualId="routes--app-sick-tsx-Stat-231-8"><Stat label="Justified days" value={count('Justified')} tone="good" /></VisualScope>
+        <VisualScope visualId="routes--app-sick-tsx-Stat-232-8"><Stat label="Unjustified days" value={count('Unjustified')} tone={count('Unjustified') ? 'bad' : undefined} /></VisualScope>
+        <VisualScope visualId="routes--app-sick-tsx-Stat-233-8"><Stat label="Pending days" value={count('Pending')} tone={count('Pending') ? 'warn' : undefined} /></VisualScope>
+        <VisualScope visualId="routes--app-sick-tsx-Stat-234-8"><Stat
           label="Unclassified sick days"
           value={unclassifiedDays}
           hint="Sick on schedule, not on the log"
           tone={unclassifiedDays ? 'bad' : 'good'}
-        />
-      </div>
+        /></VisualScope>
+      </VisualElement>
       {yearRows.length > 0 && (
-        <div className="mb-4 overflow-x-auto rounded-lg border border-border bg-card" data-foh-element="year" style={{ order: visualBlocks.indexOf('year') }}>
-          <div className="border-b border-border px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+        <VisualElement as="div" visualId="routes--app-sick-tsx-div-242-8" className="mb-4 overflow-x-auto rounded-lg border border-border bg-card" data-foh-element="year" style={{ order: visualBlocks.indexOf('year') }}>
+          <VisualElement as="div" visualId="routes--app-sick-tsx-div-243-10" className="border-b border-border px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             {ym.slice(0, 4)} to date - spells, days and Bradford
-          </div>
-          <table className="w-full min-w-[520px] text-xs">
-            <thead className="text-[10px] uppercase tracking-wide text-muted-foreground">
-              <tr>
-                <th className="px-3.5 py-1 text-left font-semibold">Name</th>
-                <th className="px-2 py-1 text-right font-semibold" title="Separate absences">
+          </VisualElement>
+          <VisualElement as="table" visualId="routes--app-sick-tsx-table-246-10" className="w-full min-w-[520px] text-xs">
+            <VisualElement as="thead" visualId="routes--app-sick-tsx-thead-247-12" className="text-[10px] uppercase tracking-wide text-muted-foreground">
+              <VisualElement as="tr" visualId="routes--app-sick-tsx-tr-248-14">
+                <VisualElement as="th" visualId="routes--app-sick-tsx-th-249-16" className="px-3.5 py-1 text-left font-semibold">Name</VisualElement>
+                <VisualElement as="th" visualId="routes--app-sick-tsx-th-250-16" className="px-2 py-1 text-right font-semibold" title="Separate absences">
                   Spells
-                </th>
-                <th className="px-2 py-1 text-right font-semibold">Days</th>
-                <th
+                </VisualElement>
+                <VisualElement as="th" visualId="routes--app-sick-tsx-th-253-16" className="px-2 py-1 text-right font-semibold">Days</VisualElement>
+                <VisualElement as="th" visualId="routes--app-sick-tsx-th-254-16"
                   className="px-3.5 py-1 text-right font-semibold"
                   title="Spells squared x days - 100 is the usual trigger"
                 >
                   Bradford
-                </th>
-              </tr>
-            </thead>
-            <tbody>
+                </VisualElement>
+              </VisualElement>
+            </VisualElement>
+            <VisualElement as="tbody" visualId="routes--app-sick-tsx-tbody-262-12">
               {yearRows.map(r => (
-                <tr key={r.id} className="border-t border-border">
-                  <td className="px-3.5 py-1 font-semibold">{r.name}</td>
-                  <td className="px-2 py-1 text-right font-mono tabular-nums">{r.spells}</td>
-                  <td className="px-2 py-1 text-right font-mono tabular-nums">{r.days}</td>
-                  <td
+                <VisualElement as="tr" visualId="routes--app-sick-tsx-tr-264-16" visualInstance={r.id} key={r.id} className="border-t border-border">
+                  <VisualElement as="td" visualId="routes--app-sick-tsx-td-265-18" className="px-3.5 py-1 font-semibold">{r.name}</VisualElement>
+                  <VisualElement as="td" visualId="routes--app-sick-tsx-td-266-18" className="px-2 py-1 text-right font-mono tabular-nums">{r.spells}</VisualElement>
+                  <VisualElement as="td" visualId="routes--app-sick-tsx-td-267-18" className="px-2 py-1 text-right font-mono tabular-nums">{r.days}</VisualElement>
+                  <VisualElement as="td" visualId="routes--app-sick-tsx-td-268-18"
                     className={cn(
                       'px-3.5 py-1 text-right font-mono tabular-nums',
                       r.bradford >= 100 && 'font-semibold text-destructive',
                     )}
                   >
                     {r.bradford}
-                  </td>
-                </tr>
+                  </VisualElement>
+                </VisualElement>
               ))}
-            </tbody>
-          </table>
-        </div>
+            </VisualElement>
+          </VisualElement>
+        </VisualElement>
       )}
 
       {bands.length > 0 && (
-        <div data-foh-element="alerts" className="mb-4 rounded-lg border border-warning-border bg-warning-subtle p-3.5 dark:bg-warning/10" style={{ order: visualBlocks.indexOf('alerts') }}>
-          <div className="mb-1 text-xs font-semibold text-warning">Past the 15 full-pay days this leave year (Art. 31)</div>
-          <div className="flex flex-wrap gap-1.5 text-xs text-warning">
+        <VisualElement as="div" visualId="routes--app-sick-tsx-div-284-8" data-foh-element="alerts" className="mb-4 rounded-lg border border-warning-border bg-warning-subtle p-3.5 dark:bg-warning/10" style={{ order: visualBlocks.indexOf('alerts') }}>
+          <VisualElement as="div" visualId="routes--app-sick-tsx-div-285-10" className="mb-1 text-xs font-semibold text-warning">Past the 15 full-pay days this leave year (Art. 31)</VisualElement>
+          <VisualElement as="div" visualId="routes--app-sick-tsx-div-286-10" className="flex flex-wrap gap-1.5 text-xs text-warning">
             {bands.map(b => (
-              <span key={b.name} className="rounded-full border border-warning-border px-2 py-0.5">
+              <VisualElement as="span" visualId="routes--app-sick-tsx-span-288-14" visualInstance={b.name} key={b.name} className="rounded-full border border-warning-border px-2 py-0.5">
                 {b.name} · {b.used}/90 · {b.tier.toLowerCase()}
-              </span>
+              </VisualElement>
             ))}
-          </div>
-        </div>
+          </VisualElement>
+        </VisualElement>
       )}
       {runs.length > 0 && (
-        <div data-foh-element="alerts" className="mb-4 rounded-lg border border-destructive/30 bg-card p-3.5" style={{ order: visualBlocks.indexOf('alerts') }}>
-          <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-destructive">
+        <VisualElement as="div" visualId="routes--app-sick-tsx-div-296-8" data-foh-element="alerts" className="mb-4 rounded-lg border border-destructive/30 bg-card p-3.5" style={{ order: visualBlocks.indexOf('alerts') }}>
+          <VisualElement as="div" visualId="routes--app-sick-tsx-div-297-10" className="mb-2 text-xs font-semibold uppercase tracking-wider text-destructive">
             Sick days on the roster not yet classified
-          </div>
-          <div className="flex flex-wrap gap-1.5">
+          </VisualElement>
+          <VisualElement as="div" visualId="routes--app-sick-tsx-div-300-10" className="flex flex-wrap gap-1.5">
             {runs.map(r => (
-              <button
+              <VisualElement as="button" visualId="routes--app-sick-tsx-button-302-14" visualInstance={r.staffId + r.from}
                 key={r.staffId + r.from}
                 onClick={() =>
                   setDraft({
@@ -314,19 +315,19 @@ function SickPage() {
                 }
                 className="rounded-full border border-border bg-background px-3 py-1 text-xs hover:border-primary"
               >
-                <span className="font-semibold">{name(r.staffId)}</span> · {shortDate(r.from)}
-                {r.to !== r.from && ` → ${shortDate(r.to)}`} · <span className="font-semibold text-primary">Classify</span>
-              </button>
+                <VisualElement as="span" visualId="routes--app-sick-tsx-span-317-16" className="font-semibold">{name(r.staffId)}</VisualElement> · {shortDate(r.from)}
+                {r.to !== r.from && ` → ${shortDate(r.to)}`} · <VisualElement as="span" visualId="routes--app-sick-tsx-span-318-63" className="font-semibold text-primary">Classify</VisualElement>
+              </VisualElement>
             ))}
-          </div>
-        </div>
+          </VisualElement>
+        </VisualElement>
       )}
 
       {/* Filter & Search Toolbar */}
-      <Toolbar data-foh-element="filters" style={{ order: visualBlocks.indexOf('filters') }}>
-        <div className="flex h-9 items-center rounded-full border border-border bg-card p-0.5">
+      <VisualScope visualId="routes--app-sick-tsx-Toolbar-326-6"><Toolbar data-foh-element="filters" style={{ order: visualBlocks.indexOf('filters') }}>
+        <VisualElement as="div" visualId="routes--app-sick-tsx-div-327-8" className="flex h-9 items-center rounded-full border border-border bg-card p-0.5">
           {(['All', ...SICK_STATUSES] as const).map(st => (
-            <button
+            <VisualElement as="button" visualId="routes--app-sick-tsx-button-329-12" visualInstance={st}
               key={st}
               type="button"
               aria-pressed={statusFilter === st}
@@ -336,9 +337,9 @@ function SickPage() {
               }`}
             >
               {st}
-            </button>
+            </VisualElement>
           ))}
-        </div>
+        </VisualElement>
         <Select value={evidenceFilter} onValueChange={v => setSearch({ evidence: v === 'All' ? undefined : v })}>
           <SelectTrigger className="h-9 w-44 rounded-full text-xs font-normal" aria-label="All evidence">
             <SelectValue placeholder="All evidence" />
@@ -352,9 +353,9 @@ function SickPage() {
             ))}
           </SelectContent>
         </Select>
-        <SearchInput value={q} onChange={v => setSearch({ q: v || undefined })} placeholder="Search staff or note…" />
+        <VisualScope visualId="routes--app-sick-tsx-SearchInput-355-8"><SearchInput value={q} onChange={v => setSearch({ q: v || undefined })} placeholder="Search staff or note…" /></VisualScope>
         {hasFilters && (
-          <Button
+          <VisualElement as={Button} visualId="routes--app-sick-tsx-Button-357-10"
             type="button"
             variant="ghost"
             onClick={() => {
@@ -364,15 +365,15 @@ function SickPage() {
             className="h-9 rounded-full px-3 text-xs font-normal text-primary hover:bg-primary/5"
           >
             Reset ({visibleEps.length}/{eps.length})
-          </Button>
+          </VisualElement>
         )}
-      </Toolbar>
+      </Toolbar></VisualScope>
 
-      <div data-foh-element="episodes" className="overflow-auto rounded-lg border border-border bg-card" style={{ order: visualBlocks.indexOf('episodes') }}>
-        <table className="w-full text-xs">
-          <thead className="bg-muted text-left text-xs text-muted-foreground">
-            <tr>
-              <SortableHeader
+      <VisualElement as="div" visualId="routes--app-sick-tsx-div-371-6" data-foh-element="episodes" className="overflow-auto rounded-lg border border-border bg-card" style={{ order: visualBlocks.indexOf('episodes') }}>
+        <VisualElement as="table" visualId="routes--app-sick-tsx-table-372-8" className="w-full text-xs">
+          <VisualElement as="thead" visualId="routes--app-sick-tsx-thead-373-10" className="bg-muted text-left text-xs text-muted-foreground">
+            <VisualElement as="tr" visualId="routes--app-sick-tsx-tr-374-12">
+              <VisualScope visualId="routes--app-sick-tsx-SortableHeader-375-14"><SortableHeader
                 label="Name"
                 sortKey="name"
                 sort={sort}
@@ -380,46 +381,46 @@ function SickPage() {
                 defaultDir="asc"
                 align="left"
                 className="px-3"
-              />
-              <SortableHeader label="From" sortKey="fromDate" sort={sort} onSort={setSort} align="left" />
-              <SortableHeader label="To" sortKey="toDate" sort={sort} onSort={setSort} align="left" />
-              <th className="px-2 py-2 font-semibold">Month</th>
-              <SortableHeader label="Days" sortKey="totalDays" sort={sort} onSort={setSort} align="left" />
-              <th className="px-2 py-2 font-semibold">Year</th>
-              <SortableHeader label="Status" sortKey="status" sort={sort} onSort={setSort} defaultDir="asc" align="left" />
-              <SortableHeader
+              /></VisualScope>
+              <VisualScope visualId="routes--app-sick-tsx-SortableHeader-384-14"><SortableHeader label="From" sortKey="fromDate" sort={sort} onSort={setSort} align="left" /></VisualScope>
+              <VisualScope visualId="routes--app-sick-tsx-SortableHeader-385-14"><SortableHeader label="To" sortKey="toDate" sort={sort} onSort={setSort} align="left" /></VisualScope>
+              <VisualElement as="th" visualId="routes--app-sick-tsx-th-386-14" className="px-2 py-2 font-semibold">Month</VisualElement>
+              <VisualScope visualId="routes--app-sick-tsx-SortableHeader-387-14"><SortableHeader label="Days" sortKey="totalDays" sort={sort} onSort={setSort} align="left" /></VisualScope>
+              <VisualElement as="th" visualId="routes--app-sick-tsx-th-388-14" className="px-2 py-2 font-semibold">Year</VisualElement>
+              <VisualScope visualId="routes--app-sick-tsx-SortableHeader-389-14"><SortableHeader label="Status" sortKey="status" sort={sort} onSort={setSort} defaultDir="asc" align="left" /></VisualScope>
+              <VisualScope visualId="routes--app-sick-tsx-SortableHeader-390-14"><SortableHeader
                 label="Evidence"
                 sortKey="evidence"
                 sort={sort}
                 onSort={setSort}
                 defaultDir="asc"
                 align="left"
-              />
-              <th className="px-2 py-2 font-semibold">Note</th>
-              <th />
-            </tr>
-          </thead>
-          <tbody>
+              /></VisualScope>
+              <VisualElement as="th" visualId="routes--app-sick-tsx-th-398-14" className="px-2 py-2 font-semibold">Note</VisualElement>
+              <VisualElement as="th" visualId="routes--app-sick-tsx-th-399-14" />
+            </VisualElement>
+          </VisualElement>
+          <VisualElement as="tbody" visualId="routes--app-sick-tsx-tbody-402-10">
             {visibleEps.map(e => (
-              <tr key={e.id} className="border-t border-border hover:bg-muted/20">
-                <td className="px-3 py-1.5 font-semibold">{name(e.staffId)}</td>
-                <td>{shortDate(e.fromDate)}</td>
-                <td>{shortDate(e.toDate)}</td>
-                <td className="text-muted-foreground">{e.month}</td>
-                <td className="font-mono tabular-nums">{e.totalDays}</td>
-                <td className="whitespace-nowrap text-muted-foreground">
+              <VisualElement as="tr" visualId="routes--app-sick-tsx-tr-404-14" visualInstance={e.id} key={e.id} className="border-t border-border hover:bg-muted/20">
+                <VisualElement as="td" visualId="routes--app-sick-tsx-td-405-16" className="px-3 py-1.5 font-semibold">{name(e.staffId)}</VisualElement>
+                <VisualElement as="td" visualId="routes--app-sick-tsx-td-406-16">{shortDate(e.fromDate)}</VisualElement>
+                <VisualElement as="td" visualId="routes--app-sick-tsx-td-407-16">{shortDate(e.toDate)}</VisualElement>
+                <VisualElement as="td" visualId="routes--app-sick-tsx-td-408-16" className="text-muted-foreground">{e.month}</VisualElement>
+                <VisualElement as="td" visualId="routes--app-sick-tsx-td-409-16" className="font-mono tabular-nums">{e.totalDays}</VisualElement>
+                <VisualElement as="td" visualId="routes--app-sick-tsx-td-410-16" className="whitespace-nowrap text-muted-foreground">
                   {sickDaysUsed(data.sick, e.staffId, e.toDate.slice(0, 4))}/90 ·{' '}
                   {sickTierForDay(sickDaysUsed(data.sick, e.staffId, e.toDate.slice(0, 4))).toLowerCase()}
-                </td>
-                <td>
-                  <Pill tone={e.status === 'Justified' ? 'good' : e.status === 'Unjustified' ? 'bad' : 'warn'}>
+                </VisualElement>
+                <VisualElement as="td" visualId="routes--app-sick-tsx-td-414-16">
+                  <VisualScope visualId="routes--app-sick-tsx-Pill-415-18"><Pill tone={e.status === 'Justified' ? 'good' : e.status === 'Unjustified' ? 'bad' : 'warn'}>
                     {e.status}
-                  </Pill>
-                </td>
-                <td>
+                  </Pill></VisualScope>
+                </VisualElement>
+                <VisualElement as="td" visualId="routes--app-sick-tsx-td-419-16">
                   {e.evidence}
                   {e.certificates.map(c => (
-                    <a
+                    <VisualElement as="a" visualId="routes--app-sick-tsx-a-422-20" visualInstance={c.url}
                       key={c.url}
                       href={c.url}
                       target="_blank"
@@ -428,14 +429,14 @@ function SickPage() {
                       title={c.filename}
                     >
                       <FileCheck2 className="h-3.5 w-3.5" />
-                    </a>
+                    </VisualElement>
                   ))}
-                </td>
-                <td className="max-w-[220px] truncate text-muted-foreground" title={e.note}>
+                </VisualElement>
+                <VisualElement as="td" visualId="routes--app-sick-tsx-td-434-16" className="max-w-[220px] truncate text-muted-foreground" title={e.note}>
                   {e.note}
-                </td>
-                <td className="whitespace-nowrap pr-2 text-right">
-                  <Button
+                </VisualElement>
+                <VisualElement as="td" visualId="routes--app-sick-tsx-td-437-16" className="whitespace-nowrap pr-2 text-right">
+                  <VisualElement as={Button} visualId="routes--app-sick-tsx-Button-438-18"
                     aria-label="Edit this sick episode"
                     size="icon"
                     variant="ghost"
@@ -443,17 +444,17 @@ function SickPage() {
                     onClick={() => open(e)}
                   >
                     <Pencil className="h-3 w-3" />
-                  </Button>
+                  </VisualElement>
                   <AlertDialog>
                     <AlertDialogTrigger asChild>
-                      <Button
+                      <VisualElement as={Button} visualId="routes--app-sick-tsx-Button-449-22"
                         aria-label="Delete this sick episode"
                         size="icon"
                         variant="ghost"
                         className="h-9 w-9 rounded-full"
                       >
                         <Trash2 className="h-3 w-3" />
-                      </Button>
+                      </VisualElement>
                     </AlertDialogTrigger>
                     <AlertDialogContent className="rounded-lg">
                       <AlertDialogHeader>
@@ -467,23 +468,23 @@ function SickPage() {
                       </AlertDialogFooter>
                     </AlertDialogContent>
                   </AlertDialog>
-                </td>
-              </tr>
+                </VisualElement>
+              </VisualElement>
             ))}
             {visibleEps.length === 0 && (
-              <tr>
-                <td colSpan={10} className="p-6 text-center text-muted-foreground">
+              <VisualElement as="tr" visualId="routes--app-sick-tsx-tr-474-14">
+                <VisualElement as="td" visualId="routes--app-sick-tsx-td-475-16" colSpan={10} className="p-6 text-center text-muted-foreground">
                   {eps.length === 0
                     ? `No sick episodes in ${monthLabel(ym)}.`
                     : 'No sick episodes match the current filters.'}
-                </td>
-              </tr>
+                </VisualElement>
+              </VisualElement>
             )}
-          </tbody>
-        </table>
-      </div>
-      {draft && <SickDialog draft={draft} rota={rota} onClose={() => setDraft(null)} />}
-    </div>
+          </VisualElement>
+        </VisualElement>
+      </VisualElement>
+      {draft && <VisualScope visualId="routes--app-sick-tsx-SickDialog-485-16"><SickDialog draft={draft} rota={rota} onClose={() => setDraft(null)} /></VisualScope>}
+    </VisualElement>
   );
 }
 
@@ -501,9 +502,9 @@ function SickDialog({ draft, rota, onClose }: { draft: Draft; rota: Rota; onClos
         <DialogHeader>
           <DialogTitle>{d.id ? 'Edit' : 'Log'} sick episode</DialogTitle>
         </DialogHeader>
-        <div className="grid gap-3">
-          <div className="space-y-1">
-            <Label className="text-xs">Staff member</Label>
+        <VisualElement as="div" visualId="routes--app-sick-tsx-div-504-8" className="grid gap-3">
+          <VisualElement as="div" visualId="routes--app-sick-tsx-div-505-10" className="space-y-1">
+            <VisualElement as={Label} visualId="routes--app-sick-tsx-Label-506-12" className="text-xs">Staff member</VisualElement>
             <Select value={d.staffId} onValueChange={v => setD({ ...d, staffId: v })}>
               <SelectTrigger className="h-9" aria-label="Choose…">
                 <SelectValue placeholder="Choose…" />
@@ -516,38 +517,38 @@ function SickDialog({ draft, rota, onClose }: { draft: Draft; rota: Rota; onClos
                 ))}
               </SelectContent>
             </Select>
-          </div>
-          <div className="grid grid-cols-2 gap-2.5">
-            <div className="space-y-1">
-              <Label className="text-xs">From</Label>
-              <input
+          </VisualElement>
+          <VisualElement as="div" visualId="routes--app-sick-tsx-div-520-10" className="grid grid-cols-2 gap-2.5">
+            <VisualElement as="div" visualId="routes--app-sick-tsx-div-521-12" className="space-y-1">
+              <VisualElement as={Label} visualId="routes--app-sick-tsx-Label-522-14" className="text-xs">From</VisualElement>
+              <VisualElement as="input" visualId="routes--app-sick-tsx-input-523-14"
                 type="date"
                 className="h-9 w-full rounded-lg border border-border bg-background px-3 text-xs"
                 value={d.fromDate}
                 onChange={e => setD({ ...d, fromDate: e.target.value })}
               />
-            </div>
-            <div className="space-y-1">
-              <Label className="text-xs">To</Label>
-              <input
+            </VisualElement>
+            <VisualElement as="div" visualId="routes--app-sick-tsx-div-530-12" className="space-y-1">
+              <VisualElement as={Label} visualId="routes--app-sick-tsx-Label-531-14" className="text-xs">To</VisualElement>
+              <VisualElement as="input" visualId="routes--app-sick-tsx-input-532-14"
                 type="date"
                 className="h-9 w-full rounded-lg border border-border bg-background px-3 text-xs"
                 value={d.toDate}
                 onChange={e => setD({ ...d, toDate: e.target.value })}
               />
-            </div>
-          </div>
+            </VisualElement>
+          </VisualElement>
           {d.toDate < d.fromDate && (
-            <p className="text-xs text-destructive">The To date must be on or after the From date.</p>
+            <VisualElement as="p" visualId="routes--app-sick-tsx-p-541-12" className="text-xs text-destructive">The To date must be on or after the From date.</VisualElement>
           )}
           {crosses && (
-            <p className="rounded-lg bg-warning-subtle p-2 text-xs text-warning">
+            <VisualElement as="p" visualId="routes--app-sick-tsx-p-544-12" className="rounded-lg bg-warning-subtle p-2 text-xs text-warning">
               This episode crosses a month end - it will be saved as one row per calendar month.
-            </p>
+            </VisualElement>
           )}
-          <div className="grid grid-cols-2 gap-2.5">
-            <div className="space-y-1">
-              <Label className="text-xs">Status</Label>
+          <VisualElement as="div" visualId="routes--app-sick-tsx-div-548-10" className="grid grid-cols-2 gap-2.5">
+            <VisualElement as="div" visualId="routes--app-sick-tsx-div-549-12" className="space-y-1">
+              <VisualElement as={Label} visualId="routes--app-sick-tsx-Label-550-14" className="text-xs">Status</VisualElement>
               <Select value={d.status} onValueChange={v => setD({ ...d, status: v as Draft['status'] })}>
                 <SelectTrigger className="h-9">
                   <SelectValue />
@@ -560,9 +561,9 @@ function SickDialog({ draft, rota, onClose }: { draft: Draft; rota: Rota; onClos
                   ))}
                 </SelectContent>
               </Select>
-            </div>
-            <div className="space-y-1">
-              <Label className="text-xs">Evidence</Label>
+            </VisualElement>
+            <VisualElement as="div" visualId="routes--app-sick-tsx-div-564-12" className="space-y-1">
+              <VisualElement as={Label} visualId="routes--app-sick-tsx-Label-565-14" className="text-xs">Evidence</VisualElement>
               <Select value={d.evidence} onValueChange={v => setD({ ...d, evidence: v as Draft['evidence'] })}>
                 <SelectTrigger className="h-9">
                   <SelectValue />
@@ -575,29 +576,29 @@ function SickDialog({ draft, rota, onClose }: { draft: Draft; rota: Rota; onClos
                   ))}
                 </SelectContent>
               </Select>
-            </div>
-          </div>
-          <div className="space-y-1">
-            <Label className="text-xs">Note (no medical details)</Label>
-            <Textarea value={d.note} onChange={e => setD({ ...d, note: e.target.value })} rows={2} />
-          </div>
-          <div className="flex items-center gap-2">
+            </VisualElement>
+          </VisualElement>
+          <VisualElement as="div" visualId="routes--app-sick-tsx-div-580-10" className="space-y-1">
+            <VisualElement as={Label} visualId="routes--app-sick-tsx-Label-581-12" className="text-xs">Note (no medical details)</VisualElement>
+            <VisualElement as={Textarea} visualId="routes--app-sick-tsx-Textarea-582-12" value={d.note} onChange={e => setD({ ...d, note: e.target.value })} rows={2} />
+          </VisualElement>
+          <VisualElement as="div" visualId="routes--app-sick-tsx-div-584-10" className="flex items-center gap-2">
             <Switch checked={d.markSchedule} onCheckedChange={v => setD({ ...d, markSchedule: v })} />
-            <Label className="text-xs font-normal">Also mark these days as Sick on the schedule</Label>
-          </div>
-        </div>
+            <VisualElement as={Label} visualId="routes--app-sick-tsx-Label-586-12" className="text-xs font-normal">Also mark these days as Sick on the schedule</VisualElement>
+          </VisualElement>
+        </VisualElement>
         <DialogFooter>
-          <Button variant="outline" className="h-9 rounded-full text-xs" onClick={onClose}>
+          <VisualElement as={Button} visualId="routes--app-sick-tsx-Button-590-10" variant="outline" className="h-9 rounded-full text-xs" onClick={onClose}>
             Cancel
-          </Button>
-          <Button
+          </VisualElement>
+          <VisualElement as={Button} visualId="routes--app-sick-tsx-Button-593-10"
             className="h-9 rounded-full text-xs"
             disabled={!valid || save.isPending}
             title={!valid ? 'Choose staff, dates and status first' : undefined}
             onClick={() => save.mutate(undefined, { onSuccess: onClose })}
           >
             {save.isPending ? 'Saving…' : 'Save'}
-          </Button>
+          </VisualElement>
         </DialogFooter>
       </DialogContent>
     </Dialog>

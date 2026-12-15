@@ -1,3 +1,4 @@
+import { VisualElement, VisualScope } from '../../components/visual-content';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { Fragment, useCallback, useMemo } from 'react';
@@ -103,13 +104,13 @@ function WeeklyPage() {
   const hasFilters = filter !== 'All' || q.trim() !== '' || issuesOnly;
 
   return (
-    <div className="flex flex-col">
-      <PageHeader
+    <VisualElement as="div" visualId="routes--app-weekly-tsx-div-106-4" className="flex flex-col">
+      <VisualScope visualId="routes--app-weekly-tsx-PageHeader-107-6"><PageHeader
         title="Weekly Roster"
         subtitle={`${VENUE_NAME} · Week of ${shortDate(week)} – ${shortDate(days[6])}`}
         nav={
-          <div className="flex h-9 items-center rounded-full border border-border bg-card px-0.5">
-            <Button
+          <VisualElement as="div" visualId="routes--app-weekly-tsx-div-111-10" className="flex h-9 items-center rounded-full border border-border bg-card px-0.5">
+            <VisualElement as={Button} visualId="routes--app-weekly-tsx-Button-112-12"
               variant="ghost"
               aria-label="Previous week"
               size="icon"
@@ -117,11 +118,11 @@ function WeeklyPage() {
               onClick={() => go(-1)}
             >
               <ChevronLeft className="h-3.5 w-3.5" />
-            </Button>
-            <span className="min-w-[116px] px-2.5 text-center text-xs font-semibold tracking-[-0.014em]">
+            </VisualElement>
+            <VisualElement as="span" visualId="routes--app-weekly-tsx-span-121-12" className="min-w-[116px] px-2.5 text-center text-xs font-semibold tracking-[-0.014em]">
               {shortDate(week)}
-            </span>
-            <Button
+            </VisualElement>
+            <VisualElement as={Button} visualId="routes--app-weekly-tsx-Button-124-12"
               variant="ghost"
               aria-label="Next week"
               size="icon"
@@ -129,33 +130,33 @@ function WeeklyPage() {
               onClick={() => go(1)}
             >
               <ChevronRight className="h-3.5 w-3.5" />
-            </Button>
-          </div>
+            </VisualElement>
+          </VisualElement>
         }
         actions={
           <>
             {week !== thisWeek && (
-              <Button
+              <VisualElement as={Button} visualId="routes--app-weekly-tsx-Button-138-14"
                 variant="outline"
                 onClick={() => navigate({ to: '.', search: prev => ({ ...prev, week: thisWeek }) })}
                 className="h-9 rounded-full border-primary bg-card px-3.5 text-xs font-normal text-primary hover:bg-primary/5"
               >
                 <CalendarCheck2 className="mr-1.5 h-3.5 w-3.5" /> This week
-              </Button>
+              </VisualElement>
             )}
-            <ExportMenu
+            <VisualScope visualId="routes--app-weekly-tsx-ExportMenu-146-12"><ExportMenu
               items={[{ label: 'Excel - this week (.xlsx)', onSelect: () => exportWeeklyRosterExcel(rota, week) }]}
-            />
+            /></VisualScope>
           </>
         }
-      />
+      /></VisualScope>
 
       {/* Unified Department/Group & Search Toolbar */}
-      <div className="mb-2.5 flex flex-wrap items-center gap-1.5 rounded-lg border border-border bg-card p-1.5 print:hidden" data-foh-element="toolbar" style={{ order: visualBlocks.indexOf('toolbar') }}>
-        <DeptGroupTabs value={filter} onChange={v => setSearch({ filter: v === 'All' ? undefined : v })} />
-        <SectionFilter value={section ?? 'All'} onChange={v => setSearch({ section: v === 'All' ? undefined : v })} />
-        <SearchInput value={q} onChange={v => setSearch({ q: v || undefined })} placeholder="Search name or role…" />
-        <Button
+      <VisualElement as="div" visualId="routes--app-weekly-tsx-div-154-6" className="mb-2.5 flex flex-wrap items-center gap-1.5 rounded-lg border border-border bg-card p-1.5 print:hidden" data-foh-element="toolbar" style={{ order: visualBlocks.indexOf('toolbar') }}>
+        <VisualScope visualId="routes--app-weekly-tsx-DeptGroupTabs-155-8"><DeptGroupTabs value={filter} onChange={v => setSearch({ filter: v === 'All' ? undefined : v })} /></VisualScope>
+        <VisualScope visualId="routes--app-weekly-tsx-SectionFilter-156-8"><SectionFilter value={section ?? 'All'} onChange={v => setSearch({ section: v === 'All' ? undefined : v })} /></VisualScope>
+        <VisualScope visualId="routes--app-weekly-tsx-SearchInput-157-8"><SearchInput value={q} onChange={v => setSearch({ q: v || undefined })} placeholder="Search name or role…" /></VisualScope>
+        <VisualElement as={Button} visualId="routes--app-weekly-tsx-Button-158-8"
           type="button"
           variant="outline"
           aria-pressed={issuesOnly}
@@ -170,33 +171,33 @@ function WeeklyPage() {
         >
           <AlertTriangle className="mr-1.5 h-3.5 w-3.5" />
           Issues only ({flaggedCount})
-        </Button>
+        </VisualElement>
         {hasFilters && (
-          <Button
+          <VisualElement as={Button} visualId="routes--app-weekly-tsx-Button-175-10"
             type="button"
             variant="ghost"
             onClick={() => setSearch({ filter: undefined, q: undefined, issuesOnly: undefined })}
             className="h-9 rounded-full px-3 text-xs font-normal text-primary hover:bg-primary/5"
           >
             Reset ({visibleStaff.length}/{allStaff.length})
-          </Button>
+          </VisualElement>
         )}
-      </div>
+      </VisualElement>
 
-      <div className="overflow-auto rounded-lg border border-border bg-card print:overflow-visible print:border-0" data-foh-element="roster" style={{ order: visualBlocks.indexOf('roster') }}>
-        <table className="w-full border-collapse text-xs">
-          <thead>
-            <tr className="bg-[hsl(var(--ink))] text-white">
-              <th
+      <VisualElement as="div" visualId="routes--app-weekly-tsx-div-186-6" className="overflow-auto rounded-lg border border-border bg-card print:overflow-visible print:border-0" data-foh-element="roster" style={{ order: visualBlocks.indexOf('roster') }}>
+        <VisualElement as="table" visualId="routes--app-weekly-tsx-table-187-8" className="w-full border-collapse text-xs">
+          <VisualElement as="thead" visualId="routes--app-weekly-tsx-thead-188-10">
+            <VisualElement as="tr" visualId="routes--app-weekly-tsx-tr-189-12" className="bg-[hsl(var(--ink))] text-white">
+              <VisualElement as="th" visualId="routes--app-weekly-tsx-th-190-14"
                 rowSpan={2}
                 className="sticky left-0 z-20 bg-[hsl(var(--ink))] px-2 py-1 text-left font-semibold leading-4"
               >
                 Name
-              </th>
+              </VisualElement>
               {days.map(d => {
                 const isToday = d === today;
                 return (
-                  <th
+                  <VisualElement as="th" visualId="routes--app-weekly-tsx-th-199-18" visualInstance={d}
                     key={d}
                     colSpan={2}
                     className={cn(
@@ -207,62 +208,62 @@ function WeeklyPage() {
                   >
                     {DOW[dow(d)].toUpperCase()} {Number(d.slice(8))}
                     {isToday && (
-                      <span className="ml-1 rounded-full bg-white/20 px-1 text-[10px] leading-4 tracking-wider">TODAY</span>
+                      <VisualElement as="span" visualId="routes--app-weekly-tsx-span-210-22" className="ml-1 rounded-full bg-white/20 px-1 text-[10px] leading-4 tracking-wider">TODAY</VisualElement>
                     )}
-                  </th>
+                  </VisualElement>
                 );
               })}
-              <th rowSpan={2} className="border-l border-white/15 px-1.5 text-center font-semibold">
+              <VisualElement as="th" visualId="routes--app-weekly-tsx-th-215-14" rowSpan={2} className="border-l border-white/15 px-1.5 text-center font-semibold">
                 PH Lieu
-              </th>
-              <th rowSpan={2} className="border-l border-white/15 px-1.5 text-left font-semibold">
+              </VisualElement>
+              <VisualElement as="th" visualId="routes--app-weekly-tsx-th-218-14" rowSpan={2} className="border-l border-white/15 px-1.5 text-left font-semibold">
                 Contact
-              </th>
-            </tr>
-            <tr className="bg-[hsl(var(--ink-muted))] text-[10px] leading-3 text-white/90">
+              </VisualElement>
+            </VisualElement>
+            <VisualElement as="tr" visualId="routes--app-weekly-tsx-tr-222-12" className="bg-[hsl(var(--ink-muted))] text-[10px] leading-3 text-white/90">
               {days.map(d => {
                 const isToday = d === today;
                 return (
                   <Fragment key={d}>
-                    <th className={cn('border-l border-white/15 px-1 py-0.5', isToday && 'bg-primary/80 text-white')}>
+                    <VisualElement as="th" visualId="routes--app-weekly-tsx-th-227-20" className={cn('border-l border-white/15 px-1 py-0.5', isToday && 'bg-primary/80 text-white')}>
                       START
-                    </th>
-                    <th className={cn('px-1 py-0.5', isToday && 'bg-primary/80 text-white')}>END</th>
+                    </VisualElement>
+                    <VisualElement as="th" visualId="routes--app-weekly-tsx-th-230-20" className={cn('px-1 py-0.5', isToday && 'bg-primary/80 text-white')}>END</VisualElement>
                   </Fragment>
                 );
               })}
-            </tr>
-          </thead>
-          <tbody>
+            </VisualElement>
+          </VisualElement>
+          <VisualElement as="tbody" visualId="routes--app-weekly-tsx-tbody-236-10">
             {segments.length === 0 ? (
-              <tr>
-                <td colSpan={17} className="px-6 py-6 text-center text-xs text-muted-foreground">
+              <VisualElement as="tr" visualId="routes--app-weekly-tsx-tr-238-14">
+                <VisualElement as="td" visualId="routes--app-weekly-tsx-td-239-16" colSpan={17} className="px-6 py-6 text-center text-xs text-muted-foreground">
                   No staff match the current filters.
-                </td>
-              </tr>
+                </VisualElement>
+              </VisualElement>
             ) : (
               segments.map(seg => {
                 const deptStaff = seg.staff;
                 return (
                   <Fragment key={seg.key}>
-                    <tr className="sticky top-[40px] z-10">
-                      <td
+                    <VisualElement as="tr" visualId="routes--app-weekly-tsx-tr-248-20" className="sticky top-[40px] z-10">
+                      <VisualElement as="td" visualId="routes--app-weekly-tsx-td-249-22"
                         colSpan={17}
                         className="bg-muted/95 px-2 py-0.5 text-[10px] font-semibold uppercase leading-4 tracking-widest text-muted-foreground backdrop-blur-sm"
                       >
-                        <span className="sticky left-2 inline-block">
+                        <VisualElement as="span" visualId="routes--app-weekly-tsx-span-253-24" className="sticky left-2 inline-block">
                           {seg.label} ({deptStaff.length})
-                        </span>
-                      </td>
-                    </tr>
+                        </VisualElement>
+                      </VisualElement>
+                    </VisualElement>
                     {deptStaff.map(s => {
                       const lieu = rota.lieu(s.id);
                       return (
-                        <tr key={s.id} className="border-b border-border align-middle hover:bg-muted/20">
-                          <td className="sticky left-0 z-10 whitespace-nowrap border-r border-border bg-card px-2 py-0.5 font-semibold leading-4">
+                        <VisualElement as="tr" visualId="routes--app-weekly-tsx-tr-261-24" visualInstance={s.id} key={s.id} className="border-b border-border align-middle hover:bg-muted/20">
+                          <VisualElement as="td" visualId="routes--app-weekly-tsx-td-262-26" className="sticky left-0 z-10 whitespace-nowrap border-r border-border bg-card px-2 py-0.5 font-semibold leading-4">
                             {s.name}
-                            <div className="text-xs font-normal leading-3 text-muted-foreground">{s.role}</div>
-                          </td>
+                            <VisualElement as="div" visualId="routes--app-weekly-tsx-div-264-28" className="text-xs font-normal leading-3 text-muted-foreground">{s.role}</VisualElement>
+                          </VisualElement>
                           {days.map(d => {
                             const isToday = d === today;
                             const code = rota.get(s.id, d);
@@ -271,7 +272,7 @@ function WeeklyPage() {
                             if (c?.isWorkingShift)
                               return (
                                 <Fragment key={d}>
-                                  <td
+                                  <VisualElement as="td" visualId="routes--app-weekly-tsx-td-274-34"
                                     className={cn(
                                       'border-l border-border px-0.5 text-center font-mono leading-4 tabular-nums text-neutral-800',
                                       isToday && !bg && 'bg-primary/5',
@@ -279,8 +280,8 @@ function WeeklyPage() {
                                     style={bg}
                                   >
                                     {c.startTime}
-                                  </td>
-                                  <td
+                                  </VisualElement>
+                                  <VisualElement as="td" visualId="routes--app-weekly-tsx-td-283-34"
                                     className={cn(
                                       'px-0.5 text-center font-mono leading-4 tabular-nums text-neutral-800',
                                       isToday && !bg && 'bg-primary/5',
@@ -288,11 +289,11 @@ function WeeklyPage() {
                                     style={bg}
                                   >
                                     {c.endTime}
-                                  </td>
+                                  </VisualElement>
                                 </Fragment>
                               );
                             return (
-                              <td
+                              <VisualElement as="td" visualId="routes--app-weekly-tsx-td-295-30" visualInstance={d}
                                 key={d}
                                 colSpan={2}
                                 className={cn(
@@ -302,30 +303,30 @@ function WeeklyPage() {
                                 style={bg}
                               >
                                 {code || '—'}
-                              </td>
+                              </VisualElement>
                             );
                           })}
-                          <td
+                          <VisualElement as="td" visualId="routes--app-weekly-tsx-td-308-26"
                             className={cn(
                               'border-l border-border px-1.5 text-center font-mono font-semibold leading-4 tabular-nums',
                               lieu.balance > data.settings.phLieuAlert && 'text-destructive',
                             )}
                           >
                             {lieu.balance.toFixed(1)}
-                          </td>
-                          <td className="whitespace-nowrap border-l border-border px-1.5 text-xs text-muted-foreground">
+                          </VisualElement>
+                          <VisualElement as="td" visualId="routes--app-weekly-tsx-td-316-26" className="whitespace-nowrap border-l border-border px-1.5 text-xs text-muted-foreground">
                             {s.phoneNotes.replace(/^Tel:\s*/, '') || '—'}
-                          </td>
-                        </tr>
+                          </VisualElement>
+                        </VisualElement>
                       );
                     })}
                   </Fragment>
                 );
               })
             )}
-          </tbody>
-        </table>
-      </div>
-    </div>
+          </VisualElement>
+        </VisualElement>
+      </VisualElement>
+    </VisualElement>
   );
 }

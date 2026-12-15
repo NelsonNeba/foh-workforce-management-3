@@ -86,6 +86,7 @@ export function useVisualCanvas(screen: VisualScreen, enabled: boolean) {
       }
     };
     const select = (event: MouseEvent) => {
+      if(event.target instanceof Element && event.target.closest('[data-v-id]')) return;
       const match = resolve(event.target);
       // Allow opening the navigation drawer and switching tabs so hidden sections remain reachable.
       const control = event.target instanceof Element ? event.target.closest('button') : null;

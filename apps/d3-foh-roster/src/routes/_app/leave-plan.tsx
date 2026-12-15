@@ -1,3 +1,4 @@
+import { VisualElement, VisualScope } from '../../components/visual-content';
 import { createFileRoute } from '@tanstack/react-router';
 import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
@@ -58,13 +59,13 @@ function LeavePlanPage() {
   const editingStaff = edit ? staff.find(s => s.id === edit.staffId) : null;
 
   return (
-    <div className="flex flex-col">
-      <PageHeader
+    <VisualElement as="div" visualId="routes--app-leave-plan-tsx-div-61-4" className="flex flex-col">
+      <VisualScope visualId="routes--app-leave-plan-tsx-PageHeader-62-6"><PageHeader
         title="Leave Plan"
         subtitle="Assign the months each person may take annual leave in. A number caps that month; a blank cap means the month is open. No cell means they cannot book it."
         nav={
-          <div className="flex h-9 items-center rounded-full border border-border bg-card px-0.5">
-            <Button
+          <VisualElement as="div" visualId="routes--app-leave-plan-tsx-div-66-10" className="flex h-9 items-center rounded-full border border-border bg-card px-0.5">
+            <VisualElement as={Button} visualId="routes--app-leave-plan-tsx-Button-67-12"
               variant="ghost"
               aria-label="Previous year"
               size="icon"
@@ -72,9 +73,9 @@ function LeavePlanPage() {
               onClick={() => go(-1)}
             >
               <ChevronLeft className="h-3.5 w-3.5" />
-            </Button>
-            <span className="min-w-[64px] px-2.5 text-center font-mono text-xs font-semibold">{year}</span>
-            <Button
+            </VisualElement>
+            <VisualElement as="span" visualId="routes--app-leave-plan-tsx-span-76-12" className="min-w-[64px] px-2.5 text-center font-mono text-xs font-semibold">{year}</VisualElement>
+            <VisualElement as={Button} visualId="routes--app-leave-plan-tsx-Button-77-12"
               variant="ghost"
               aria-label="Next year"
               size="icon"
@@ -82,40 +83,40 @@ function LeavePlanPage() {
               onClick={() => go(1)}
             >
               <ChevronRight className="h-3.5 w-3.5" />
-            </Button>
-          </div>
+            </VisualElement>
+          </VisualElement>
         }
-      />
+      /></VisualScope>
 
-      <div className="overflow-auto rounded-lg border border-border bg-card" data-foh-element="calendar" style={{ order: visualBlocks.indexOf('calendar') }}>
-        <table className="w-full border-collapse text-xs">
-          <thead>
-            <tr className="border-b border-border bg-muted/60 text-[10px] uppercase tracking-wide text-muted-foreground">
-              <th className="sticky left-0 z-20 bg-muted/60 px-2.5 py-2 text-left font-semibold">Staff</th>
+      <VisualElement as="div" visualId="routes--app-leave-plan-tsx-div-90-6" className="overflow-auto rounded-lg border border-border bg-card" data-foh-element="calendar" style={{ order: visualBlocks.indexOf('calendar') }}>
+        <VisualElement as="table" visualId="routes--app-leave-plan-tsx-table-91-8" className="w-full border-collapse text-xs">
+          <VisualElement as="thead" visualId="routes--app-leave-plan-tsx-thead-92-10">
+            <VisualElement as="tr" visualId="routes--app-leave-plan-tsx-tr-93-12" className="border-b border-border bg-muted/60 text-[10px] uppercase tracking-wide text-muted-foreground">
+              <VisualElement as="th" visualId="routes--app-leave-plan-tsx-th-94-14" className="sticky left-0 z-20 bg-muted/60 px-2.5 py-2 text-left font-semibold">Staff</VisualElement>
               {months.map(m => (
-                <th key={m} className="px-1 py-2 text-center font-semibold">
+                <VisualElement as="th" visualId="routes--app-leave-plan-tsx-th-96-16" visualInstance={m} key={m} className="px-1 py-2 text-center font-semibold">
                   {monthLabel(m).split(' ')[0].slice(0, 3)}
-                </th>
+                </VisualElement>
               ))}
-              <th className="border-l border-border px-2 py-2 text-right font-semibold">Year</th>
-            </tr>
-          </thead>
-          <tbody>
+              <VisualElement as="th" visualId="routes--app-leave-plan-tsx-th-100-14" className="border-l border-border px-2 py-2 text-right font-semibold">Year</VisualElement>
+            </VisualElement>
+          </VisualElement>
+          <VisualElement as="tbody" visualId="routes--app-leave-plan-tsx-tbody-103-10">
             {staff.map(s => {
               const mine = assignedMonths(s.id);
               const total = mine.reduce((n, p) => n + (p.days ?? 0), 0);
               return (
-                <tr key={s.id} className="border-b border-border align-middle hover:bg-muted/20">
-                  <td className="sticky left-0 z-10 whitespace-nowrap border-r border-border bg-card px-2.5 py-1.5 font-semibold">
+                <VisualElement as="tr" visualId="routes--app-leave-plan-tsx-tr-108-16" visualInstance={s.id} key={s.id} className="border-b border-border align-middle hover:bg-muted/20">
+                  <VisualElement as="td" visualId="routes--app-leave-plan-tsx-td-109-18" className="sticky left-0 z-10 whitespace-nowrap border-r border-border bg-card px-2.5 py-1.5 font-semibold">
                     {s.name}
-                    <div className="text-xs font-normal text-muted-foreground">{s.department}</div>
-                  </td>
+                    <VisualElement as="div" visualId="routes--app-leave-plan-tsx-div-111-20" className="text-xs font-normal text-muted-foreground">{s.department}</VisualElement>
+                  </VisualElement>
                   {months.map(m => {
                     const entry = byKey.get(`${s.id}|${m}`);
                     const used = usedInMonth(data.requests, s.id, m);
                     return (
-                      <td key={m} className="px-0.5 py-0.5 text-center">
-                        <button
+                      <VisualElement as="td" visualId="routes--app-leave-plan-tsx-td-117-22" visualInstance={m} key={m} className="px-0.5 py-0.5 text-center">
+                        <VisualElement as="button" visualId="routes--app-leave-plan-tsx-button-118-24"
                           type="button"
                           onClick={() => setEdit({ staffId: s.id, month: m })}
                           title={
@@ -133,46 +134,46 @@ function LeavePlanPage() {
                           )}
                         >
                           {entry ? (entry.days == null ? '\u221e' : entry.days) : '\u00b7'}
-                        </button>
-                      </td>
+                        </VisualElement>
+                      </VisualElement>
                     );
                   })}
-                  <td className="border-l border-border px-2 text-right font-mono text-xs tabular-nums text-muted-foreground">
+                  <VisualElement as="td" visualId="routes--app-leave-plan-tsx-td-140-18" className="border-l border-border px-2 text-right font-mono text-xs tabular-nums text-muted-foreground">
                     {mine.length === 0 ? '\u2014' : `${mine.length}m / ${total}d`}
-                  </td>
-                </tr>
+                  </VisualElement>
+                </VisualElement>
               );
             })}
-          </tbody>
-          <tfoot>
-            <tr className="border-t border-border bg-muted/40 text-[10px] text-muted-foreground">
-              <td className="sticky left-0 z-10 bg-muted/40 px-2.5 py-1.5 font-semibold uppercase tracking-wide">
+          </VisualElement>
+          <VisualElement as="tfoot" visualId="routes--app-leave-plan-tsx-tfoot-147-10">
+            <VisualElement as="tr" visualId="routes--app-leave-plan-tsx-tr-148-12" className="border-t border-border bg-muted/40 text-[10px] text-muted-foreground">
+              <VisualElement as="td" visualId="routes--app-leave-plan-tsx-td-149-14" className="sticky left-0 z-10 bg-muted/40 px-2.5 py-1.5 font-semibold uppercase tracking-wide">
                 Assigned
-              </td>
+              </VisualElement>
               {months.map(m => {
                 const t = monthTotals(data.plan, m);
                 return (
-                  <td key={m} className="px-0.5 py-1.5 text-center font-mono tabular-nums">
+                  <VisualElement as="td" visualId="routes--app-leave-plan-tsx-td-155-18" visualInstance={m} key={m} className="px-0.5 py-1.5 text-center font-mono tabular-nums">
                     {t.staff === 0 ? '\u2014' : `${t.staff}\u00d7`}
-                    {t.days > 0 && <div className="text-[10px] opacity-70">{t.days}d</div>}
-                  </td>
+                    {t.days > 0 && <VisualElement as="div" visualId="routes--app-leave-plan-tsx-div-157-35" className="text-[10px] opacity-70">{t.days}d</VisualElement>}
+                  </VisualElement>
                 );
               })}
-              <td className="border-l border-border px-2 text-right font-mono tabular-nums">
+              <VisualElement as="td" visualId="routes--app-leave-plan-tsx-td-161-14" className="border-l border-border px-2 text-right font-mono tabular-nums">
                 {data.plan.filter(p => p.month.startsWith(`${year}-`)).length} rows
-              </td>
-            </tr>
-          </tfoot>
-        </table>
-      </div>
+              </VisualElement>
+            </VisualElement>
+          </VisualElement>
+        </VisualElement>
+      </VisualElement>
 
-      <p className="mt-3 text-xs text-muted-foreground" data-foh-element="guidance" style={{ order: visualBlocks.indexOf('guidance') }}>
+      <VisualElement as="p" visualId="routes--app-leave-plan-tsx-p-169-6" className="mt-3 text-xs text-muted-foreground" data-foh-element="guidance" style={{ order: visualBlocks.indexOf('guidance') }}>
         Staff can only request Annual Vacation inside an assigned month, and only within its cap. A manager adds a month by
         clicking the cell - that is the override, and it stays visible here.
-      </p>
+      </VisualElement>
 
       {edit && editingStaff && (
-        <PlanDialog
+        <VisualScope visualId="routes--app-leave-plan-tsx-PlanDialog-175-8" key={`${edit.staffId}|${edit.month}`} visualInstance={`${edit.staffId}|${edit.month}`}><PlanDialog
           key={`${edit.staffId}|${edit.month}`}
           staffId={edit.staffId}
           month={edit.month}
@@ -180,9 +181,9 @@ function LeavePlanPage() {
           entry={editing}
           booked={usedInMonth(data.requests, edit.staffId, edit.month)}
           onClose={() => setEdit(null)}
-        />
+        /></VisualScope>
       )}
-    </div>
+    </VisualElement>
   );
 }
 
@@ -234,10 +235,10 @@ function PlanDialog({
             {name} · {monthLabel(month)}
           </DialogTitle>
         </DialogHeader>
-        <div className="space-y-3">
-          <div className="space-y-1.5">
-            <Label htmlFor="plan-days">Day cap for this month</Label>
-            <Input
+        <VisualElement as="div" visualId="routes--app-leave-plan-tsx-div-237-8" className="space-y-3">
+          <VisualElement as="div" visualId="routes--app-leave-plan-tsx-div-238-10" className="space-y-1.5">
+            <VisualElement as={Label} visualId="routes--app-leave-plan-tsx-Label-239-12" htmlFor="plan-days">Day cap for this month</VisualElement>
+            <VisualElement as={Input} visualId="routes--app-leave-plan-tsx-Input-240-12"
               id="plan-days"
               inputMode="decimal"
               value={days}
@@ -245,27 +246,27 @@ function PlanDialog({
               onChange={e => setDays(e.target.value)}
               className="h-9 rounded-full"
             />
-            <p className="text-xs text-muted-foreground">
+            <VisualElement as="p" visualId="routes--app-leave-plan-tsx-p-248-12" className="text-xs text-muted-foreground">
               {value === null ? 'No cap: they may book any part of this month.' : `${value}d may be booked here in total.`}
               {booked > 0 && ` ${booked.toFixed(1)}d already booked or pending.`}
-            </p>
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="plan-note">Note (optional)</Label>
-            <Input
+            </VisualElement>
+          </VisualElement>
+          <VisualElement as="div" visualId="routes--app-leave-plan-tsx-div-253-10" className="space-y-1.5">
+            <VisualElement as={Label} visualId="routes--app-leave-plan-tsx-Label-254-12" htmlFor="plan-note">Note (optional)</VisualElement>
+            <VisualElement as={Input} visualId="routes--app-leave-plan-tsx-Input-255-12"
               id="plan-note"
               value={note}
               onChange={e => setNote(e.target.value)}
               className="h-9 rounded-full"
               placeholder="e.g. school holidays"
             />
-          </div>
-          {save.isError && <p className="text-xs text-destructive">{(save.error as Error).message}</p>}
-          {remove.isError && <p className="text-xs text-destructive">{(remove.error as Error).message}</p>}
-        </div>
+          </VisualElement>
+          {save.isError && <VisualElement as="p" visualId="routes--app-leave-plan-tsx-p-263-27" className="text-xs text-destructive">{(save.error as Error).message}</VisualElement>}
+          {remove.isError && <VisualElement as="p" visualId="routes--app-leave-plan-tsx-p-264-29" className="text-xs text-destructive">{(remove.error as Error).message}</VisualElement>}
+        </VisualElement>
         <DialogFooter className="flex-wrap gap-2 sm:justify-between">
           {entry ? (
-            <ConfirmButton
+            <VisualScope visualId="routes--app-leave-plan-tsx-ConfirmButton-268-12"><ConfirmButton
               variant="ghost"
               className="h-11 rounded-full px-3 text-xs font-normal text-destructive hover:bg-destructive/5 sm:h-9"
               disabled={remove.isPending}
@@ -275,23 +276,23 @@ function PlanDialog({
               onConfirm={() => remove.mutate()}
             >
               <Eraser className="mr-1.5 h-3.5 w-3.5" /> Remove month
-            </ConfirmButton>
+            </ConfirmButton></VisualScope>
           ) : (
-            <span />
+            <VisualElement as="span" visualId="routes--app-leave-plan-tsx-span-280-12" />
           )}
-          <div className="flex gap-2">
-            <Button variant="outline" className="h-9 rounded-full" onClick={onClose}>
+          <VisualElement as="div" visualId="routes--app-leave-plan-tsx-div-282-10" className="flex gap-2">
+            <VisualElement as={Button} visualId="routes--app-leave-plan-tsx-Button-283-12" variant="outline" className="h-9 rounded-full" onClick={onClose}>
               Cancel
-            </Button>
-            <Button
+            </VisualElement>
+            <VisualElement as={Button} visualId="routes--app-leave-plan-tsx-Button-286-12"
               className="h-9 rounded-full"
               disabled={invalid || save.isPending}
               title={invalid ? 'Enter between 0.5 and 31 days, or leave it blank' : undefined}
               onClick={() => save.mutate()}
             >
               {entry ? 'Save' : 'Assign month'}
-            </Button>
-          </div>
+            </VisualElement>
+          </VisualElement>
         </DialogFooter>
       </DialogContent>
     </Dialog>

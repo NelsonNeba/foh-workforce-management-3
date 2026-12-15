@@ -1,3 +1,4 @@
+import { VisualElement, VisualScope } from '../../components/visual-content';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -178,8 +179,8 @@ function SchedulePage() {
   const ym = search.month ?? todayIso().slice(0, 7);
   const { data, isUpdating, updatedAt } = useScheduleData(ym);
   // Only the first visit of a month gets here with nothing saved; a reload paints the saved copy instead.
-  if (!data) return <PageSkeleton />;
-  return <ScheduleBody search={search} ym={ym} data={data} isUpdating={isUpdating} updatedAt={updatedAt} />;
+  if (!data) return <VisualScope visualId="routes--app-schedule-tsx-PageSkeleton-181-20"><PageSkeleton /></VisualScope>;
+  return <VisualScope visualId="routes--app-schedule-tsx-ScheduleBody-182-9"><ScheduleBody search={search} ym={ym} data={data} isUpdating={isUpdating} updatedAt={updatedAt} /></VisualScope>;
 }
 
 type ScheduleSearch = ReturnType<typeof Route.useSearch>;
@@ -1064,12 +1065,12 @@ function ScheduleBody({
   const dayCol = compact ? 'px-0.5 py-0.5' : 'px-1 py-1';
 
   return (
-    <div>
+    <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1067-4">
       {compactHeader &&
         headerSlot &&
         createPortal(
           <>
-            <FilterSheetButton
+            <VisualScope visualId="routes--app-schedule-tsx-FilterSheetButton-1072-12"><FilterSheetButton
               dark
               filter={filter}
               onFilter={v => setSearch({ filter: v === 'All' ? undefined : v })}
@@ -1079,33 +1080,33 @@ function ScheduleBody({
               shown={visibleStaff.length}
               total={allStaff.length}
               onReset={resetFilters}
-            />
-            <IssuesButton
+            /></VisualScope>
+            <VisualScope visualId="routes--app-schedule-tsx-IssuesButton-1083-12"><IssuesButton
               dark
               issuesOnly={issuesOnly}
               onIssues={() => setSearch({ issuesOnly: !issuesOnly ? true : undefined })}
               flaggedCount={flaggedCount}
-            />
+            /></VisualScope>
           </>,
           headerSlot,
         )}
 
       {compactHeader ? (
-        <div className="mb-2">
+        <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1094-8" className="mb-2">
           {/* Phone chrome, matching the schedule design: the page names itself, the range sits under it,
               and the date bar gets its own full-width row. */}
-          <div className="flex items-center gap-2">
-            <div className="min-w-0 flex-1">
-              <div className="truncate text-[15px] font-semibold tracking-[-0.014em] text-foreground">Schedule</div>
-              <div className="truncate text-xs text-muted-foreground">
+          <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1097-10" className="flex items-center gap-2">
+            <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1098-12" className="min-w-0 flex-1">
+              <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1099-14" className="truncate text-[15px] font-semibold tracking-[-0.014em] text-foreground">Schedule</VisualElement>
+              <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1100-14" className="truncate text-xs text-muted-foreground">
                 {freshLabel ?? 'live'}
                 {saveBatch.isPending ? ' · saving' : ''}
-              </div>
-            </div>
-            <div className="flex shrink-0 items-center gap-1.5">
+              </VisualElement>
+            </VisualElement>
+            <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1105-12" className="flex shrink-0 items-center gap-1.5">
               <Sheet open={pickerOpen} onOpenChange={setPickerOpen}>
                 <SheetTrigger asChild>
-                  <Button
+                  <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-1108-18"
                     variant="outline"
                     aria-label="Jump to a date"
                     title="Jump to a date"
@@ -1117,13 +1118,13 @@ function ScheduleBody({
                     )}
                   >
                     <CalendarDays className="h-4 w-4" />
-                  </Button>
+                  </VisualElement>
                 </SheetTrigger>
                 <SheetContent side="bottom" className="rounded-t-2xl pb-safe">
                   <SheetHeader className="text-left">
                     <SheetTitle className="text-sm font-semibold">Jump to a date</SheetTitle>
                   </SheetHeader>
-                  <div className="flex justify-center">
+                  <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1126-18" className="flex justify-center">
                     <Calendar
                       mode="single"
                       selected={dateOfIso(days[0])}
@@ -1134,8 +1135,8 @@ function ScheduleBody({
                         setPickerOpen(false);
                       }}
                     />
-                  </div>
-                  <Button
+                  </VisualElement>
+                  <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-1138-18"
                     variant="ghost"
                     onClick={() => {
                       handleJumpToday();
@@ -1144,10 +1145,10 @@ function ScheduleBody({
                     className="h-11 w-full rounded-full text-xs font-normal text-primary"
                   >
                     Jump to today
-                  </Button>
+                  </VisualElement>
                 </SheetContent>
               </Sheet>
-              <Segmented
+              <VisualScope visualId="routes--app-schedule-tsx-Segmented-1150-14"><Segmented
                 options={[
                   { value: 'week', label: 'Week' },
                   { value: 'month', label: 'Month' },
@@ -1155,8 +1156,8 @@ function ScheduleBody({
                 value={view}
                 onChange={setView}
                 gap
-              />
-              <ScheduleMenu
+              /></VisualScope>
+              <VisualScope visualId="routes--app-schedule-tsx-ScheduleMenu-1159-14"><ScheduleMenu
                 undoDepth={undoDepth}
                 onUndo={undoBatch}
                 redoDepth={redoDepth}
@@ -1171,14 +1172,14 @@ function ScheduleBody({
                 onToggleFull={() => setFull(v => !v)}
                 full={full}
                 onSearch={() => setPhoneSearch(v => !v)}
-              />
-            </div>
-          </div>
-          <div className="mt-2 flex items-center gap-1.5">
-            <div className="min-w-0 flex-1">
-              <RangeNav label={rangeLabel} onPrev={() => stepRange(-1)} onNext={() => stepRange(1)} full />
-            </div>
-            <SchedulePublish
+              /></VisualScope>
+            </VisualElement>
+          </VisualElement>
+          <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1177-10" className="mt-2 flex items-center gap-1.5">
+            <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1178-12" className="min-w-0 flex-1">
+              <VisualScope visualId="routes--app-schedule-tsx-RangeNav-1179-14"><RangeNav label={rangeLabel} onPrev={() => stepRange(-1)} onNext={() => stepRange(1)} full /></VisualScope>
+            </VisualElement>
+            <VisualScope visualId="routes--app-schedule-tsx-SchedulePublish-1181-12"><SchedulePublish
               pending={unpublished}
               drain={drainSaves}
               onPublish={() => publish.mutateAsync(undefined)}
@@ -1186,8 +1187,8 @@ function ScheduleBody({
               warningCount={warnings.length}
               view={{ from: days[0], to: days[days.length - 1] }}
               className="h-11 rounded-full px-3"
-            />
-            <Button
+            /></VisualScope>
+            <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-1190-12"
               variant="outline"
               onClick={() => setLocked(!locked)}
               aria-pressed={!locked}
@@ -1201,11 +1202,11 @@ function ScheduleBody({
               )}
             >
               {locked ? <Lock className="h-4 w-4" /> : <LockOpen className="h-4 w-4" />}
-            </Button>
-          </div>
-        </div>
+            </VisualElement>
+          </VisualElement>
+        </VisualElement>
       ) : (
-        <PageHeader
+        <VisualScope visualId="routes--app-schedule-tsx-PageHeader-1208-8"><PageHeader
           title="Schedule"
           subtitle={
             [
@@ -1216,8 +1217,8 @@ function ScheduleBody({
               .join(' ') || undefined
           }
           nav={
-            <div className="flex items-center gap-1.5">
-              <Segmented
+            <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1219-12" className="flex items-center gap-1.5">
+              <VisualScope visualId="routes--app-schedule-tsx-Segmented-1220-14"><Segmented
                 options={[
                   { value: 'month', label: 'Month' },
                   { value: 'week', label: 'Week' },
@@ -1225,13 +1226,13 @@ function ScheduleBody({
                 value={view}
                 onChange={setView}
                 gap
-              />
-              <RangeNav label={rangeLabel} onPrev={() => stepRange(-1)} onNext={() => stepRange(1)} />
-            </div>
+              /></VisualScope>
+              <VisualScope visualId="routes--app-schedule-tsx-RangeNav-1229-14"><RangeNav label={rangeLabel} onPrev={() => stepRange(-1)} onNext={() => stepRange(1)} /></VisualScope>
+            </VisualElement>
           }
           actions={
             <>
-              <SchedulePublish
+              <VisualScope visualId="routes--app-schedule-tsx-SchedulePublish-1234-14"><SchedulePublish
                 pending={unpublished}
                 drain={drainSaves}
                 onPublish={() => publish.mutateAsync(undefined)}
@@ -1239,8 +1240,8 @@ function ScheduleBody({
                 warningCount={warnings.length}
                 view={{ from: days[0], to: days[days.length - 1] }}
                 className="h-9"
-              />
-              <Button
+              /></VisualScope>
+              <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-1243-14"
                 variant="outline"
                 onClick={() => setLocked(!locked)}
                 aria-pressed={!locked}
@@ -1254,36 +1255,36 @@ function ScheduleBody({
                 )}
               >
                 {locked ? <Lock className="h-4 w-4" /> : <LockOpen className="h-4 w-4" />}
-              </Button>
-              <Button
+              </VisualElement>
+              <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-1258-14"
                 variant="outline"
                 onClick={handleJumpToday}
                 className="h-11 sm:h-9 rounded-full border-primary bg-card px-3 text-xs font-normal text-primary hover:bg-primary/5 hover:text-primary"
               >
                 <CalendarCheck2 className="mr-1.5 h-3.5 w-3.5" /> Today
-              </Button>
+              </VisualElement>
               {saveBatch.isPending && (
-                <span className="flex h-11 sm:h-9 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-xs text-muted-foreground">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-warning" /> Saving
-                </span>
+                <VisualElement as="span" visualId="routes--app-schedule-tsx-span-1266-16" className="flex h-11 sm:h-9 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-xs text-muted-foreground">
+                  <VisualElement as="span" visualId="routes--app-schedule-tsx-span-1267-18" className="h-1.5 w-1.5 animate-pulse rounded-full bg-warning" /> Saving
+                </VisualElement>
               )}
               {!saveBatch.isPending && isUpdating && (
-                <span className="flex h-11 sm:h-9 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-xs text-muted-foreground">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" /> Refreshing
-                </span>
+                <VisualElement as="span" visualId="routes--app-schedule-tsx-span-1271-16" className="flex h-11 sm:h-9 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-xs text-muted-foreground">
+                  <VisualElement as="span" visualId="routes--app-schedule-tsx-span-1272-18" className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" /> Refreshing
+                </VisualElement>
               )}
               {saveFailed && (
-                <Button
+                <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-1276-16"
                   variant="outline"
                   onClick={() => void drainSaves()}
                   className="h-11 rounded-full border-destructive bg-card px-3 text-xs text-destructive sm:h-9"
                   title="Retry the edits that did not reach the database"
                 >
                   <RefreshCw className="mr-1.5 h-3.5 w-3.5" /> Save failed - retry
-                </Button>
+                </VisualElement>
               )}
-              <div className="flex items-center rounded-full border border-border bg-card">
-                <Button
+              <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1285-14" className="flex items-center rounded-full border border-border bg-card">
+                <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-1286-16"
                   variant="ghost"
                   size="icon"
                   onClick={undoBatch}
@@ -1293,8 +1294,8 @@ function ScheduleBody({
                   className="h-9 w-9 rounded-full"
                 >
                   <Undo2 className="h-4 w-4" />
-                </Button>
-                <Button
+                </VisualElement>
+                <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-1297-16"
                   variant="ghost"
                   size="icon"
                   onClick={redoBatch}
@@ -1304,9 +1305,9 @@ function ScheduleBody({
                   className="h-9 w-9 rounded-full"
                 >
                   <Redo2 className="h-4 w-4" />
-                </Button>
-              </div>
-              <Button
+                </VisualElement>
+              </VisualElement>
+              <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-1309-14"
                 variant="outline"
                 size="icon"
                 onClick={() => setFull(v => !v)}
@@ -1316,8 +1317,8 @@ function ScheduleBody({
                 className="hidden h-9 w-9 rounded-full lg:inline-flex"
               >
                 {full ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
-              </Button>
-              <ScheduleMenu
+              </VisualElement>
+              <VisualScope visualId="routes--app-schedule-tsx-ScheduleMenu-1320-14"><ScheduleMenu
                 undoDepth={undoDepth}
                 onUndo={undoBatch}
                 redoDepth={redoDepth}
@@ -1331,19 +1332,19 @@ function ScheduleBody({
                 onToggleWeekCount={applyWeekCount}
                 onToggleFull={() => setFull(v => !v)}
                 full={full}
-              />
+              /></VisualScope>
             </>
           }
-        />
+        /></VisualScope>
       )}
 
       {compact && phoneSearch && (
-        <div className="mb-2">
-          <SearchInput value={q} onChange={v => setSearch({ q: v || undefined })} placeholder="Search name, role, skill…" />
-        </div>
+        <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1341-8" className="mb-2">
+          <VisualScope visualId="routes--app-schedule-tsx-SearchInput-1342-10"><SearchInput value={q} onChange={v => setSearch({ q: v || undefined })} placeholder="Search name, role, skill…" /></VisualScope>
+        </VisualElement>
       )}
 
-      <FilterRow
+      <VisualScope visualId="routes--app-schedule-tsx-FilterRow-1346-6"><FilterRow
         compact={compact}
         filter={filter}
         onFilter={v => setSearch({ filter: v === 'All' ? undefined : v })}
@@ -1358,32 +1359,32 @@ function ScheduleBody({
         total={allStaff.length}
         hasFilters={hasFilters}
         onReset={resetFilters}
-      />
+      /></VisualScope>
 
       {gapKey && bannerDismissedFor !== gapKey && (
-        <div className="relative mb-3 rounded-lg border border-warning-border/70 bg-warning-subtle py-2 pl-3 pr-10 text-xs dark:border-warning-border/40 dark:bg-warning/10">
-          <span className="block text-warning">
+        <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1364-8" className="relative mb-3 rounded-lg border border-warning-border/70 bg-warning-subtle py-2 pl-3 pr-10 text-xs dark:border-warning-border/40 dark:bg-warning/10">
+          <VisualElement as="span" visualId="routes--app-schedule-tsx-span-1365-10" className="block text-warning">
             {gap.allBlank ? (
               <>
                 Nothing is built for the next {gap.blank.length} days, starting{' '}
-                <strong>{shortDate(gap.first as string)}</strong>.
+                <VisualElement as="strong" visualId="routes--app-schedule-tsx-strong-1369-16">{shortDate(gap.first as string)}</VisualElement>.
               </>
             ) : (
               <>
                 {gap.blank.length} {gap.blank.length === 1 ? 'day' : 'days'} in the next two weeks{' '}
                 {gap.blank.length === 1 ? 'has' : 'have'} nobody assigned, starting{' '}
-                <strong>{shortDate(gap.first as string)}</strong>.
+                <VisualElement as="strong" visualId="routes--app-schedule-tsx-strong-1375-16">{shortDate(gap.first as string)}</VisualElement>.
               </>
             )}
-          </span>
-          <Button
+          </VisualElement>
+          <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-1379-10"
             asChild
             variant="outline"
             className="mt-2 h-9 rounded-full border-warning-border bg-transparent px-3 text-xs font-normal text-warning hover:bg-warning-subtle dark:text-warning dark:hover:bg-warning/20"
           >
             <Link to="/auto-schedule">Build the next week</Link>
-          </Button>
-          <button
+          </VisualElement>
+          <VisualElement as="button" visualId="routes--app-schedule-tsx-button-1386-10"
             type="button"
             onClick={() => {
               try {
@@ -1398,111 +1399,111 @@ function ScheduleBody({
             className="absolute right-1 top-1 grid h-9 w-9 place-items-center rounded-full text-warning/70 transition-colors hover:bg-warning-border/30 hover:text-warning"
           >
             <X className="h-4 w-4" />
-          </button>
-        </div>
+          </VisualElement>
+        </VisualElement>
       )}
 
-      {showFlags && !compact && <Legend />}
+      {showFlags && !compact && <VisualScope visualId="routes--app-schedule-tsx-Legend-1405-32"><Legend /></VisualScope>}
 
       {warnings.length > 0 && (
-        <div
+        <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1408-8"
           className="mb-2.5 rounded-lg border border-warning-border bg-warning-subtle p-2.5 text-xs dark:bg-warning/30"
           role="status"
         >
-          <div className="flex items-start justify-between gap-2">
-            <div className="min-w-0">
-              <p className="font-semibold text-warning">
+          <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1412-10" className="flex items-start justify-between gap-2">
+            <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1413-12" className="min-w-0">
+              <VisualElement as="p" visualId="routes--app-schedule-tsx-p-1414-14" className="font-semibold text-warning">
                 {warnings.length} rule warning{warnings.length === 1 ? '' : 's'} after that change
-              </p>
-              <ul className="mt-1 space-y-0.5">
+              </VisualElement>
+              <VisualElement as="ul" visualId="routes--app-schedule-tsx-ul-1417-14" className="mt-1 space-y-0.5">
                 {(showAllWarnings ? warnings : warnings.slice(0, 6)).map(w => (
-                  <li key={`${w.kind}|${w.date}|${w.staffName}`} className="text-warning/90 dark:text-warning/90">
-                    <span className="font-mono">{shortDate(w.date)}</span> · {w.message}
-                  </li>
+                  <VisualElement as="li" visualId="routes--app-schedule-tsx-li-1419-18" visualInstance={`${w.kind}|${w.date}|${w.staffName}`} key={`${w.kind}|${w.date}|${w.staffName}`} className="text-warning/90 dark:text-warning/90">
+                    <VisualElement as="span" visualId="routes--app-schedule-tsx-span-1420-20" className="font-mono">{shortDate(w.date)}</VisualElement> · {w.message}
+                  </VisualElement>
                 ))}
                 {warnings.length > 6 && (
-                  <li>
-                    <button
+                  <VisualElement as="li" visualId="routes--app-schedule-tsx-li-1424-18">
+                    <VisualElement as="button" visualId="routes--app-schedule-tsx-button-1425-20"
                       type="button"
                       onClick={() => setShowAllWarnings(v => !v)}
                       className="text-warning/80 underline underline-offset-2 dark:text-warning/80"
                     >
                       {showAllWarnings ? 'Show fewer' : `Show all ${warnings.length}`}
-                    </button>
-                  </li>
+                    </VisualElement>
+                  </VisualElement>
                 )}
-              </ul>
-              <p className="mt-1 text-xs text-warning/70 dark:text-warning/70">
+              </VisualElement>
+              <VisualElement as="p" visualId="routes--app-schedule-tsx-p-1435-14" className="mt-1 text-xs text-warning/70 dark:text-warning/70">
                 Saved anyway - this is a warning, not a block.
-              </p>
-            </div>
-            <button
+              </VisualElement>
+            </VisualElement>
+            <VisualElement as="button" visualId="routes--app-schedule-tsx-button-1439-12"
               type="button"
               onClick={() => setWarnings([])}
               aria-label="Dismiss rule warnings"
               className="rounded-full p-1 text-warning/70 hover:text-warning/70"
             >
               <X className="h-3.5 w-3.5" />
-            </button>
-          </div>
-        </div>
+            </VisualElement>
+          </VisualElement>
+        </VisualElement>
       )}
 
-      <div className="mb-2 flex flex-col gap-1.5">
-        <ScheduleHealth
+      <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1451-6" className="mb-2 flex flex-col gap-1.5">
+        <VisualScope visualId="routes--app-schedule-tsx-ScheduleHealth-1452-8"><ScheduleHealth
           checks={checks}
           active={checkFilter}
           onPick={kind => {
             setCheckFilter(kind);
             setIssueIndex(0);
           }}
-        />
+        /></VisualScope>
         {checkFilter && visibleChecks.length > 0 && (
-          <IssueNavigator
+          <VisualScope visualId="routes--app-schedule-tsx-IssueNavigator-1461-10"><IssueNavigator
             checks={visibleChecks}
             index={Math.min(issueIndex, visibleChecks.length - 1)}
             onStep={delta => setIssueIndex(i => (i + delta + visibleChecks.length) % visibleChecks.length)}
             onJump={jumpToCheck}
             onClose={() => setCheckFilter(null)}
-          />
+          /></VisualScope>
         )}
         {visibleChecks.length === 0 && checkFilter && (
-          <p className="text-xs text-muted-foreground">No {checkFilter} issues this week.</p>
+          <VisualElement as="p" visualId="routes--app-schedule-tsx-p-1470-10" className="text-xs text-muted-foreground">No {checkFilter} issues this week.</VisualElement>
         )}
-      </div>
+      </VisualElement>
 
       {/* The day header is a second table pinned to the page, mirroring the body's horizontal scroll.
           One table cannot do it: `sticky` inside a horizontal `overflow-auto` box can only stick to that
           box, and that box never scrolls vertically, so the header had nothing to hold on to. */}
-      <div
+      <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1477-6"
         className={cn(
           'rounded-lg border border-border bg-card',
           full && 'fixed inset-0 z-[45] overflow-auto rounded-none bg-background p-2',
         )}
       >
-        <div className={cn('sticky z-30 will-change-transform', full ? 'top-0' : 'top-14 lg:top-0')} aria-hidden="true">
-          <div ref={headScrollRef} className="overflow-hidden rounded-t-lg border-b border-border bg-card">
-            <table className="table-fixed border-collapse text-xs" style={{ width: nameW + days.length * dayW }}>
-              <colgroup>
-                <col style={{ width: nameW }} />
+        <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1483-8" className={cn('sticky z-30 will-change-transform', full ? 'top-0' : 'top-14 lg:top-0')} aria-hidden="true">
+          <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1484-10" ref={headScrollRef} className="overflow-hidden rounded-t-lg border-b border-border bg-card">
+            <VisualElement as="table" visualId="routes--app-schedule-tsx-table-1485-12" className="table-fixed border-collapse text-xs" style={{ width: nameW + days.length * dayW }}>
+              <VisualElement as="colgroup" visualId="routes--app-schedule-tsx-colgroup-1486-14">
+                <VisualElement as="col" visualId="routes--app-schedule-tsx-col-1487-16" style={{ width: nameW }} />
                 {days.map(d => (
-                  <col key={d} style={{ width: dayW }} />
+                  <VisualElement as="col" visualId="routes--app-schedule-tsx-col-1489-18" visualInstance={d} key={d} style={{ width: dayW }} />
                 ))}
-              </colgroup>
-              <thead className="bg-card">
-                <tr>
-                  <th
+              </VisualElement>
+              <VisualElement as="thead" visualId="routes--app-schedule-tsx-thead-1492-14" className="bg-card">
+                <VisualElement as="tr" visualId="routes--app-schedule-tsx-tr-1493-16">
+                  <VisualElement as="th" visualId="routes--app-schedule-tsx-th-1494-18"
                     className={cn(
                       'sticky left-0 z-30 border-r border-border bg-card text-left font-semibold',
                       compact ? 'px-1.5 py-1.5' : 'px-2.5 py-2',
                     )}
                   >
                     Name
-                  </th>
+                  </VisualElement>
                   {days.map(d => {
                     const isToday = d === today;
                     return (
-                      <th
+                      <VisualElement as="th" visualId="routes--app-schedule-tsx-th-1505-22" visualInstance={d}
                         key={d}
                         ref={isToday ? todayThRef : undefined}
                         className={cn(
@@ -1513,7 +1514,7 @@ function ScheduleBody({
                           isToday && 'bg-primary text-primary-foreground',
                         )}
                       >
-                        <div
+                        <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1516-24"
                           className={cn(
                             'whitespace-nowrap font-normal',
                             compact ? 'text-[10px] tracking-tight' : 'text-xs',
@@ -1525,51 +1526,51 @@ function ScheduleBody({
                           )}
                         >
                           {isToday ? 'TODAY' : DOW[dow(d)]}
-                        </div>
-                        <div
+                        </VisualElement>
+                        <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1529-24"
                           className={cn(
                             'font-mono text-xs tabular-nums',
                             isWeekend(d) && !isToday && 'font-bold text-danger dark:text-danger',
                           )}
                         >
                           {Number(d.slice(8))}
-                        </div>
-                      </th>
+                        </VisualElement>
+                      </VisualElement>
                     );
                   })}
-                </tr>
-              </thead>
-            </table>
-          </div>
-        </div>
-        <div ref={tableScrollRef} onScroll={syncHeadScroll} className="overflow-x-auto rounded-b-lg">
-          <table className="table-fixed border-collapse text-xs" style={{ width: nameW + days.length * dayW }}>
-            <colgroup>
-              <col style={{ width: nameW }} />
+                </VisualElement>
+              </VisualElement>
+            </VisualElement>
+          </VisualElement>
+        </VisualElement>
+        <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1545-8" ref={tableScrollRef} onScroll={syncHeadScroll} className="overflow-x-auto rounded-b-lg">
+          <VisualElement as="table" visualId="routes--app-schedule-tsx-table-1546-10" className="table-fixed border-collapse text-xs" style={{ width: nameW + days.length * dayW }}>
+            <VisualElement as="colgroup" visualId="routes--app-schedule-tsx-colgroup-1547-12">
+              <VisualElement as="col" visualId="routes--app-schedule-tsx-col-1548-14" style={{ width: nameW }} />
               {days.map(d => (
-                <col key={d} style={{ width: dayW }} />
+                <VisualElement as="col" visualId="routes--app-schedule-tsx-col-1550-16" visualInstance={d} key={d} style={{ width: dayW }} />
               ))}
-            </colgroup>
-            <thead className="sr-only">
-              <tr>
-                <th scope="col">Name</th>
+            </VisualElement>
+            <VisualElement as="thead" visualId="routes--app-schedule-tsx-thead-1553-12" className="sr-only">
+              <VisualElement as="tr" visualId="routes--app-schedule-tsx-tr-1554-14">
+                <VisualElement as="th" visualId="routes--app-schedule-tsx-th-1555-16" scope="col">Name</VisualElement>
                 {days.map(d => (
-                  <th key={d} scope="col">
+                  <VisualElement as="th" visualId="routes--app-schedule-tsx-th-1557-18" visualInstance={d} key={d} scope="col">
                     {shortDate(d)}
-                  </th>
+                  </VisualElement>
                 ))}
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td className="sticky left-0 z-10 border-b border-r border-border bg-muted px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
+              </VisualElement>
+            </VisualElement>
+            <VisualElement as="tbody" visualId="routes--app-schedule-tsx-tbody-1563-12">
+              <VisualElement as="tr" visualId="routes--app-schedule-tsx-tr-1564-14">
+                <VisualElement as="td" visualId="routes--app-schedule-tsx-td-1565-16" className="sticky left-0 z-10 border-b border-r border-border bg-muted px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
                   Cover
-                </td>
+                </VisualElement>
                 {days.map(d => {
                   const b = rota.brief(d);
                   return (
-                    <td key={d} className="border-b border-border p-0.5">
-                      <button
+                    <VisualElement as="td" visualId="routes--app-schedule-tsx-td-1571-20" visualInstance={d} key={d} className="border-b border-border p-0.5">
+                      <VisualElement as="button" visualId="routes--app-schedule-tsx-button-1572-22"
                         type="button"
                         onClick={() => setPanel(`date:${d}`)}
                         title={`${shortDate(d)} - ${b.onDuty} on duty, ${b.target} needed${b.tooFewManagers ? ', no manager' : ''}`}
@@ -1583,20 +1584,20 @@ function ScheduleBody({
                         )}
                       >
                         {b.onDuty}/{b.target}
-                      </button>
-                    </td>
+                      </VisualElement>
+                    </VisualElement>
                   );
                 })}
-              </tr>
+              </VisualElement>
               {segments.length === 0 ? (
-                <tr>
-                  <td colSpan={days.length + 1} className="px-6 py-8 text-center text-xs text-muted-foreground">
+                <VisualElement as="tr" visualId="routes--app-schedule-tsx-tr-1592-16">
+                  <VisualElement as="td" visualId="routes--app-schedule-tsx-td-1593-18" colSpan={days.length + 1} className="px-6 py-8 text-center text-xs text-muted-foreground">
                     No staff match the current filters.
-                  </td>
-                </tr>
+                  </VisualElement>
+                </VisualElement>
               ) : (
                 segments.map(seg => (
-                  <DeptRows
+                  <VisualScope visualId="routes--app-schedule-tsx-DeptRows-1599-18" key={seg.key} visualInstance={seg.key}><DeptRows
                     key={seg.key}
                     dept={seg.label}
                     staff={seg.staff}
@@ -1627,30 +1628,30 @@ function ScheduleBody({
                     }
                     onOpenPerson={id => setPanel(`person:${id}`)}
                     onSelectWeek={selectWeekFor}
-                  />
+                  /></VisualScope>
                 ))
               )}
-              <FooterRows rota={rota} days={days} today={today} />
-            </tbody>
-          </table>
-        </div>
-      </div>
+              <VisualScope visualId="routes--app-schedule-tsx-FooterRows-1633-14"><FooterRows rota={rota} days={days} today={today} /></VisualScope>
+            </VisualElement>
+          </VisualElement>
+        </VisualElement>
+      </VisualElement>
 
       {selRect && (selRect.r0 !== selRect.r1 || selRect.c0 !== selRect.c1) && (
-        <div className="sticky bottom-2 z-30 mx-auto mt-2 flex w-fit max-w-full items-center gap-1 overflow-x-auto rounded-full border border-border bg-card px-2 py-1 text-xs">
-          <span className="shrink-0 font-semibold tabular-nums">
+        <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1640-8" className="sticky bottom-2 z-30 mx-auto mt-2 flex w-fit max-w-full items-center gap-1 overflow-x-auto rounded-full border border-border bg-card px-2 py-1 text-xs">
+          <VisualElement as="span" visualId="routes--app-schedule-tsx-span-1641-10" className="shrink-0 font-semibold tabular-nums">
             {(selRect.r1 - selRect.r0 + 1) * (selRect.c1 - selRect.c0 + 1)} cells
-          </span>
+          </VisualElement>
           <Popover>
             <PopoverTrigger asChild>
-              <Button variant="outline" size="sm" className="h-8 shrink-0" disabled={locked}>
+              <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-1646-14" variant="outline" size="sm" className="h-8 shrink-0" disabled={locked}>
                 Assign
-              </Button>
+              </VisualElement>
             </PopoverTrigger>
             <PopoverContent className="w-56 rounded-lg border-border p-1.5" align="start">
-              <div className="grid grid-cols-2 gap-1">
+              <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1651-14" className="grid grid-cols-2 gap-1">
                 {rota.data.codes.map(sc => (
-                  <button
+                  <VisualElement as="button" visualId="routes--app-schedule-tsx-button-1653-18" visualInstance={sc.id}
                     key={sc.id}
                     type="button"
                     onClick={() => assignSelection(sc.code)}
@@ -1658,15 +1659,15 @@ function ScheduleBody({
                     style={{ backgroundColor: sc.colorHex }}
                   >
                     {sc.code}
-                  </button>
+                  </VisualElement>
                 ))}
-              </div>
+              </VisualElement>
             </PopoverContent>
           </Popover>
-          <Button variant="ghost" size="sm" className="h-8 shrink-0" onClick={copySelection}>
+          <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-1666-10" variant="ghost" size="sm" className="h-8 shrink-0" onClick={copySelection}>
             Copy
-          </Button>
-          <Button
+          </VisualElement>
+          <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-1669-10"
             variant="ghost"
             size="sm"
             className="h-8 shrink-0"
@@ -1674,11 +1675,11 @@ function ScheduleBody({
             disabled={locked || !clipboardRef.current}
           >
             Paste
-          </Button>
-          <Button variant="ghost" size="sm" className="h-8 shrink-0" onClick={clearSelection} disabled={locked}>
+          </VisualElement>
+          <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-1678-10" variant="ghost" size="sm" className="h-8 shrink-0" onClick={clearSelection} disabled={locked}>
             Clear
-          </Button>
-          <Button
+          </VisualElement>
+          <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-1681-10"
             variant="ghost"
             size="icon"
             className="h-8 w-8 shrink-0"
@@ -1689,18 +1690,18 @@ function ScheduleBody({
             }}
           >
             <X className="h-4 w-4" />
-          </Button>
-        </div>
+          </VisualElement>
+        </VisualElement>
       )}
 
-      <CoverGaps rota={rota} days={days} onFill={setCode} />
+      <VisualScope visualId="routes--app-schedule-tsx-CoverGaps-1696-6"><CoverGaps rota={rota} days={days} onFill={setCode} /></VisualScope>
 
       {panel.startsWith('date:') && (
-        <CoveragePanel rota={rota} date={panel.slice(5)} days={days} onClose={() => setPanel('')} />
+        <VisualScope visualId="routes--app-schedule-tsx-CoveragePanel-1699-8"><CoveragePanel rota={rota} date={panel.slice(5)} days={days} onClose={() => setPanel('')} /></VisualScope>
       )}
-      {panelStaff && <PersonPanel rota={rota} staff={panelStaff} ym={ym} onClose={() => setPanel('')} />}
+      {panelStaff && <VisualScope visualId="routes--app-schedule-tsx-PersonPanel-1701-21"><PersonPanel rota={rota} staff={panelStaff} ym={ym} onClose={() => setPanel('')} /></VisualScope>}
 
-      <CopyWeekDialog
+      <VisualScope visualId="routes--app-schedule-tsx-CopyWeekDialog-1703-6"><CopyWeekDialog
         open={copyWeekOpen}
         onClose={() => setCopyWeekOpen(false)}
         ym={ym}
@@ -1719,8 +1720,8 @@ function ScheduleBody({
             : []
         }
         onApply={applyBatch}
-      />
-    </div>
+      /></VisualScope>
+    </VisualElement>
   );
 }
 
@@ -1734,20 +1735,20 @@ function Legend() {
     { swatch: 'bg-primary/15 border border-primary/50', label: 'Today' },
   ];
   return (
-    <div className="mb-3 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+    <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1737-4" className="mb-3 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
       {items.map(item => (
-        <span key={item.label} className="flex items-center gap-1.5">
+        <VisualElement as="span" visualId="routes--app-schedule-tsx-span-1739-8" visualInstance={item.label} key={item.label} className="flex items-center gap-1.5">
           {item.glyph ? (
-            <span className={cn('rounded-[3px] bg-white px-1 text-xs font-bold leading-[14px] shadow-sm', item.tone)}>
+            <VisualElement as="span" visualId="routes--app-schedule-tsx-span-1741-12" className={cn('rounded-[3px] bg-white px-1 text-xs font-bold leading-[14px] shadow-sm', item.tone)}>
               {item.glyph}
-            </span>
+            </VisualElement>
           ) : (
-            <span className={cn('inline-block h-3.5 w-5 rounded-md', item.swatch)} />
+            <VisualElement as="span" visualId="routes--app-schedule-tsx-span-1745-12" className={cn('inline-block h-3.5 w-5 rounded-md', item.swatch)} />
           )}
           {item.label}
-        </span>
+        </VisualElement>
       ))}
-    </div>
+    </VisualElement>
   );
 }
 
@@ -1781,7 +1782,7 @@ function FilterSheetButton({
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button
+        <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-1784-8"
           type="button"
           variant="outline"
           aria-pressed={active.length > 0}
@@ -1798,34 +1799,34 @@ function FilterSheetButton({
         >
           <SlidersHorizontal className="h-4 w-4" />
           {active.length > 0 && (
-            <span
+            <VisualElement as="span" visualId="routes--app-schedule-tsx-span-1801-12"
               aria-hidden
               className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-primary ring-1 ring-black/30"
             />
           )}
-        </Button>
+        </VisualElement>
       </SheetTrigger>
       <SheetContent side="bottom" className="rounded-t-2xl pb-safe">
         <SheetHeader className="text-left">
           <SheetTitle className="text-sm font-semibold">Filters</SheetTitle>
         </SheetHeader>
-        <div className="space-y-4">
-          <div>
-            <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+        <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1812-8" className="space-y-4">
+          <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1813-10">
+            <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1814-12" className="mb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
               Department
-            </div>
-            <OptionTiles
+            </VisualElement>
+            <VisualScope visualId="routes--app-schedule-tsx-OptionTiles-1817-12"><OptionTiles
               ariaLabel="Filter by department"
               value={filter}
               onChange={onFilter}
               options={DEPT_GROUP_FILTERS.map(d => ({ value: d, label: d === 'All' ? 'Everyone' : d }))}
-            />
-          </div>
-          <div>
-            <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+            /></VisualScope>
+          </VisualElement>
+          <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1824-10">
+            <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1825-12" className="mb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
               Part of day
-            </div>
-            <OptionTiles
+            </VisualElement>
+            <VisualScope visualId="routes--app-schedule-tsx-OptionTiles-1828-12"><OptionTiles
               ariaLabel="Filter by part of day"
               columns={3}
               value={section as 'All' | 'Opening' | 'Closing'}
@@ -1835,10 +1836,10 @@ function FilterSheetButton({
                 { value: 'Opening', label: 'Opening' },
                 { value: 'Closing', label: 'Closing' },
               ]}
-            />
-          </div>
+            /></VisualScope>
+          </VisualElement>
           {hasFilters && (
-            <Button
+            <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-1841-12"
               variant="ghost"
               onClick={() => {
                 onReset();
@@ -1847,9 +1848,9 @@ function FilterSheetButton({
               className="h-11 w-full rounded-full text-xs font-normal text-primary"
             >
               Reset ({shown}/{total})
-            </Button>
+            </VisualElement>
           )}
-        </div>
+        </VisualElement>
       </SheetContent>
     </Sheet>
   );
@@ -1868,7 +1869,7 @@ function IssuesButton({
   dark?: boolean;
 }) {
   return (
-    <Button
+    <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-1871-4"
       type="button"
       variant="outline"
       aria-pressed={issuesOnly}
@@ -1895,17 +1896,17 @@ function IssuesButton({
       <AlertTriangle
         className={cn('h-4 w-4 shrink-0', dark ? (flaggedCount > 0 ? 'text-warning' : 'text-white/70') : 'sm:mr-1')}
       />
-      <span className="hidden sm:inline">Issues only</span>
-      <span className="hidden font-mono tabular-nums sm:inline">({flaggedCount})</span>
+      <VisualElement as="span" visualId="routes--app-schedule-tsx-span-1898-6" className="hidden sm:inline">Issues only</VisualElement>
+      <VisualElement as="span" visualId="routes--app-schedule-tsx-span-1899-6" className="hidden font-mono tabular-nums sm:inline">({flaggedCount})</VisualElement>
       {flaggedCount > 0 && (
-        <span
+        <VisualElement as="span" visualId="routes--app-schedule-tsx-span-1901-8"
           aria-hidden
           className="absolute -right-0.5 -top-0.5 rounded-[3px] bg-destructive px-1 text-[9px] font-semibold leading-[12px] text-destructive-foreground sm:hidden"
         >
           {flaggedCount}
-        </span>
+        </VisualElement>
       )}
-    </Button>
+    </VisualElement>
   );
 }
 
@@ -1940,36 +1941,36 @@ function FilterRow({
   hasFilters: boolean;
   onReset: () => void;
 }) {
-  const issues = <IssuesButton issuesOnly={issuesOnly} onIssues={onIssues} flaggedCount={flaggedCount} />;
+  const issues = <VisualScope visualId="routes--app-schedule-tsx-IssuesButton-1943-17"><IssuesButton issuesOnly={issuesOnly} onIssues={onIssues} flaggedCount={flaggedCount} /></VisualScope>;
 
   const selectors = (
     <>
-      <DeptGroupTabs value={filter} onChange={onFilter} />
-      <SectionFilter value={section} onChange={onSection} />
+      <VisualScope visualId="routes--app-schedule-tsx-DeptGroupTabs-1947-6"><DeptGroupTabs value={filter} onChange={onFilter} /></VisualScope>
+      <VisualScope visualId="routes--app-schedule-tsx-SectionFilter-1948-6"><SectionFilter value={section} onChange={onSection} /></VisualScope>
     </>
   );
 
   const reset = hasFilters ? (
-    <Button
+    <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-1953-4"
       type="button"
       variant="ghost"
       onClick={onReset}
       className="h-10 shrink-0 rounded-full px-3 text-xs font-normal text-primary hover:bg-primary/5 sm:h-9"
     >
       Reset ({shown}/{total})
-    </Button>
+    </VisualElement>
   ) : null;
 
   // Both controls live in the black header on a phone; nothing is left for this row.
   if (compact) return null;
 
   return (
-    <div className="mb-3.5 flex flex-wrap items-center gap-2 rounded-lg border border-border bg-card p-2">
+    <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1967-4" className="mb-3.5 flex flex-wrap items-center gap-2 rounded-lg border border-border bg-card p-2">
       {selectors}
-      <SearchInput value={q} onChange={onQ} placeholder="Search name, role, skill…" />
+      <VisualScope visualId="routes--app-schedule-tsx-SearchInput-1969-6"><SearchInput value={q} onChange={onQ} placeholder="Search name, role, skill…" /></VisualScope>
       {issues}
       {reset}
-    </div>
+    </VisualElement>
   );
 }
 
@@ -2008,14 +2009,14 @@ function ScheduleMenu({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button
+        <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-2011-8"
           variant="outline"
           aria-label="Schedule options"
           title="Undo, copy week, shift-code format, warnings"
           className="h-11 sm:h-9 w-11 sm:w-9 rounded-full border-border px-0 text-muted-foreground"
         >
           <MoreHorizontal className="h-4 w-4" />
-        </Button>
+        </VisualElement>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-60">
         {onSearch && (
@@ -2068,7 +2069,7 @@ function RangeNav({
 }) {
   const touchStart = useRef<{ x: number; y: number; t: number } | null>(null);
   return (
-    <div
+    <VisualElement as="div" visualId="routes--app-schedule-tsx-div-2071-4"
       className={cn(
         'flex h-11 items-center rounded-full border border-border bg-card px-0.5 sm:h-9',
         full && 'w-full [touch-action:pan-y]',
@@ -2095,7 +2096,7 @@ function RangeNav({
           : undefined
       }
     >
-      <Button
+      <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-2098-6"
         variant="ghost"
         size="icon"
         className="h-10 w-10 rounded-full sm:h-9 sm:w-9"
@@ -2103,16 +2104,16 @@ function RangeNav({
         aria-label="Previous"
       >
         <ChevronLeft className="h-3.5 w-3.5" />
-      </Button>
-      <span
+      </VisualElement>
+      <VisualElement as="span" visualId="routes--app-schedule-tsx-span-2107-6"
         className={cn(
           'whitespace-nowrap px-1 text-center text-xs font-semibold tracking-[-0.014em]',
           full ? 'flex-1' : 'min-w-[104px] sm:min-w-[118px]',
         )}
       >
         {label}
-      </span>
-      <Button
+      </VisualElement>
+      <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-2115-6"
         variant="ghost"
         size="icon"
         className="h-10 w-10 rounded-full sm:h-9 sm:w-9"
@@ -2120,8 +2121,8 @@ function RangeNav({
         aria-label="Next"
       >
         <ChevronRight className="h-3.5 w-3.5" />
-      </Button>
-    </div>
+      </VisualElement>
+    </VisualElement>
   );
 }
 
@@ -2141,7 +2142,7 @@ function NameButton({ person, onOpen, onSelectWeek }: { person: Staff; onOpen: (
     origin.current = null;
   };
   return (
-    <button
+    <VisualElement as="button" visualId="routes--app-schedule-tsx-button-2144-4"
       type="button"
       title={`${person.name} - tap for the month, hold for the week`}
       className="max-w-full truncate text-left underline-offset-2 hover:text-primary hover:underline"
@@ -2174,7 +2175,7 @@ function NameButton({ person, onOpen, onSelectWeek }: { person: Staff; onOpen: (
       }}
     >
       {person.name}
-    </button>
+    </VisualElement>
   );
 }
 
@@ -2229,9 +2230,9 @@ function DeptRows({
 }) {
   return (
     <>
-      <tr>
-        <td colSpan={days.length + 1} className="bg-muted p-0">
-          <button
+      <VisualElement as="tr" visualId="routes--app-schedule-tsx-tr-2232-6">
+        <VisualElement as="td" visualId="routes--app-schedule-tsx-td-2233-8" colSpan={days.length + 1} className="bg-muted p-0">
+          <VisualElement as="button" visualId="routes--app-schedule-tsx-button-2234-10"
             type="button"
             onClick={onToggle}
             aria-expanded={!collapsed}
@@ -2239,33 +2240,33 @@ function DeptRows({
           >
             <ChevronDown className={cn('h-3 w-3 shrink-0 transition-transform', collapsed && '-rotate-90')} />
             {dept} ({staff.length})
-          </button>
-        </td>
-      </tr>
+          </VisualElement>
+        </VisualElement>
+      </VisualElement>
       {!collapsed &&
         staff.map(s => (
-          <tr key={s.id} className="hover:bg-muted/30">
-            <td
+          <VisualElement as="tr" visualId="routes--app-schedule-tsx-tr-2247-10" visualInstance={s.id} key={s.id} className="hover:bg-muted/30">
+            <VisualElement as="td" visualId="routes--app-schedule-tsx-td-2248-12"
               className={cn(
                 'sticky left-0 z-10 border-b border-r border-border bg-card py-1 font-semibold',
                 narrow ? 'px-1.5' : 'px-2.5',
               )}
             >
-              <NameButton person={s} onOpen={() => onOpenPerson(s.id)} onSelectWeek={() => onSelectWeek(s.id)} />
+              <VisualScope visualId="routes--app-schedule-tsx-NameButton-2254-14"><NameButton person={s} onOpen={() => onOpenPerson(s.id)} onSelectWeek={() => onSelectWeek(s.id)} /></VisualScope>
               {(s.isManager || s.isPic) && (
-                <span className="ml-0.5 align-[2px] text-[7px] font-normal uppercase leading-none tracking-wide text-primary">
+                <VisualElement as="span" visualId="routes--app-schedule-tsx-span-2256-16" className="ml-0.5 align-[2px] text-[7px] font-normal uppercase leading-none tracking-wide text-primary">
                   {s.isManager ? 'MGR' : 'PIC'}
-                </span>
+                </VisualElement>
               )}
               {weekCount(s.id) !== undefined && (
-                <span
+                <VisualElement as="span" visualId="routes--app-schedule-tsx-span-2261-16"
                   className="ml-0.5 align-[2px] text-[7px] font-normal tabular-nums leading-none text-muted-foreground"
                   title={`${weekCount(s.id)} of ${s.weeklyCapDays} working days that week`}
                 >
                   {weekCount(s.id)}/{s.weeklyCapDays}
-                </span>
+                </VisualElement>
               )}
-            </td>
+            </VisualElement>
             {days.map(d => (
               <Cell
                 key={d}
@@ -2290,7 +2291,7 @@ function DeptRows({
                 locked={locked}
               />
             ))}
-          </tr>
+          </VisualElement>
         ))}
     </>
   );
@@ -2390,7 +2391,7 @@ function CellView(props: CellProps) {
     <>
       {code ? formatShiftText(code, format) : null}
       {glyph && (
-        <span
+        <VisualElement as="span" visualId="routes--app-schedule-tsx-span-2393-8"
           aria-hidden
           className={cn(
             'absolute -right-0.5 -top-0.5 rounded-[3px] bg-white px-0.5 text-[10px] font-bold leading-[12px] shadow-sm',
@@ -2398,7 +2399,7 @@ function CellView(props: CellProps) {
           )}
         >
           {glyph.char}
-        </span>
+        </VisualElement>
       )}
     </>
   );
@@ -2411,7 +2412,7 @@ function CellView(props: CellProps) {
   );
 
   return (
-    <td className={tdClass}>
+    <VisualElement as="td" visualId="routes--app-schedule-tsx-td-2414-4" className={tdClass}>
       <Popover
         open={open}
         onOpenChange={v => {
@@ -2423,7 +2424,7 @@ function CellView(props: CellProps) {
         }}
       >
         <PopoverTrigger asChild>
-          <button
+          <VisualElement as="button" visualId="routes--app-schedule-tsx-button-2426-10"
             ref={el => register(key, el)}
             tabIndex={isActive ? 0 : -1}
             onFocus={() => onFocusCell(key)}
@@ -2457,7 +2458,7 @@ function CellView(props: CellProps) {
             style={cellStyle}
           >
             {body}
-          </button>
+          </VisualElement>
         </PopoverTrigger>
         <PopoverContent
           className="w-[min(17rem,calc(100vw-1rem))] rounded-lg border-border p-2"
@@ -2465,7 +2466,7 @@ function CellView(props: CellProps) {
           sideOffset={4}
           collisionPadding={8}
         >
-          <ShiftChoices
+          <VisualScope visualId="routes--app-schedule-tsx-ShiftChoices-2468-10"><ShiftChoices
             rota={rota}
             staff={staff}
             date={date}
@@ -2473,11 +2474,11 @@ function CellView(props: CellProps) {
               onSet(staff.id, date, next);
               setOpen(false);
             }}
-          />
+          /></VisualScope>
         </PopoverContent>
       </Popover>
       {hasFillHandle && (
-        <span
+        <VisualElement as="span" visualId="routes--app-schedule-tsx-span-2480-8"
           role="separator"
           aria-label="Drag to fill from the selection"
           onPointerDown={e => {
@@ -2487,10 +2488,10 @@ function CellView(props: CellProps) {
           }}
           className="absolute -right-0.5 -bottom-0.5 z-10 flex h-3 w-3 cursor-crosshair items-center justify-center"
         >
-          <span className="h-1.5 w-1.5 rounded-[1px] border border-background bg-primary shadow-sm" />
-        </span>
+          <VisualElement as="span" visualId="routes--app-schedule-tsx-span-2490-10" className="h-1.5 w-1.5 rounded-[1px] border border-background bg-primary shadow-sm" />
+        </VisualElement>
       )}
-    </td>
+    </VisualElement>
   );
 }
 
@@ -2620,10 +2621,10 @@ function CopyWeekDialog({
           </DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-3 text-xs">
-          <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1">
-              <Label className="text-xs font-semibold">Copy from (Source week)</Label>
+        <VisualElement as="div" visualId="routes--app-schedule-tsx-div-2623-8" className="space-y-3 text-xs">
+          <VisualElement as="div" visualId="routes--app-schedule-tsx-div-2624-10" className="grid grid-cols-2 gap-3">
+            <VisualElement as="div" visualId="routes--app-schedule-tsx-div-2625-12" className="space-y-1">
+              <VisualElement as={Label} visualId="routes--app-schedule-tsx-Label-2626-14" className="text-xs font-semibold">Copy from (Source week)</VisualElement>
               <Select value={sourceWeek} onValueChange={setSourceWeek}>
                 <SelectTrigger className="h-9 rounded-full text-xs">
                   <SelectValue />
@@ -2636,10 +2637,10 @@ function CopyWeekDialog({
                   ))}
                 </SelectContent>
               </Select>
-            </div>
+            </VisualElement>
 
-            <div className="space-y-1">
-              <Label className="text-xs font-semibold">Paste into (Target week)</Label>
+            <VisualElement as="div" visualId="routes--app-schedule-tsx-div-2641-12" className="space-y-1">
+              <VisualElement as={Label} visualId="routes--app-schedule-tsx-Label-2642-14" className="text-xs font-semibold">Paste into (Target week)</VisualElement>
               <Select value={targetWeek} onValueChange={setTargetWeek}>
                 <SelectTrigger className="h-9 rounded-full text-xs">
                   <SelectValue />
@@ -2654,13 +2655,13 @@ function CopyWeekDialog({
                     ))}
                 </SelectContent>
               </Select>
-            </div>
-          </div>
+            </VisualElement>
+          </VisualElement>
 
-          <div className="space-y-2 rounded-lg border border-border bg-background/60 p-3">
-            <div className="space-y-1">
-              <Label className="text-xs font-semibold">Staff</Label>
-              <Segmented
+          <VisualElement as="div" visualId="routes--app-schedule-tsx-div-2660-10" className="space-y-2 rounded-lg border border-border bg-background/60 p-3">
+            <VisualElement as="div" visualId="routes--app-schedule-tsx-div-2661-12" className="space-y-1">
+              <VisualElement as={Label} visualId="routes--app-schedule-tsx-Label-2662-14" className="text-xs font-semibold">Staff</VisualElement>
+              <VisualScope visualId="routes--app-schedule-tsx-Segmented-2663-14"><Segmented
                 options={[
                   { value: 'filtered', label: `Filtered (${visibleStaff.length})` },
                   { value: 'all', label: `All (${rota.staff.length})` },
@@ -2669,72 +2670,72 @@ function CopyWeekDialog({
                 value={scope}
                 onChange={v => setScope(v as 'filtered' | 'all' | 'selected')}
                 gap
-              />
-            </div>
-            <div className="flex items-center justify-between gap-2">
-              <Label htmlFor="copy-empty" className="cursor-pointer text-xs font-normal">
+              /></VisualScope>
+            </VisualElement>
+            <VisualElement as="div" visualId="routes--app-schedule-tsx-div-2674-12" className="flex items-center justify-between gap-2">
+              <VisualElement as={Label} visualId="routes--app-schedule-tsx-Label-2675-14" htmlFor="copy-empty" className="cursor-pointer text-xs font-normal">
                 Fill empty cells only (recommended)
-              </Label>
+              </VisualElement>
               <Switch id="copy-empty" checked={fillEmptyOnly} onCheckedChange={setFillEmptyOnly} />
-            </div>
-            <div className="flex items-center justify-between gap-2">
-              <Label htmlFor="copy-absences" className="cursor-pointer text-xs font-normal">
+            </VisualElement>
+            <VisualElement as="div" visualId="routes--app-schedule-tsx-div-2680-12" className="flex items-center justify-between gap-2">
+              <VisualElement as={Label} visualId="routes--app-schedule-tsx-Label-2681-14" htmlFor="copy-absences" className="cursor-pointer text-xs font-normal">
                 Preserve leave, sickness and staff absence blocks
-              </Label>
+              </VisualElement>
               <Switch id="copy-absences" checked={keepAbsences} onCheckedChange={setKeepAbsences} />
-            </div>
-            <div className="flex items-center justify-between gap-2">
-              <Label htmlFor="copy-skip-conflicts" className="cursor-pointer text-xs font-normal">
+            </VisualElement>
+            <VisualElement as="div" visualId="routes--app-schedule-tsx-div-2686-12" className="flex items-center justify-between gap-2">
+              <VisualElement as={Label} visualId="routes--app-schedule-tsx-Label-2687-14" htmlFor="copy-skip-conflicts" className="cursor-pointer text-xs font-normal">
                 Skip shifts that trigger rule conflicts
-              </Label>
+              </VisualElement>
               <Switch id="copy-skip-conflicts" checked={skipConflicts} onCheckedChange={setSkipConflicts} />
-            </div>
-          </div>
+            </VisualElement>
+          </VisualElement>
 
-          <div className="rounded-lg border border-border bg-card p-3">
-            <div className="flex items-center justify-between font-semibold">
-              <span>Ready to apply: {simulation.planned.length} shift cells</span>
-              <span className="flex items-center gap-2 text-xs font-normal text-muted-foreground">
+          <VisualElement as="div" visualId="routes--app-schedule-tsx-div-2694-10" className="rounded-lg border border-border bg-card p-3">
+            <VisualElement as="div" visualId="routes--app-schedule-tsx-div-2695-12" className="flex items-center justify-between font-semibold">
+              <VisualElement as="span" visualId="routes--app-schedule-tsx-span-2696-14">Ready to apply: {simulation.planned.length} shift cells</VisualElement>
+              <VisualElement as="span" visualId="routes--app-schedule-tsx-span-2697-14" className="flex items-center gap-2 text-xs font-normal text-muted-foreground">
                 {simulation.skippedAbsences > 0 && (
-                  <span>
+                  <VisualElement as="span" visualId="routes--app-schedule-tsx-span-2699-18">
                     {simulation.skippedAbsences} absence{simulation.skippedAbsences === 1 ? '' : 's'} preserved
-                  </span>
+                  </VisualElement>
                 )}
                 {simulation.keptExisting > 0 && (
-                  <span>
+                  <VisualElement as="span" visualId="routes--app-schedule-tsx-span-2704-18">
                     {simulation.keptExisting} existing cell{simulation.keptExisting === 1 ? '' : 's'} kept
-                  </span>
+                  </VisualElement>
                 )}
-              </span>
-            </div>
+              </VisualElement>
+            </VisualElement>
 
             {simulation.conflicts.length > 0 ? (
-              <div className="mt-2 max-h-28 space-y-1 overflow-y-auto rounded-lg bg-danger-subtle p-2 text-xs text-destructive">
-                <div className="font-semibold">
+              <VisualElement as="div" visualId="routes--app-schedule-tsx-div-2712-14" className="mt-2 max-h-28 space-y-1 overflow-y-auto rounded-lg bg-danger-subtle p-2 text-xs text-destructive">
+                <VisualElement as="div" visualId="routes--app-schedule-tsx-div-2713-16" className="font-semibold">
                   {simulation.conflicts.length} rule warning{simulation.conflicts.length === 1 ? '' : 's'}
                   {skipConflicts ? ' (will be skipped):' : ' (will be copied & flagged):'}
-                </div>
+                </VisualElement>
                 {simulation.conflicts.slice(0, 6).map((c, idx) => (
-                  <div key={idx}>
-                    · <span className="font-semibold">{c.staffName}</span> ({shortDate(c.date)} · {c.code}):{' '}
+                  <VisualElement as="div" visualId="routes--app-schedule-tsx-div-2718-18" visualInstance={idx} key={idx}>
+                    · <VisualElement as="span" visualId="routes--app-schedule-tsx-span-2719-22" className="font-semibold">{c.staffName}</VisualElement> ({shortDate(c.date)} · {c.code}):{' '}
                     {c.issues.join(', ')}
-                  </div>
+                  </VisualElement>
                 ))}
-                {simulation.conflicts.length > 6 && <div>· …and {simulation.conflicts.length - 6} more</div>}
-              </div>
+                {simulation.conflicts.length > 6 && <VisualElement as="div" visualId="routes--app-schedule-tsx-div-2723-52">· …and {simulation.conflicts.length - 6} more</VisualElement>}
+              </VisualElement>
             ) : (
-              <div className="mt-1 text-xs text-success">
+              <VisualElement as="div" visualId="routes--app-schedule-tsx-div-2726-14" className="mt-1 text-xs text-success">
                 All {simulation.planned.length} shifts pass rest, consecutive-day, weekly-cap, and MOD rules.
-              </div>
+              </VisualElement>
             )}
-          </div>
-        </div>
+          </VisualElement>
+        </VisualElement>
 
         <DialogFooter>
-          <Button variant="outline" className="h-9 rounded-full px-4 text-xs font-normal" onClick={onClose}>
+          <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-2734-10" variant="outline" className="h-9 rounded-full px-4 text-xs font-normal" onClick={onClose}>
             Cancel
-          </Button>
-          <Button
+          </VisualElement>
+          <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-2737-10"
             className="h-9 rounded-full px-4 text-xs font-normal"
             disabled={sourceWeek === targetWeek || simulation.planned.length === 0}
             title={
@@ -2747,7 +2748,7 @@ function CopyWeekDialog({
             onClick={handleConfirm}
           >
             Copy {simulation.planned.length} Shifts
-          </Button>
+          </VisualElement>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -2769,12 +2770,12 @@ function hintLocked() {
 function FooterRows({ rota, days, today }: { rota: Rota; days: string[]; today: string }) {
   const stats = days.map(d => rota.day(d));
   const row = (label: string, render: (s: (typeof stats)[number]) => React.ReactNode, strong = false) => (
-    <tr className={cn(strong && 'font-semibold')}>
-      <td className="sticky left-0 z-10 overflow-hidden text-ellipsis whitespace-nowrap border-b border-r border-border bg-muted px-2.5 py-1 text-xs font-semibold text-foreground">
+    <VisualElement as="tr" visualId="routes--app-schedule-tsx-tr-2772-4" className={cn(strong && 'font-semibold')}>
+      <VisualElement as="td" visualId="routes--app-schedule-tsx-td-2773-6" className="sticky left-0 z-10 overflow-hidden text-ellipsis whitespace-nowrap border-b border-r border-border bg-muted px-2.5 py-1 text-xs font-semibold text-foreground">
         {label}
-      </td>
+      </VisualElement>
       {stats.map(s => (
-        <td
+        <VisualElement as="td" visualId="routes--app-schedule-tsx-td-2777-8" visualInstance={s.date}
           key={s.date}
           className={cn(
             'border-b border-border px-1 py-1 text-center font-mono text-xs tabular-nums',
@@ -2782,33 +2783,33 @@ function FooterRows({ rota, days, today }: { rota: Rota; days: string[]; today: 
           )}
         >
           {render(s)}
-        </td>
+        </VisualElement>
       ))}
-    </tr>
+    </VisualElement>
   );
   return (
     <>
-      <tr>
-        <td
+      <VisualElement as="tr" visualId="routes--app-schedule-tsx-tr-2791-6">
+        <VisualElement as="td" visualId="routes--app-schedule-tsx-td-2792-8"
           colSpan={days.length + 1}
           className={cn('bg-muted/95 px-2.5 py-1 text-xs font-semibold uppercase tracking-widest text-muted-foreground')}
         >
-          <span className="sticky left-2.5 inline-block">Daily headcount</span>
-        </td>
-      </tr>
+          <VisualElement as="span" visualId="routes--app-schedule-tsx-span-2796-10" className="sticky left-2.5 inline-block">Daily headcount</VisualElement>
+        </VisualElement>
+      </VisualElement>
       {DEPARTMENTS.map(dep => row(dep, s => s.byDept[dep] ?? 0))}
       {row('On duty', s => s.onDuty, true)}
       {row('Mgr + PIC', s => s.managersAndPics)}
       {row('MOD', s => (
-        <span className={cn(s.tooFewManagers && 'font-semibold text-destructive')}>{s.mod.join(', ') || '—'}</span>
+        <VisualElement as="span" visualId="routes--app-schedule-tsx-span-2803-8" className={cn(s.tooFewManagers && 'font-semibold text-destructive')}>{s.mod.join(', ') || '—'}</VisualElement>
       ))}
       {row('Target', s => s.target)}
       {row(
         'Gap',
         s => (
-          <span className={cn(s.gap < 0 ? 'font-semibold text-destructive' : 'text-success')}>
+          <VisualElement as="span" visualId="routes--app-schedule-tsx-span-2809-10" className={cn(s.gap < 0 ? 'font-semibold text-destructive' : 'text-success')}>
             {s.gap > 0 ? `+${s.gap}` : s.gap}
-          </span>
+          </VisualElement>
         ),
         true,
       )}
@@ -2847,32 +2848,32 @@ function CoverGaps({
   };
 
   return (
-    <div className="mb-3.5 rounded-lg border border-border bg-card p-3">
-      <button onClick={() => setOpen(o => !o)} className="text-xs font-semibold uppercase tracking-wider text-destructive">
+    <VisualElement as="div" visualId="routes--app-schedule-tsx-div-2850-4" className="mb-3.5 rounded-lg border border-border bg-card p-3">
+      <VisualElement as="button" visualId="routes--app-schedule-tsx-button-2851-6" onClick={() => setOpen(o => !o)} className="text-xs font-semibold uppercase tracking-wider text-destructive">
         Cover gap finder · {short.length} day{short.length === 1 ? '' : 's'} short
         {unplanned.length > 0 && ` · ${unplanned.length} not rostered`} {open ? '▴' : '▾'}
-      </button>
+      </VisualElement>
       {open && (
         <>
           {short.length > 0 && (
-            <div className="mt-2 grid gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
+            <VisualElement as="div" visualId="routes--app-schedule-tsx-div-2858-12" className="mt-2 grid gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
               {short.map(g => {
                 const sug = pick(g.date, g.tooFewManagers && !g.belowTarget);
                 return (
-                  <div
+                  <VisualElement as="div" visualId="routes--app-schedule-tsx-div-2862-18" visualInstance={g.date}
                     key={g.date}
                     className="flex items-center justify-between gap-2 rounded-lg border border-border bg-background/60 px-2.5 py-1.5 text-xs"
                   >
-                    <div>
-                      <div className="font-semibold">{shortDate(g.date)}</div>
-                      <div className="text-muted-foreground">
+                    <VisualElement as="div" visualId="routes--app-schedule-tsx-div-2866-20">
+                      <VisualElement as="div" visualId="routes--app-schedule-tsx-div-2867-22" className="font-semibold">{shortDate(g.date)}</VisualElement>
+                      <VisualElement as="div" visualId="routes--app-schedule-tsx-div-2868-22" className="text-muted-foreground">
                         {g.belowTarget && `${g.onDuty}/${g.target} on duty`}
                         {g.belowTarget && g.tooFewManagers && ' · '}
                         {g.tooFewManagers && 'needs manager'}
-                      </div>
-                    </div>
+                      </VisualElement>
+                    </VisualElement>
                     {sug ? (
-                      <Button
+                      <VisualElement as={Button} visualId="routes--app-schedule-tsx-Button-2875-22"
                         size="sm"
                         variant="outline"
                         className="h-11 sm:h-9 rounded-full border-primary px-2.5 text-xs font-normal text-primary hover:bg-primary/5"
@@ -2880,17 +2881,17 @@ function CoverGaps({
                         title="Rule-safe: rest, run and weekly cap all OK"
                       >
                         Add {sug.staff.name} · {sug.code}
-                      </Button>
+                      </VisualElement>
                     ) : (
-                      <span className="text-xs italic text-muted-foreground">No rule-safe cover</span>
+                      <VisualElement as="span" visualId="routes--app-schedule-tsx-span-2885-22" className="text-xs italic text-muted-foreground">No rule-safe cover</VisualElement>
                     )}
-                  </div>
+                  </VisualElement>
                 );
               })}
-            </div>
+            </VisualElement>
           )}
           {unplanned.length > 0 && (
-            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+            <VisualElement as="p" visualId="routes--app-schedule-tsx-p-2893-12" className="mt-2 text-xs leading-relaxed text-muted-foreground">
               {unplanned.length} upcoming day{unplanned.length === 1 ? ' has' : 's have'} nobody rostered yet (
               {unplanned
                 .slice(0, 3)
@@ -2898,10 +2899,10 @@ function CoverGaps({
                 .join(', ')}
               {unplanned.length > 3 ? '...' : ''}). These are not counted as short - the roster simply has not been built
               that far.
-            </p>
+            </VisualElement>
           )}
         </>
       )}
-    </div>
+    </VisualElement>
   );
 }

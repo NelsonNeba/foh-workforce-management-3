@@ -41,6 +41,10 @@ import { meQuery, visualLayoutQuery } from '../lib/queries';
 import type { VisualScreen } from '../lib/visual-layout.functions';
 import { DEFAULT_NAV, elementCss as makeElementCss, type NavId, type NavConfig } from '../lib/visual-design';
 import { useVisualCanvas } from '../lib/use-visual-canvas';
+import { VisualContentProvider } from '../components/visual-content';
+import { getPageContent } from '../lib/page-content.functions';
+import type { PageContent } from '../lib/page-content';
+const EMPTY_CONTENT:PageContent={};
 import { clearIdentityCache, writeIdentityCache } from '../lib/identity-cache';
 import { setVenueOffset } from '../lib/rota';
 import { VENUE_NAME } from '../lib/types';
@@ -194,6 +198,7 @@ function Layout() {
   const visualScreen: VisualScreen = path.startsWith('/daily') ? 'day-board' : path.startsWith('/weekly') ? 'weekly-roster' : path.startsWith('/sick') ? 'absence-log' : path.startsWith('/leave-plan') ? 'leave-plan' : path.startsWith('/ph') ? 'ph-ledger' : path.startsWith('/timesheet') ? 'timesheet' : path.startsWith('/onboarding') ? 'onboarding' : path.startsWith('/appraisals') ? 'appraisals' : path.startsWith('/analytics') ? 'insights' : path.startsWith('/setup') ? 'setup' : path.startsWith('/auto-schedule') ? 'auto-schedule' : path.startsWith('/schedule') ? 'schedule' : 'my-shifts';
   const visualPrefs = useQuery({ ...visualLayoutQuery(visualScreen), enabled: me.isAdmin });
   const navPrefs = useQuery({ ...visualLayoutQuery('navigation'), enabled: me.isAdmin });
+  const pageContent=useQuery({queryKey:['page-content',visualScreen],queryFn:()=>getPageContent({data:{screen:visualScreen}}),staleTime:30000});
   const canvas = useVisualCanvas(visualScreen, typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('visualBuilderCanvas') === '1');
   const effectiveVisual = canvas.page ?? visualPrefs.data;
   const effectiveNav = canvas.navigation ?? navPrefs.data;
@@ -407,7 +412,7 @@ function Layout() {
             You're offline - showing the last loaded roster.
           </div>
         )}
-        <Outlet />
+        <VisualContentProvider screen={visualScreen} saved={pageContent.data??EMPTY_CONTENT}><Outlet /></VisualContentProvider>
       </main>
 
       {/* Mobile Bottom Tab Bar (< lg) - always present, so the pb-28 above is always used. */}

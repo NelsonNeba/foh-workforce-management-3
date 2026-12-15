@@ -1,3 +1,4 @@
+import { VisualElement, VisualScope } from './visual-content';
 import { useMemo, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient, queryOptions } from '@tanstack/react-query';
 import { toast } from 'sonner';
@@ -146,11 +147,11 @@ export function PettyCashPanel({ date }: { date: string }) {
   };
 
   return (
-    <div className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <MonthNav ym={ym} onChange={setYm} />
-        <div className="flex items-center gap-1.5">
-          <Button
+    <VisualElement as="div" visualId="components-petty-cash-panel-tsx-div-149-4" className="space-y-3">
+      <VisualElement as="div" visualId="components-petty-cash-panel-tsx-div-150-6" className="flex flex-wrap items-center justify-between gap-2">
+        <VisualScope visualId="components-petty-cash-panel-tsx-MonthNav-151-8"><MonthNav ym={ym} onChange={setYm} /></VisualScope>
+        <VisualElement as="div" visualId="components-petty-cash-panel-tsx-div-152-8" className="flex items-center gap-1.5">
+          <VisualElement as={Button} visualId="components-petty-cash-panel-tsx-Button-153-10"
             variant="ghost"
             size="sm"
             className={cn('h-8 gap-1 px-2 text-xs', locked ? 'text-warning' : 'text-muted-foreground')}
@@ -161,12 +162,12 @@ export function PettyCashPanel({ date }: { date: string }) {
           >
             {locked ? <Lock className="h-3.5 w-3.5" /> : <LockOpen className="h-3.5 w-3.5" />}
             {locked ? 'Locked' : 'Lock'}
-          </Button>
+          </VisualElement>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="sm" className="h-8 gap-1 px-2.5 text-xs" disabled={!rows.length}>
+              <VisualElement as={Button} visualId="components-petty-cash-panel-tsx-Button-167-14" variant="outline" size="sm" className="h-8 gap-1 px-2.5 text-xs" disabled={!rows.length}>
                 <Download className="h-3.5 w-3.5" /> Export <ChevronDown className="h-3 w-3 opacity-60" />
-              </Button>
+              </VisualElement>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-52">
               <DropdownMenuItem onSelect={() => exportPettyCashExcel(entries, opening, ym)}>
@@ -180,7 +181,7 @@ export function PettyCashPanel({ date }: { date: string }) {
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
-          <Button
+          <VisualElement as={Button} visualId="components-petty-cash-panel-tsx-Button-183-10"
             size="sm"
             className="h-8 gap-1 px-2.5 text-xs"
             onClick={() => setEditing({ entry: null, direction: 'in' })}
@@ -188,8 +189,8 @@ export function PettyCashPanel({ date }: { date: string }) {
             title={locked ? 'This month is locked' : 'Money added to the box'}
           >
             <ArrowDownLeft className="h-3.5 w-3.5" /> Cash in
-          </Button>
-          <Button
+          </VisualElement>
+          <VisualElement as={Button} visualId="components-petty-cash-panel-tsx-Button-192-10"
             variant="outline"
             size="sm"
             className="h-8 gap-1 px-2.5 text-xs"
@@ -198,28 +199,28 @@ export function PettyCashPanel({ date }: { date: string }) {
             title={locked ? 'This month is locked' : 'Money spent from the box'}
           >
             <ArrowUpRight className="h-3.5 w-3.5" /> Cash out
-          </Button>
-        </div>
-      </div>
+          </VisualElement>
+        </VisualElement>
+      </VisualElement>
 
       {locked && (
-        <div className="rounded-lg border border-warning-border/70 bg-warning-subtle px-3 py-2 text-xs text-warning">
+        <VisualElement as="div" visualId="components-petty-cash-panel-tsx-div-206-8" className="rounded-lg border border-warning-border/70 bg-warning-subtle px-3 py-2 text-xs text-warning">
           {monthName(ym)} is locked. The ledger and its receipts are read-only until you reopen it.
-        </div>
+        </VisualElement>
       )}
 
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        <div className="rounded-lg border border-border bg-card px-3 py-2">
-          <div className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Opening</div>
+      <VisualElement as="div" visualId="components-petty-cash-panel-tsx-div-211-6" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <VisualElement as="div" visualId="components-petty-cash-panel-tsx-div-212-8" className="rounded-lg border border-border bg-card px-3 py-2">
+          <VisualElement as="div" visualId="components-petty-cash-panel-tsx-div-213-10" className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Opening</VisualElement>
           {opening === null ? (
-            <OpeningEditor
+            <VisualScope visualId="components-petty-cash-panel-tsx-OpeningEditor-215-12"><OpeningEditor
               onSave={amount => setOpening.mutate(amount)}
               pending={setOpening.isPending}
               locked={locked}
               previous={previous}
-            />
+            /></VisualScope>
           ) : (
-            <button
+            <VisualElement as="button" visualId="components-petty-cash-panel-tsx-button-222-12"
               type="button"
               className="mt-0.5 font-mono text-lg font-semibold tabular-nums underline decoration-dotted underline-offset-4 disabled:no-underline"
               onClick={() => setOpening.mutate(null)}
@@ -227,31 +228,31 @@ export function PettyCashPanel({ date }: { date: string }) {
               title={locked ? 'This month is locked' : 'Clear the opening balance'}
             >
               {money(opening)}
-            </button>
+            </VisualElement>
           )}
-        </div>
-        <Stat label="Cash in" value={money(position.in)} />
-        <Stat label="Cash out" value={money(position.out)} />
-        <Stat
+        </VisualElement>
+        <VisualScope visualId="components-petty-cash-panel-tsx-Stat-233-8"><Stat label="Cash in" value={money(position.in)} /></VisualScope>
+        <VisualScope visualId="components-petty-cash-panel-tsx-Stat-234-8"><Stat label="Cash out" value={money(position.out)} /></VisualScope>
+        <VisualScope visualId="components-petty-cash-panel-tsx-Stat-235-8"><Stat
           label="Closing"
           value={position.closing === null ? '—' : money(position.closing)}
           hint={position.closing === null ? 'Set the opening to see this' : undefined}
           tone={position.closing !== null && position.closing < 0 ? 'bad' : undefined}
-        />
-      </div>
+        /></VisualScope>
+      </VisualElement>
 
-      <div className="flex flex-wrap items-center gap-1.5">
+      <VisualElement as="div" visualId="components-petty-cash-panel-tsx-div-243-6" className="flex flex-wrap items-center gap-1.5">
         {headFilter && (
-          <button
+          <VisualElement as="button" visualId="components-petty-cash-panel-tsx-button-245-10"
             type="button"
             onClick={() => setHeadFilter(null)}
             className="rounded-full border border-primary bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary"
           >
             {headFilter} ×
-          </button>
+          </VisualElement>
         )}
         {heads.map(head => (
-          <button
+          <VisualElement as="button" visualId="components-petty-cash-panel-tsx-button-254-10" visualInstance={head.head}
             type="button"
             key={head.head}
             onClick={() => setHeadFilter(current => (current === head.head ? null : head.head))}
@@ -265,51 +266,51 @@ export function PettyCashPanel({ date }: { date: string }) {
             )}
             title={'Show the ' + head.count + ' entries under ' + head.head}
           >
-            {head.head} <span className="font-semibold text-foreground">{money(head.out)}</span>
-          </button>
+            {head.head} <VisualElement as="span" visualId="components-petty-cash-panel-tsx-span-268-24" className="font-semibold text-foreground">{money(head.out)}</VisualElement>
+          </VisualElement>
         ))}
         {missing.length > 0 && (
-          <span
+          <VisualElement as="span" visualId="components-petty-cash-panel-tsx-span-272-10"
             className="rounded-full border border-warning/40 bg-warning/10 px-2 py-0.5 text-[11px] font-semibold text-warning"
             title={missing.map(e => e.purpose).slice(0, 8).join(' · ')}
           >
             {missing.length} missing receipt{missing.length === 1 ? '' : 's'}
-          </span>
+          </VisualElement>
         )}
         {headFilter && (
-          <span className="text-[11px] text-muted-foreground">
+          <VisualElement as="span" visualId="components-petty-cash-panel-tsx-span-280-10" className="text-[11px] text-muted-foreground">
             {shown.length} of {rows.length} rows
-          </span>
+          </VisualElement>
         )}
-      </div>
+      </VisualElement>
 
       {/* Phones get cards: nine columns cannot be read at 360px, they can only be scrolled. */}
-      <div className="space-y-1.5 sm:hidden">
+      <VisualElement as="div" visualId="components-petty-cash-panel-tsx-div-287-6" className="space-y-1.5 sm:hidden">
         {shown.map(row => (
-          <div key={row.id} className="rounded-lg border border-border bg-card px-3 py-2">
-            <div className="flex items-start justify-between gap-2">
-              <div className="min-w-0">
-                <div className="truncate text-xs font-semibold">{row.purpose}</div>
-                <div className="mt-0.5 text-[10px] text-muted-foreground">
+          <VisualElement as="div" visualId="components-petty-cash-panel-tsx-div-289-10" visualInstance={row.id} key={row.id} className="rounded-lg border border-border bg-card px-3 py-2">
+            <VisualElement as="div" visualId="components-petty-cash-panel-tsx-div-290-12" className="flex items-start justify-between gap-2">
+              <VisualElement as="div" visualId="components-petty-cash-panel-tsx-div-291-14" className="min-w-0">
+                <VisualElement as="div" visualId="components-petty-cash-panel-tsx-div-292-16" className="truncate text-xs font-semibold">{row.purpose}</VisualElement>
+                <VisualElement as="div" visualId="components-petty-cash-panel-tsx-div-293-16" className="mt-0.5 text-[10px] text-muted-foreground">
                   {dayLabel(row.date)} · {row.head ?? 'Uncategorised'}
                   {row.branch ? ' · ' + row.branch : ''}
-                  {isImported(row) && <span className="ml-1 text-[9px] uppercase tracking-wider">imported</span>}
-                </div>
-              </div>
-              <div className="shrink-0 text-right">
-                <div className={cn('font-mono text-sm font-semibold tabular-nums', row.in > 0 && 'text-success')}>
+                  {isImported(row) && <VisualElement as="span" visualId="components-petty-cash-panel-tsx-span-296-38" className="ml-1 text-[9px] uppercase tracking-wider">imported</VisualElement>}
+                </VisualElement>
+              </VisualElement>
+              <VisualElement as="div" visualId="components-petty-cash-panel-tsx-div-299-14" className="shrink-0 text-right">
+                <VisualElement as="div" visualId="components-petty-cash-panel-tsx-div-300-16" className={cn('font-mono text-sm font-semibold tabular-nums', row.in > 0 && 'text-success')}>
                   {row.in > 0 ? '+' + money(row.in) : '−' + money(row.out)}
-                </div>
-                <div className="text-[10px] tabular-nums text-muted-foreground">
+                </VisualElement>
+                <VisualElement as="div" visualId="components-petty-cash-panel-tsx-div-303-16" className="text-[10px] tabular-nums text-muted-foreground">
                   {row.balance === null ? '—' : money(row.balance)}
-                </div>
-              </div>
-            </div>
-            <div className="mt-1.5 flex items-center justify-between">
-              <Receipts entry={row} onChanged={refresh} disabled={locked} />
+                </VisualElement>
+              </VisualElement>
+            </VisualElement>
+            <VisualElement as="div" visualId="components-petty-cash-panel-tsx-div-308-12" className="mt-1.5 flex items-center justify-between">
+              <VisualScope visualId="components-petty-cash-panel-tsx-Receipts-309-14"><Receipts entry={row} onChanged={refresh} disabled={locked} /></VisualScope>
               {!locked && (
-                <div className="flex items-center gap-1">
-                  <Button
+                <VisualElement as="div" visualId="components-petty-cash-panel-tsx-div-311-16" className="flex items-center gap-1">
+                  <VisualElement as={Button} visualId="components-petty-cash-panel-tsx-Button-312-18"
                     variant="ghost"
                     size="icon"
                     className="h-7 w-7"
@@ -317,8 +318,8 @@ export function PettyCashPanel({ date }: { date: string }) {
                     onClick={() => setEditing({ entry: row, direction: row.in > 0 ? 'in' : 'out' })}
                   >
                     <Pencil className="h-3 w-3" />
-                  </Button>
-                  <ConfirmButton
+                  </VisualElement>
+                  <VisualScope visualId="components-petty-cash-panel-tsx-ConfirmButton-321-18"><ConfirmButton
                     title={'Delete “' + row.purpose + '”?'}
                     description={'This removes the entry and its ' + row.receipts.length + ' receipt(s).'}
                     variant="ghost"
@@ -327,72 +328,72 @@ export function PettyCashPanel({ date }: { date: string }) {
                     onConfirm={() => remove.mutate(row.id)}
                   >
                     <Trash2 className="h-3 w-3" />
-                  </ConfirmButton>
-                </div>
+                  </ConfirmButton></VisualScope>
+                </VisualElement>
               )}
-            </div>
-          </div>
+            </VisualElement>
+          </VisualElement>
         ))}
-      </div>
+      </VisualElement>
 
-      <div className="hidden overflow-x-auto rounded-lg border border-border bg-card sm:block">
-        <table className="w-full table-fixed border-collapse text-[11px] tabular-nums">
-          <thead>
-            <tr className="border-b border-border text-left text-[10px] uppercase tracking-wider text-muted-foreground">
-              <th className="w-[62px] px-2 py-1.5 font-semibold">Date</th>
-              <th className="px-2 py-1.5 font-semibold">Purpose</th>
-              <th className="w-[92px] px-2 py-1.5 font-semibold">Head</th>
-              <th className="w-[54px] px-2 py-1.5 font-semibold">Br.</th>
-              <th className="w-[68px] px-2 py-1.5 text-right font-semibold">In</th>
-              <th className="w-[68px] px-2 py-1.5 text-right font-semibold">Out</th>
-              <th className="w-[74px] px-2 py-1.5 text-right font-semibold">Balance</th>
-              <th className="w-[64px] px-2 py-1.5 text-center font-semibold">Docs</th>
-              <th className="w-[52px] px-1 py-1.5" />
-            </tr>
-          </thead>
-          <tbody>
+      <VisualElement as="div" visualId="components-petty-cash-panel-tsx-div-338-6" className="hidden overflow-x-auto rounded-lg border border-border bg-card sm:block">
+        <VisualElement as="table" visualId="components-petty-cash-panel-tsx-table-339-8" className="w-full table-fixed border-collapse text-[11px] tabular-nums">
+          <VisualElement as="thead" visualId="components-petty-cash-panel-tsx-thead-340-10">
+            <VisualElement as="tr" visualId="components-petty-cash-panel-tsx-tr-341-12" className="border-b border-border text-left text-[10px] uppercase tracking-wider text-muted-foreground">
+              <VisualElement as="th" visualId="components-petty-cash-panel-tsx-th-342-14" className="w-[62px] px-2 py-1.5 font-semibold">Date</VisualElement>
+              <VisualElement as="th" visualId="components-petty-cash-panel-tsx-th-343-14" className="px-2 py-1.5 font-semibold">Purpose</VisualElement>
+              <VisualElement as="th" visualId="components-petty-cash-panel-tsx-th-344-14" className="w-[92px] px-2 py-1.5 font-semibold">Head</VisualElement>
+              <VisualElement as="th" visualId="components-petty-cash-panel-tsx-th-345-14" className="w-[54px] px-2 py-1.5 font-semibold">Br.</VisualElement>
+              <VisualElement as="th" visualId="components-petty-cash-panel-tsx-th-346-14" className="w-[68px] px-2 py-1.5 text-right font-semibold">In</VisualElement>
+              <VisualElement as="th" visualId="components-petty-cash-panel-tsx-th-347-14" className="w-[68px] px-2 py-1.5 text-right font-semibold">Out</VisualElement>
+              <VisualElement as="th" visualId="components-petty-cash-panel-tsx-th-348-14" className="w-[74px] px-2 py-1.5 text-right font-semibold">Balance</VisualElement>
+              <VisualElement as="th" visualId="components-petty-cash-panel-tsx-th-349-14" className="w-[64px] px-2 py-1.5 text-center font-semibold">Docs</VisualElement>
+              <VisualElement as="th" visualId="components-petty-cash-panel-tsx-th-350-14" className="w-[52px] px-1 py-1.5" />
+            </VisualElement>
+          </VisualElement>
+          <VisualElement as="tbody" visualId="components-petty-cash-panel-tsx-tbody-353-10">
             {query.isLoading && (
-              <tr>
-                <td colSpan={9} className="px-2 py-6 text-center text-muted-foreground">Loading the ledger…</td>
-              </tr>
+              <VisualElement as="tr" visualId="components-petty-cash-panel-tsx-tr-355-14">
+                <VisualElement as="td" visualId="components-petty-cash-panel-tsx-td-356-16" colSpan={9} className="px-2 py-6 text-center text-muted-foreground">Loading the ledger…</VisualElement>
+              </VisualElement>
             )}
             {!query.isLoading && !shown.length && (
-              <tr>
-                <td colSpan={9} className="px-2 py-8 text-center text-muted-foreground">
+              <VisualElement as="tr" visualId="components-petty-cash-panel-tsx-tr-360-14">
+                <VisualElement as="td" visualId="components-petty-cash-panel-tsx-td-361-16" colSpan={9} className="px-2 py-8 text-center text-muted-foreground">
                   {rows.length
                     ? 'No rows under ' + headFilter + '.'
                     : 'Nothing recorded in ' + monthName(ym) + '. Add the first entry, or set an opening balance.'}
-                </td>
-              </tr>
+                </VisualElement>
+              </VisualElement>
             )}
             {shown.map(row => (
-              <tr key={row.id} className="group h-8 border-b border-border/60 last:border-0 hover:bg-muted/40">
-                <td className="whitespace-nowrap px-2 text-muted-foreground">{dayLabel(row.date)}</td>
-                <td className="truncate px-2" title={row.purpose + (row.note ? ' - ' + row.note : '')}>
+              <VisualElement as="tr" visualId="components-petty-cash-panel-tsx-tr-369-14" visualInstance={row.id} key={row.id} className="group h-8 border-b border-border/60 last:border-0 hover:bg-muted/40">
+                <VisualElement as="td" visualId="components-petty-cash-panel-tsx-td-370-16" className="whitespace-nowrap px-2 text-muted-foreground">{dayLabel(row.date)}</VisualElement>
+                <VisualElement as="td" visualId="components-petty-cash-panel-tsx-td-371-16" className="truncate px-2" title={row.purpose + (row.note ? ' - ' + row.note : '')}>
                   {row.purpose}
-                  {row.paidTo && <span className="ml-1 text-muted-foreground">· {row.paidTo}</span>}
+                  {row.paidTo && <VisualElement as="span" visualId="components-petty-cash-panel-tsx-span-373-33" className="ml-1 text-muted-foreground">· {row.paidTo}</VisualElement>}
                   {isImported(row) && (
-                    <span className="ml-1 text-[9px] uppercase tracking-wider text-muted-foreground" title={row.note ?? ''}>
+                    <VisualElement as="span" visualId="components-petty-cash-panel-tsx-span-375-20" className="ml-1 text-[9px] uppercase tracking-wider text-muted-foreground" title={row.note ?? ''}>
                       imp
-                    </span>
+                    </VisualElement>
                   )}
-                </td>
-                <td className="truncate px-2 text-muted-foreground">
-                  {row.head ?? <span className="text-warning">Uncategorised</span>}
-                </td>
-                <td className="px-2 text-muted-foreground">{row.branch ?? '—'}</td>
-                <td className="px-2 text-right text-success">{row.in > 0 ? money(row.in) : ''}</td>
-                <td className="px-2 text-right">{row.out > 0 ? money(row.out) : ''}</td>
-                <td className={cn('px-2 text-right font-semibold', row.balance !== null && row.balance < 0 && 'text-danger')}>
+                </VisualElement>
+                <VisualElement as="td" visualId="components-petty-cash-panel-tsx-td-380-16" className="truncate px-2 text-muted-foreground">
+                  {row.head ?? <VisualElement as="span" visualId="components-petty-cash-panel-tsx-span-381-31" className="text-warning">Uncategorised</VisualElement>}
+                </VisualElement>
+                <VisualElement as="td" visualId="components-petty-cash-panel-tsx-td-383-16" className="px-2 text-muted-foreground">{row.branch ?? '—'}</VisualElement>
+                <VisualElement as="td" visualId="components-petty-cash-panel-tsx-td-384-16" className="px-2 text-right text-success">{row.in > 0 ? money(row.in) : ''}</VisualElement>
+                <VisualElement as="td" visualId="components-petty-cash-panel-tsx-td-385-16" className="px-2 text-right">{row.out > 0 ? money(row.out) : ''}</VisualElement>
+                <VisualElement as="td" visualId="components-petty-cash-panel-tsx-td-386-16" className={cn('px-2 text-right font-semibold', row.balance !== null && row.balance < 0 && 'text-danger')}>
                   {row.balance === null ? '—' : money(row.balance)}
-                </td>
-                <td className="px-1 text-center">
-                  <Receipts entry={row} onChanged={refresh} disabled={locked} />
-                </td>
-                <td className="px-1">
+                </VisualElement>
+                <VisualElement as="td" visualId="components-petty-cash-panel-tsx-td-389-16" className="px-1 text-center">
+                  <VisualScope visualId="components-petty-cash-panel-tsx-Receipts-390-18"><Receipts entry={row} onChanged={refresh} disabled={locked} /></VisualScope>
+                </VisualElement>
+                <VisualElement as="td" visualId="components-petty-cash-panel-tsx-td-392-16" className="px-1">
                   {!locked && (
-                    <div className="flex items-center justify-end gap-0.5 opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
-                      <Button
+                    <VisualElement as="div" visualId="components-petty-cash-panel-tsx-div-394-20" className="flex items-center justify-end gap-0.5 opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
+                      <VisualElement as={Button} visualId="components-petty-cash-panel-tsx-Button-395-22"
                         variant="ghost"
                         size="icon"
                         className="h-6 w-6"
@@ -400,8 +401,8 @@ export function PettyCashPanel({ date }: { date: string }) {
                         onClick={() => setEditing({ entry: row, direction: row.in > 0 ? 'in' : 'out' })}
                       >
                         <Pencil className="h-3 w-3" />
-                      </Button>
-                      <ConfirmButton
+                      </VisualElement>
+                      <VisualScope visualId="components-petty-cash-panel-tsx-ConfirmButton-404-22"><ConfirmButton
                         title={'Delete “' + row.purpose + '”?'}
                         description={'This removes the entry and its ' + row.receipts.length + ' receipt(s).'}
                         variant="ghost"
@@ -410,32 +411,32 @@ export function PettyCashPanel({ date }: { date: string }) {
                         onConfirm={() => remove.mutate(row.id)}
                       >
                         <Trash2 className="h-3 w-3" />
-                      </ConfirmButton>
-                    </div>
+                      </ConfirmButton></VisualScope>
+                    </VisualElement>
                   )}
-                </td>
-              </tr>
+                </VisualElement>
+              </VisualElement>
             ))}
-          </tbody>
+          </VisualElement>
           {shown.length > 0 && (
-            <tfoot>
-              <tr className="border-t border-border text-[11px] font-semibold">
-                <td className="px-2 py-1.5" colSpan={4}>
+            <VisualElement as="tfoot" visualId="components-petty-cash-panel-tsx-tfoot-421-12">
+              <VisualElement as="tr" visualId="components-petty-cash-panel-tsx-tr-422-14" className="border-t border-border text-[11px] font-semibold">
+                <VisualElement as="td" visualId="components-petty-cash-panel-tsx-td-423-16" className="px-2 py-1.5" colSpan={4}>
                   {headFilter ? shown.length + ' of ' + position.entries : position.entries} entr
                   {(headFilter ? shown.length : position.entries) === 1 ? 'y' : 'ies'}
-                </td>
-                <td className="px-2 text-right text-success">{money(position.in)}</td>
-                <td className="px-2 text-right">{money(position.out)}</td>
-                <td className="px-2 text-right">{position.closing === null ? '—' : money(position.closing)}</td>
-                <td colSpan={2} />
-              </tr>
-            </tfoot>
+                </VisualElement>
+                <VisualElement as="td" visualId="components-petty-cash-panel-tsx-td-427-16" className="px-2 text-right text-success">{money(position.in)}</VisualElement>
+                <VisualElement as="td" visualId="components-petty-cash-panel-tsx-td-428-16" className="px-2 text-right">{money(position.out)}</VisualElement>
+                <VisualElement as="td" visualId="components-petty-cash-panel-tsx-td-429-16" className="px-2 text-right">{position.closing === null ? '—' : money(position.closing)}</VisualElement>
+                <VisualElement as="td" visualId="components-petty-cash-panel-tsx-td-430-16" colSpan={2} />
+              </VisualElement>
+            </VisualElement>
           )}
-        </table>
-      </div>
+        </VisualElement>
+      </VisualElement>
 
       {editing && (
-        <EntryDialog
+        <VisualScope visualId="components-petty-cash-panel-tsx-EntryDialog-438-8"><EntryDialog
           entry={editing.entry}
           direction={editing.direction}
           defaultDate={date}
@@ -444,9 +445,9 @@ export function PettyCashPanel({ date }: { date: string }) {
             setEditing(null);
             refresh();
           }}
-        />
+        /></VisualScope>
       )}
-    </div>
+    </VisualElement>
   );
 }
 
@@ -466,9 +467,9 @@ function OpeningEditor({
   const carry = previous?.closing ?? null;
 
   return (
-    <div className="mt-0.5 space-y-1">
-      <div className="flex items-center gap-1">
-        <Input
+    <VisualElement as="div" visualId="components-petty-cash-panel-tsx-div-469-4" className="mt-0.5 space-y-1">
+      <VisualElement as="div" visualId="components-petty-cash-panel-tsx-div-470-6" className="flex items-center gap-1">
+        <VisualElement as={Input} visualId="components-petty-cash-panel-tsx-Input-471-8"
           className="h-7 w-20 px-1.5 text-xs tabular-nums"
           inputMode="decimal"
           placeholder="0.00"
@@ -477,17 +478,17 @@ function OpeningEditor({
           aria-label="Opening balance for this month"
           disabled={locked}
         />
-        <Button
+        <VisualElement as={Button} visualId="components-petty-cash-panel-tsx-Button-480-8"
           size="sm"
           className="h-7 px-2 text-[11px]"
           disabled={locked || pending || !value || Number.isNaN(parsed)}
           onClick={() => onSave(parsed)}
         >
           Set
-        </Button>
-      </div>
+        </VisualElement>
+      </VisualElement>
       {carry !== null && (
-        <button
+        <VisualElement as="button" visualId="components-petty-cash-panel-tsx-button-490-8"
           type="button"
           className="text-[10px] text-primary underline decoration-dotted underline-offset-2 disabled:opacity-50"
           disabled={locked || pending}
@@ -495,9 +496,9 @@ function OpeningEditor({
           title={'Opening = ' + (previous ? monthName(previous.ym) : 'last month') + ' closing'}
         >
           Carry forward {money(carry)} from {previous ? monthName(previous.ym) : 'last month'}
-        </button>
+        </VisualElement>
       )}
-    </div>
+    </VisualElement>
   );
 }
 
@@ -539,7 +540,7 @@ function Receipts({ entry, onChanged, disabled }: { entry: CashEntry; onChanged:
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <button
+        <VisualElement as="button" visualId="components-petty-cash-panel-tsx-button-542-8"
           type="button"
           className={cn(
             'inline-flex h-6 min-w-[26px] items-center justify-center gap-1 rounded-md border px-1 text-[10px] font-semibold',
@@ -554,15 +555,15 @@ function Receipts({ entry, onChanged, disabled }: { entry: CashEntry; onChanged:
         >
           <Paperclip className="h-3 w-3" />
           {count > 0 ? count : ''}
-        </button>
+        </VisualElement>
       </PopoverTrigger>
       <PopoverContent className="w-[min(20rem,calc(100vw-1rem))] space-y-2 p-2" align="end">
-        <div className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Receipts</div>
-        {count === 0 && <p className="text-xs text-muted-foreground">None attached yet.</p>}
-        <ul className="space-y-1">
+        <VisualElement as="div" visualId="components-petty-cash-panel-tsx-div-560-8" className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Receipts</VisualElement>
+        {count === 0 && <VisualElement as="p" visualId="components-petty-cash-panel-tsx-p-561-24" className="text-xs text-muted-foreground">None attached yet.</VisualElement>}
+        <VisualElement as="ul" visualId="components-petty-cash-panel-tsx-ul-562-8" className="space-y-1">
           {entry.receipts.map(receipt => (
-            <li key={receipt.url} className="flex items-center gap-1">
-              <a
+            <VisualElement as="li" visualId="components-petty-cash-panel-tsx-li-564-12" visualInstance={receipt.url} key={receipt.url} className="flex items-center gap-1">
+              <VisualElement as="a" visualId="components-petty-cash-panel-tsx-a-565-14"
                 href={receipt.url}
                 target="_blank"
                 rel="noreferrer"
@@ -570,9 +571,9 @@ function Receipts({ entry, onChanged, disabled }: { entry: CashEntry; onChanged:
                 title={receipt.filename || receipt.url}
               >
                 {receipt.filename || 'receipt'}
-              </a>
+              </VisualElement>
               {!disabled && (
-                <Button
+                <VisualElement as={Button} visualId="components-petty-cash-panel-tsx-Button-575-16"
                   variant="ghost"
                   size="icon"
                   className="h-6 w-6 shrink-0 text-muted-foreground"
@@ -581,14 +582,14 @@ function Receipts({ entry, onChanged, disabled }: { entry: CashEntry; onChanged:
                   onClick={() => drop.mutate(receipt.url)}
                 >
                   <X className="h-3 w-3" />
-                </Button>
+                </VisualElement>
               )}
-            </li>
+            </VisualElement>
           ))}
-        </ul>
+        </VisualElement>
         {!disabled && (
           <>
-            <input
+            <VisualElement as="input" visualId="components-petty-cash-panel-tsx-input-591-12"
               ref={picker}
               type="file"
               accept="image/*,application/pdf"
@@ -600,7 +601,7 @@ function Receipts({ entry, onChanged, disabled }: { entry: CashEntry; onChanged:
                 event.target.value = '';
               }}
             />
-            <Button
+            <VisualElement as={Button} visualId="components-petty-cash-panel-tsx-Button-603-12"
               variant="outline"
               size="sm"
               className="h-7 w-full gap-1.5 text-[11px]"
@@ -609,10 +610,10 @@ function Receipts({ entry, onChanged, disabled }: { entry: CashEntry; onChanged:
             >
               <Paperclip className="h-3 w-3" />
               {isUploading || attach.isPending ? 'Uploading…' : 'Add a photo or PDF'}
-            </Button>
+            </VisualElement>
           </>
         )}
-        {disabled && <p className="text-[10px] text-muted-foreground">This month is locked.</p>}
+        {disabled && <VisualElement as="p" visualId="components-petty-cash-panel-tsx-p-615-21" className="text-[10px] text-muted-foreground">This month is locked.</VisualElement>}
       </PopoverContent>
     </Popover>
   );
@@ -687,7 +688,7 @@ function EntryDialog({
         <DialogTitle className="text-sm font-semibold">
           {entry ? 'Edit entry' : isIn ? 'Cash in - money added to the box' : 'Cash out - money spent from the box'}
         </DialogTitle>
-        <form
+        <VisualElement as="form" visualId="components-petty-cash-panel-tsx-form-690-8"
           className="space-y-2"
           onSubmit={event => {
             event.preventDefault();
@@ -695,8 +696,8 @@ function EntryDialog({
           }}
         >
           {!entry && (
-            <div className="grid grid-cols-2 gap-1 rounded-lg border border-border p-0.5">
-              <button
+            <VisualElement as="div" visualId="components-petty-cash-panel-tsx-div-698-12" className="grid grid-cols-2 gap-1 rounded-lg border border-border p-0.5">
+              <VisualElement as="button" visualId="components-petty-cash-panel-tsx-button-699-14"
                 type="button"
                 onClick={() => setDir('in')}
                 aria-pressed={isIn}
@@ -706,8 +707,8 @@ function EntryDialog({
                 )}
               >
                 <ArrowDownLeft className="h-3.5 w-3.5" /> Cash in
-              </button>
-              <button
+              </VisualElement>
+              <VisualElement as="button" visualId="components-petty-cash-panel-tsx-button-710-14"
                 type="button"
                 onClick={() => setDir('out')}
                 aria-pressed={!isIn}
@@ -717,20 +718,20 @@ function EntryDialog({
                 )}
               >
                 <ArrowUpRight className="h-3.5 w-3.5" /> Cash out
-              </button>
-            </div>
+              </VisualElement>
+            </VisualElement>
           )}
 
-          <div className="grid grid-cols-2 gap-2">
-            <label className="space-y-1">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Date</span>
-              <Input type="date" className="h-8 text-xs" value={date} onChange={event => setDate(event.target.value)} required />
-            </label>
-            <label className="space-y-1">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+          <VisualElement as="div" visualId="components-petty-cash-panel-tsx-div-724-10" className="grid grid-cols-2 gap-2">
+            <VisualElement as="label" visualId="components-petty-cash-panel-tsx-label-725-12" className="space-y-1">
+              <VisualElement as="span" visualId="components-petty-cash-panel-tsx-span-726-14" className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Date</VisualElement>
+              <VisualElement as={Input} visualId="components-petty-cash-panel-tsx-Input-727-14" type="date" className="h-8 text-xs" value={date} onChange={event => setDate(event.target.value)} required />
+            </VisualElement>
+            <VisualElement as="label" visualId="components-petty-cash-panel-tsx-label-729-12" className="space-y-1">
+              <VisualElement as="span" visualId="components-petty-cash-panel-tsx-span-730-14" className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                 Amount{isIn ? ' in' : ' out'}
-              </span>
-              <Input
+              </VisualElement>
+              <VisualElement as={Input} visualId="components-petty-cash-panel-tsx-Input-733-14"
                 className="h-8 text-xs font-semibold tabular-nums"
                 inputMode="decimal"
                 placeholder="0.00"
@@ -738,65 +739,65 @@ function EntryDialog({
                 onChange={event => (isIn ? setPayIn(event.target.value) : setPayOut(event.target.value))}
                 autoFocus
               />
-            </label>
-          </div>
+            </VisualElement>
+          </VisualElement>
 
-          <label className="block space-y-1">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+          <VisualElement as="label" visualId="components-petty-cash-panel-tsx-label-744-10" className="block space-y-1">
+            <VisualElement as="span" visualId="components-petty-cash-panel-tsx-span-745-12" className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
               {isIn ? 'Where it came from' : 'Purpose'}
-            </span>
-            <Input
+            </VisualElement>
+            <VisualElement as={Input} visualId="components-petty-cash-panel-tsx-Input-748-12"
               className="h-8 text-xs"
               placeholder={isIn ? 'Tips · Pluto card top-up · cash added' : 'Paid ice · Kareem taxi · Bon cafe'}
               value={purpose}
               onChange={event => setPurpose(event.target.value)}
               required
             />
-          </label>
+          </VisualElement>
 
-          <div className="grid grid-cols-2 gap-2">
-            <label className="space-y-1">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Head</span>
-              <select
+          <VisualElement as="div" visualId="components-petty-cash-panel-tsx-div-757-10" className="grid grid-cols-2 gap-2">
+            <VisualElement as="label" visualId="components-petty-cash-panel-tsx-label-758-12" className="space-y-1">
+              <VisualElement as="span" visualId="components-petty-cash-panel-tsx-span-759-14" className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Head</VisualElement>
+              <VisualElement as="select" visualId="components-petty-cash-panel-tsx-select-760-14"
                 className="h-8 w-full rounded-md border border-input bg-background px-2 text-xs"
                 value={head}
                 onChange={event => setHead(event.target.value)}
               >
-                <option value="">Uncategorised</option>
+                <VisualElement as="option" visualId="components-petty-cash-panel-tsx-option-765-16" value="">Uncategorised</VisualElement>
                 {HEADS.map(option => (
-                  <option key={option} value={option}>{option}</option>
+                  <VisualElement as="option" visualId="components-petty-cash-panel-tsx-option-767-18" visualInstance={option} key={option} value={option}>{option}</VisualElement>
                 ))}
-              </select>
-            </label>
-            <label className="space-y-1">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Branch</span>
-              <select
+              </VisualElement>
+            </VisualElement>
+            <VisualElement as="label" visualId="components-petty-cash-panel-tsx-label-771-12" className="space-y-1">
+              <VisualElement as="span" visualId="components-petty-cash-panel-tsx-span-772-14" className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Branch</VisualElement>
+              <VisualElement as="select" visualId="components-petty-cash-panel-tsx-select-773-14"
                 className="h-8 w-full rounded-md border border-input bg-background px-2 text-xs"
                 value={branch}
                 onChange={event => setBranch(event.target.value)}
               >
-                <option value="">—</option>
+                <VisualElement as="option" visualId="components-petty-cash-panel-tsx-option-778-16" value="">—</VisualElement>
                 {BRANCHES.map(option => (
-                  <option key={option} value={option}>{option}</option>
+                  <VisualElement as="option" visualId="components-petty-cash-panel-tsx-option-780-18" visualInstance={option} key={option} value={option}>{option}</VisualElement>
                 ))}
-              </select>
-            </label>
-          </div>
+              </VisualElement>
+            </VisualElement>
+          </VisualElement>
 
-          <div className="grid grid-cols-2 gap-2">
-            <label className="space-y-1">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Paid to</span>
-              <Input className="h-8 text-xs" placeholder="Joey · supplier" value={paidTo} onChange={event => setPaidTo(event.target.value)} />
-            </label>
-            <label className="space-y-1">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Note</span>
-              <Input className="h-8 text-xs" placeholder="Optional" value={note} onChange={event => setNote(event.target.value)} />
-            </label>
-          </div>
+          <VisualElement as="div" visualId="components-petty-cash-panel-tsx-div-786-10" className="grid grid-cols-2 gap-2">
+            <VisualElement as="label" visualId="components-petty-cash-panel-tsx-label-787-12" className="space-y-1">
+              <VisualElement as="span" visualId="components-petty-cash-panel-tsx-span-788-14" className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Paid to</VisualElement>
+              <VisualElement as={Input} visualId="components-petty-cash-panel-tsx-Input-789-14" className="h-8 text-xs" placeholder="Joey · supplier" value={paidTo} onChange={event => setPaidTo(event.target.value)} />
+            </VisualElement>
+            <VisualElement as="label" visualId="components-petty-cash-panel-tsx-label-791-12" className="space-y-1">
+              <VisualElement as="span" visualId="components-petty-cash-panel-tsx-span-792-14" className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Note</VisualElement>
+              <VisualElement as={Input} visualId="components-petty-cash-panel-tsx-Input-793-14" className="h-8 text-xs" placeholder="Optional" value={note} onChange={event => setNote(event.target.value)} />
+            </VisualElement>
+          </VisualElement>
 
-          <div className="space-y-1">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Receipts</span>
-            <input
+          <VisualElement as="div" visualId="components-petty-cash-panel-tsx-div-797-10" className="space-y-1">
+            <VisualElement as="span" visualId="components-petty-cash-panel-tsx-span-798-12" className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Receipts</VisualElement>
+            <VisualElement as="input" visualId="components-petty-cash-panel-tsx-input-799-12"
               ref={picker}
               type="file"
               accept="image/*,application/pdf"
@@ -807,38 +808,38 @@ function EntryDialog({
                 event.target.value = '';
               }}
             />
-            <div className="flex flex-wrap items-center gap-1">
-              <Button type="button" variant="outline" size="sm" className="h-7 gap-1.5 text-[11px]" onClick={() => picker.current?.click()}>
+            <VisualElement as="div" visualId="components-petty-cash-panel-tsx-div-810-12" className="flex flex-wrap items-center gap-1">
+              <VisualElement as={Button} visualId="components-petty-cash-panel-tsx-Button-811-14" type="button" variant="outline" size="sm" className="h-7 gap-1.5 text-[11px]" onClick={() => picker.current?.click()}>
                 <Paperclip className="h-3 w-3" /> Add files
-              </Button>
+              </VisualElement>
               {files.map((file, index) => (
-                <span key={file.name + index} className="inline-flex items-center gap-1 rounded-full border border-border px-2 py-0.5 text-[10px]">
+                <VisualElement as="span" visualId="components-petty-cash-panel-tsx-span-815-16" visualInstance={file.name + index} key={file.name + index} className="inline-flex items-center gap-1 rounded-full border border-border px-2 py-0.5 text-[10px]">
                   {file.name.slice(0, 24)}
-                  <button type="button" aria-label={'Remove ' + file.name} onClick={() => setFiles(current => current.filter((_, i) => i !== index))}>
+                  <VisualElement as="button" visualId="components-petty-cash-panel-tsx-button-817-18" type="button" aria-label={'Remove ' + file.name} onClick={() => setFiles(current => current.filter((_, i) => i !== index))}>
                     <X className="h-3 w-3" />
-                  </button>
-                </span>
+                  </VisualElement>
+                </VisualElement>
               ))}
               {entry && entry.receipts.length > 0 && (
-                <span className="text-[10px] text-muted-foreground">{entry.receipts.length} already attached</span>
+                <VisualElement as="span" visualId="components-petty-cash-panel-tsx-span-823-16" className="text-[10px] text-muted-foreground">{entry.receipts.length} already attached</VisualElement>
               )}
-            </div>
-          </div>
+            </VisualElement>
+          </VisualElement>
 
-          <div className="flex justify-end gap-2 pt-1">
-            <Button type="button" variant="ghost" size="sm" className="h-8 text-xs" onClick={onClose}>
+          <VisualElement as="div" visualId="components-petty-cash-panel-tsx-div-828-10" className="flex justify-end gap-2 pt-1">
+            <VisualElement as={Button} visualId="components-petty-cash-panel-tsx-Button-829-12" type="button" variant="ghost" size="sm" className="h-8 text-xs" onClick={onClose}>
               Cancel
-            </Button>
-            <Button
+            </VisualElement>
+            <VisualElement as={Button} visualId="components-petty-cash-panel-tsx-Button-832-12"
               type="submit"
               size="sm"
               className="h-8 text-xs"
               disabled={save.isPending || !purpose.trim() || (isIn ? !amount(payIn) : !amount(payOut))}
             >
               {save.isPending ? 'Saving…' : entry ? 'Save changes' : isIn ? 'Add cash in' : 'Add cash out'}
-            </Button>
-          </div>
-        </form>
+            </VisualElement>
+          </VisualElement>
+        </VisualElement>
       </DialogContent>
     </Dialog>
   );

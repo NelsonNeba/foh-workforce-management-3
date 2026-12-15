@@ -1,3 +1,4 @@
+import { VisualElement, VisualScope } from './visual-content';
 import { useEffect, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
@@ -41,33 +42,33 @@ export function ItemDialog({ draft, onClose }: { draft: ItemDraft | null; onClos
         <DialogHeader>
           <DialogTitle>{form.id ? 'Edit step' : 'Add a step'}</DialogTitle>
         </DialogHeader>
-        <div className="space-y-3">
-          <div className="space-y-1">
-            <Label htmlFor="ob-title">Step</Label>
-            <Input id="ob-title" value={form.title} onChange={e => setForm({ ...form, title: e.target.value })} placeholder="e.g. POS login created" />
-            {error && <p className="text-xs text-destructive">{error}</p>}
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1">
-              <Label>Section</Label>
+        <VisualElement as="div" visualId="components-onboarding-item-dialog-tsx-div-44-8" className="space-y-3">
+          <VisualElement as="div" visualId="components-onboarding-item-dialog-tsx-div-45-10" className="space-y-1">
+            <VisualElement as={Label} visualId="components-onboarding-item-dialog-tsx-Label-46-12" htmlFor="ob-title">Step</VisualElement>
+            <VisualElement as={Input} visualId="components-onboarding-item-dialog-tsx-Input-47-12" id="ob-title" value={form.title} onChange={e => setForm({ ...form, title: e.target.value })} placeholder="e.g. POS login created" />
+            {error && <VisualElement as="p" visualId="components-onboarding-item-dialog-tsx-p-48-22" className="text-xs text-destructive">{error}</VisualElement>}
+          </VisualElement>
+          <VisualElement as="div" visualId="components-onboarding-item-dialog-tsx-div-50-10" className="grid grid-cols-2 gap-3">
+            <VisualElement as="div" visualId="components-onboarding-item-dialog-tsx-div-51-12" className="space-y-1">
+              <VisualElement as={Label} visualId="components-onboarding-item-dialog-tsx-Label-52-14">Section</VisualElement>
               <Select value={form.section} onValueChange={v => setForm({ ...form, section: v })}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>{SECTIONS.map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent>
               </Select>
-            </div>
-            <div className="space-y-1">
-              <Label htmlFor="ob-due">Due (days after start)</Label>
-              <Input id="ob-due" type="number" min={0} max={365} value={form.dueDay} onChange={e => setForm({ ...form, dueDay: Math.max(0, Math.min(365, Number(e.target.value) || 0)) })} />
-            </div>
-          </div>
-          <div className="space-y-1">
-            <Label htmlFor="ob-details">Details (optional)</Label>
-            <Textarea id="ob-details" value={form.details} onChange={e => setForm({ ...form, details: e.target.value })} rows={3} />
-          </div>
-        </div>
+            </VisualElement>
+            <VisualElement as="div" visualId="components-onboarding-item-dialog-tsx-div-58-12" className="space-y-1">
+              <VisualElement as={Label} visualId="components-onboarding-item-dialog-tsx-Label-59-14" htmlFor="ob-due">Due (days after start)</VisualElement>
+              <VisualElement as={Input} visualId="components-onboarding-item-dialog-tsx-Input-60-14" id="ob-due" type="number" min={0} max={365} value={form.dueDay} onChange={e => setForm({ ...form, dueDay: Math.max(0, Math.min(365, Number(e.target.value) || 0)) })} />
+            </VisualElement>
+          </VisualElement>
+          <VisualElement as="div" visualId="components-onboarding-item-dialog-tsx-div-63-10" className="space-y-1">
+            <VisualElement as={Label} visualId="components-onboarding-item-dialog-tsx-Label-64-12" htmlFor="ob-details">Details (optional)</VisualElement>
+            <VisualElement as={Textarea} visualId="components-onboarding-item-dialog-tsx-Textarea-65-12" id="ob-details" value={form.details} onChange={e => setForm({ ...form, details: e.target.value })} rows={3} />
+          </VisualElement>
+        </VisualElement>
         <DialogFooter>
-          <Button variant="outline" className="rounded-full" onClick={onClose}>Cancel</Button>
-          <Button className="rounded-full" onClick={submit} disabled={save.isPending}>{save.isPending ? 'Saving…' : 'Save'}</Button>
+          <VisualElement as={Button} visualId="components-onboarding-item-dialog-tsx-Button-69-10" variant="outline" className="rounded-full" onClick={onClose}>Cancel</VisualElement>
+          <VisualElement as={Button} visualId="components-onboarding-item-dialog-tsx-Button-70-10" className="rounded-full" onClick={submit} disabled={save.isPending}>{save.isPending ? 'Saving…' : 'Save'}</VisualElement>
         </DialogFooter>
       </DialogContent>
     </Dialog>

@@ -1,3 +1,4 @@
+import { VisualElement, VisualScope } from '../../components/visual-content';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { Fragment, useMemo, useState } from 'react';
 import { z } from 'zod';
@@ -259,7 +260,7 @@ function AnalyticsPage() {
   const keys = views[report];
   const detailKeys = (Object.keys(labels) as Key[]).filter(k => k !== 'name');
   function metric({ m, hasFatigueFlag }: Row, k: Key) {
-    if (k === 'flags') return hasFatigueFlag ? <strong className="text-destructive">Flagged</strong> : '—';
+    if (k === 'flags') return hasFatigueFlag ? <VisualElement as="strong" visualId="routes--app-analytics-tsx-strong-262-47" className="text-destructive">Flagged</VisualElement> : '—';
     if (k === 'name') return null;
     const kind = (
       {
@@ -283,22 +284,22 @@ function AnalyticsPage() {
             ? `${m.closing} / ${m.early}`
             : m[k];
     return (
-      <span className={cn('rounded px-1', tone)}>
+      <VisualElement as="span" visualId="routes--app-analytics-tsx-span-286-6" className={cn('rounded px-1', tone)}>
         {tone.includes('destructive') ? '! ' : tone.includes('warning') ? '△ ' : ''}
         {value}
-      </span>
+      </VisualElement>
     );
   }
   function details(row: Row) {
     return (
-      <dl className="grid grid-cols-2 gap-x-4 gap-y-2 bg-muted/30 p-3 text-xs sm:grid-cols-3 xl:grid-cols-5">
+      <VisualElement as="dl" visualId="routes--app-analytics-tsx-dl-294-6" className="grid grid-cols-2 gap-x-4 gap-y-2 bg-muted/30 p-3 text-xs sm:grid-cols-3 xl:grid-cols-5">
         {detailKeys.map(k => (
-          <div key={k} className="flex flex-wrap justify-between gap-1">
-            <dt>{labels[k]}</dt>
-            <dd>{metric(row, k)}</dd>
-          </div>
+          <VisualElement as="div" visualId="routes--app-analytics-tsx-div-296-10" visualInstance={k} key={k} className="flex flex-wrap justify-between gap-1">
+            <VisualElement as="dt" visualId="routes--app-analytics-tsx-dt-297-12">{labels[k]}</VisualElement>
+            <VisualElement as="dd" visualId="routes--app-analytics-tsx-dd-298-12">{metric(row, k)}</VisualElement>
+          </VisualElement>
         ))}
-      </dl>
+      </VisualElement>
     );
   }
   function renderTotalsRow(row: Row) {
@@ -306,26 +307,26 @@ function AnalyticsPage() {
     const show = expanded === id;
     return (
       <Fragment key={id}>
-        <tr className="border-t border-border">
-          <td className="sticky left-0 bg-card px-2">
-            <button
+        <VisualElement as="tr" visualId="routes--app-analytics-tsx-tr-309-8" className="border-t border-border">
+          <VisualElement as="td" visualId="routes--app-analytics-tsx-td-310-10" className="sticky left-0 bg-card px-2">
+            <VisualElement as="button" visualId="routes--app-analytics-tsx-button-311-12"
               aria-expanded={show}
               className="min-h-9 text-left font-semibold text-primary"
               onClick={() => setExpanded(show ? null : id)}
             >
-              {show ? '−' : '+'} {row.s.name} <span className="font-normal text-muted-foreground">{row.s.department}</span>
-            </button>
-          </td>
+              {show ? '−' : '+'} {row.s.name} <VisualElement as="span" visualId="routes--app-analytics-tsx-span-316-46" className="font-normal text-muted-foreground">{row.s.department}</VisualElement>
+            </VisualElement>
+          </VisualElement>
           {keys.map(k => (
-            <td key={k} className="px-2 text-right">
+            <VisualElement as="td" visualId="routes--app-analytics-tsx-td-320-12" visualInstance={k} key={k} className="px-2 text-right">
               {metric(row, k)}
-            </td>
+            </VisualElement>
           ))}
-        </tr>
+        </VisualElement>
         {show && (
-          <tr>
-            <td colSpan={keys.length + 1}>{details(row)}</td>
-          </tr>
+          <VisualElement as="tr" visualId="routes--app-analytics-tsx-tr-326-10">
+            <VisualElement as="td" visualId="routes--app-analytics-tsx-td-327-12" colSpan={keys.length + 1}>{details(row)}</VisualElement>
+          </VisualElement>
         )}
       </Fragment>
     );
@@ -334,8 +335,8 @@ function AnalyticsPage() {
   const frame =
     'max-h-[68dvh] overflow-auto rounded-lg border border-border bg-card print:max-h-none print:overflow-visible [&_th]:sticky [&_th]:top-0 [&_th]:z-10 [&_th]:bg-muted [&_th:first-child]:left-0 [&_th:first-child]:z-20 [&_td:first-child]:sticky [&_td:first-child]:left-0 [&_td:first-child]:bg-card [&_tbody_tr]:h-9';
   return (
-    <div className="insights min-w-0 [&_button>div>.truncate]:whitespace-normal [&_button>div>.truncate]:normal-case [&_button>div>.truncate]:tracking-normal [&_button>div.flex.h-full]:px-3 [&_h1]:text-[22px] [&_h2]:text-sm [&_button]:touch-manipulation">
-      <PageHeader
+    <VisualElement as="div" visualId="routes--app-analytics-tsx-div-337-4" className="insights min-w-0 [&_button>div>.truncate]:whitespace-normal [&_button>div>.truncate]:normal-case [&_button>div>.truncate]:tracking-normal [&_button>div.flex.h-full]:px-3 [&_h1]:text-[22px] [&_h2]:text-sm [&_button]:touch-manipulation">
+      <VisualScope visualId="routes--app-analytics-tsx-PageHeader-338-6"><PageHeader
         title="Insights"
         subtitle={
           tab === 'overview'
@@ -346,35 +347,35 @@ function AnalyticsPage() {
         }
         nav={
           tab === 'overview' ? (
-            <div className="flex gap-1">
+            <VisualElement as="div" visualId="routes--app-analytics-tsx-div-349-12" className="flex gap-1">
               {([30, 90] as const).map(d => (
-                <button
+                <VisualElement as="button" visualId="routes--app-analytics-tsx-button-351-16" visualInstance={d}
                   key={d}
                   className="min-h-11 rounded-full px-3 text-xs aria-pressed:bg-primary aria-pressed:text-primary-foreground"
                   aria-pressed={period === d}
                   onClick={() => setSearch({ days: d })}
                 >
                   {d}d
-                </button>
+                </VisualElement>
               ))}
-            </div>
+            </VisualElement>
           ) : (
-            <RouteMonthNav ym={ym} />
+            <VisualScope visualId="routes--app-analytics-tsx-RouteMonthNav-362-12"><RouteMonthNav ym={ym} /></VisualScope>
           )
         }
         actions={
           tab === 'totals' || tab === 'compliance' ? (
-            <ExportMenu
+            <VisualScope visualId="routes--app-analytics-tsx-ExportMenu-367-12"><ExportMenu
               items={[{ label: 'Excel - one row per staff member', onSelect: () => exportMonthlyTotalsExcel(rota, ym) }]}
-            />
+            /></VisualScope>
           ) : undefined
         }
-      />
+      /></VisualScope>
       <Tabs
         value={tab}
         onValueChange={v => setSearch({ tab: v === 'overview' ? undefined : (v as 'totals' | 'compliance' | 'coverage') })}
       >
-        <div className="mb-2 flex flex-wrap items-center justify-between gap-2 print:hidden">
+        <VisualElement as="div" visualId="routes--app-analytics-tsx-div-377-8" className="mb-2 flex flex-wrap items-center justify-between gap-2 print:hidden">
           <TabsList className="h-auto max-w-full flex-wrap rounded-full border border-border bg-card p-0.5">
             <TabsTrigger
               value="overview"
@@ -394,9 +395,9 @@ function AnalyticsPage() {
             >
               Compliance
               {(attention.length > 0 || violationCount > 0) && (
-                <span className="ml-1.5 rounded-full bg-danger-subtle px-1.5 py-0.5 text-xs font-semibold text-destructive">
+                <VisualElement as="span" visualId="routes--app-analytics-tsx-span-397-16" className="ml-1.5 rounded-full bg-danger-subtle px-1.5 py-0.5 text-xs font-semibold text-destructive">
                   {attention.length + violationCount}
-                </span>
+                </VisualElement>
               )}
             </TabsTrigger>
             <TabsTrigger
@@ -408,16 +409,16 @@ function AnalyticsPage() {
           </TabsList>
 
           {tab !== 'overview' && (
-            <div className="flex flex-wrap items-center gap-2">
-              <DeptGroupTabs value={filter} onChange={v => setSearch({ filter: v === 'All' ? undefined : v })} />
+            <VisualElement as="div" visualId="routes--app-analytics-tsx-div-411-12" className="flex flex-wrap items-center gap-2">
+              <VisualScope visualId="routes--app-analytics-tsx-DeptGroupTabs-412-14"><DeptGroupTabs value={filter} onChange={v => setSearch({ filter: v === 'All' ? undefined : v })} /></VisualScope>
               {(tab === 'totals' || tab === 'compliance') && (
                 <>
-                  <SearchInput
+                  <VisualScope visualId="routes--app-analytics-tsx-SearchInput-415-18"><SearchInput
                     value={q}
                     onChange={v => setSearch({ q: v || undefined })}
                     placeholder="Search name or role…"
-                  />
-                  <Button
+                  /></VisualScope>
+                  <VisualElement as={Button} visualId="routes--app-analytics-tsx-Button-420-18"
                     type="button"
                     variant="outline"
                     aria-pressed={flaggedOnly}
@@ -432,9 +433,9 @@ function AnalyticsPage() {
                   >
                     <AlertTriangle className="mr-1.5 h-3.5 w-3.5" />
                     {tab === 'totals' ? `Fatigue flags (${fatigueCount})` : `Violations only (${violationCount})`}
-                  </Button>
+                  </VisualElement>
                   {hasFilters && (
-                    <Button
+                    <VisualElement as={Button} visualId="routes--app-analytics-tsx-Button-437-20"
                       type="button"
                       variant="ghost"
                       onClick={() => {
@@ -445,31 +446,31 @@ function AnalyticsPage() {
                       className="h-9 min-h-11 rounded-full px-1 sm:px-3 text-xs font-normal text-primary hover:bg-primary/5"
                     >
                       Reset ({baseFiltered.length}/{allRows.length})
-                    </Button>
+                    </VisualElement>
                   )}
                 </>
               )}
-            </div>
+            </VisualElement>
           )}
-        </div>
+        </VisualElement>
 
         {(tab === 'totals' || tab === 'compliance') && (
           <>
-            <div className="mb-2 grid grid-cols-2 gap-2 md:grid-cols-4">
-              <button
+            <VisualElement as="div" visualId="routes--app-analytics-tsx-div-458-12" className="mb-2 grid grid-cols-2 gap-2 md:grid-cols-4">
+              <VisualElement as="button" visualId="routes--app-analytics-tsx-button-459-14"
                 className="text-left"
                 onClick={() => {
                   if (attention.length) goDate(attention[0].date);
                   else setSearch({ tab: 'coverage', monthly: true });
                 }}
               >
-                <Stat
+                <VisualScope visualId="routes--app-analytics-tsx-Stat-466-16"><Stat
                   label="Days to review"
                   value={attention.length}
                   hint="Venue · cover or managers"
                   tone={attention.length ? 'bad' : undefined}
-                />
-              </button>
+                /></VisualScope>
+              </VisualElement>
               {(
                 [
                   ['cap', 'Weeks over cap', overCap],
@@ -477,7 +478,7 @@ function AnalyticsPage() {
                   ['rests', 'Short rests', shortRests],
                 ] as const
               ).map(([id, label, value]) => (
-                <button
+                <VisualElement as="button" visualId="routes--app-analytics-tsx-button-480-16" visualInstance={id}
                   key={id}
                   aria-pressed={issue === id}
                   className="rounded-lg text-left aria-pressed:ring-2 aria-pressed:ring-primary"
@@ -488,7 +489,7 @@ function AnalyticsPage() {
                     })
                   }
                 >
-                  <Stat
+                  <VisualScope visualId="routes--app-analytics-tsx-Stat-491-18"><Stat
                     label={label}
                     value={value}
                     hint={
@@ -499,39 +500,39 @@ function AnalyticsPage() {
                           : 'Person-weeks · all staff'
                     }
                     tone={value ? 'bad' : undefined}
-                  />
-                </button>
+                  /></VisualScope>
+                </VisualElement>
               ))}
-            </div>
-            <details className="mb-2 text-xs">
-              <summary className="cursor-pointer py-3">
-                Normal · <span className="text-warning">△ Watch</span> · <span className="text-destructive">! Breach</span> ·
+            </VisualElement>
+            <VisualElement as="details" visualId="routes--app-analytics-tsx-details-506-12" className="mb-2 text-xs">
+              <VisualElement as="summary" visualId="routes--app-analytics-tsx-summary-507-14" className="cursor-pointer py-3">
+                Normal · <VisualElement as="span" visualId="routes--app-analytics-tsx-span-508-25" className="text-warning">△ Watch</VisualElement> · <VisualElement as="span" visualId="routes--app-analytics-tsx-span-508-73" className="text-destructive">! Breach</VisualElement> ·
                 Thresholds ⓘ
-              </summary>
-              <div className="mb-3 flex flex-wrap items-center gap-3 rounded-lg border border-border bg-card px-3 py-2 text-xs text-muted-foreground print:hidden">
-                <span className="font-semibold uppercase tracking-wider text-foreground">Conditional highlights:</span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="inline-block h-3.5 w-5 rounded-lg bg-success-subtle border border-success-border" /> Safe
+              </VisualElement>
+              <VisualElement as="div" visualId="routes--app-analytics-tsx-div-511-14" className="mb-3 flex flex-wrap items-center gap-3 rounded-lg border border-border bg-card px-3 py-2 text-xs text-muted-foreground print:hidden">
+                <VisualElement as="span" visualId="routes--app-analytics-tsx-span-512-16" className="font-semibold uppercase tracking-wider text-foreground">Conditional highlights:</VisualElement>
+                <VisualElement as="span" visualId="routes--app-analytics-tsx-span-513-16" className="inline-flex items-center gap-1.5">
+                  <VisualElement as="span" visualId="routes--app-analytics-tsx-span-514-18" className="inline-block h-3.5 w-5 rounded-lg bg-success-subtle border border-success-border" /> Safe
                   rest / 0 short rests
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="inline-block h-3.5 w-5 rounded-lg bg-warning-subtle border border-warning-border" /> Watch
+                </VisualElement>
+                <VisualElement as="span" visualId="routes--app-analytics-tsx-span-517-16" className="inline-flex items-center gap-1.5">
+                  <VisualElement as="span" visualId="routes--app-analytics-tsx-span-518-18" className="inline-block h-3.5 w-5 rounded-lg bg-warning-subtle border border-warning-border" /> Watch
                   / elevated (&lt;+{1.5}h rest, &gt;96–110h/14d, &gt;25% flip, &gt;65% wknd)
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="inline-block h-3.5 w-5 rounded-lg bg-danger-subtle border border-danger-border" /> Breach (&lt;{min}h
+                </VisualElement>
+                <VisualElement as="span" visualId="routes--app-analytics-tsx-span-521-16" className="inline-flex items-center gap-1.5">
+                  <VisualElement as="span" visualId="routes--app-analytics-tsx-span-522-18" className="inline-block h-3.5 w-5 rounded-lg bg-danger-subtle border border-danger-border" /> Breach (&lt;{min}h
                   rest, 2+ short rests, &gt;110h/14d, &gt;45% flip)
-                </span>
-              </div>
-              <p>
+                </VisualElement>
+              </VisualElement>
+              <VisualElement as="p" visualId="routes--app-analytics-tsx-p-526-14">
                 Fatigue filter: average rest below {min}h, any 7-day short rest, shift-flip above 30% or more than 100 hours
                 in 14 days. Leave excludes vacation. Sick and unauthorised absence are highlighted separately.
-              </p>
-            </details>
+              </VisualElement>
+            </VisualElement>
           </>
         )}
         <TabsContent value="overview" className="mt-0">
-          <TeamPanel
+          <VisualScope visualId="routes--app-analytics-tsx-TeamPanel-534-10"><TeamPanel
             days={period}
             open={(target, date) => {
               if (target === 'cover') {
@@ -549,24 +550,24 @@ function AnalyticsPage() {
                 flaggedOnly: target === 'rest',
               });
             }}
-          />
+          /></VisualScope>
         </TabsContent>
         <TabsContent value="coverage" className="mt-0">
-          <CoveragePanel
+          <VisualScope visualId="routes--app-analytics-tsx-CoveragePanel-555-10"><CoveragePanel
             ym={ym}
             monthly={search.monthly ?? false}
             changeMode={monthly => setSearch({ monthly })}
             filter={filter}
             date={search.date}
             onDate={goDate}
-          />
+          /></VisualScope>
         </TabsContent>
 
         {/* TAB 1: TOTALS & FATIGUE */}
         <TabsContent value="totals" className="mt-0 text-xs tabular-nums">
-          <div className="mb-2 flex gap-1">
+          <VisualElement as="div" visualId="routes--app-analytics-tsx-div-567-10" className="mb-2 flex gap-1">
             {(Object.keys(views) as (typeof report)[]).map(v => (
-              <button
+              <VisualElement as="button" visualId="routes--app-analytics-tsx-button-569-14" visualInstance={v}
                 key={v}
                 className="min-h-11 rounded-full px-3 aria-pressed:bg-primary aria-pressed:text-primary-foreground"
                 aria-pressed={v === report}
@@ -576,49 +577,49 @@ function AnalyticsPage() {
                 }}
               >
                 {v}
-              </button>
+              </VisualElement>
             ))}
-          </div>
+          </VisualElement>
           {!sortedTotals.length ? (
-            <p>No staff match the current filters.</p>
+            <VisualElement as="p" visualId="routes--app-analytics-tsx-p-583-12">No staff match the current filters.</VisualElement>
           ) : (
             <>
-              <div className="divide-y rounded-lg border bg-card md:hidden print:hidden">
+              <VisualElement as="div" visualId="routes--app-analytics-tsx-div-586-14" className="divide-y rounded-lg border bg-card md:hidden print:hidden">
                 {sortedTotals.map(row => (
-                  <details key={row.s.id}>
-                    <summary className="cursor-pointer p-3">
-                      <strong>{row.s.name}</strong> · {row.s.department}
-                      <span className="mt-1 flex flex-wrap gap-2">
+                  <VisualElement as="details" visualId="routes--app-analytics-tsx-details-588-18" visualInstance={row.s.id} key={row.s.id}>
+                    <VisualElement as="summary" visualId="routes--app-analytics-tsx-summary-589-20" className="cursor-pointer p-3">
+                      <VisualElement as="strong" visualId="routes--app-analytics-tsx-strong-590-22">{row.s.name}</VisualElement> · {row.s.department}
+                      <VisualElement as="span" visualId="routes--app-analytics-tsx-span-591-22" className="mt-1 flex flex-wrap gap-2">
                         {keys.map(k => (
-                          <span key={k}>
+                          <VisualElement as="span" visualId="routes--app-analytics-tsx-span-593-26" visualInstance={k} key={k}>
                             {labels[k]} {metric(row, k)}
-                          </span>
+                          </VisualElement>
                         ))}
-                      </span>
-                    </summary>
+                      </VisualElement>
+                    </VisualElement>
                     {details(row)}
-                  </details>
+                  </VisualElement>
                 ))}
-              </div>
-              <div className={cn(frame, 'hidden md:block print:block')}>
-                <table className="w-full border-separate border-spacing-0">
-                  <thead>
-                    <tr>
-                      <SortableHeader
+              </VisualElement>
+              <VisualElement as="div" visualId="routes--app-analytics-tsx-div-603-14" className={cn(frame, 'hidden md:block print:block')}>
+                <VisualElement as="table" visualId="routes--app-analytics-tsx-table-604-16" className="w-full border-separate border-spacing-0">
+                  <VisualElement as="thead" visualId="routes--app-analytics-tsx-thead-605-18">
+                    <VisualElement as="tr" visualId="routes--app-analytics-tsx-tr-606-20">
+                      <VisualScope visualId="routes--app-analytics-tsx-SortableHeader-607-22"><SortableHeader
                         label="Employee"
                         sortKey="name"
                         sort={totalsSort}
                         onSort={setTotalsSort}
                         align="left"
                         defaultDir="asc"
-                      />
+                      /></VisualScope>
                       {keys.map(k =>
                         k === 'flags' ? (
-                          <th key={k} className="px-2 text-right">
+                          <VisualElement as="th" visualId="routes--app-analytics-tsx-th-617-26" visualInstance={k} key={k} className="px-2 text-right">
                             Flags
-                          </th>
+                          </VisualElement>
                         ) : (
-                          <SortableHeader
+                          <VisualScope visualId="routes--app-analytics-tsx-SortableHeader-621-26" key={k} visualInstance={k}><SortableHeader
                             key={k}
                             label={labels[k]}
                             sortKey={k}
@@ -626,12 +627,12 @@ function AnalyticsPage() {
                             onSort={setTotalsSort}
                             align="right"
                             defaultDir={k === 'avgRest' ? 'asc' : 'desc'}
-                          />
+                          /></VisualScope>
                         ),
                       )}
-                    </tr>
-                  </thead>
-                  <tbody>
+                    </VisualElement>
+                  </VisualElement>
+                  <VisualElement as="tbody" visualId="routes--app-analytics-tsx-tbody-634-18">
                     {totalsSort
                       ? sortedTotals.map(renderTotalsRow)
                       : visibleDepartments.map(dep => {
@@ -639,12 +640,12 @@ function AnalyticsPage() {
                           return (
                             <Fragment key={dep}>
                               {rows.map(renderTotalsRow)}
-                              <tr className="bg-muted font-semibold">
-                                <td className="px-2">
+                              <VisualElement as="tr" visualId="routes--app-analytics-tsx-tr-642-30" className="bg-muted font-semibold">
+                                <VisualElement as="td" visualId="routes--app-analytics-tsx-td-643-32" className="px-2">
                                   {dep} total ({rows.length})
-                                </td>
+                                </VisualElement>
                                 {keys.map(k => (
-                                  <td key={k} className="px-3 text-right">
+                                  <VisualElement as="td" visualId="routes--app-analytics-tsx-td-647-34" visualInstance={k} key={k} className="px-3 text-right">
                                     {k === 'flags'
                                       ? rows.filter(r => r.hasFatigueFlag).length
                                       : k === 'name' ||
@@ -658,27 +659,27 @@ function AnalyticsPage() {
                                           ].includes(k)
                                         ? '—'
                                         : Number(rows.reduce((n, r) => n + (r.m[k] ?? 0), 0).toFixed(2))}
-                                  </td>
+                                  </VisualElement>
                                 ))}
-                              </tr>
+                              </VisualElement>
                             </Fragment>
                           );
                         })}
-                  </tbody>
-                </table>
-              </div>
+                  </VisualElement>
+                </VisualElement>
+              </VisualElement>
             </>
           )}
         </TabsContent>
         <TabsContent value="compliance" className="mt-0 space-y-2">
-          <section className={frame}>
-            <h2 className="border-b border-border px-4 py-2.5 text-xs font-semibold">
+          <VisualElement as="section" visualId="routes--app-analytics-tsx-section-674-10" className={frame}>
+            <VisualElement as="h2" visualId="routes--app-analytics-tsx-h2-675-12" className="border-b border-border px-4 py-2.5 text-xs font-semibold">
               Compliance audit - weekly days vs cap
-            </h2>
-            <table className="w-full min-w-[760px] border-separate border-spacing-0 text-xs">
-              <thead className="bg-muted text-xs text-muted-foreground">
-                <tr className="text-left">
-                  <SortableHeader
+            </VisualElement>
+            <VisualElement as="table" visualId="routes--app-analytics-tsx-table-678-12" className="w-full min-w-[760px] border-separate border-spacing-0 text-xs">
+              <VisualElement as="thead" visualId="routes--app-analytics-tsx-thead-679-14" className="bg-muted text-xs text-muted-foreground">
+                <VisualElement as="tr" visualId="routes--app-analytics-tsx-tr-680-16" className="text-left">
+                  <VisualScope visualId="routes--app-analytics-tsx-SortableHeader-681-18"><SortableHeader
                     label="Name"
                     sortKey="name"
                     sort={auditSort}
@@ -686,40 +687,40 @@ function AnalyticsPage() {
                     defaultDir="asc"
                     align="left"
                     className="px-3"
-                  />
-                  <SortableHeader
+                  /></VisualScope>
+                  <VisualScope visualId="routes--app-analytics-tsx-SortableHeader-690-18"><SortableHeader
                     label="Dept"
                     sortKey="department"
                     sort={auditSort}
                     onSort={setAuditSort}
                     defaultDir="asc"
                     align="left"
-                  />
+                  /></VisualScope>
                   {weeks.map(w => (
-                    <th key={w} className="px-2 text-center font-semibold">
+                    <VisualElement as="th" visualId="routes--app-analytics-tsx-th-699-20" visualInstance={w} key={w} className="px-2 text-center font-semibold">
                       Wk {shortDate(w).slice(4)}
-                    </th>
+                    </VisualElement>
                   ))}
-                  <SortableHeader label="Over-cap wks" sortKey="overCapWeeks" sort={auditSort} onSort={setAuditSort} />
-                  <SortableHeader label="Peak run" sortKey="maxRun" sort={auditSort} onSort={setAuditSort} />
-                  <SortableHeader label="Short rests" sortKey="shortRests" sort={auditSort} onSort={setAuditSort} />
-                  <SortableHeader label="Weekend shifts" sortKey="weekend" sort={auditSort} onSort={setAuditSort} />
-                </tr>
-              </thead>
-              <tbody>
+                  <VisualScope visualId="routes--app-analytics-tsx-SortableHeader-703-18"><SortableHeader label="Over-cap wks" sortKey="overCapWeeks" sort={auditSort} onSort={setAuditSort} /></VisualScope>
+                  <VisualScope visualId="routes--app-analytics-tsx-SortableHeader-704-18"><SortableHeader label="Peak run" sortKey="maxRun" sort={auditSort} onSort={setAuditSort} /></VisualScope>
+                  <VisualScope visualId="routes--app-analytics-tsx-SortableHeader-705-18"><SortableHeader label="Short rests" sortKey="shortRests" sort={auditSort} onSort={setAuditSort} /></VisualScope>
+                  <VisualScope visualId="routes--app-analytics-tsx-SortableHeader-706-18"><SortableHeader label="Weekend shifts" sortKey="weekend" sort={auditSort} onSort={setAuditSort} /></VisualScope>
+                </VisualElement>
+              </VisualElement>
+              <VisualElement as="tbody" visualId="routes--app-analytics-tsx-tbody-709-14">
                 {sortedAudit.length === 0 ? (
-                  <tr>
-                    <td colSpan={weeks.length + 6} className="px-6 py-6 text-center text-xs text-muted-foreground">
+                  <VisualElement as="tr" visualId="routes--app-analytics-tsx-tr-711-18">
+                    <VisualElement as="td" visualId="routes--app-analytics-tsx-td-712-20" colSpan={weeks.length + 6} className="px-6 py-6 text-center text-xs text-muted-foreground">
                       No staff match the current audit filters.
-                    </td>
-                  </tr>
+                    </VisualElement>
+                  </VisualElement>
                 ) : (
                   sortedAudit.map(({ s, m, weeks: wk, overCapWeeks }) => (
-                    <tr key={s.id} className="border-t border-border hover:bg-muted/20">
-                      <td className="px-3 py-1.5 font-semibold">{s.name}</td>
-                      <td className="text-xs text-muted-foreground">{s.department}</td>
+                    <VisualElement as="tr" visualId="routes--app-analytics-tsx-tr-718-20" visualInstance={s.id} key={s.id} className="border-t border-border hover:bg-muted/20">
+                      <VisualElement as="td" visualId="routes--app-analytics-tsx-td-719-22" className="px-3 py-1.5 font-semibold">{s.name}</VisualElement>
+                      <VisualElement as="td" visualId="routes--app-analytics-tsx-td-720-22" className="text-xs text-muted-foreground">{s.department}</VisualElement>
                       {wk.map((n, i) => (
-                        <td
+                        <VisualElement as="td" visualId="routes--app-analytics-tsx-td-722-24" visualInstance={i}
                           key={i}
                           className={cn(
                             'px-2 text-center font-mono tabular-nums',
@@ -732,17 +733,17 @@ function AnalyticsPage() {
                         >
                           {n > s.weeklyCapDays ? '! ' : n === s.weeklyCapDays ? '△ ' : ''}
                           {n}/{s.weeklyCapDays}
-                        </td>
+                        </VisualElement>
                       ))}
-                      <td
+                      <VisualElement as="td" visualId="routes--app-analytics-tsx-td-737-22"
                         className={cn(
                           'px-2 text-center font-mono tabular-nums',
                           overCapWeeks > 0 ? 'bg-danger-subtle font-semibold text-destructive' : '',
                         )}
                       >
                         {overCapWeeks}
-                      </td>
-                      <td
+                      </VisualElement>
+                      <VisualElement as="td" visualId="routes--app-analytics-tsx-td-745-22"
                         className={cn(
                           'px-2 text-center font-mono tabular-nums',
                           m.maxRun > data.settings.maxConsecutiveDays
@@ -753,156 +754,156 @@ function AnalyticsPage() {
                         )}
                       >
                         {m.maxRun}
-                      </td>
-                      <td
+                      </VisualElement>
+                      <VisualElement as="td" visualId="routes--app-analytics-tsx-td-757-22"
                         className={cn(
                           'px-2 text-center font-mono tabular-nums',
                           conditionalCellClass('short7', m.shortRests, min),
                         )}
                       >
                         {m.shortRests}
-                      </td>
-                      <td
+                      </VisualElement>
+                      <VisualElement as="td" visualId="routes--app-analytics-tsx-td-765-22"
                         className={cn(
                           'px-2 text-center font-mono tabular-nums',
                           m.weekend >= 6 && 'bg-warning-subtle/90 font-semibold text-warning',
                         )}
                       >
                         {m.weekend}
-                      </td>
-                    </tr>
+                      </VisualElement>
+                    </VisualElement>
                   ))
                 )}
-              </tbody>
-            </table>
-          </section>
+              </VisualElement>
+            </VisualElement>
+          </VisualElement>
 
-          <TeamLeaveStrip rota={rota} days={days} />
-          <CertWatch staff={staff} />
-          <details open={attention.length > 0} className="overflow-auto rounded-lg border border-border bg-card">
-            <summary className="cursor-pointer px-3 py-3 text-sm font-semibold">
+          <VisualScope visualId="routes--app-analytics-tsx-TeamLeaveStrip-780-10"><TeamLeaveStrip rota={rota} days={days} /></VisualScope>
+          <VisualScope visualId="routes--app-analytics-tsx-CertWatch-781-10"><CertWatch staff={staff} /></VisualScope>
+          <VisualElement as="details" visualId="routes--app-analytics-tsx-details-782-10" open={attention.length > 0} className="overflow-auto rounded-lg border border-border bg-card">
+            <VisualElement as="summary" visualId="routes--app-analytics-tsx-summary-783-12" className="cursor-pointer px-3 py-3 text-sm font-semibold">
               Days needing attention · {attention.length}
-            </summary>
+            </VisualElement>
             {attention.length === 0 ? (
-              <p className="p-4 text-center text-xs text-muted-foreground">
+              <VisualElement as="p" visualId="routes--app-analytics-tsx-p-787-14" className="p-4 text-center text-xs text-muted-foreground">
                 Every rostered day has a manager and meets minimum cover.
-              </p>
+              </VisualElement>
             ) : (
-              <table className="w-full text-xs">
-                <thead className="text-left text-xs text-muted-foreground">
-                  <tr>
-                    <th className="px-4 py-2 font-semibold">Date</th>
-                    <th>On duty</th>
-                    <th>Target</th>
-                    <th>Gap</th>
-                    <th>Managers</th>
-                    <th>Issue</th>
-                  </tr>
-                </thead>
-                <tbody>
+              <VisualElement as="table" visualId="routes--app-analytics-tsx-table-791-14" className="w-full text-xs">
+                <VisualElement as="thead" visualId="routes--app-analytics-tsx-thead-792-16" className="text-left text-xs text-muted-foreground">
+                  <VisualElement as="tr" visualId="routes--app-analytics-tsx-tr-793-18">
+                    <VisualElement as="th" visualId="routes--app-analytics-tsx-th-794-20" className="px-4 py-2 font-semibold">Date</VisualElement>
+                    <VisualElement as="th" visualId="routes--app-analytics-tsx-th-795-20">On duty</VisualElement>
+                    <VisualElement as="th" visualId="routes--app-analytics-tsx-th-796-20">Target</VisualElement>
+                    <VisualElement as="th" visualId="routes--app-analytics-tsx-th-797-20">Gap</VisualElement>
+                    <VisualElement as="th" visualId="routes--app-analytics-tsx-th-798-20">Managers</VisualElement>
+                    <VisualElement as="th" visualId="routes--app-analytics-tsx-th-799-20">Issue</VisualElement>
+                  </VisualElement>
+                </VisualElement>
+                <VisualElement as="tbody" visualId="routes--app-analytics-tsx-tbody-802-16">
                   {attention.map(st => (
-                    <tr key={st.date} className="border-t border-border">
-                      <td className="px-4 py-1.5 font-semibold">
-                        <button className="min-h-11 text-primary" onClick={() => goDate(st.date)}>
+                    <VisualElement as="tr" visualId="routes--app-analytics-tsx-tr-804-20" visualInstance={st.date} key={st.date} className="border-t border-border">
+                      <VisualElement as="td" visualId="routes--app-analytics-tsx-td-805-22" className="px-4 py-1.5 font-semibold">
+                        <VisualElement as="button" visualId="routes--app-analytics-tsx-button-806-24" className="min-h-11 text-primary" onClick={() => goDate(st.date)}>
                           {shortDate(st.date)}
-                        </button>
-                      </td>
-                      <td className="font-mono tabular-nums">{st.onDuty}</td>
-                      <td className="font-mono tabular-nums">{st.target}</td>
-                      <td
+                        </VisualElement>
+                      </VisualElement>
+                      <VisualElement as="td" visualId="routes--app-analytics-tsx-td-810-22" className="font-mono tabular-nums">{st.onDuty}</VisualElement>
+                      <VisualElement as="td" visualId="routes--app-analytics-tsx-td-811-22" className="font-mono tabular-nums">{st.target}</VisualElement>
+                      <VisualElement as="td" visualId="routes--app-analytics-tsx-td-812-22"
                         className={cn(
                           'font-mono tabular-nums',
                           st.gap < 0 ? 'bg-danger-subtle font-semibold text-destructive' : '',
                         )}
                       >
                         {st.gap}
-                      </td>
-                      <td
+                      </VisualElement>
+                      <VisualElement as="td" visualId="routes--app-analytics-tsx-td-820-22"
                         className={cn(
                           'font-mono tabular-nums',
                           st.tooFewManagers && 'bg-danger-subtle font-semibold text-destructive',
                         )}
                       >
                         {st.mod.length}
-                      </td>
-                      <td className="space-x-1">
-                        {st.tooFewManagers && <Pill tone="bad">0 managers</Pill>}
-                        {st.belowTarget && <Pill tone="warn">Below cover</Pill>}
-                      </td>
-                    </tr>
+                      </VisualElement>
+                      <VisualElement as="td" visualId="routes--app-analytics-tsx-td-828-22" className="space-x-1">
+                        {st.tooFewManagers && <VisualScope visualId="routes--app-analytics-tsx-Pill-829-46"><Pill tone="bad">0 managers</Pill></VisualScope>}
+                        {st.belowTarget && <VisualScope visualId="routes--app-analytics-tsx-Pill-830-43"><Pill tone="warn">Below cover</Pill></VisualScope>}
+                      </VisualElement>
+                    </VisualElement>
                   ))}
-                </tbody>
-              </table>
+                </VisualElement>
+              </VisualElement>
             )}
-          </details>
+          </VisualElement>
 
-          <div className="grid gap-4 lg:grid-cols-2">
-            <details open={owed.length > 0} className="overflow-auto rounded-lg border border-border bg-card">
-              <summary className="cursor-pointer px-3 py-3 text-sm font-semibold">
+          <VisualElement as="div" visualId="routes--app-analytics-tsx-div-839-10" className="grid gap-4 lg:grid-cols-2">
+            <VisualElement as="details" visualId="routes--app-analytics-tsx-details-840-12" open={owed.length > 0} className="overflow-auto rounded-lg border border-border bg-card">
+              <VisualElement as="summary" visualId="routes--app-analytics-tsx-summary-841-14" className="cursor-pointer px-3 py-3 text-sm font-semibold">
                 PH lieu owed above {data.settings.phLieuAlert.toFixed(1)} days · {owed.length}
-              </summary>
+              </VisualElement>
               {owed.length === 0 ? (
-                <p className="p-4 text-center text-xs text-muted-foreground">No one is over the alert threshold.</p>
+                <VisualElement as="p" visualId="routes--app-analytics-tsx-p-845-16" className="p-4 text-center text-xs text-muted-foreground">No one is over the alert threshold.</VisualElement>
               ) : (
-                <ul className="divide-y divide-border">
+                <VisualElement as="ul" visualId="routes--app-analytics-tsx-ul-847-16" className="divide-y divide-border">
                   {owed.map(o => (
-                    <li key={o.s.id} className="flex justify-between px-4 py-2 text-xs">
-                      <span className="font-semibold">{o.s.name}</span>
-                      <span className="font-mono tabular-nums text-destructive">{o.l.balance.toFixed(1)} days</span>
-                    </li>
+                    <VisualElement as="li" visualId="routes--app-analytics-tsx-li-849-20" visualInstance={o.s.id} key={o.s.id} className="flex justify-between px-4 py-2 text-xs">
+                      <VisualElement as="span" visualId="routes--app-analytics-tsx-span-850-22" className="font-semibold">{o.s.name}</VisualElement>
+                      <VisualElement as="span" visualId="routes--app-analytics-tsx-span-851-22" className="font-mono tabular-nums text-destructive">{o.l.balance.toFixed(1)} days</VisualElement>
+                    </VisualElement>
                   ))}
-                </ul>
+                </VisualElement>
               )}
-            </details>
-            <details className="overflow-auto rounded-lg border border-border bg-card">
-              <summary className="cursor-pointer px-3 py-3 text-sm font-semibold">
+            </VisualElement>
+            <VisualElement as="details" visualId="routes--app-analytics-tsx-details-857-12" className="overflow-auto rounded-lg border border-border bg-card">
+              <VisualElement as="summary" visualId="routes--app-analytics-tsx-summary-858-14" className="cursor-pointer px-3 py-3 text-sm font-semibold">
                 Department group breakdown · {GROUPS.length}
-              </summary>
-              <table className="w-full text-xs">
-                <thead className="text-left text-xs text-muted-foreground">
-                  <tr>
-                    <th className="px-4 py-2 font-semibold">Group</th>
-                    <th>Staff</th>
-                    <th>Days worked</th>
-                    <th>Sick days</th>
-                    <th>Short rests</th>
-                  </tr>
-                </thead>
-                <tbody>
+              </VisualElement>
+              <VisualElement as="table" visualId="routes--app-analytics-tsx-table-861-14" className="w-full text-xs">
+                <VisualElement as="thead" visualId="routes--app-analytics-tsx-thead-862-16" className="text-left text-xs text-muted-foreground">
+                  <VisualElement as="tr" visualId="routes--app-analytics-tsx-tr-863-18">
+                    <VisualElement as="th" visualId="routes--app-analytics-tsx-th-864-20" className="px-4 py-2 font-semibold">Group</VisualElement>
+                    <VisualElement as="th" visualId="routes--app-analytics-tsx-th-865-20">Staff</VisualElement>
+                    <VisualElement as="th" visualId="routes--app-analytics-tsx-th-866-20">Days worked</VisualElement>
+                    <VisualElement as="th" visualId="routes--app-analytics-tsx-th-867-20">Sick days</VisualElement>
+                    <VisualElement as="th" visualId="routes--app-analytics-tsx-th-868-20">Short rests</VisualElement>
+                  </VisualElement>
+                </VisualElement>
+                <VisualElement as="tbody" visualId="routes--app-analytics-tsx-tbody-871-16">
                   {GROUPS.map(g => {
                     const r = allRows.filter(x => x.s.filterGroup === g);
                     const totalSick = r.reduce((a, x) => a + x.m.sick, 0);
                     const totalShort = r.reduce((a, x) => a + x.m.shortRests, 0);
                     return (
-                      <tr key={g} className="border-t border-border">
-                        <td className="px-4 py-1.5 font-semibold">{g}</td>
-                        <td className="font-mono tabular-nums">{r.length}</td>
-                        <td className="font-mono tabular-nums">{r.reduce((a, x) => a + x.m.days, 0)}</td>
-                        <td
+                      <VisualElement as="tr" visualId="routes--app-analytics-tsx-tr-877-22" visualInstance={g} key={g} className="border-t border-border">
+                        <VisualElement as="td" visualId="routes--app-analytics-tsx-td-878-24" className="px-4 py-1.5 font-semibold">{g}</VisualElement>
+                        <VisualElement as="td" visualId="routes--app-analytics-tsx-td-879-24" className="font-mono tabular-nums">{r.length}</VisualElement>
+                        <VisualElement as="td" visualId="routes--app-analytics-tsx-td-880-24" className="font-mono tabular-nums">{r.reduce((a, x) => a + x.m.days, 0)}</VisualElement>
+                        <VisualElement as="td" visualId="routes--app-analytics-tsx-td-881-24"
                           className={cn(
                             'font-mono tabular-nums',
                             totalSick > 0 && 'bg-danger-subtle font-semibold text-destructive',
                           )}
                         >
                           {totalSick}
-                        </td>
-                        <td
+                        </VisualElement>
+                        <VisualElement as="td" visualId="routes--app-analytics-tsx-td-889-24"
                           className={cn(
                             'font-mono tabular-nums',
                             totalShort > 0 && 'bg-danger-subtle font-semibold text-destructive',
                           )}
                         >
                           {totalShort}
-                        </td>
-                      </tr>
+                        </VisualElement>
+                      </VisualElement>
                     );
                   })}
-                </tbody>
-              </table>
-            </details>
-          </div>
+                </VisualElement>
+              </VisualElement>
+            </VisualElement>
+          </VisualElement>
         </TabsContent>
       </Tabs>
-    </div>
+    </VisualElement>
   );
 }

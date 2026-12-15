@@ -1,3 +1,4 @@
+import { VisualElement, VisualScope } from './visual-content';
 import { useMemo, useState } from 'react';
 import { X } from 'lucide-react';
 import { cn } from '@project/components/lib/utils';
@@ -55,7 +56,7 @@ export function ShiftChoices({
     const allMarks = previewGlyphs(c.notes, 5);
     const marks = allMarks.slice(0, 1);
     return (
-      <button
+      <VisualElement as="button" visualId="components-shift-choices-tsx-button-58-6" visualInstance={c.code}
         key={c.code}
         type="button"
         onClick={() => onSet(c.code)}
@@ -74,34 +75,34 @@ export function ShiftChoices({
         )}
         style={{ backgroundColor: fill, color: fill ? FILL_INK : undefined }}
       >
-        <span className="truncate font-mono">{shortCode(c.code)}</span>
+        <VisualElement as="span" visualId="components-shift-choices-tsx-span-77-8" className="truncate font-mono">{shortCode(c.code)}</VisualElement>
         {marks.length > 0 && (
           <>
-            <span aria-hidden="true" className="pointer-events-none absolute -right-0.5 -top-0.5 flex gap-px">
+            <VisualElement as="span" visualId="components-shift-choices-tsx-span-80-12" aria-hidden="true" className="pointer-events-none absolute -right-0.5 -top-0.5 flex gap-px">
               {marks.map(m => (
-                <span
+                <VisualElement as="span" visualId="components-shift-choices-tsx-span-82-16" visualInstance={m.kind}
                   key={m.kind}
                   className={cn('rounded-[3px] bg-white px-0.5 text-[10px] font-bold leading-[12px] shadow-sm', m.tone)}
                 >
                   {m.char}
-                </span>
+                </VisualElement>
               ))}
-            </span>
-            <span className="sr-only">{allMarks.map(m => m.label).join(', ')}</span>
+            </VisualElement>
+            <VisualElement as="span" visualId="components-shift-choices-tsx-span-90-12" className="sr-only">{allMarks.map(m => m.label).join(', ')}</VisualElement>
           </>
         )}
-      </button>
+      </VisualElement>
     );
   };
 
   return (
-    <div className="w-full min-w-0 space-y-2 text-xs">
-      <div className="flex min-w-0 items-center gap-2">
-        <div className="min-w-0 flex-1 truncate font-semibold">
-          {staff.name} <span className="text-muted-foreground">· {shortDate(date)}</span>
-        </div>
+    <VisualElement as="div" visualId="components-shift-choices-tsx-div-98-4" className="w-full min-w-0 space-y-2 text-xs">
+      <VisualElement as="div" visualId="components-shift-choices-tsx-div-99-6" className="flex min-w-0 items-center gap-2">
+        <VisualElement as="div" visualId="components-shift-choices-tsx-div-100-8" className="min-w-0 flex-1 truncate font-semibold">
+          {staff.name} <VisualElement as="span" visualId="components-shift-choices-tsx-span-101-23" className="text-muted-foreground">· {shortDate(date)}</VisualElement>
+        </VisualElement>
         {currentChoice && (
-          <span
+          <VisualElement as="span" visualId="components-shift-choices-tsx-span-104-10"
             className="shrink-0 rounded-md border border-border px-2 py-1 text-[11px] font-semibold"
             style={{
               backgroundColor: rota.codes.get(current)?.colorHex,
@@ -111,9 +112,9 @@ export function ShiftChoices({
             title={`Current: ${currentChoice.label}`}
           >
             {shortCode(current)}
-          </span>
+          </VisualElement>
         )}
-        <button
+        <VisualElement as="button" visualId="components-shift-choices-tsx-button-116-8"
           type="button"
           onClick={() => onSet('')}
           aria-label={`Clear ${staff.name}'s shift on ${shortDate(date)}`}
@@ -121,20 +122,20 @@ export function ShiftChoices({
           className="inline-flex size-8 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
         >
           <X aria-hidden="true" className="size-4" />
-        </button>
-      </div>
-      <div className="grid grid-cols-4 gap-1">{workChoices.map(option)}</div>
+        </VisualElement>
+      </VisualElement>
+      <VisualElement as="div" visualId="components-shift-choices-tsx-div-126-6" className="grid grid-cols-4 gap-1">{workChoices.map(option)}</VisualElement>
       {statusChoices.length > 0 && (
-        <section aria-label="Status">
-          <h3 className="mb-1 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">Status</h3>
-          <div className="grid grid-cols-3 gap-1">{statusChoices.map(option)}</div>
-        </section>
+        <VisualElement as="section" visualId="components-shift-choices-tsx-section-128-8" aria-label="Status">
+          <VisualElement as="h3" visualId="components-shift-choices-tsx-h3-129-10" className="mb-1 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">Status</VisualElement>
+          <VisualElement as="div" visualId="components-shift-choices-tsx-div-130-10" className="grid grid-cols-3 gap-1">{statusChoices.map(option)}</VisualElement>
+        </VisualElement>
       )}
       {(hint || flagged.length > 0) && (
-        <p className={cn('text-[10px] leading-tight', hint ? 'font-semibold text-warning' : 'text-muted-foreground')}>
+        <VisualElement as="p" visualId="components-shift-choices-tsx-p-134-8" className={cn('text-[10px] leading-tight', hint ? 'font-semibold text-warning' : 'text-muted-foreground')}>
           {hint ?? `${flagged.length} of ${choices.length} would break a rule`}
-        </p>
+        </VisualElement>
       )}
-    </div>
+    </VisualElement>
   );
 }
