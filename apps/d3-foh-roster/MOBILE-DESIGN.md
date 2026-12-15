@@ -8,7 +8,7 @@ This is a ZiteJS / React / TanStack Router web app with PWA installation support
 
 ## Review summary
 
-The static review covered all 14 main data screens, seven redirect/alias routes, shared components, theme CSS, and navigation shell. The browser live pass reached the organization sign-in page only; authenticated pages could not be inspected. No iOS simulator or Android emulator was available. All app pages remain unverified live, including keyboard behavior, scrolling, font scaling, and installed-app chrome.
+The authenticated Chromium pass inspected the Day Board and manager routes at 409×607 CSS px, including Schedule, Setup, Weekly Roster, Auto Schedule, leave/pay, analytics and appraisals. Staff-only views could not be evaluated because this account is not linked to a staff profile. The responsive build now moves quick navigation below the app header, constrains Setup tabs and forms, and presents Weekly Roster as staff cards on phone widths. Native iOS/Android behavior, tablet hardware, keyboard behavior and installed-app chrome remain unverified.
 
 ### Baseline scores before this redesign
 
@@ -31,9 +31,11 @@ AI Slop Score: A (4.0/4). No numbered visual or structural tell was confirmed as
 
 ### Findings and changes
 
-- FINDING-001 [medium | color and theming] — Browser chrome disagreed with the app. The document requested a red browser theme color while the application shell uses black chrome and a blue primary accent. Changed the theme color to black to match the shell.
-- FINDING-002 [medium | states] — Offline behavior is not surfaced. TanStack Query has shared pending and error UI, but the app has no explicit offline status or retry affordance. This remains open because the workspace preview could not authenticate and verify current cache behavior; adding an offline claim without confirming cache semantics risks misleading roster users.
-- FINDING-003 [medium | typography] — Some primary management data and labels are only 11px. This compact sizing can be difficult to read on a phone; verify at real device font settings before increasing it because the schedule is information-dense.
+- FINDING-001 [high | navigation] — The Zite attribution overlay covered My Shifts and More in the fixed bottom bar. This build moves quick navigation into a sticky row below the mobile header so app tabs remain clear of the host overlay.
+- FINDING-002 [medium | screen anatomy] — Setup tabs expanded the page beyond the phone viewport. This build constrains the Setup panel and lets its tabs scroll within the available width.
+- FINDING-003 [medium | forms] — Rules & targets inputs lacked programmatic labels. This build associates rule labels with their inputs and names coverage fields.
+- FINDING-004 [medium | screen anatomy] — The seven-day roster grid was difficult to scan at phone width. This build adds grouped staff cards on phone screens while keeping the full table at wider widths.
+- FINDING-005 [open | typography] — Dense operational data still uses small type in some screens; review at device font settings before changing the information density.
 
 ### Review checklist triage
 
@@ -74,8 +76,8 @@ NAV READ — current and preserved
 
 - Platforms: responsive web/PWA on desktop, iOS, and Android; native iOS/Android builds are not present.
 - Desktop navigation: grouped sidebar — Scheduling, Leave & Pay, Admin, then My Shifts.
-- Admin mobile quick tabs: Today → Schedule → Absence Log → My Shifts; remaining screens stay in More.
-- Staff mobile quick tabs: My Shifts → Requests → Records → Reviews; remaining actions stay in More.
+- Admin mobile quick navigation: Today → Schedule → Absence Log → My Shifts → More, in a sticky row below the app header; remaining screens stay in More.
+- Staff mobile quick navigation: My Shifts → Requests → Records → Reviews → More, in the same sticky row; remaining actions stay in More.
 - Routes: /daily, /schedule, /weekly, /auto-schedule, /sick, /leave-plan, /ph, /timesheet, /onboarding, /appraisals, /appraisals/$id, /analytics, /setup, /me.
 - Aliases redirect to canonical destinations: /, /coverage, /headcount, /health, /team, /totals, and /appraisals/.
 - Appraisal details are deep links. Staff views use the existing view search parameter; date/week/month filters remain in URL search state.
@@ -89,7 +91,7 @@ NAV READ — current and preserved
 | --- | --- | --- |
 | Day Board | Today’s coverage, requests, station board, petty cash (admin) | Single-day rows and compact coverage timeline; section/team filters remain explicit |
 | Schedule | Edit and publish roster | Horizontally scrollable dense grid with sticky staff names and existing keyboard shortcuts |
-| Weekly Roster | Print/share weekly view | Keep the grid and allow horizontal scroll rather than dropping columns |
+| Weekly Roster | Print/share weekly view | Phone widths use staff cards with seven daily shift summaries; tablet and desktop keep the full horizontally scrollable grid |
 | Auto Schedule | Configure and review draft | Stacked controls and expandable rule detail; preserve preview-before-apply |
 | Absence Log | Record and classify sickness | Filter controls wrap; form stays labeled and dialog-based |
 | Leave Plan | Plan annual leave | Horizontally scrollable calendar grid; preserve date selection and approval logic |
@@ -113,10 +115,10 @@ NAV READ — current and preserved
 
 ## Live verification record
 
-The browser opened the app URL and Zite editor URL, but both rendered the FOH Workforce Management sign-in screen. No credentials were available in this session. Browser automation exposes Chromium tabs and screenshots but no iOS simulator, Android emulator, or viewport/device emulation control. Therefore no authenticated app screen or native device flow is marked tested. Build/type checks confirm source integrity only; they do not prove UI behavior or data preservation.
+Authenticated screens were inspected in Chromium at a 409×607 CSS px viewport. This confirms the web layout at that single phone-sized viewport, not on a physical phone, tablet, or installed PWA. The Zite source check passed after the responsive edits. No iOS simulator or Android emulator was available; keyboard, font scaling, safe areas and real touch behavior remain unverified.
 
 ## Remaining work
 
-1. Verify all 14 main screens and alias redirects while authenticated at phone and desktop sizes.
-2. Verify iOS Safari/PWA and Android Chrome/PWA safe areas, browser back, date/keyboard handling, font scaling, and table scroll.
+1. Review the new layout in the Zite editor at phone, tablet and desktop widths, including all Setup tabs and Weekly Roster filters.
+2. Verify iOS Safari/PWA and Android Chrome/PWA safe areas, browser back, date/keyboard handling, font scaling, and table scrolling on devices.
 3. Decide an offline-state message only after confirming which roster data is cached and whether edits can be queued safely.

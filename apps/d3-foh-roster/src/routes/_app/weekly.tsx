@@ -181,7 +181,63 @@ function WeeklyPage() {
         )}
       </div>
 
-      <div className="overflow-auto rounded-lg border border-border bg-card print:overflow-visible print:border-0">
+      <div className="mb-3 space-y-3 md:hidden">
+        {segments.length === 0 ? (
+          <div className="rounded-lg border border-border bg-card px-4 py-6 text-center text-sm text-muted-foreground">
+            No staff match the current filters.
+          </div>
+        ) : (
+          segments.map(seg => (
+            <section key={seg.key} className="overflow-hidden rounded-lg border border-border bg-card">
+              <h2 className="border-b border-border bg-muted/60 px-3 py-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                {seg.label} ({seg.staff.length})
+              </h2>
+              <ul className="divide-y divide-border">
+                {seg.staff.map(staff => {
+                  const lieu = rota.lieu(staff.id);
+                  return (
+                    <li key={staff.id} className="px-2.5 py-2.5">
+                      <div className="mb-2 flex items-baseline justify-between gap-2">
+                        <div className="min-w-0">
+                          <div className="truncate text-sm font-semibold">{staff.name}</div>
+                          <div className="truncate text-xs text-muted-foreground">{staff.role}</div>
+                        </div>
+                        <div className="shrink-0 text-right text-[11px] text-muted-foreground">
+                          Lieu {lieu.balance.toFixed(1)} · {staff.phoneNotes.replace(/^Tel:\s*/, '') || 'No contact'}
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-7 gap-1">
+                        {days.map(d => {
+                          const code = rota.get(staff.id, d);
+                          const shift = rota.codes.get(code);
+                          const value = shift?.isWorkingShift
+                            ? String(shift.startTime ?? '').slice(0, 5) + '–' + String(shift.endTime ?? '').slice(0, 5)
+                            : code || '—';
+                          const todayCell = d === today;
+                          return (
+                            <div key={d} className={cn('min-w-0 rounded-md border px-0.5 py-1 text-center', todayCell ? 'border-primary/40 bg-primary/5' : 'border-transparent bg-muted/40')}>
+                              <div className="text-[9px] font-semibold uppercase leading-3 text-muted-foreground">{DOW[dow(d)].slice(0, 2)} {Number(d.slice(8))}</div>
+                              <div
+                                title={shift?.isWorkingShift ? String(shift.startTime) + '–' + String(shift.endTime) : code || 'No shift'}
+                                className="mt-0.5 truncate font-mono text-[10px] font-semibold leading-4"
+                                style={shift?.colorHex ? { backgroundColor: shift.colorHex } : undefined}
+                              >
+                                {value}
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          ))
+        )}
+      </div>
+
+      <div className="hidden overflow-auto rounded-lg border border-border bg-card print:overflow-visible print:border-0 md:block">
         <table className="w-full border-collapse text-xs">
           <thead>
             <tr className="bg-[hsl(var(--ink))] text-white">

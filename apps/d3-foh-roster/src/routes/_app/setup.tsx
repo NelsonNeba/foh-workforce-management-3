@@ -41,30 +41,30 @@ function SetupPage() {
   return (
     <div>
       <PageHeader title="Setup" subtitle="Staff, shift codes, rules, coverage targets and data health." />
-      <div className="grid gap-6 xl:grid-cols-[1fr_340px]">
-        <Tabs defaultValue="staff">
-          <TabsList className="mb-4 h-9 rounded-full border border-border bg-card p-1">
+      <div className="grid min-w-0 gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
+        <Tabs defaultValue="staff" className="min-w-0">
+          <TabsList className="mb-4 h-11 max-w-full justify-start overflow-x-auto rounded-lg border border-border bg-card p-1">
             <TabsTrigger
               value="staff"
-              className="rounded-full px-4 text-sm font-normal data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+              className="min-h-11 shrink-0 rounded-full px-3 text-xs font-normal sm:min-h-9 sm:px-4 sm:text-sm data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
             >
               Staff
             </TabsTrigger>
             <TabsTrigger
               value="codes"
-              className="rounded-full px-4 text-sm font-normal data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+              className="min-h-11 shrink-0 rounded-full px-3 text-xs font-normal sm:min-h-9 sm:px-4 sm:text-sm data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
             >
               Shift codes
             </TabsTrigger>
             <TabsTrigger
               value="rules"
-              className="rounded-full px-4 text-sm font-normal data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+              className="min-h-11 shrink-0 rounded-full px-3 text-xs font-normal sm:min-h-9 sm:px-4 sm:text-sm data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
             >
               Rules & targets
             </TabsTrigger>
             <TabsTrigger
               value="access"
-              className="rounded-full px-4 text-sm font-normal data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+              className="min-h-11 shrink-0 rounded-full px-3 text-xs font-normal sm:min-h-9 sm:px-4 sm:text-sm data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
             >
               Manager access
             </TabsTrigger>
@@ -116,27 +116,29 @@ function RulesTab({ rota }: { rota: Rota }) {
     () => saveSettings({ data: { values: Object.fromEntries(Object.entries(v).map(([k, x]) => [k, Number(x)])) } }),
     'Rules saved',
   );
-  const field = (k: string) => (
+  const field = (k: string, accessibleName = k) => (
     <Input
       type="number"
       step="0.5"
+      id={`rule-${k}`}
       value={v[k]}
+      aria-label={accessibleName}
       onChange={e => setV({ ...v, [k]: e.target.value })}
       className="h-9 w-24 rounded-full text-center font-mono"
     />
   );
   return (
-    <div className="space-y-6 rounded-lg border border-border bg-card p-6">
+    <div className="space-y-6 rounded-lg border border-border bg-card p-4 sm:p-6">
       <div className="grid gap-3 sm:grid-cols-2">
         {RULES.map(([k, label]) => (
           <div key={k} className="flex items-center justify-between gap-3 rounded-lg border border-border p-3.5">
-            <Label className="text-sm font-normal">{label}</Label>
-            {field(k)}
+            <Label htmlFor={`rule-${k}`} className="min-w-0 flex-1 text-sm font-normal">{label}</Label>
+            {field(k, label)}
           </div>
         ))}
         <div className="flex items-center justify-between gap-3 rounded-lg border border-border p-3.5 sm:col-span-2">
           <div>
-            <Label className="text-sm font-normal">Venue UTC offset (hours, Dubai = 4)</Label>
+            <Label htmlFor="rule-utcOffset" className="text-sm font-normal">Venue UTC offset (hours, Dubai = 4)</Label>
             <p className="text-xs text-muted-foreground">
               Decides when "today" turns over - for the server and for every browser.
             </p>
@@ -146,6 +148,7 @@ function RulesTab({ rota }: { rota: Rota }) {
             step="0.5"
             min={-12}
             max={14}
+            id="rule-utcOffset"
             value={v.utcOffset}
             onChange={e => setV({ ...v, utcOffset: e.target.value })}
             className="h-9 w-24 rounded-full text-center font-mono"
@@ -181,8 +184,8 @@ function RulesTab({ rota }: { rota: Rota }) {
             {COVER.map(c => (
               <tr key={c}>
                 <td className="py-1.5 pr-6 font-semibold">{c === 'Total' ? 'Total (all departments)' : c}</td>
-                <td className="px-2">{field(`cover.${c}.weekday`)}</td>
-                <td className="px-2">{field(`cover.${c}.weekend`)}</td>
+                <td className="px-2">{field(`cover.${c}.weekday`, `${c} weekday minimum cover`)}</td>
+                <td className="px-2">{field(`cover.${c}.weekend`, `${c} weekend minimum cover`)}</td>
               </tr>
             ))}
           </tbody>

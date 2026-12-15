@@ -452,23 +452,10 @@ function Layout() {
         </div>
       </aside>
 
-      {/* Main Content Area */}
-      <main className="min-w-0 flex-1 px-3.5 pb-28 pt-4 sm:px-5 md:p-6 lg:pb-8 print:p-0">
-        {!online && (
-          <div
-            role="status"
-            className="mb-3 rounded-lg border border-warning-border bg-warning-subtle px-3 py-2 text-xs text-warning print:hidden"
-          >
-            You're offline - showing the last loaded roster.
-          </div>
-        )}
-        <Outlet />
-      </main>
-
-      {/* Mobile Bottom Tab Bar (< lg) - always present, so the pb-28 above is always used. */}
+      {/* Mobile quick navigation sits below the app header so every tab stays tappable. */}
       <nav
         aria-label="Quick navigation"
-        className="pb-safe fixed inset-x-0 bottom-0 z-40 flex h-14 items-center justify-around border-t border-border bg-background px-1.5 print:hidden lg:hidden"
+        className="sticky top-14 z-30 flex h-14 items-center justify-around border-b border-border bg-background px-1.5 print:hidden lg:hidden"
       >
         {mobileQuickTabs.map(tab => {
           const active = path.startsWith(tab.to) && (!tab.view || meView === tab.view);
@@ -481,10 +468,7 @@ function Layout() {
               aria-current={active ? 'page' : undefined}
               className={cn(
                 'flex min-h-[44px] flex-1 basis-0 flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1 text-[11px] leading-none transition-colors',
-                // Colour alone is not a signal: the current tab carries a pill as well as the accent.
-                active
-                  ? 'bg-primary/10 font-semibold text-primary'
-                  : 'font-normal text-muted-foreground hover:text-foreground',
+                active ? 'bg-primary/10 font-semibold text-primary' : 'font-normal text-muted-foreground hover:text-foreground',
               )}
             >
               <Icon className={cn('h-4 w-4', active && 'text-primary')} />
@@ -502,6 +486,20 @@ function Layout() {
           <span>More</span>
         </button>
       </nav>
-    </div>
+
+      {/* Main Content Area */}
+      <main className="min-w-0 flex-1 px-3.5 pb-6 pt-4 sm:px-5 md:p-6 lg:pb-8 print:p-0">
+        {!online && (
+          <div
+            role="status"
+            className="mb-3 rounded-lg border border-warning-border bg-warning-subtle px-3 py-2 text-xs text-warning print:hidden"
+          >
+            You're offline - showing the last loaded roster.
+          </div>
+        )}
+        <Outlet />
+      </main>
+
+      </div>
   );
 }
