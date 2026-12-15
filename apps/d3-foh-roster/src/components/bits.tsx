@@ -175,6 +175,7 @@ export function PageHeader({
   nav,
   actions,
   style,
+  'data-foh-element': element,
 }: {
   title: string;
   subtitle?: ReactNode;
@@ -182,11 +183,12 @@ export function PageHeader({
   nav?: ReactNode;
   actions?: ReactNode;
   style?: React.CSSProperties;
+  'data-foh-element'?: string;
 }) {
   // Phone: one row - a 15px title and the time stepper beside it, no subtitle. Desktop keeps the
   // 22/26px title with its subtitle. The subtitle was 1–3 lines of grey explanation on every screen.
   return (
-    <div style={style} className="mb-3 flex flex-col gap-1.5 sm:mb-5 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-3">
+    <div data-foh-element={element} style={style} className="mb-3 flex flex-col gap-1.5 sm:mb-5 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-3">
       <div className="flex min-w-0 items-center gap-2 sm:flex-wrap sm:items-end sm:gap-x-3 sm:gap-y-2">
         <div className="min-w-0 flex-1 sm:flex-none">
           <h1 className="truncate text-[15px] font-semibold leading-tight tracking-[-0.014em] text-foreground sm:whitespace-normal sm:text-[22px] sm:leading-[1.15] sm:tracking-[-0.022em] lg:text-[26px]">
@@ -423,9 +425,9 @@ export function SearchInput({
  * The filter/report bar that sits above a list or table: one border, one padding, one gap.
  * It existed as a hand-copied class string on each page, which is how those pages drifted apart.
  */
-export function Toolbar({ children, className, style }: { children: ReactNode; className?: string; style?: React.CSSProperties }) {
+export function Toolbar({ children, className, style, 'data-foh-element': element }: { children: ReactNode; className?: string; style?: React.CSSProperties; 'data-foh-element'?: string }) {
   return (
-    <div style={style} className={cn('mb-3.5 flex flex-wrap items-center gap-2 rounded-lg border border-border bg-card p-2', className)}>
+    <div data-foh-element={element} style={style} className={cn('mb-3.5 flex flex-wrap items-center gap-2 rounded-lg border border-border bg-card p-2', className)}>
       {children}
     </div>
   );

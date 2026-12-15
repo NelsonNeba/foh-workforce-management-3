@@ -87,7 +87,7 @@ function LeavePlanPage() {
         }
       />
 
-      <div className="overflow-auto rounded-lg border border-border bg-card" style={{ order: visualBlocks.indexOf('calendar') }}>
+      <div className="overflow-auto rounded-lg border border-border bg-card" data-foh-element="calendar" style={{ order: visualBlocks.indexOf('calendar') }}>
         <table className="w-full border-collapse text-xs">
           <thead>
             <tr className="border-b border-border bg-muted/60 text-[10px] uppercase tracking-wide text-muted-foreground">
@@ -166,7 +166,7 @@ function LeavePlanPage() {
         </table>
       </div>
 
-      <p className="mt-3 text-xs text-muted-foreground" style={{ order: visualBlocks.indexOf('guidance') }}>
+      <p className="mt-3 text-xs text-muted-foreground" data-foh-element="guidance" style={{ order: visualBlocks.indexOf('guidance') }}>
         Staff can only request Annual Vacation inside an assigned month, and only within its cap. A manager adds a month by
         clicking the cell - that is the override, and it stays visible here.
       </p>

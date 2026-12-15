@@ -198,7 +198,7 @@ function DailyPage() {
         </div>
       )}
 
-      <div id="approvals" className="scroll-mt-16" style={{ order: blockOrder.indexOf('approvals') }}>
+      <div id="approvals" data-foh-element="approvals" className="scroll-mt-16" style={{ order: blockOrder.indexOf('approvals') }}>
       
         <UnifiedApprovals
           rota={rota}
@@ -209,7 +209,7 @@ function DailyPage() {
         />
       </div>
 
-      <div className="mb-3 grid grid-cols-2 gap-2 sm:grid-cols-4" style={{ order: blockOrder.indexOf('stats') }}>
+      <div className="mb-3 grid grid-cols-2 gap-2 sm:grid-cols-4" data-foh-element="stats" style={{ order: blockOrder.indexOf('stats') }}>
         <Stat label="On duty" value={day.onDuty} hint={`target ${day.target}`} />
         <Stat
           label="Gap"
@@ -226,12 +226,12 @@ function DailyPage() {
         <Stat label="Hours" value={Math.round(totalHours)} hint="scheduled" />
       </div>
 
-      <div style={{ order: blockOrder.indexOf('coverage') }}>
+      <div data-foh-element="coverage" style={{ order: blockOrder.indexOf('coverage') }}>
         <Coverage hourly={day.hourly} holes={holes} nowHour={isToday ? nowHour : null} onNow={onNow} />
       </div>
 
 
-      <div className="mb-3 flex flex-wrap items-center gap-2" style={{ order: blockOrder.indexOf('filters') }}>
+      <div className="mb-3 flex flex-wrap items-center gap-2" data-foh-element="filters" style={{ order: blockOrder.indexOf('filters') }}>
         <div className="flex items-center gap-1.5">
           <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Team</span>
           <GroupTabs value={group} onChange={(g: GroupFilter) => setSearch({ group: g })} />
@@ -242,7 +242,7 @@ function DailyPage() {
         </div>
       </div>
 
-      <div className="space-y-3" style={{ order: blockOrder.indexOf('staff') }}>
+      <div className="space-y-3" data-foh-element="staff" style={{ order: blockOrder.indexOf('staff') }}>
         {byDept.map(({ key, dep, rows, on }) => (
           <section key={key} className="overflow-hidden rounded-lg border border-border bg-card">
             <header className="flex items-center justify-between border-b border-border px-3 py-2">
@@ -265,7 +265,7 @@ function DailyPage() {
         )}
       </div>
 
-      <p className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[11px] leading-relaxed text-muted-foreground" style={{ order: blockOrder.indexOf('legend') }}>
+      <p className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[11px] leading-relaxed text-muted-foreground" data-foh-element="legend" style={{ order: blockOrder.indexOf('legend') }}>
         <span>
           <strong className="text-danger">!</strong> rest under {rota.settings.minRestHours}h
         </span>

@@ -151,7 +151,7 @@ function WeeklyPage() {
       />
 
       {/* Unified Department/Group & Search Toolbar */}
-      <div className="mb-2.5 flex flex-wrap items-center gap-1.5 rounded-lg border border-border bg-card p-1.5 print:hidden" style={{ order: visualBlocks.indexOf('toolbar') }}>
+      <div className="mb-2.5 flex flex-wrap items-center gap-1.5 rounded-lg border border-border bg-card p-1.5 print:hidden" data-foh-element="toolbar" style={{ order: visualBlocks.indexOf('toolbar') }}>
         <DeptGroupTabs value={filter} onChange={v => setSearch({ filter: v === 'All' ? undefined : v })} />
         <SectionFilter value={section ?? 'All'} onChange={v => setSearch({ section: v === 'All' ? undefined : v })} />
         <SearchInput value={q} onChange={v => setSearch({ q: v || undefined })} placeholder="Search name or role…" />
@@ -183,7 +183,7 @@ function WeeklyPage() {
         )}
       </div>
 
-      <div className="overflow-auto rounded-lg border border-border bg-card print:overflow-visible print:border-0" style={{ order: visualBlocks.indexOf('roster') }}>
+      <div className="overflow-auto rounded-lg border border-border bg-card print:overflow-visible print:border-0" data-foh-element="roster" style={{ order: visualBlocks.indexOf('roster') }}>
         <table className="w-full border-collapse text-xs">
           <thead>
             <tr className="bg-[hsl(var(--ink))] text-white">

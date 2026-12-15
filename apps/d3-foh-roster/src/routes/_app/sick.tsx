@@ -227,7 +227,7 @@ function SickPage() {
           </>
         }
       />
-      <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4" style={{ order: visualBlocks.indexOf('summary') }}>
+      <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4" data-foh-element="summary" style={{ order: visualBlocks.indexOf('summary') }}>
         <Stat label="Justified days" value={count('Justified')} tone="good" />
         <Stat label="Unjustified days" value={count('Unjustified')} tone={count('Unjustified') ? 'bad' : undefined} />
         <Stat label="Pending days" value={count('Pending')} tone={count('Pending') ? 'warn' : undefined} />
@@ -239,7 +239,7 @@ function SickPage() {
         />
       </div>
       {yearRows.length > 0 && (
-        <div className="mb-4 overflow-x-auto rounded-lg border border-border bg-card" style={{ order: visualBlocks.indexOf('year') }}>
+        <div className="mb-4 overflow-x-auto rounded-lg border border-border bg-card" data-foh-element="year" style={{ order: visualBlocks.indexOf('year') }}>
           <div className="border-b border-border px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             {ym.slice(0, 4)} to date - spells, days and Bradford
           </div>
@@ -281,7 +281,7 @@ function SickPage() {
       )}
 
       {bands.length > 0 && (
-        <div className="mb-4 rounded-lg border border-warning-border bg-warning-subtle p-3.5 dark:bg-warning/10">
+        <div data-foh-element="alerts" className="mb-4 rounded-lg border border-warning-border bg-warning-subtle p-3.5 dark:bg-warning/10" style={{ order: visualBlocks.indexOf('alerts') }}>
           <div className="mb-1 text-xs font-semibold text-warning">Past the 15 full-pay days this leave year (Art. 31)</div>
           <div className="flex flex-wrap gap-1.5 text-xs text-warning">
             {bands.map(b => (
@@ -293,7 +293,7 @@ function SickPage() {
         </div>
       )}
       {runs.length > 0 && (
-        <div className="mb-4 rounded-lg border border-destructive/30 bg-card p-3.5">
+        <div data-foh-element="alerts" className="mb-4 rounded-lg border border-destructive/30 bg-card p-3.5" style={{ order: visualBlocks.indexOf('alerts') }}>
           <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-destructive">
             Sick days on the roster not yet classified
           </div>
@@ -323,7 +323,7 @@ function SickPage() {
       )}
 
       {/* Filter & Search Toolbar */}
-      <Toolbar>
+      <Toolbar data-foh-element="filters" style={{ order: visualBlocks.indexOf('filters') }}>
         <div className="flex h-9 items-center rounded-full border border-border bg-card p-0.5">
           {(['All', ...SICK_STATUSES] as const).map(st => (
             <button
@@ -368,7 +368,7 @@ function SickPage() {
         )}
       </Toolbar>
 
-      <div className="overflow-auto rounded-lg border border-border bg-card">
+      <div data-foh-element="episodes" className="overflow-auto rounded-lg border border-border bg-card" style={{ order: visualBlocks.indexOf('episodes') }}>
         <table className="w-full text-xs">
           <thead className="bg-muted text-left text-xs text-muted-foreground">
             <tr>

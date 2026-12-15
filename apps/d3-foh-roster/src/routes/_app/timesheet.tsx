@@ -39,7 +39,7 @@ function TimesheetPage() {
     <div className="flex flex-col">
       <style>{`@media print { @page { size: A4 portrait; margin: 8mm; } html, body { height: auto !important; overflow: visible !important; } }`}</style>
       <PageHeader
-        style={{ order: visualBlocks.indexOf('employee') }}
+        data-foh-element="employee" style={{ order: visualBlocks.indexOf('employee') }}
         title="Timesheet"
         subtitle="One Life Kitchen and Café (d3)"
         nav={<RouteMonthNav ym={ym} />}
@@ -72,7 +72,7 @@ function TimesheetPage() {
           </>
         }
       />
-      <div className="mx-auto max-w-3xl overflow-x-auto rounded-lg border border-border bg-card p-4 sm:p-8 print:max-w-none print:overflow-visible print:rounded-none print:border-0 print:p-0 print:break-inside-avoid" style={{ order: visualBlocks.indexOf('timesheet') }}>
+      <div className="mx-auto max-w-3xl overflow-x-auto rounded-lg border border-border bg-card p-4 sm:p-8 print:max-w-none print:overflow-visible print:rounded-none print:border-0 print:p-0 print:break-inside-avoid" data-foh-element="timesheet" style={{ order: visualBlocks.indexOf('timesheet') }}>
         <div className="mb-6 flex items-start justify-between border-b border-border pb-4 print:mb-2 print:pb-1.5">
           <div>
             <div className="text-xs font-semibold uppercase tracking-widest text-muted-foreground print:text-[11px]">
@@ -134,7 +134,7 @@ function TimesheetPage() {
               );
             })}
           </tbody>
-          <tfoot className="font-semibold print:text-[10.5px]">
+          <tfoot data-foh-element="totals" className="font-semibold print:text-[10.5px]">
             <tr>
               <td colSpan={3} className="pt-3 print:pt-1">
                 Totals

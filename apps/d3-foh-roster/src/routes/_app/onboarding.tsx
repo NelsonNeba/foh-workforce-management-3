@@ -74,7 +74,7 @@ function OnboardingPage() {
         <EmptyChecklist />
       ) : (
         <div className="grid gap-4 lg:grid-cols-[300px_minmax(0,1fr)]">
-          <aside className="space-y-3 rounded-lg border bg-card p-3" style={{ order: visualBlocks.indexOf('staff') }}>
+          <aside className="space-y-3 rounded-lg border bg-card p-3" data-foh-element="staff" style={{ order: visualBlocks.indexOf('staff') }}>
             <Tabs value={scope} onValueChange={v => setScope(v as 'new' | 'all')}>
               <TabsList className="grid w-full grid-cols-2">
                 <TabsTrigger value="new">New hires</TabsTrigger>
@@ -96,7 +96,7 @@ function OnboardingPage() {
               ))}
             </ul>
           </aside>
-          <div style={{ order: visualBlocks.indexOf('checklist') }}>{selected ? (
+          <div data-foh-element="checklist" style={{ order: visualBlocks.indexOf('checklist') }}>{selected ? (
             <Checklist person={selected} items={data.items} done={done} progress={data.progress} onEdit={i => setEditing(i)} />
           ) : (
             <div className="grid place-items-center rounded-lg border bg-card p-10 text-sm text-muted-foreground">Pick someone to see their checklist.</div>

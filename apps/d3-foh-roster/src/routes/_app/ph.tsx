@@ -124,7 +124,7 @@ function PhPage() {
           </>
         }
       />
-      <div className="mb-6 grid grid-cols-2 gap-4 md:grid-cols-5" style={{ order: visualBlocks.indexOf('summary') }}>
+      <div className="mb-6 grid grid-cols-2 gap-4 md:grid-cols-5" data-foh-element="summary" style={{ order: visualBlocks.indexOf('summary') }}>
         <Stat label="PH days on calendar" value={data.holidays.length} />
         <Stat label="PH worked (staff-days)" value={total('phWorked')} />
         <Stat label="Lieu earned" value={total('earned').toFixed(1)} />
@@ -135,10 +135,10 @@ function PhPage() {
           tone={rows.some(r => r.l.balance > alert) ? 'bad' : 'good'}
         />
       </div>
-      <div style={{ order: visualBlocks.indexOf('holidays') }}><HolidayCalendar rota={rota} /></div>
+      <div data-foh-element="holidays" style={{ order: visualBlocks.indexOf('holidays') }}><HolidayCalendar rota={rota} /></div>
 
       {/* Unified Department/Group & Search Toolbar */}
-      <div className="mb-5 flex flex-wrap items-center gap-2.5 rounded-lg border border-border bg-card p-3" style={{ order: visualBlocks.indexOf('filters') }}>
+      <div className="mb-5 flex flex-wrap items-center gap-2.5 rounded-lg border border-border bg-card p-3" data-foh-element="filters" style={{ order: visualBlocks.indexOf('filters') }}>
         <DeptGroupTabs value={filter} onChange={v => setSearch({ filter: v === 'All' ? undefined : v })} />
         <Select value={statusFilter} onValueChange={v => setSearch({ status: v === 'All' ? undefined : v })}>
           <SelectTrigger className="h-9 w-44 rounded-full text-sm font-normal">
@@ -168,7 +168,7 @@ function PhPage() {
         )}
       </div>
 
-      <div className="mb-8 overflow-auto rounded-lg border border-border bg-card" style={{ order: visualBlocks.indexOf('balances') }}>
+      <div className="mb-8 overflow-auto rounded-lg border border-border bg-card" data-foh-element="balances" style={{ order: visualBlocks.indexOf('balances') }}>
         <table className="w-full text-sm">
           <thead className="bg-muted text-xs text-muted-foreground">
             <tr>
@@ -246,7 +246,7 @@ function PhPage() {
           </tbody>
         </table>
       </div>
-      <section className="overflow-x-auto rounded-lg border border-border bg-card" style={{ order: visualBlocks.indexOf('ledger') }}>
+      <section className="overflow-x-auto rounded-lg border border-border bg-card" data-foh-element="ledger" style={{ order: visualBlocks.indexOf('ledger') }}>
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-5 py-3.5">
           <h2 className="text-sm font-semibold">PH log (b/f, adjustments, lieu taken)</h2>
           <div className="flex flex-wrap items-center gap-2">

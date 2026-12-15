@@ -85,7 +85,7 @@ function AppraisalsPage() {
         subtitle={`${cycle.cycle} cycle · due ${cycle.due} · ${done} acknowledged of ${open.length || rows.length}`}
       />
 
-      <div style={{ order: visualBlocks.indexOf('summary') }}><StatRow>
+      <div data-foh-element="summary" style={{ order: visualBlocks.indexOf('summary') }}><StatRow>
         <Stat label="Reviews" value={String(open.length)} hint={`of ${rows.length} active staff`} />
         <Stat
           label="Awaiting self-review"
@@ -112,7 +112,7 @@ function AppraisalsPage() {
         </p>
       )}
 
-      <Toolbar style={{ order: visualBlocks.indexOf('cycle') }}>
+      <Toolbar data-foh-element="cycle" style={{ order: visualBlocks.indexOf('cycle') }}>
         <Button
           variant="outline"
           size="sm"
