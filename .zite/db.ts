@@ -979,6 +979,22 @@ export type PettyCashOpeningRecordInput = {
   locked: string | boolean | null;
 };
 
+/** A record in the "Visual Layouts" table, as it is read back. */
+export type VisualLayoutsRecordType = {
+  id: string;
+  /** Primary field. "Screen" */
+  screen?: string;
+  layoutJson?: string;
+  updatedBy?: string;
+};
+
+/** What you may write when creating or updating a record in the "Visual Layouts" table. */
+export type VisualLayoutsRecordInput = {
+  screen: string | null;
+  layoutJson: string | null;
+  updatedBy: string | null;
+};
+
 export interface ZiteAuthUser {
   id: string;
   name: string;
@@ -1017,6 +1033,7 @@ export const zite = {
   onboardingProgress: createTableClient<OnboardingProgressRecordType, OnboardingProgressRecordInput>('OnboardingProgress'), // "Onboarding Progress"
   pettyCash: createTableClient<PettyCashRecordType, PettyCashRecordInput>('PettyCash'), // "Petty Cash"
   pettyCashOpening: createTableClient<PettyCashOpeningRecordType, PettyCashOpeningRecordInput>('PettyCashOpening'), // "Petty Cash Opening"
+  visualLayouts: createTableClient<VisualLayoutsRecordType, VisualLayoutsRecordInput>('VisualLayouts'), // "Visual Layouts"
   sql: createSqlClient(),
   auth: createAuthClient<ZiteAuthUser>(),
 };

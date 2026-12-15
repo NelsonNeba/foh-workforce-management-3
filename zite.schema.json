@@ -3561,6 +3561,41 @@
           }
         }
       ]
+    },
+    {
+      "id": "t8Gcf2KMmYU",
+      "sdkName": "visualLayouts",
+      "name": "Visual Layouts",
+      "primaryFieldId": "f2Q4Rgwr1xk",
+      "fields": [
+        {
+          "id": "f2Q4Rgwr1xk",
+          "sdkName": "screen",
+          "definition": {
+            "name": "Screen",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f8kxMajfYB6",
+          "sdkName": "layoutJson",
+          "definition": {
+            "name": "Layout JSON",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fvPVF1butqh",
+          "sdkName": "updatedBy",
+          "definition": {
+            "name": "Updated By",
+            "type": "email",
+            "template": {}
+          }
+        }
+      ]
     }
   ]
 }

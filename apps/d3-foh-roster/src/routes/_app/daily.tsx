@@ -10,7 +10,7 @@ import {
   AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from '@project/components/ui/alert-dialog';
 import { DayNav, GroupTabs, PageHeader, PageSkeleton, RouteError, SectionFilter, Segmented, Stat } from '../../components/bits';
-import { dayBoardQuery, useDayBoardRota, useRosterMutation } from '../../lib/queries';
+import { dailyVisualLayoutQuery, dayBoardQuery, useDayBoardRota, useRosterMutation } from '../../lib/queries';
 import {
   HOURS,
   awayOn,
@@ -79,6 +79,8 @@ function DailyPage() {
   const group = search.group ?? 'All';
   const section = search.section;
   const { rota } = useDayBoardRota(date.slice(0, 7));
+  const { data: visualLayout } = useQuery(dailyVisualLayoutQuery);
+  const blockOrder = visualLayout?.blocks ?? ['approvals', 'stats', 'coverage', 'filters', 'staff', 'legend'];
   // Approving a day-off from the inbox writes the same entry the grid would.
   const decideOff = useRosterMutation(
     (v: { staffId: string; date: string; code: string }) =>
@@ -189,14 +191,15 @@ function DailyPage() {
         />
       </div>
 
-      <div className={tab === 'board' ? 'contents' : 'hidden'}>
+      <div className={tab === 'board' ? 'flex flex-col' : 'hidden'}>
       {holidayName && (
         <div className="mb-3 rounded-lg border border-warning-border/70 bg-warning-subtle px-3 py-2 text-xs text-warning">
           Public holiday · {holidayName}
         </div>
       )}
 
-      <div id="approvals" className="scroll-mt-16">
+      <div id="approvals" className="scroll-mt-16" style={{ order: blockOrder.indexOf('approvals') }}>
+      
         <UnifiedApprovals
           rota={rota}
           days={monthDays(date.slice(0, 7))}
@@ -206,7 +209,7 @@ function DailyPage() {
         />
       </div>
 
-      <div className="mb-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <div className="mb-3 grid grid-cols-2 gap-2 sm:grid-cols-4" style={{ order: blockOrder.indexOf('stats') }}>
         <Stat label="On duty" value={day.onDuty} hint={`target ${day.target}`} />
         <Stat
           label="Gap"
@@ -223,10 +226,12 @@ function DailyPage() {
         <Stat label="Hours" value={Math.round(totalHours)} hint="scheduled" />
       </div>
 
-      <Coverage hourly={day.hourly} holes={holes} nowHour={isToday ? nowHour : null} onNow={onNow} />
+      <div style={{ order: blockOrder.indexOf('coverage') }}>
+        <Coverage hourly={day.hourly} holes={holes} nowHour={isToday ? nowHour : null} onNow={onNow} />
+      </div>
 
 
-      <div className="mb-3 flex flex-wrap items-center gap-2">
+      <div className="mb-3 flex flex-wrap items-center gap-2" style={{ order: blockOrder.indexOf('filters') }}>
         <div className="flex items-center gap-1.5">
           <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Team</span>
           <GroupTabs value={group} onChange={(g: GroupFilter) => setSearch({ group: g })} />
@@ -237,7 +242,7 @@ function DailyPage() {
         </div>
       </div>
 
-      <div className="space-y-3">
+      <div className="space-y-3" style={{ order: blockOrder.indexOf('staff') }}>
         {byDept.map(({ key, dep, rows, on }) => (
           <section key={key} className="overflow-hidden rounded-lg border border-border bg-card">
             <header className="flex items-center justify-between border-b border-border px-3 py-2">
@@ -260,7 +265,7 @@ function DailyPage() {
         )}
       </div>
 
-      <p className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[11px] leading-relaxed text-muted-foreground">
+      <p className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[11px] leading-relaxed text-muted-foreground" style={{ order: blockOrder.indexOf('legend') }}>
         <span>
           <strong className="text-danger">!</strong> rest under {rota.settings.minRestHours}h
         </span>
