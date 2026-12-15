@@ -1,5 +1,5 @@
 import { createFileRoute, Link, Outlet, redirect, useNavigate, useRouterState } from '@tanstack/react-router';
-import { useSuspenseQuery } from '@tanstack/react-query';
+import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import {
   Activity,
@@ -37,7 +37,8 @@ import {
   AlertDialogTrigger,
 } from '@project/components/ui/alert-dialog';
 import { cn } from '@project/components/lib/utils';
-import { meQuery } from '../lib/queries';
+import { meQuery, visualLayoutQuery } from '../lib/queries';
+import type { VisualScreen } from '../lib/visual-layout.functions';
 import { clearIdentityCache, writeIdentityCache } from '../lib/identity-cache';
 import { setVenueOffset } from '../lib/rota';
 import { VENUE_NAME } from '../lib/types';
@@ -184,6 +185,8 @@ function Layout() {
   // Remember who this browser is, so the next reload draws the nav before the network answers.
   useEffect(() => writeIdentityCache(me), [me]);
   const path = useRouterState({ select: s => s.location.pathname });
+  const visualScreen: VisualScreen = path.startsWith('/daily') ? 'day-board' : path.startsWith('/weekly') ? 'weekly-roster' : path.startsWith('/sick') ? 'absence-log' : path.startsWith('/leave-plan') ? 'leave-plan' : path.startsWith('/ph') ? 'ph-ledger' : path.startsWith('/timesheet') ? 'timesheet' : path.startsWith('/onboarding') ? 'onboarding' : path.startsWith('/appraisals') ? 'appraisals' : path.startsWith('/analytics') ? 'insights' : path.startsWith('/setup') ? 'setup' : path.startsWith('/auto-schedule') ? 'auto-schedule' : path.startsWith('/schedule') ? 'schedule' : 'my-shifts';
+  const visualPrefs = useQuery({ ...visualLayoutQuery(visualScreen), enabled: me.isAdmin });
   const meView = useRouterState({ select: s => String((s.location.search as Record<string, unknown>)?.view ?? 'month') });
   // The schedule opens locked; say so in the chrome rather than only beside the date bar.
   const reviewParam = useRouterState({ select: s => String((s.location.search as Record<string, unknown>)?.review ?? '') });
@@ -453,7 +456,7 @@ function Layout() {
       </aside>
 
       {/* Main Content Area */}
-      <main className="min-w-0 flex-1 px-3.5 pb-28 pt-4 sm:px-5 md:p-6 lg:pb-8 print:p-0">
+      <main className="min-w-0 flex-1 px-3.5 pb-28 pt-4 sm:px-5 md:p-6 lg:pb-8 print:p-0" style={{ maxWidth: visualPrefs.data?.settings.width === 'compact' ? '56rem' : visualPrefs.data?.settings.width === 'standard' ? '80rem' : undefined, marginInline: visualPrefs.data?.settings.width !== 'wide' ? 'auto' : undefined, '--primary': visualPrefs.data?.settings.primary ?? undefined } as React.CSSProperties}>
         {!online && (
           <div
             role="status"

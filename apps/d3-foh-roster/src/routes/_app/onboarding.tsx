@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { queryOptions, useMutation, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { z } from 'zod';
 import { addDays, differenceInCalendarDays, format, parseISO } from 'date-fns';
 import { toast } from 'sonner';
@@ -15,6 +16,7 @@ import { cn } from '@project/components/lib/utils';
 import { ConfirmButton, PageHeader, PageSkeleton, RouteError } from '../../components/bits';
 import { ItemDialog, type ItemDraft } from '../../components/onboarding-item-dialog';
 import { addDefaultOnboarding, getOnboarding, removeOnboardingItem, toggleOnboardingStep } from '../../lib/onboarding.functions';
+import { visualLayoutQuery } from '../../lib/queries';
 
 const onboardingQuery = queryOptions({ queryKey: ['onboarding'], queryFn: () => getOnboarding() });
 type Data = Awaited<ReturnType<typeof getOnboarding>>;
@@ -36,6 +38,8 @@ const daysIn = (p: Person) => (p.hireDate ? differenceInCalendarDays(today(), pa
 
 function OnboardingPage() {
   const { data } = useSuspenseQuery(onboardingQuery);
+  const { data: visualLayout } = useQuery(visualLayoutQuery('onboarding'));
+  const visualBlocks = visualLayout?.blocks ?? ['staff', 'checklist'];
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const [scope, setScope] = useState<'new' | 'all'>('new');
@@ -70,7 +74,7 @@ function OnboardingPage() {
         <EmptyChecklist />
       ) : (
         <div className="grid gap-4 lg:grid-cols-[300px_minmax(0,1fr)]">
-          <aside className="space-y-3 rounded-lg border bg-card p-3">
+          <aside className="space-y-3 rounded-lg border bg-card p-3" style={{ order: visualBlocks.indexOf('staff') }}>
             <Tabs value={scope} onValueChange={v => setScope(v as 'new' | 'all')}>
               <TabsList className="grid w-full grid-cols-2">
                 <TabsTrigger value="new">New hires</TabsTrigger>
@@ -92,11 +96,11 @@ function OnboardingPage() {
               ))}
             </ul>
           </aside>
-          {selected ? (
+          <div style={{ order: visualBlocks.indexOf('checklist') }}>{selected ? (
             <Checklist person={selected} items={data.items} done={done} progress={data.progress} onEdit={i => setEditing(i)} />
           ) : (
             <div className="grid place-items-center rounded-lg border bg-card p-10 text-sm text-muted-foreground">Pick someone to see their checklist.</div>
-          )}
+          )}</div>
         </div>
       )}
       <ItemDialog draft={editing} onClose={() => setEditing(null)} />

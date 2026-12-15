@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { useMutation, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 import { z } from 'zod';
 import { ChevronLeft, ChevronRight, Eraser } from 'lucide-react';
@@ -11,6 +11,7 @@ import { cn } from '@project/components/lib/utils';
 import { toast } from 'sonner';
 import { RouteError, PageHeader, PageSkeleton, ConfirmButton } from '../../components/bits';
 import { deleteLeavePlan, getLeavePlan, saveLeavePlan } from '../../lib/roster.functions';
+import { visualLayoutQuery } from '../../lib/queries';
 import { monthLabel, monthTotals, usedInMonth } from '../../lib/leave-plan';
 import { sortStaff, todayIso } from '../../lib/rota';
 import type { LeavePlanEntry } from '../../lib/types';
@@ -39,6 +40,8 @@ function LeavePlanPage() {
   const navigate = Route.useNavigate();
   const year = Number(search.year ?? nextYear());
   const { data } = useSuspenseQuery(planQuery());
+  const { data: visualLayout } = useQuery(visualLayoutQuery('leave-plan'));
+  const visualBlocks = visualLayout?.blocks ?? ['calendar', 'guidance'];
   const [edit, setEdit] = useState<{ staffId: string; month: string } | null>(null);
 
   const staff = useMemo(() => sortStaff(data.staff.filter(s => s.active)), [data.staff]);
@@ -55,7 +58,7 @@ function LeavePlanPage() {
   const editingStaff = edit ? staff.find(s => s.id === edit.staffId) : null;
 
   return (
-    <div>
+    <div className="flex flex-col">
       <PageHeader
         title="Leave Plan"
         subtitle="Assign the months each person may take annual leave in. A number caps that month; a blank cap means the month is open. No cell means they cannot book it."
@@ -84,7 +87,7 @@ function LeavePlanPage() {
         }
       />
 
-      <div className="overflow-auto rounded-lg border border-border bg-card">
+      <div className="overflow-auto rounded-lg border border-border bg-card" style={{ order: visualBlocks.indexOf('calendar') }}>
         <table className="w-full border-collapse text-xs">
           <thead>
             <tr className="border-b border-border bg-muted/60 text-[10px] uppercase tracking-wide text-muted-foreground">
@@ -163,7 +166,7 @@ function LeavePlanPage() {
         </table>
       </div>
 
-      <p className="mt-3 text-xs text-muted-foreground">
+      <p className="mt-3 text-xs text-muted-foreground" style={{ order: visualBlocks.indexOf('guidance') }}>
         Staff can only request Annual Vacation inside an assigned month, and only within its cap. A manager adds a month by
         clicking the cell - that is the override, and it stays visible here.
       </p>

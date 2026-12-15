@@ -1,10 +1,11 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { z } from 'zod';
+import { useQuery } from '@tanstack/react-query';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@project/components/ui/select';
 import { cn } from '@project/components/lib/utils';
 import { RouteError, PageHeader, PageSkeleton, ExportMenu, RouteMonthNav } from '../../components/bits';
 import { exportBatchTimesheetsExcel, exportIndividualTimesheetExcel } from '../../lib/export-excel';
-import { monthQuery, useMonthRota } from '../../lib/queries';
+import { monthQuery, useMonthRota, visualLayoutQuery } from '../../lib/queries';
 import { DOW, dow, monthDays, monthLabel, sortStaff, todayIso } from '../../lib/rota';
 import { monthSummary, timesheetDay } from '../../lib/timesheet';
 import { VENUE_NAME } from '../../lib/types';
@@ -24,6 +25,8 @@ function TimesheetPage() {
   const ym = search.month ?? todayIso().slice(0, 7);
   const navigate = useNavigate();
   const { rota } = useMonthRota(ym);
+  const { data: visualLayout } = useQuery(visualLayoutQuery('timesheet'));
+  const visualBlocks = visualLayout?.blocks ?? ['employee', 'timesheet', 'totals'];
   const days = monthDays(ym);
   // Include leavers who worked this month: deactivating someone must not erase their timesheet.
   const staff = sortStaff(rota.allStaff.filter(st => st.active || days.some(d => rota.get(st.id, d))));
@@ -33,9 +36,10 @@ function TimesheetPage() {
   const sum = monthSummary(rota, s, days);
 
   return (
-    <div>
+    <div className="flex flex-col">
       <style>{`@media print { @page { size: A4 portrait; margin: 8mm; } html, body { height: auto !important; overflow: visible !important; } }`}</style>
       <PageHeader
+        style={{ order: visualBlocks.indexOf('employee') }}
         title="Timesheet"
         subtitle="One Life Kitchen and Café (d3)"
         nav={<RouteMonthNav ym={ym} />}
@@ -68,7 +72,7 @@ function TimesheetPage() {
           </>
         }
       />
-      <div className="mx-auto max-w-3xl overflow-x-auto rounded-lg border border-border bg-card p-4 sm:p-8 print:max-w-none print:overflow-visible print:rounded-none print:border-0 print:p-0 print:break-inside-avoid">
+      <div className="mx-auto max-w-3xl overflow-x-auto rounded-lg border border-border bg-card p-4 sm:p-8 print:max-w-none print:overflow-visible print:rounded-none print:border-0 print:p-0 print:break-inside-avoid" style={{ order: visualBlocks.indexOf('timesheet') }}>
         <div className="mb-6 flex items-start justify-between border-b border-border pb-4 print:mb-2 print:pb-1.5">
           <div>
             <div className="text-xs font-semibold uppercase tracking-widest text-muted-foreground print:text-[11px]">

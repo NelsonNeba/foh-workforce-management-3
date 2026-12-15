@@ -1,5 +1,6 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useMemo, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { z } from 'zod';
 import { Plus, Trash2 } from 'lucide-react';
 import { Button } from '@project/components/ui/button';
@@ -22,7 +23,7 @@ import {
   type SortState,
   ConfirmButton,
 } from '../../components/bits';
-import { monthQuery, useMonthRota, useRosterMutation } from '../../lib/queries';
+import { monthQuery, useMonthRota, useRosterMutation, visualLayoutQuery } from '../../lib/queries';
 import { groupMatches, shortDate, sortStaff, todayIso, type Rota } from '../../lib/rota';
 import {
   deleteHoliday,
@@ -65,6 +66,8 @@ function PhPage() {
   const [sort, setSort] = useState<SortState<BalanceSortKey>>(null);
 
   const { rota, data } = useMonthRota(ym);
+  const { data: visualLayout } = useQuery(visualLayoutQuery('ph-ledger'));
+  const visualBlocks = visualLayout?.blocks ?? ['summary', 'holidays', 'filters', 'balances', 'ledger'];
   const [lieuOpen, setLieuOpen] = useState(false);
   const staff = sortStaff(rota.staff);
   const rows = useMemo(() => staff.map(s => ({ s, l: rota.lieu(s.id) })), [staff, rota]);
@@ -107,7 +110,7 @@ function PhPage() {
   const hasFilters = filter !== 'All' || statusFilter !== 'All' || q.trim() !== '' || sort !== null;
 
   return (
-    <div>
+    <div className="flex flex-col">
       <PageHeader
         title="PH & Lieu Ledger"
         subtitle={`Working a public holiday earns ${data.settings.phLieuRate.toFixed(1)} day in lieu. Balance = b/f + earned + adjustments − taken.`}
@@ -121,7 +124,7 @@ function PhPage() {
           </>
         }
       />
-      <div className="mb-6 grid grid-cols-2 gap-4 md:grid-cols-5">
+      <div className="mb-6 grid grid-cols-2 gap-4 md:grid-cols-5" style={{ order: visualBlocks.indexOf('summary') }}>
         <Stat label="PH days on calendar" value={data.holidays.length} />
         <Stat label="PH worked (staff-days)" value={total('phWorked')} />
         <Stat label="Lieu earned" value={total('earned').toFixed(1)} />
@@ -132,10 +135,10 @@ function PhPage() {
           tone={rows.some(r => r.l.balance > alert) ? 'bad' : 'good'}
         />
       </div>
-      <HolidayCalendar rota={rota} />
+      <div style={{ order: visualBlocks.indexOf('holidays') }}><HolidayCalendar rota={rota} /></div>
 
       {/* Unified Department/Group & Search Toolbar */}
-      <div className="mb-5 flex flex-wrap items-center gap-2.5 rounded-lg border border-border bg-card p-3">
+      <div className="mb-5 flex flex-wrap items-center gap-2.5 rounded-lg border border-border bg-card p-3" style={{ order: visualBlocks.indexOf('filters') }}>
         <DeptGroupTabs value={filter} onChange={v => setSearch({ filter: v === 'All' ? undefined : v })} />
         <Select value={statusFilter} onValueChange={v => setSearch({ status: v === 'All' ? undefined : v })}>
           <SelectTrigger className="h-9 w-44 rounded-full text-sm font-normal">
@@ -165,7 +168,7 @@ function PhPage() {
         )}
       </div>
 
-      <div className="mb-8 overflow-auto rounded-lg border border-border bg-card">
+      <div className="mb-8 overflow-auto rounded-lg border border-border bg-card" style={{ order: visualBlocks.indexOf('balances') }}>
         <table className="w-full text-sm">
           <thead className="bg-muted text-xs text-muted-foreground">
             <tr>
@@ -243,7 +246,7 @@ function PhPage() {
           </tbody>
         </table>
       </div>
-      <section className="overflow-x-auto rounded-lg border border-border bg-card">
+      <section className="overflow-x-auto rounded-lg border border-border bg-card" style={{ order: visualBlocks.indexOf('ledger') }}>
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-5 py-3.5">
           <h2 className="text-sm font-semibold">PH log (b/f, adjustments, lieu taken)</h2>
           <div className="flex flex-wrap items-center gap-2">

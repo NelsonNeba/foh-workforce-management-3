@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
-import { useSuspenseQuery } from '@tanstack/react-query';
+import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { Fragment, useCallback, useMemo } from 'react';
 import { z } from 'zod';
 import { AlertTriangle, CalendarCheck2, ChevronLeft, ChevronRight } from 'lucide-react';
@@ -15,7 +15,7 @@ import {
   SectionFilter,
 } from '../../components/bits';
 import { exportWeeklyRosterExcel } from '../../lib/export-excel';
-import { rosterQuery } from '../../lib/queries';
+import { rosterQuery, visualLayoutQuery } from '../../lib/queries';
 import {
   addDays,
   DOW,
@@ -62,6 +62,8 @@ function WeeklyPage() {
 
   const navigate = useNavigate();
   const { data } = useSuspenseQuery(weekQuery(week));
+  const { data: visualLayout } = useQuery(visualLayoutQuery('weekly-roster'));
+  const visualBlocks = visualLayout?.blocks ?? ['toolbar', 'roster'];
   const rota = useMemo(() => new Rota(data), [data]);
   const days = Array.from({ length: 7 }, (_, i) => addDays(week, i));
 
@@ -101,7 +103,7 @@ function WeeklyPage() {
   const hasFilters = filter !== 'All' || q.trim() !== '' || issuesOnly;
 
   return (
-    <div>
+    <div className="flex flex-col">
       <PageHeader
         title="Weekly Roster"
         subtitle={`${VENUE_NAME} · Week of ${shortDate(week)} – ${shortDate(days[6])}`}
@@ -149,7 +151,7 @@ function WeeklyPage() {
       />
 
       {/* Unified Department/Group & Search Toolbar */}
-      <div className="mb-2.5 flex flex-wrap items-center gap-1.5 rounded-lg border border-border bg-card p-1.5 print:hidden">
+      <div className="mb-2.5 flex flex-wrap items-center gap-1.5 rounded-lg border border-border bg-card p-1.5 print:hidden" style={{ order: visualBlocks.indexOf('toolbar') }}>
         <DeptGroupTabs value={filter} onChange={v => setSearch({ filter: v === 'All' ? undefined : v })} />
         <SectionFilter value={section ?? 'All'} onChange={v => setSearch({ section: v === 'All' ? undefined : v })} />
         <SearchInput value={q} onChange={v => setSearch({ q: v || undefined })} placeholder="Search name or role…" />
@@ -181,7 +183,7 @@ function WeeklyPage() {
         )}
       </div>
 
-      <div className="overflow-auto rounded-lg border border-border bg-card print:overflow-visible print:border-0">
+      <div className="overflow-auto rounded-lg border border-border bg-card print:overflow-visible print:border-0" style={{ order: visualBlocks.indexOf('roster') }}>
         <table className="w-full border-collapse text-xs">
           <thead>
             <tr className="bg-[hsl(var(--ink))] text-white">

@@ -5,7 +5,7 @@ import { toast } from 'sonner';
 import { getAutomationHealth, getDayBoardData, getMe, getRosterData, getScheduleData } from './roster.functions';
 import { readScheduleCache, writeScheduleCache } from './schedule-cache';
 import { readIdentityCache } from './identity-cache';
-import { getDayBoardVisualLayout } from './visual-layout.functions';
+import { getVisualLayout, type VisualScreen } from './visual-layout.functions';
 import { addDays, monthEnd, monthStart, Rota } from './rota';
 import type { RosterData } from './types';
 
@@ -45,12 +45,13 @@ export const monthQuery = (ym: string) => {
   return rosterQuery(r.from, r.to);
 };
 
-export const dailyVisualLayoutQuery = queryOptions({
-  queryKey: ['visual-layout', 'day-board'],
-  queryFn: () => getDayBoardVisualLayout(),
+export const visualLayoutQuery = (screen: VisualScreen) => queryOptions({
+  queryKey: ['visual-layout', screen],
+  queryFn: () => getVisualLayout({ data: { screen } }),
   staleTime: 0,
   refetchOnWindowFocus: true,
 });
+export const dailyVisualLayoutQuery = visualLayoutQuery('day-board');
 
 export const dayBoardQuery = (ym: string) => {
   const r = monthRange(ym);

@@ -1,5 +1,6 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useMemo, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { z } from 'zod';
 import { cn } from '@project/components/lib/utils';
 import { FileCheck2, Pencil, Plus, Trash2 } from 'lucide-react';
@@ -32,7 +33,7 @@ import {
   Toolbar,
   type SortState,
 } from '../../components/bits';
-import { monthQuery, useMonthRota, useRosterMutation } from '../../lib/queries';
+import { monthQuery, useMonthRota, useRosterMutation, visualLayoutQuery } from '../../lib/queries';
 import {
   unclassifiedRuns,
   monthDays,
@@ -89,6 +90,8 @@ function SickPage() {
   const [sort, setSort] = useState<SortState<SickSortKey>>(null);
 
   const { rota, data } = useMonthRota(ym);
+  const { data: visualLayout } = useQuery(visualLayoutQuery('absence-log'));
+  const visualBlocks = visualLayout?.blocks ?? ['summary', 'year', 'alerts', 'filters', 'episodes'];
   const [draft, setDraft] = useState<Draft | null>(null);
   const eps = useMemo(
     () => data.sick.filter(e => e.fromDate <= monthEnd(ym) && e.toDate >= monthStart(ym)),
@@ -205,7 +208,7 @@ function SickPage() {
   }
 
   return (
-    <div>
+    <div className="flex flex-col">
       <PageHeader
         title="Absence Log"
         subtitle="One row per sickness episode per calendar month. Record status and evidence only - never the medical reason."
@@ -224,7 +227,7 @@ function SickPage() {
           </>
         }
       />
-      <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+      <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4" style={{ order: visualBlocks.indexOf('summary') }}>
         <Stat label="Justified days" value={count('Justified')} tone="good" />
         <Stat label="Unjustified days" value={count('Unjustified')} tone={count('Unjustified') ? 'bad' : undefined} />
         <Stat label="Pending days" value={count('Pending')} tone={count('Pending') ? 'warn' : undefined} />
@@ -236,7 +239,7 @@ function SickPage() {
         />
       </div>
       {yearRows.length > 0 && (
-        <div className="mb-4 overflow-x-auto rounded-lg border border-border bg-card">
+        <div className="mb-4 overflow-x-auto rounded-lg border border-border bg-card" style={{ order: visualBlocks.indexOf('year') }}>
           <div className="border-b border-border px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             {ym.slice(0, 4)} to date - spells, days and Bradford
           </div>

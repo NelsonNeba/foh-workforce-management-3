@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { useMutation, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { z } from 'zod';
 import { ChevronLeft, ChevronRight, ClipboardCheck } from 'lucide-react';
@@ -10,6 +10,7 @@ import { RouteError, PageHeader, PageSkeleton, Pill, Stat, StatRow, Toolbar } fr
 import { createCheckIns, createReviewCycle, getAppraisals, openCheckIn } from '../../lib/roster.functions';
 import { sortStaff, todayIso } from '../../lib/rota';
 import { missingCycle, reviewWindow, APPRAISAL_BANDS } from '../../lib/appraisal';
+import { visualLayoutQuery } from '../../lib/queries';
 
 const appraisalsQuery = () => ({ queryKey: ['appraisals'] as const, queryFn: () => getAppraisals() });
 
@@ -32,6 +33,8 @@ const TONE: Record<string, 'good' | 'warn' | 'bad' | 'muted'> = {
 
 function AppraisalsPage() {
   const { data } = useSuspenseQuery(appraisalsQuery());
+  const { data: visualLayout } = useQuery(visualLayoutQuery('appraisals'));
+  const visualBlocks = visualLayout?.blocks ?? ['summary', 'cycle', 'reviews'];
   const { year: yearParam } = Route.useSearch();
   const navigate = Route.useNavigate();
   const queryClient = useQueryClient();
@@ -76,13 +79,13 @@ function AppraisalsPage() {
   const rows = sortStaff(data.staff).filter(s => s.active && !s.leftOn);
 
   return (
-    <div>
+    <div className="flex flex-col">
       <PageHeader
         title="Appraisals"
         subtitle={`${cycle.cycle} cycle · due ${cycle.due} · ${done} acknowledged of ${open.length || rows.length}`}
       />
 
-      <StatRow>
+      <div style={{ order: visualBlocks.indexOf('summary') }}><StatRow>
         <Stat label="Reviews" value={String(open.length)} hint={`of ${rows.length} active staff`} />
         <Stat
           label="Awaiting self-review"
@@ -101,7 +104,7 @@ function AppraisalsPage() {
           value={String(missing.length)}
           hint={missing.length ? 'open the cycle' : 'everyone has one'}
         />
-      </StatRow>
+      </StatRow></div>
 
       {banded.length > 0 && (
         <p className="mb-3 text-xs text-muted-foreground">
@@ -109,7 +112,7 @@ function AppraisalsPage() {
         </p>
       )}
 
-      <Toolbar>
+      <Toolbar style={{ order: visualBlocks.indexOf('cycle') }}>
         <Button
           variant="outline"
           size="sm"
@@ -154,7 +157,7 @@ function AppraisalsPage() {
         </Button>
       </Toolbar>
 
-      <div className="overflow-auto rounded-lg border border-border bg-card">
+      <div className="overflow-auto rounded-lg border border-border bg-card" style={{ order: visualBlocks.indexOf('reviews') }}>
         <table className="w-full text-sm">
           <thead className="border-b border-border text-xs uppercase text-muted-foreground">
             <tr>
