@@ -190,28 +190,10 @@
      — including dense panel headers — exactly as it is. The schedule's own cells use h-[24px]/h-[28px] and
      are deliberately excluded. */
   @media (pointer: coarse) {
-    button.h-6,
-    button.h-7,
-    button.h-8,
     button.h-9,
-    button.h-10,
-    a.h-6,
-    a.h-7,
-    a.h-8,
     a.h-9,
-    a.h-10,
-    [role='button'].h-6,
-    [role='button'].h-7,
-    [role='button'].h-8,
     [role='button'].h-9,
-    [role='button'].h-10,
-    input.h-6,
-    input.h-7,
-    input.h-8,
-    input.h-9,
-    input.h-10,
-    [role='menuitem'],
-    [role='option'] {
+    input.h-9 {
       min-height: 44px;
     }
   }

@@ -164,7 +164,7 @@ export function StaffTab({ rota, person }: { rota: Rota; person?: string }) {
                 aria-pressed={activeFilter === st}
                 onClick={() => setActiveFilter(st)}
                 className={cn(
-                  'min-h-11 rounded-full px-3 py-1 text-xs font-normal capitalize transition-colors sm:min-h-0',
+                  'rounded-full px-3 py-1 text-xs font-normal capitalize transition-colors',
                   activeFilter === st ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
                 )}
               >
@@ -690,7 +690,7 @@ function StaffDialog({ initial, rota, onClose }: { initial: Partial<Staff>; rota
                   aria-pressed={active}
                   onClick={() => toggleSkill(sk)}
                   className={cn(
-                    'min-h-11 rounded-full border px-3 py-1 text-xs transition-colors sm:min-h-0',
+                    'rounded-full border px-3 py-1 text-xs transition-colors',
                     active
                       ? 'border-primary bg-primary text-primary-foreground'
                       : 'border-border bg-card text-muted-foreground hover:text-foreground',
@@ -927,7 +927,7 @@ export function CodesTab({ rota }: { rota: Rota }) {
                 aria-pressed={typeFilter === k}
                 onClick={() => setTypeFilter(k)}
                 className={cn(
-                  'min-h-11 rounded-full px-3 py-1 text-xs font-normal transition-colors sm:min-h-0',
+                  'rounded-full px-3 py-1 text-xs font-normal transition-colors',
                   typeFilter === k ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
                 )}
               >

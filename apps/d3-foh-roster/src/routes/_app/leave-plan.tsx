@@ -238,7 +238,7 @@ function PlanDialog({
         <VisualElement as="div" visualId="routes--app-leave-plan-tsx-div-237-8" className="space-y-3">
           <VisualElement as="div" visualId="routes--app-leave-plan-tsx-div-238-10" className="space-y-1.5">
             <VisualElement as={Label} visualId="routes--app-leave-plan-tsx-Label-239-12" htmlFor="plan-days">Day cap for this month</VisualElement>
-            <VisualElement as={Input} aria-label="Leave blank for no cap" visualId="routes--app-leave-plan-tsx-Input-240-12"
+            <VisualElement as={Input} aria-label="Day cap for this month" visualId="routes--app-leave-plan-tsx-Input-240-12"
               id="plan-days"
               inputMode="decimal"
               value={days}
@@ -253,7 +253,7 @@ function PlanDialog({
           </VisualElement>
           <VisualElement as="div" visualId="routes--app-leave-plan-tsx-div-253-10" className="space-y-1.5">
             <VisualElement as={Label} visualId="routes--app-leave-plan-tsx-Label-254-12" htmlFor="plan-note">Note (optional)</VisualElement>
-            <VisualElement as={Input} aria-label="e.g. school holidays" visualId="routes--app-leave-plan-tsx-Input-255-12"
+            <VisualElement as={Input} aria-label="Note (optional)" visualId="routes--app-leave-plan-tsx-Input-255-12"
               id="plan-note"
               value={note}
               onChange={e => setNote(e.target.value)}

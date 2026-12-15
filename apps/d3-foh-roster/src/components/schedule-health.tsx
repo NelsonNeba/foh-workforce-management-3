@@ -49,7 +49,7 @@ export function ScheduleHealth({
             aria-pressed={active === k}
             title={`Show ${CHECK_LABEL[k].toLowerCase()} issues`}
             className={cn(
-              'inline-flex min-h-11 items-center gap-1 rounded-md border px-1.5 py-1 tabular-nums transition-colors sm:min-h-0',
+              'inline-flex items-center gap-1 rounded-md border px-1.5 py-1 tabular-nums transition-colors',
               active === k ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card hover:bg-muted',
             )}
           >

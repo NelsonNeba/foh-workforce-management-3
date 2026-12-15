@@ -313,7 +313,7 @@ function SickPage() {
                     markSchedule: false,
                   })
                 }
-                className="min-h-11 rounded-full border border-border bg-background px-3 py-1 text-xs hover:border-primary sm:min-h-0"
+                className="rounded-full border border-border bg-background px-3 py-1 text-xs hover:border-primary"
               >
                 <VisualElement as="span" visualId="routes--app-sick-tsx-span-317-16" className="font-semibold">{name(r.staffId)}</VisualElement> · {shortDate(r.from)}
                 {r.to !== r.from && ` → ${shortDate(r.to)}`} · <VisualElement as="span" visualId="routes--app-sick-tsx-span-318-63" className="font-semibold text-primary">Classify</VisualElement>
@@ -332,7 +332,7 @@ function SickPage() {
               type="button"
               aria-pressed={statusFilter === st}
               onClick={() => setSearch({ status: st === 'All' ? undefined : st })}
-              className={`min-h-11 rounded-full px-3 py-1 text-xs font-normal transition-colors sm:min-h-0 ${
+              className={`rounded-full px-3 py-1 text-xs font-normal transition-colors ${
                 statusFilter === st ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
               }`}
             >

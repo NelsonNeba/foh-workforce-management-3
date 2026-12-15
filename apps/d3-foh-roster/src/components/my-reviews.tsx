@@ -198,7 +198,7 @@ export function MyReviews() {
                 {review.status === 'Discussed' ? (
                   <VisualElement as="div" visualId="components-my-reviews-tsx-div-198-18" className="space-y-2 border-t border-border pt-3">
                     <VisualElement as={Label} visualId="components-my-reviews-tsx-Label-199-20" htmlFor={`ack-${review.id}`}>Anything to add? (optional)</VisualElement>
-                    <VisualElement as={Textarea} aria-label="Your note is kept with the review" visualId="components-my-reviews-tsx-Textarea-200-20"
+                    <VisualElement as={Textarea} aria-label="Anything to add? (optional)" visualId="components-my-reviews-tsx-Textarea-200-20"
                       id={`ack-${review.id}`}
                       rows={2}
                       value={note[review.id] ?? ''}

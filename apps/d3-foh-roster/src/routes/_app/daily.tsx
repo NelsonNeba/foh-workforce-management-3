@@ -435,7 +435,7 @@ function DayRow({
                   onClick={() => chooseShift(sc.code)}
                   disabled={save.isPending}
                   className={cn(
-                    'min-h-11 rounded-lg px-2 py-1.5 text-left font-mono text-xs text-neutral-900',
+                    'rounded-lg px-2 py-1.5 text-left font-mono text-xs text-neutral-900',
                     sc.code === code && 'ring-2 ring-primary',
                   )}
                   style={{ backgroundColor: sc.colorHex }}
@@ -446,7 +446,7 @@ function DayRow({
               <VisualElement as="button" visualId="routes--app-daily-tsx-button-445-14"
                 onClick={() => chooseShift('')}
                 disabled={save.isPending}
-                className="min-h-11 rounded-lg border border-border px-2 py-1.5 text-left text-xs"
+                className="rounded-lg border border-border px-2 py-1.5 text-left text-xs"
               >
                 Clear
               </VisualElement>

@@ -465,7 +465,7 @@ function MePage() {
                       aria-pressed={swapFilter === k}
                       onClick={() => setSwapFilter(k)}
                       className={cn(
-                        'min-h-11 rounded-full px-2.5 py-0.5 text-xs font-normal transition-colors sm:min-h-0',
+                        'rounded-full px-2.5 py-0.5 text-xs font-normal transition-colors',
                         swapFilter === k
                           ? 'bg-primary text-primary-foreground'
                           : 'text-muted-foreground hover:text-foreground',
@@ -840,7 +840,7 @@ function LeaveDialog({
           )}
           <VisualElement as="div" visualId="routes--app-me-tsx-div-840-10" className="space-y-1">
             <VisualElement as={Label} visualId="routes--app-me-tsx-Label-841-12" className="text-xs">Reason / notes (optional)</VisualElement>
-            <VisualElement as={Input} aria-label="e.g. Family trip, planned holiday" visualId="routes--app-me-tsx-Input-842-12"
+            <VisualElement as={Input} aria-label="Reason / notes (optional)" visualId="routes--app-me-tsx-Input-842-12"
               value={reason}
               maxLength={300}
               placeholder="e.g. Family trip, planned holiday"
@@ -1058,7 +1058,7 @@ function SwapDialog({
 
             <VisualElement as="div" visualId="routes--app-me-tsx-div-1058-12" className="space-y-1">
               <VisualElement as={Label} visualId="routes--app-me-tsx-Label-1059-14" className="text-xs">Note (optional)</VisualElement>
-              <VisualElement as={Input} aria-label="e.g. Family commitment, can cover next week" visualId="routes--app-me-tsx-Input-1060-14"
+              <VisualElement as={Input} aria-label="Note (optional)" visualId="routes--app-me-tsx-Input-1060-14"
                 value={note}
                 maxLength={200}
                 placeholder="e.g. Family commitment, can cover next week"

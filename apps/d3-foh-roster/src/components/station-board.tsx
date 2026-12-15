@@ -118,11 +118,11 @@ export function StationBoard({ rota, date }: { rota: Rota; date: string }) {
               {free.length > 0 && (
                 <Popover>
                   <PopoverTrigger asChild>
-                    <VisualElement as="button" visualId="components-station-board-tsx-button-120-20" type="button" aria-label={'Add someone to ' + station} className="min-h-11 shrink-0 rounded-md border border-dashed border-border px-1.5 py-0.5 text-[11px] sm:min-h-0 text-muted-foreground hover:bg-muted">+</VisualElement>
+                    <VisualElement as="button" visualId="components-station-board-tsx-button-120-20" type="button" aria-label={'Add someone to ' + station} className="shrink-0 rounded-md border border-dashed border-border px-1.5 py-0.5 text-[11px] text-muted-foreground hover:bg-muted">+</VisualElement>
                   </PopoverTrigger>
                   <PopoverContent className="max-h-64 w-48 overflow-auto p-1" align="end">
                     {free.map(s => (
-                      <VisualElement as="button" visualId="components-station-board-tsx-button-124-22" visualInstance={s.id} key={s.id} type="button" onClick={() => save.mutate(withHolder(rows, station, s.id))} className="flex min-h-11 w-full items-center gap-1 rounded px-1.5 py-1 text-left text-[11px] hover:bg-muted sm:min-h-0">
+                      <VisualElement as="button" visualId="components-station-board-tsx-button-124-22" visualInstance={s.id} key={s.id} type="button" onClick={() => save.mutate(withHolder(rows, station, s.id))} className="flex w-full items-center gap-1 rounded px-1.5 py-1 text-left text-[11px] hover:bg-muted">
                         {s.name}
                       </VisualElement>
                     ))}

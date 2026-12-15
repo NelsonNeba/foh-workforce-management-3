@@ -529,7 +529,7 @@ function AppraisalDetail() {
                 <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-528-16" className="flex flex-wrap items-end gap-2">
                   <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-529-18" className="min-w-[10rem] flex-1">
                     <VisualElement as={Label} visualId="routes--app-appraisals--id-tsx-Label-530-20" htmlFor="goal">New objective</VisualElement>
-                    <VisualElement as={Input} aria-label="e.g. sign off on bar alone" visualId="routes--app-appraisals--id-tsx-Input-531-20"
+                    <VisualElement as={Input} aria-label="New objective" visualId="routes--app-appraisals--id-tsx-Input-531-20"
                       id="goal"
                       value={goalTitle}
                       onChange={e => setGoalTitle(e.target.value)}
@@ -776,7 +776,7 @@ function AppraisalDetail() {
                 )}
                 <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-776-16" className="min-w-[10rem] flex-1">
                   <VisualElement as={Label} visualId="routes--app-appraisals--id-tsx-Label-777-18">Note</VisualElement>
-                  <VisualElement as={Input} aria-label="one line, factual" visualId="routes--app-appraisals--id-tsx-Input-778-18" value={noteText} onChange={e => setNoteText(e.target.value)} placeholder="one line, factual" />
+                  <VisualElement as={Input} aria-label="Note" visualId="routes--app-appraisals--id-tsx-Input-778-18" value={noteText} onChange={e => setNoteText(e.target.value)} placeholder="one line, factual" />
                 </VisualElement>
                 <VisualElement as={Button} visualId="routes--app-appraisals--id-tsx-Button-780-16" size="sm" onClick={() => addNote.mutate()} disabled={addNote.isPending}>
                   <Plus className="size-4" /> Log

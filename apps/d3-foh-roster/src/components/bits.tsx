@@ -159,7 +159,7 @@ export function SortableHeader<K extends string>({
         type="button"
         onClick={() => onSort(nextSort(sort, sortKey, defaultDir))}
         className={cn(
-          'inline-flex min-h-11 items-center gap-1 rounded-full px-1.5 py-0.5 transition-colors hover:bg-background/80 hover:text-foreground sm:min-h-0',
+          'inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 transition-colors hover:bg-background/80 hover:text-foreground',
           active && 'font-semibold text-primary',
         )}
       >
@@ -414,7 +414,7 @@ export function SearchInput({
           type="button"
           onClick={() => onChange('')}
           aria-label="Clear search"
-          className="absolute right-0.5 top-1/2 flex h-11 w-11 -translate-y-1/2 sm:right-2 sm:h-5 sm:w-5 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
+          className="absolute right-2 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
         >
           <X className="h-3 w-3" />
         </VisualElement>

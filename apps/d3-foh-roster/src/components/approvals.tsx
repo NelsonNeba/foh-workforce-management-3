@@ -200,7 +200,7 @@ export function UnifiedApprovals({
                 aria-pressed={kindFilter === k}
                 onClick={() => setKindFilter(k)}
                 className={cn(
-                  'min-h-11 rounded-full px-2.5 py-0.5 text-xs font-normal transition-colors sm:min-h-0',
+                  'rounded-full px-2.5 py-0.5 text-xs font-normal transition-colors',
                   kindFilter === k ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
                 )}
               >
