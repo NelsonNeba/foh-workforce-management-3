@@ -1575,7 +1575,7 @@ function ScheduleBody({
                         onClick={() => setPanel(`date:${d}`)}
                         title={`${shortDate(d)} - ${b.onDuty} on duty, ${b.target} needed${b.tooFewManagers ? ', no manager' : ''}`}
                         className={cn(
-                          'flex h-[22px] w-full items-center justify-center rounded-md font-mono text-[10px] tabular-nums leading-none',
+                          'flex h-[22px] w-full items-center justify-center rounded-md font-mono text-[10px] tabular-nums leading-none active:opacity-70',
                           b.tooFewManagers
                             ? 'bg-destructive/10 font-semibold text-destructive'
                             : b.belowTarget
@@ -2236,7 +2236,7 @@ function DeptRows({
             type="button"
             onClick={onToggle}
             aria-expanded={!collapsed}
-            className="sticky left-0 flex w-full items-center gap-1 px-2.5 py-1 text-left text-xs font-semibold uppercase tracking-widest text-muted-foreground hover:text-foreground"
+            className="sticky left-0 flex w-full items-center gap-1 px-2.5 py-1 text-left text-xs font-semibold uppercase tracking-widest text-muted-foreground hover:text-foreground active:opacity-70"
           >
             <ChevronDown className={cn('h-3 w-3 shrink-0 transition-transform', collapsed && '-rotate-90')} />
             {dept} ({staff.length})
@@ -2710,7 +2710,7 @@ function CopyWeekDialog({
             </VisualElement>
 
             {simulation.conflicts.length > 0 ? (
-              <VisualElement as="div" visualId="routes--app-schedule-tsx-div-2712-14" className="mt-2 max-h-28 space-y-1 overflow-y-auto rounded-lg bg-danger-subtle p-2 text-xs text-destructive">
+              <VisualElement as="div" role="alert" visualId="routes--app-schedule-tsx-div-2712-14" className="mt-2 max-h-28 space-y-1 overflow-y-auto rounded-lg bg-danger-subtle p-2 text-xs text-destructive">
                 <VisualElement as="div" visualId="routes--app-schedule-tsx-div-2713-16" className="font-semibold">
                   {simulation.conflicts.length} rule warning{simulation.conflicts.length === 1 ? '' : 's'}
                   {skipConflicts ? ' (will be skipped):' : ' (will be copied & flagged):'}

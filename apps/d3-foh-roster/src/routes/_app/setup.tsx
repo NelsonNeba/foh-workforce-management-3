@@ -118,7 +118,7 @@ function RulesTab({ rota }: { rota: Rota }) {
     'Rules saved',
   );
   const field = (k: string, label?: string) => (
-    <VisualElement as={Input} visualId="routes--app-setup-tsx-Input-120-4"
+    <VisualElement as={Input} autoComplete="off" visualId="routes--app-setup-tsx-Input-120-4"
       type="number"
       step="0.5"
       value={v[k]}
@@ -143,7 +143,7 @@ function RulesTab({ rota }: { rota: Rota }) {
               Decides when "today" turns over - for the server and for every browser.
             </VisualElement>
           </VisualElement>
-          <VisualElement as={Input} aria-label="Venue UTC offset (hours, Dubai = 4)" visualId="routes--app-setup-tsx-Input-144-10"
+          <VisualElement as={Input} autoComplete="off" aria-label="Venue UTC offset (hours, Dubai = 4)" visualId="routes--app-setup-tsx-Input-144-10"
             type="number"
             step="0.5"
             min={-12}
@@ -191,7 +191,7 @@ function RulesTab({ rota }: { rota: Rota }) {
         </VisualElement>
         </VisualElement>
       </VisualElement>
-      {invalid && <VisualElement as="p" visualId="routes--app-setup-tsx-p-192-18" className="text-xs text-destructive">Every value must be a number of 0 or more.</VisualElement>}
+      {invalid && <VisualElement as="p" role="alert" visualId="routes--app-setup-tsx-p-192-18" className="text-xs text-destructive">Every value must be a number of 0 or more.</VisualElement>}
       <VisualElement as={Button} visualId="routes--app-setup-tsx-Button-193-6"
         className="h-9 rounded-full px-6 text-sm font-normal"
         disabled={invalid || save.isPending}
@@ -234,7 +234,7 @@ function AccessTab() {
         the login email on their staff profile).
       </VisualElement>
       <VisualElement as="div" visualId="routes--app-setup-tsx-div-234-6" className="mb-5 flex flex-wrap gap-2.5">
-        <VisualElement as={Input} aria-label="manager@example.com" visualId="routes--app-setup-tsx-Input-235-8"
+        <VisualElement as={Input} type="email" inputMode="email" autoComplete="email" aria-label="manager@example.com" visualId="routes--app-setup-tsx-Input-235-8"
           placeholder="manager@example.com"
           value={email}
           onChange={e => setEmail(e.target.value)}

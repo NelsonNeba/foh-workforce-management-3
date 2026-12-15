@@ -164,7 +164,7 @@ export function StaffTab({ rota, person }: { rota: Rota; person?: string }) {
                 aria-pressed={activeFilter === st}
                 onClick={() => setActiveFilter(st)}
                 className={cn(
-                  'rounded-full px-3 py-1 text-xs font-normal capitalize transition-colors',
+                  'rounded-full px-3 py-1 text-xs font-normal capitalize transition-colors active:opacity-70',
                   activeFilter === st ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
                 )}
               >
@@ -561,10 +561,10 @@ function StaffDialog({ initial, rota, onClose }: { initial: Partial<Staff>; rota
         </DialogHeader>
         <VisualElement as="div" visualId="components-setup-parts-tsx-div-561-8" className="grid grid-cols-2 gap-3 text-xs">
           <VisualScope visualId="components-setup-parts-tsx-F-562-10"><F label="Name">
-            <VisualElement as={Input} visualId="components-setup-parts-tsx-Input-563-12" value={s.name} onChange={e => setS({ ...s, name: e.target.value })} />
+            <VisualElement as={Input} type="text" autoComplete="off" visualId="components-setup-parts-tsx-Input-563-12" value={s.name} onChange={e => setS({ ...s, name: e.target.value })} />
           </F></VisualScope>
           <VisualScope visualId="components-setup-parts-tsx-F-565-10"><F label="Role">
-            <VisualElement as={Input} aria-label="e.g. Coffee - PIC" visualId="components-setup-parts-tsx-Input-566-12" value={s.role} onChange={e => setS({ ...s, role: e.target.value })} placeholder="e.g. Coffee - PIC" />
+            <VisualElement as={Input} type="text" autoComplete="off" aria-label="e.g. Coffee - PIC" visualId="components-setup-parts-tsx-Input-566-12" value={s.role} onChange={e => setS({ ...s, role: e.target.value })} placeholder="e.g. Coffee - PIC" />
           </F></VisualScope>
           <VisualScope visualId="components-setup-parts-tsx-F-568-10"><F label="Department">
             <Select
@@ -584,7 +584,7 @@ function StaffDialog({ initial, rota, onClose }: { initial: Partial<Staff>; rota
             </Select>
           </F></VisualScope>
           <VisualScope visualId="components-setup-parts-tsx-F-585-10"><F label="Weekly cap (days)">
-            <VisualElement as={Input} visualId="components-setup-parts-tsx-Input-586-12"
+            <VisualElement as={Input} autoComplete="off" visualId="components-setup-parts-tsx-Input-586-12"
               type="number"
               min={1}
               max={7}
@@ -593,7 +593,7 @@ function StaffDialog({ initial, rota, onClose }: { initial: Partial<Staff>; rota
             />
           </F></VisualScope>
           <VisualScope visualId="components-setup-parts-tsx-F-594-10"><F label="Annual leave allowance (days)">
-            <VisualElement as={Input} visualId="components-setup-parts-tsx-Input-595-12"
+            <VisualElement as={Input} autoComplete="off" visualId="components-setup-parts-tsx-Input-595-12"
               type="number"
               step="0.5"
               min={0}
@@ -603,25 +603,25 @@ function StaffDialog({ initial, rota, onClose }: { initial: Partial<Staff>; rota
             />
           </F></VisualScope>
           <VisualScope visualId="components-setup-parts-tsx-F-604-10"><F label="Hourly rate (optional)">
-            <VisualElement as={Input} visualId="components-setup-parts-tsx-Input-605-12"
+            <VisualElement as={Input} autoComplete="off" visualId="components-setup-parts-tsx-Input-605-12"
               type="number"
               value={s.hourlyRate ?? ''}
               onChange={e => setS({ ...s, hourlyRate: e.target.value ? Number(e.target.value) : null })}
             />
           </F></VisualScope>
           <VisualScope visualId="components-setup-parts-tsx-F-611-10"><F label="Phone / contact">
-            <VisualElement as={Input} visualId="components-setup-parts-tsx-Input-612-12" value={s.phoneNotes} onChange={e => setS({ ...s, phoneNotes: e.target.value })} />
+            <VisualElement as={Input} type="text" autoComplete="off" visualId="components-setup-parts-tsx-Input-612-12" value={s.phoneNotes} onChange={e => setS({ ...s, phoneNotes: e.target.value })} />
           </F></VisualScope>
           <VisualScope visualId="components-setup-parts-tsx-F-614-10"><F label="Emergency contact">
-            <VisualElement as={Input} aria-label="Name & phone" visualId="components-setup-parts-tsx-Input-615-12"
+            <VisualElement as={Input} type="text" autoComplete="off" aria-label="Name & phone" visualId="components-setup-parts-tsx-Input-615-12"
               value={s.emergencyContact}
               onChange={e => setS({ ...s, emergencyContact: e.target.value })}
               placeholder="Name & phone"
             />
           </F></VisualScope>
           <VisualScope visualId="components-setup-parts-tsx-F-621-10"><F label="Login email (self-service)">
-            <VisualElement as={Input} visualId="components-setup-parts-tsx-Input-622-12" value={s.email} onChange={e => setS({ ...s, email: e.target.value })} />
-            {!emailOk && <VisualElement as="p" visualId="components-setup-parts-tsx-p-623-25" className="text-xs text-destructive">Enter a valid email.</VisualElement>}
+            <VisualElement as={Input} type="text" autoComplete="off" visualId="components-setup-parts-tsx-Input-622-12" value={s.email} onChange={e => setS({ ...s, email: e.target.value })} />
+            {!emailOk && <VisualElement as="p" role="alert" visualId="components-setup-parts-tsx-p-623-25" className="text-xs text-destructive">Enter a valid email.</VisualElement>}
           </F></VisualScope>
           <VisualScope visualId="components-setup-parts-tsx-F-625-10"><F label="Hire date">
             <VisualElement as="input" visualId="components-setup-parts-tsx-input-626-12"
@@ -666,7 +666,7 @@ function StaffDialog({ initial, rota, onClose }: { initial: Partial<Staff>; rota
             </VisualElement>
           )}
           <VisualScope visualId="components-setup-parts-tsx-F-667-10"><F label="Notes">
-            <VisualElement as={Input} visualId="components-setup-parts-tsx-Input-668-12" value={s.notes} onChange={e => setS({ ...s, notes: e.target.value })} />
+            <VisualElement as={Input} type="text" autoComplete="off" visualId="components-setup-parts-tsx-Input-668-12" value={s.notes} onChange={e => setS({ ...s, notes: e.target.value })} />
           </F></VisualScope>
           <VisualElement as="div" visualId="components-setup-parts-tsx-div-670-10" className="flex items-center gap-2">
             <Switch checked={s.isManager} onCheckedChange={v => setS({ ...s, isManager: v })} />
@@ -690,7 +690,7 @@ function StaffDialog({ initial, rota, onClose }: { initial: Partial<Staff>; rota
                   aria-pressed={active}
                   onClick={() => toggleSkill(sk)}
                   className={cn(
-                    'rounded-full border px-3 py-1 text-xs transition-colors',
+                    'rounded-full border px-3 py-1 text-xs transition-colors active:opacity-70',
                     active
                       ? 'border-primary bg-primary text-primary-foreground'
                       : 'border-border bg-card text-muted-foreground hover:text-foreground',
@@ -796,7 +796,7 @@ function LeaveLedger({ staff, rota }: { staff: Staff; rota: Rota }) {
       {open && (
         <VisualElement as="div" visualId="components-setup-parts-tsx-div-791-8" className="mb-2 space-y-2 rounded-lg bg-muted/60 p-2">
           <VisualElement as="div" visualId="components-setup-parts-tsx-div-792-10" className="grid grid-cols-3 gap-2">
-            <VisualElement as={Input} visualId="components-setup-parts-tsx-Input-793-12"
+            <VisualElement as={Input} autoComplete="off" visualId="components-setup-parts-tsx-Input-793-12"
               type="date"
               value={date}
               onChange={e => setDate(e.target.value)}
@@ -815,7 +815,7 @@ function LeaveLedger({ staff, rota }: { staff: Staff; rota: Rota }) {
                 ))}
               </SelectContent>
             </Select>
-            <VisualElement as={Input} visualId="components-setup-parts-tsx-Input-812-12"
+            <VisualElement as={Input} autoComplete="off" visualId="components-setup-parts-tsx-Input-812-12"
               type="number"
               step="0.5"
               placeholder="Days"
@@ -826,7 +826,7 @@ function LeaveLedger({ staff, rota }: { staff: Staff; rota: Rota }) {
               title="Positive to add days, negative to deduct"
             />
           </VisualElement>
-          <VisualElement as={Input} aria-label="Note (why)" visualId="components-setup-parts-tsx-Input-823-10"
+          <VisualElement as={Input} type="text" autoComplete="off" aria-label="Note (why)" visualId="components-setup-parts-tsx-Input-823-10"
             placeholder="Note (why)"
             value={note}
             onChange={e => setNote(e.target.value)}
@@ -927,7 +927,7 @@ export function CodesTab({ rota }: { rota: Rota }) {
                 aria-pressed={typeFilter === k}
                 onClick={() => setTypeFilter(k)}
                 className={cn(
-                  'rounded-full px-3 py-1 text-xs font-normal transition-colors',
+                  'rounded-full px-3 py-1 text-xs font-normal transition-colors active:opacity-70',
                   typeFilter === k ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
                 )}
               >
@@ -1030,23 +1030,23 @@ function CodeDialog({ initial, count, onClose }: { initial: Partial<ShiftCode>; 
         </DialogHeader>
         <VisualElement as="div" visualId="components-setup-parts-tsx-div-1025-8" className="grid grid-cols-2 gap-3 text-xs">
           <VisualScope visualId="components-setup-parts-tsx-F-1026-10"><F label="Code">
-            <VisualElement as={Input} aria-label="07:00-18:00" visualId="components-setup-parts-tsx-Input-1027-12" value={c.code} onChange={e => setC({ ...c, code: e.target.value })} placeholder="07:00-18:00" />
+            <VisualElement as={Input} type="text" autoComplete="off" aria-label="07:00-18:00" visualId="components-setup-parts-tsx-Input-1027-12" value={c.code} onChange={e => setC({ ...c, code: e.target.value })} placeholder="07:00-18:00" />
           </F></VisualScope>
           <VisualScope visualId="components-setup-parts-tsx-F-1029-10"><F label="Label">
-            <VisualElement as={Input} aria-label="Opening / Mid / Closing" visualId="components-setup-parts-tsx-Input-1030-12"
+            <VisualElement as={Input} type="text" autoComplete="off" aria-label="Opening / Mid / Closing" visualId="components-setup-parts-tsx-Input-1030-12"
               value={c.label}
               onChange={e => setC({ ...c, label: e.target.value })}
               placeholder="Opening / Mid / Closing"
             />
           </F></VisualScope>
           <VisualScope visualId="components-setup-parts-tsx-F-1036-10"><F label="Start (HH:MM)">
-            <VisualElement as={Input} visualId="components-setup-parts-tsx-Input-1037-12" value={c.startTime} onChange={e => setC({ ...c, startTime: e.target.value })} />
+            <VisualElement as={Input} type="text" autoComplete="off" visualId="components-setup-parts-tsx-Input-1037-12" value={c.startTime} onChange={e => setC({ ...c, startTime: e.target.value })} />
           </F></VisualScope>
           <VisualScope visualId="components-setup-parts-tsx-F-1039-10"><F label="End (HH:MM)">
-            <VisualElement as={Input} visualId="components-setup-parts-tsx-Input-1040-12" value={c.endTime} onChange={e => setC({ ...c, endTime: e.target.value })} />
+            <VisualElement as={Input} type="text" autoComplete="off" visualId="components-setup-parts-tsx-Input-1040-12" value={c.endTime} onChange={e => setC({ ...c, endTime: e.target.value })} />
           </F></VisualScope>
           <VisualScope visualId="components-setup-parts-tsx-F-1042-10"><F label="Break (min)">
-            <VisualElement as={Input} visualId="components-setup-parts-tsx-Input-1043-12"
+            <VisualElement as={Input} autoComplete="off" visualId="components-setup-parts-tsx-Input-1043-12"
               type="number"
               value={c.breakMinutes}
               onChange={e => setC({ ...c, breakMinutes: Number(e.target.value) })}
@@ -1087,7 +1087,7 @@ function CodeDialog({ initial, count, onClose }: { initial: Partial<ShiftCode>; 
             </Select>
           </F></VisualScope>
         </VisualElement>
-        {!timeOk && <VisualElement as="p" visualId="components-setup-parts-tsx-p-1084-20" className="text-xs text-destructive">Working shifts need start and end times like 07:00.</VisualElement>}
+        {!timeOk && <VisualElement as="p" role="alert" visualId="components-setup-parts-tsx-p-1084-20" className="text-xs text-destructive">Working shifts need start and end times like 07:00.</VisualElement>}
         <DialogFooter>
           <VisualElement as={Button} visualId="components-setup-parts-tsx-Button-1086-10" variant="outline" className="h-9 rounded-full" onClick={onClose}>
             Cancel

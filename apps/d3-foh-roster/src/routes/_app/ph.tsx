@@ -373,7 +373,7 @@ function HolidayCalendar({ rota }: { rota: Rota }) {
         ))}
       </VisualElement>
       <VisualElement as="div" visualId="routes--app-ph-tsx-div-374-6" className="flex flex-wrap gap-2.5">
-        <VisualElement as={Input} aria-label="Holiday name" visualId="routes--app-ph-tsx-Input-375-8"
+        <VisualElement as={Input} type="text" autoComplete="off" aria-label="Holiday name" visualId="routes--app-ph-tsx-Input-375-8"
           placeholder="Holiday name"
           value={name}
           onChange={e => setName(e.target.value)}
@@ -438,7 +438,7 @@ function HolidayCalendar({ rota }: { rota: Rota }) {
       </VisualElement>
       <VisualElement as="div" visualId="routes--app-ph-tsx-div-438-6" className="mt-3 flex flex-wrap items-center gap-2 border-t border-border pt-3">
         <VisualElement as="span" visualId="routes--app-ph-tsx-span-439-8" className="text-xs text-muted-foreground">Or fetch a country’s calendar:</VisualElement>
-        <VisualElement as={Input} visualId="routes--app-ph-tsx-Input-440-8"
+        <VisualElement as={Input} type="text" autoComplete="off" visualId="routes--app-ph-tsx-Input-440-8"
           value={country}
           onChange={e =>
             setCountry(
@@ -452,7 +452,7 @@ function HolidayCalendar({ rota }: { rota: Rota }) {
           aria-label="Country code, two letters"
           className="h-11 sm:h-9 w-16 rounded-full px-3 text-center font-mono text-xs uppercase"
         />
-        <VisualElement as={Input} visualId="routes--app-ph-tsx-Input-454-8"
+        <VisualElement as={Input} type="number" inputMode="numeric" autoComplete="off" visualId="routes--app-ph-tsx-Input-454-8"
           value={year}
           onChange={e => setYear(e.target.value.replace(/\D/g, '').slice(0, 4))}
           aria-label="Year"
@@ -560,15 +560,15 @@ function LieuDialog({ rota, onClose }: { rota: Rota; onClose: () => void }) {
             </VisualElement>
             <VisualElement as="div" visualId="routes--app-ph-tsx-div-560-12" className="space-y-1.5">
               <VisualElement as={Label} visualId="routes--app-ph-tsx-Label-561-14">Days</VisualElement>
-              <VisualElement as={Input} aria-label="Days" visualId="routes--app-ph-tsx-Input-562-14" type="number" step="0.5" value={v.amount} onChange={e => setV({ ...v, amount: e.target.value })} />
+              <VisualElement as={Input} autoComplete="off" aria-label="Days" visualId="routes--app-ph-tsx-Input-562-14" type="number" step="0.5" value={v.amount} onChange={e => setV({ ...v, amount: e.target.value })} />
             </VisualElement>
           </VisualElement>
           {v.type !== 'PH adjustment' && amount < 0 && (
-            <VisualElement as="p" visualId="routes--app-ph-tsx-p-566-12" className="text-xs text-destructive">Use a positive number of days.</VisualElement>
+            <VisualElement as="p" role="alert" visualId="routes--app-ph-tsx-p-566-12" className="text-xs text-destructive">Use a positive number of days.</VisualElement>
           )}
           <VisualElement as="div" visualId="routes--app-ph-tsx-div-568-10" className="space-y-1.5">
             <VisualElement as={Label} visualId="routes--app-ph-tsx-Label-569-12">Note</VisualElement>
-            <VisualElement as={Input} aria-label="Note" visualId="routes--app-ph-tsx-Input-570-12" value={v.note} onChange={e => setV({ ...v, note: e.target.value })} />
+            <VisualElement as={Input} type="text" autoComplete="off" aria-label="Note" visualId="routes--app-ph-tsx-Input-570-12" value={v.note} onChange={e => setV({ ...v, note: e.target.value })} />
           </VisualElement>
         </VisualElement>
         <DialogFooter>

@@ -313,7 +313,7 @@ function SickPage() {
                     markSchedule: false,
                   })
                 }
-                className="rounded-full border border-border bg-background px-3 py-1 text-xs hover:border-primary"
+                className="rounded-full border border-border bg-background px-3 py-1 text-xs hover:border-primary active:opacity-70"
               >
                 <VisualElement as="span" visualId="routes--app-sick-tsx-span-317-16" className="font-semibold">{name(r.staffId)}</VisualElement> · {shortDate(r.from)}
                 {r.to !== r.from && ` → ${shortDate(r.to)}`} · <VisualElement as="span" visualId="routes--app-sick-tsx-span-318-63" className="font-semibold text-primary">Classify</VisualElement>
@@ -332,7 +332,7 @@ function SickPage() {
               type="button"
               aria-pressed={statusFilter === st}
               onClick={() => setSearch({ status: st === 'All' ? undefined : st })}
-              className={`rounded-full px-3 py-1 text-xs font-normal transition-colors ${
+              className={`rounded-full px-3 py-1 text-xs font-normal transition-colors active:opacity-70 ${
                 statusFilter === st ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
               }`}
             >
@@ -539,7 +539,7 @@ function SickDialog({ draft, rota, onClose }: { draft: Draft; rota: Rota; onClos
             </VisualElement>
           </VisualElement>
           {d.toDate < d.fromDate && (
-            <VisualElement as="p" visualId="routes--app-sick-tsx-p-541-12" className="text-xs text-destructive">The To date must be on or after the From date.</VisualElement>
+            <VisualElement as="p" role="alert" visualId="routes--app-sick-tsx-p-541-12" className="text-xs text-destructive">The To date must be on or after the From date.</VisualElement>
           )}
           {crosses && (
             <VisualElement as="p" visualId="routes--app-sick-tsx-p-544-12" className="rounded-lg bg-warning-subtle p-2 text-xs text-warning">

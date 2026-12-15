@@ -99,7 +99,7 @@ function CriteriaSection({
                   {rating?.level && (
                     <VisualElement as="p" visualId="routes--app-appraisals--id-tsx-p-99-20" className="mt-1 text-xs text-muted-foreground">{anchorFor(criterion, rating.level)}</VisualElement>
                   )}
-                  <VisualElement as={Input} aria-label="Evidence or example (optional)" visualId="routes--app-appraisals--id-tsx-Input-101-18"
+                  <VisualElement as={Input} type="text" autoComplete="off" aria-label="Evidence or example (optional)" visualId="routes--app-appraisals--id-tsx-Input-101-18"
                     className="mt-2"
                     defaultValue={rating?.comment ?? ''}
                     placeholder="Evidence or example (optional)"
@@ -529,7 +529,7 @@ function AppraisalDetail() {
                 <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-528-16" className="flex flex-wrap items-end gap-2">
                   <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-529-18" className="min-w-[10rem] flex-1">
                     <VisualElement as={Label} visualId="routes--app-appraisals--id-tsx-Label-530-20" htmlFor="goal">New objective</VisualElement>
-                    <VisualElement as={Input} aria-label="New objective" visualId="routes--app-appraisals--id-tsx-Input-531-20"
+                    <VisualElement as={Input} type="text" autoComplete="off" aria-label="New objective" visualId="routes--app-appraisals--id-tsx-Input-531-20"
                       id="goal"
                       value={goalTitle}
                       onChange={e => setGoalTitle(e.target.value)}
@@ -538,7 +538,7 @@ function AppraisalDetail() {
                   </VisualElement>
                   <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-538-18">
                     <VisualElement as={Label} visualId="routes--app-appraisals--id-tsx-Label-539-20" htmlFor="goaldue">Due</VisualElement>
-                    <VisualElement as={Input} aria-label="Due" visualId="routes--app-appraisals--id-tsx-Input-540-20" id="goaldue" type="date" value={goalDue} onChange={e => setGoalDue(e.target.value)} />
+                    <VisualElement as={Input} autoComplete="off" aria-label="Due" visualId="routes--app-appraisals--id-tsx-Input-540-20" id="goaldue" type="date" value={goalDue} onChange={e => setGoalDue(e.target.value)} />
                   </VisualElement>
                   <VisualElement as={Button} visualId="routes--app-appraisals--id-tsx-Button-542-18"
                     size="sm"
@@ -761,12 +761,12 @@ function AppraisalDetail() {
                 </VisualElement>
                 <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-761-16">
                   <VisualElement as={Label} visualId="routes--app-appraisals--id-tsx-Label-762-18">Date</VisualElement>
-                  <VisualElement as={Input} aria-label="Date" visualId="routes--app-appraisals--id-tsx-Input-763-18" type="date" value={noteDate} onChange={e => setNoteDate(e.target.value)} className="w-40" />
+                  <VisualElement as={Input} autoComplete="off" aria-label="Date" visualId="routes--app-appraisals--id-tsx-Input-763-18" type="date" value={noteDate} onChange={e => setNoteDate(e.target.value)} className="w-40" />
                 </VisualElement>
                 {noteKind === 'Late arrival' && (
                   <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-766-18">
                     <VisualElement as={Label} visualId="routes--app-appraisals--id-tsx-Label-767-20">Minutes</VisualElement>
-                    <VisualElement as={Input} aria-label="Minutes" visualId="routes--app-appraisals--id-tsx-Input-768-20"
+                    <VisualElement as={Input} type="number" autoComplete="off" aria-label="Minutes" visualId="routes--app-appraisals--id-tsx-Input-768-20"
                       value={noteMinutes}
                       onChange={e => setNoteMinutes(e.target.value)}
                       inputMode="numeric"
@@ -776,7 +776,7 @@ function AppraisalDetail() {
                 )}
                 <VisualElement as="div" visualId="routes--app-appraisals--id-tsx-div-776-16" className="min-w-[10rem] flex-1">
                   <VisualElement as={Label} visualId="routes--app-appraisals--id-tsx-Label-777-18">Note</VisualElement>
-                  <VisualElement as={Input} aria-label="Note" visualId="routes--app-appraisals--id-tsx-Input-778-18" value={noteText} onChange={e => setNoteText(e.target.value)} placeholder="one line, factual" />
+                  <VisualElement as={Input} type="text" autoComplete="off" aria-label="Note" visualId="routes--app-appraisals--id-tsx-Input-778-18" value={noteText} onChange={e => setNoteText(e.target.value)} placeholder="one line, factual" />
                 </VisualElement>
                 <VisualElement as={Button} visualId="routes--app-appraisals--id-tsx-Button-780-16" size="sm" onClick={() => addNote.mutate()} disabled={addNote.isPending}>
                   <Plus className="size-4" /> Log

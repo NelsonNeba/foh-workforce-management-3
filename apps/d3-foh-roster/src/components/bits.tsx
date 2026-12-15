@@ -159,7 +159,7 @@ export function SortableHeader<K extends string>({
         type="button"
         onClick={() => onSort(nextSort(sort, sortKey, defaultDir))}
         className={cn(
-          'inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 transition-colors hover:bg-background/80 hover:text-foreground',
+          'inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 transition-colors hover:bg-background/80 hover:text-foreground active:opacity-70',
           active && 'font-semibold text-primary',
         )}
       >
@@ -402,7 +402,7 @@ export function SearchInput({
   return (
     <VisualElement as="div" visualId="components-bits-tsx-div-402-4" className={cn('relative w-full sm:w-52', className)}>
       <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
-      <VisualElement as={Input} visualId="components-bits-tsx-Input-404-6"
+      <VisualElement as={Input} type="text" autoComplete="off" visualId="components-bits-tsx-Input-404-6"
         value={value}
         onChange={e => onChange(e.target.value)}
         placeholder={placeholder}
@@ -414,7 +414,7 @@ export function SearchInput({
           type="button"
           onClick={() => onChange('')}
           aria-label="Clear search"
-          className="absolute right-2 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
+          className="absolute right-2 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground active:bg-muted"
         >
           <X className="h-3 w-3" />
         </VisualElement>

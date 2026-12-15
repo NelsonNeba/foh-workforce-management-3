@@ -407,7 +407,7 @@ function Layout() {
         {!online && (
           <div
             role="status"
-            className="mb-3 rounded-lg border border-warning-border bg-warning-subtle px-3 py-2 text-xs text-warning print:hidden"
+            aria-live="polite" className="mb-3 rounded-lg border border-warning-border bg-warning-subtle px-3 py-2 text-xs text-warning print:hidden"
           >
             You're offline - showing the last loaded roster.
           </div>

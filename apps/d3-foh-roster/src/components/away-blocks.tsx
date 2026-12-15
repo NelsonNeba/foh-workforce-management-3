@@ -163,15 +163,15 @@ function BlockDialog({ person, staff, onClose }: { person: Staff; staff: Staff[]
           </VisualElement>
           <VisualElement as="div" visualId="components-away-blocks-tsx-div-163-10">
             <VisualElement as={Label} visualId="components-away-blocks-tsx-Label-164-12" className="text-xs text-muted-foreground">Birth date (parental window)</VisualElement>
-            <VisualElement as={Input} aria-label="Birth date (parental window)" visualId="components-away-blocks-tsx-Input-165-12" type="date" className="mt-1 h-9" value={birth} onChange={e => setBirth(e.target.value)} />
+            <VisualElement as={Input} autoComplete="off" aria-label="Birth date (parental window)" visualId="components-away-blocks-tsx-Input-165-12" type="date" className="mt-1 h-9" value={birth} onChange={e => setBirth(e.target.value)} />
           </VisualElement>
           <VisualElement as="div" visualId="components-away-blocks-tsx-div-167-10">
             <VisualElement as={Label} visualId="components-away-blocks-tsx-Label-168-12" className="text-xs text-muted-foreground">From</VisualElement>
-            <VisualElement as={Input} aria-label="From" visualId="components-away-blocks-tsx-Input-169-12" type="date" className="mt-1 h-9" value={from} onChange={e => setFrom(e.target.value)} />
+            <VisualElement as={Input} autoComplete="off" aria-label="From" visualId="components-away-blocks-tsx-Input-169-12" type="date" className="mt-1 h-9" value={from} onChange={e => setFrom(e.target.value)} />
           </VisualElement>
           <VisualElement as="div" visualId="components-away-blocks-tsx-div-171-10">
             <VisualElement as={Label} visualId="components-away-blocks-tsx-Label-172-12" className="text-xs text-muted-foreground">To (inclusive)</VisualElement>
-            <VisualElement as={Input} aria-label="To (inclusive)" visualId="components-away-blocks-tsx-Input-173-12" type="date" className="mt-1 h-9" value={to} onChange={e => setTo(e.target.value)} />
+            <VisualElement as={Input} autoComplete="off" aria-label="To (inclusive)" visualId="components-away-blocks-tsx-Input-173-12" type="date" className="mt-1 h-9" value={to} onChange={e => setTo(e.target.value)} />
           </VisualElement>
           {kind === 'Parental' && parentalLate && (
             <VisualElement as="p" visualId="components-away-blocks-tsx-p-176-12" className="col-span-2 text-xs text-warning">

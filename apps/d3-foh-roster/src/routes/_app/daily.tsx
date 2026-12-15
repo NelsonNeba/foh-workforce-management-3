@@ -328,7 +328,7 @@ function Coverage({
         ))}
       </VisualElement>
       {holes.length > 0 && (
-        <VisualElement as="p" visualId="routes--app-daily-tsx-p-330-8" className="mt-1.5 text-[11px] text-destructive">
+        <VisualElement as="p" role="alert" visualId="routes--app-daily-tsx-p-330-8" className="mt-1.5 text-[11px] text-destructive">
           Nobody on at {holes.map(h => `${String(h).padStart(2, '0')}:00`).join(', ')} - the day has a gap.
         </VisualElement>
       )}
@@ -435,7 +435,7 @@ function DayRow({
                   onClick={() => chooseShift(sc.code)}
                   disabled={save.isPending}
                   className={cn(
-                    'rounded-lg px-2 py-1.5 text-left font-mono text-xs text-neutral-900',
+                    'rounded-lg px-2 py-1.5 text-left font-mono text-xs text-neutral-900 active:opacity-70',
                     sc.code === code && 'ring-2 ring-primary',
                   )}
                   style={{ backgroundColor: sc.colorHex }}
@@ -446,7 +446,7 @@ function DayRow({
               <VisualElement as="button" visualId="routes--app-daily-tsx-button-445-14"
                 onClick={() => chooseShift('')}
                 disabled={save.isPending}
-                className="rounded-lg border border-border px-2 py-1.5 text-left text-xs"
+                className="rounded-lg border border-border px-2 py-1.5 text-left text-xs active:opacity-70"
               >
                 Clear
               </VisualElement>
