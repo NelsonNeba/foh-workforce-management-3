@@ -15,17 +15,17 @@ The static review covered all 14 main data screens, seven redirect/alias routes,
 | Category | Score | Letter | Main evidence |
 | --- | ---: | :---: | --- |
 | Navigation and IA | 4.0 | A | Typed file routes, persistent mobile quick links, More drawer, responsive desktop sidebar |
-| Screen anatomy | 3.5 | B+ | Small mobile page titles and compact page density; no device safe-area verification |
-| Typography | 3.5 | B+ | Dense management tables use 11–12px text; intentional for data grids, but needs device verification |
+| Screen anatomy | 4.0 | A | Responsive header, persistent quick navigation, safe-area utility and bottom inset are present; device behavior remains unverified |
+| Typography | 3.5 | B+ | Several primary management controls and data labels use 11px text, which can be hard to read on phones |
 | Color and theming | 3.5 | B+ | Semantic light/dark tokens exist; browser theme-color was red while app chrome is black and the UI accent is blue |
 | Surfaces and grouping | 4.0 | A | Hairline borders and grouped surfaces, no broad shadow/card stack pattern |
 | States | 3.5 | B+ | Shared skeleton and route error states on data routes; no explicit offline state found |
 | Interaction and motion | 4.0 | A | Reduced-motion stylesheet, pressed states, 44px coarse-pointer target rule; no native haptic claims |
-| Forms and input | 3.5 | B+ | Labeled controls are common; keyboard, autofill, and date input behavior were not device checked |
+| Forms and input | 4.0 | A | Labeled controls and dialog forms are common; keyboard and date behavior remain unverified |
 | Performance signals | 4.0 | A | No ScrollView-of-map or JS-thread animation signatures found; schedule is intentionally a dense grid |
 | Copy and content | 4.0 | A | Operational wording and real venue terminology; em dashes are used as empty-value placeholders |
 
-Design Score: A- (3.75/4 average; no high-impact static finding).
+Design Score: A- (3.85/4 average; no high-impact static finding).
 
 AI Slop Score: A (4.0/4). No numbered visual or structural tell was confirmed as a defect. Grep hits were triaged: literal hex values in shift-color rendering and color setup are functional data values; em dashes are empty-value placeholders; no gradient, emoji, inline shadow, native-driver animation, or fixed top-padding workaround was found. The absence of GestureHandlerRootView is expected because this is a web app and it does not use native gesture-handler APIs.
 
@@ -33,7 +33,7 @@ AI Slop Score: A (4.0/4). No numbered visual or structural tell was confirmed as
 
 - FINDING-001 [medium | color and theming] — Browser chrome disagreed with the app. The document requested a red browser theme color while the application shell uses black chrome and a blue primary accent. Changed the theme color to black to match the shell.
 - FINDING-002 [medium | states] — Offline behavior is not surfaced. TanStack Query has shared pending and error UI, but the app has no explicit offline status or retry affordance. This remains open because the workspace preview could not authenticate and verify current cache behavior; adding an offline claim without confirming cache semantics risks misleading roster users.
-- FINDING-003 [medium | screen anatomy / typography] — Dense mobile data screens need device verification. Tables and management summaries intentionally use compact 11–12px type. Verify readability and zoom/large text behavior on real iOS and Android devices before changing the operational density.
+- FINDING-003 [medium | typography] — Some primary management data and labels are only 11px. This compact sizing can be difficult to read on a phone; verify at real device font settings before increasing it because the schedule is information-dense.
 
 ### Review checklist triage
 

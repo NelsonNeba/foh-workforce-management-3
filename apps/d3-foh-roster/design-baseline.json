@@ -6,13 +6,13 @@
   "slopScore": "A",
   "categories": {
     "navigation": "A",
-    "screenAnatomy": "B+",
+    "screenAnatomy": "A",
     "typography": "B+",
     "colorAndTheming": "B+",
     "surfacesAndGrouping": "A",
     "states": "B+",
     "interactionAndMotion": "A",
-    "formsAndInput": "B+",
+    "formsAndInput": "A",
     "performanceSignals": "A",
     "copyAndContent": "A"
   },
@@ -34,8 +34,8 @@
     {
       "id": "FINDING-003",
       "impact": "medium",
-      "category": "screenAnatomy",
-      "summary": "Dense 11–12px data layouts need iOS and Android font scaling and readability checks.",
+      "category": "typography",
+      "summary": "Some primary management data and labels use 11px text, which can be hard to read on a phone.",
       "status": "open"
     }
   ],
