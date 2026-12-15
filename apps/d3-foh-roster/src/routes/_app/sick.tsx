@@ -313,7 +313,7 @@ function SickPage() {
                     markSchedule: false,
                   })
                 }
-                className="rounded-full border border-border bg-background px-3 py-1 text-xs hover:border-primary"
+                className="min-h-11 rounded-full border border-border bg-background px-3 py-1 text-xs hover:border-primary sm:min-h-0"
               >
                 <VisualElement as="span" visualId="routes--app-sick-tsx-span-317-16" className="font-semibold">{name(r.staffId)}</VisualElement> · {shortDate(r.from)}
                 {r.to !== r.from && ` → ${shortDate(r.to)}`} · <VisualElement as="span" visualId="routes--app-sick-tsx-span-318-63" className="font-semibold text-primary">Classify</VisualElement>
@@ -332,7 +332,7 @@ function SickPage() {
               type="button"
               aria-pressed={statusFilter === st}
               onClick={() => setSearch({ status: st === 'All' ? undefined : st })}
-              className={`rounded-full px-3 py-1 text-xs font-normal transition-colors ${
+              className={`min-h-11 rounded-full px-3 py-1 text-xs font-normal transition-colors sm:min-h-0 ${
                 statusFilter === st ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
               }`}
             >
@@ -550,7 +550,7 @@ function SickDialog({ draft, rota, onClose }: { draft: Draft; rota: Rota; onClos
             <VisualElement as="div" visualId="routes--app-sick-tsx-div-549-12" className="space-y-1">
               <VisualElement as={Label} visualId="routes--app-sick-tsx-Label-550-14" className="text-xs">Status</VisualElement>
               <Select value={d.status} onValueChange={v => setD({ ...d, status: v as Draft['status'] })}>
-                <SelectTrigger className="h-9">
+                <SelectTrigger aria-label="Status" className="h-9">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -565,7 +565,7 @@ function SickDialog({ draft, rota, onClose }: { draft: Draft; rota: Rota; onClos
             <VisualElement as="div" visualId="routes--app-sick-tsx-div-564-12" className="space-y-1">
               <VisualElement as={Label} visualId="routes--app-sick-tsx-Label-565-14" className="text-xs">Evidence</VisualElement>
               <Select value={d.evidence} onValueChange={v => setD({ ...d, evidence: v as Draft['evidence'] })}>
-                <SelectTrigger className="h-9">
+                <SelectTrigger aria-label="Evidence" className="h-9">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -580,7 +580,7 @@ function SickDialog({ draft, rota, onClose }: { draft: Draft; rota: Rota; onClos
           </VisualElement>
           <VisualElement as="div" visualId="routes--app-sick-tsx-div-580-10" className="space-y-1">
             <VisualElement as={Label} visualId="routes--app-sick-tsx-Label-581-12" className="text-xs">Note (no medical details)</VisualElement>
-            <VisualElement as={Textarea} visualId="routes--app-sick-tsx-Textarea-582-12" value={d.note} onChange={e => setD({ ...d, note: e.target.value })} rows={2} />
+            <VisualElement as={Textarea} aria-label="Note (no medical details)" visualId="routes--app-sick-tsx-Textarea-582-12" value={d.note} onChange={e => setD({ ...d, note: e.target.value })} rows={2} />
           </VisualElement>
           <VisualElement as="div" visualId="routes--app-sick-tsx-div-584-10" className="flex items-center gap-2">
             <Switch checked={d.markSchedule} onCheckedChange={v => setD({ ...d, markSchedule: v })} />

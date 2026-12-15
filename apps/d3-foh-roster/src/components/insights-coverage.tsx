@@ -402,7 +402,7 @@ function Relief({
           <VisualElement as="div" visualId="components-insights-coverage-tsx-div-401-10" className="flex items-center gap-1.5 text-xs text-muted-foreground">
             Cover shift
             <Select value={code} onValueChange={setCode}>
-              <SelectTrigger className="h-9 w-36 rounded-full text-xs">
+              <SelectTrigger aria-label="Eligible only" className="h-9 w-36 rounded-full text-xs">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

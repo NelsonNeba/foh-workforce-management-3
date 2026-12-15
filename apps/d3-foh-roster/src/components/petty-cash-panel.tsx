@@ -246,7 +246,7 @@ export function PettyCashPanel({ date }: { date: string }) {
           <VisualElement as="button" visualId="components-petty-cash-panel-tsx-button-245-10"
             type="button"
             onClick={() => setHeadFilter(null)}
-            className="rounded-full border border-primary bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary"
+            className="min-h-11 rounded-full border border-primary bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary sm:min-h-0"
           >
             {headFilter} ×
           </VisualElement>
@@ -258,7 +258,7 @@ export function PettyCashPanel({ date }: { date: string }) {
             onClick={() => setHeadFilter(current => (current === head.head ? null : head.head))}
             aria-pressed={headFilter === head.head}
             className={cn(
-              'rounded-full border px-2 py-0.5 text-[11px] tabular-nums transition-colors',
+              'min-h-11 rounded-full border px-2 py-0.5 text-[11px] tabular-nums transition-colors sm:min-h-0',
               head.head === UNCATEGORISED
                 ? 'border-warning/40 bg-warning/10 text-warning'
                 : 'border-border bg-card text-muted-foreground hover:border-foreground/30',
@@ -725,13 +725,13 @@ function EntryDialog({
           <VisualElement as="div" visualId="components-petty-cash-panel-tsx-div-724-10" className="grid grid-cols-2 gap-2">
             <VisualElement as="label" visualId="components-petty-cash-panel-tsx-label-725-12" className="space-y-1">
               <VisualElement as="span" visualId="components-petty-cash-panel-tsx-span-726-14" className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Date</VisualElement>
-              <VisualElement as={Input} visualId="components-petty-cash-panel-tsx-Input-727-14" type="date" className="h-8 text-xs" value={date} onChange={event => setDate(event.target.value)} required />
+              <VisualElement as={Input} aria-label="Date" visualId="components-petty-cash-panel-tsx-Input-727-14" type="date" className="h-8 text-xs" value={date} onChange={event => setDate(event.target.value)} required />
             </VisualElement>
             <VisualElement as="label" visualId="components-petty-cash-panel-tsx-label-729-12" className="space-y-1">
               <VisualElement as="span" visualId="components-petty-cash-panel-tsx-span-730-14" className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                 Amount{isIn ? ' in' : ' out'}
               </VisualElement>
-              <VisualElement as={Input} visualId="components-petty-cash-panel-tsx-Input-733-14"
+              <VisualElement as={Input} aria-label="0.00" visualId="components-petty-cash-panel-tsx-Input-733-14"
                 className="h-8 text-xs font-semibold tabular-nums"
                 inputMode="decimal"
                 placeholder="0.00"
@@ -787,11 +787,11 @@ function EntryDialog({
           <VisualElement as="div" visualId="components-petty-cash-panel-tsx-div-786-10" className="grid grid-cols-2 gap-2">
             <VisualElement as="label" visualId="components-petty-cash-panel-tsx-label-787-12" className="space-y-1">
               <VisualElement as="span" visualId="components-petty-cash-panel-tsx-span-788-14" className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Paid to</VisualElement>
-              <VisualElement as={Input} visualId="components-petty-cash-panel-tsx-Input-789-14" className="h-8 text-xs" placeholder="Joey · supplier" value={paidTo} onChange={event => setPaidTo(event.target.value)} />
+              <VisualElement as={Input} aria-label="Joey · supplier" visualId="components-petty-cash-panel-tsx-Input-789-14" className="h-8 text-xs" placeholder="Joey · supplier" value={paidTo} onChange={event => setPaidTo(event.target.value)} />
             </VisualElement>
             <VisualElement as="label" visualId="components-petty-cash-panel-tsx-label-791-12" className="space-y-1">
               <VisualElement as="span" visualId="components-petty-cash-panel-tsx-span-792-14" className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Note</VisualElement>
-              <VisualElement as={Input} visualId="components-petty-cash-panel-tsx-Input-793-14" className="h-8 text-xs" placeholder="Optional" value={note} onChange={event => setNote(event.target.value)} />
+              <VisualElement as={Input} aria-label="Optional" visualId="components-petty-cash-panel-tsx-Input-793-14" className="h-8 text-xs" placeholder="Optional" value={note} onChange={event => setNote(event.target.value)} />
             </VisualElement>
           </VisualElement>
 

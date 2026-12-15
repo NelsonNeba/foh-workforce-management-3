@@ -1,5 +1,5 @@
 import { VisualElement, VisualScope } from './visual-content';
-import { useMemo, useState } from 'react';
+import { cloneElement, isValidElement, useMemo, useState } from 'react';
 import { AlertTriangle, Award, Pencil, Plus, ShieldAlert, Trash2, UserCheck } from 'lucide-react';
 import { Button } from '@project/components/ui/button';
 import { Input } from '@project/components/ui/input';
@@ -164,7 +164,7 @@ export function StaffTab({ rota, person }: { rota: Rota; person?: string }) {
                 aria-pressed={activeFilter === st}
                 onClick={() => setActiveFilter(st)}
                 className={cn(
-                  'rounded-full px-3 py-1 text-xs font-normal capitalize transition-colors',
+                  'min-h-11 rounded-full px-3 py-1 text-xs font-normal capitalize transition-colors sm:min-h-0',
                   activeFilter === st ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
                 )}
               >
@@ -564,14 +564,14 @@ function StaffDialog({ initial, rota, onClose }: { initial: Partial<Staff>; rota
             <VisualElement as={Input} visualId="components-setup-parts-tsx-Input-563-12" value={s.name} onChange={e => setS({ ...s, name: e.target.value })} />
           </F></VisualScope>
           <VisualScope visualId="components-setup-parts-tsx-F-565-10"><F label="Role">
-            <VisualElement as={Input} visualId="components-setup-parts-tsx-Input-566-12" value={s.role} onChange={e => setS({ ...s, role: e.target.value })} placeholder="e.g. Coffee - PIC" />
+            <VisualElement as={Input} aria-label="e.g. Coffee - PIC" visualId="components-setup-parts-tsx-Input-566-12" value={s.role} onChange={e => setS({ ...s, role: e.target.value })} placeholder="e.g. Coffee - PIC" />
           </F></VisualScope>
           <VisualScope visualId="components-setup-parts-tsx-F-568-10"><F label="Department">
             <Select
               value={s.department}
               onValueChange={v => setS({ ...s, department: v, filterGroup: GROUP_OF[v] ?? s.filterGroup })}
             >
-              <SelectTrigger>
+              <SelectTrigger aria-label="Department">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -613,7 +613,7 @@ function StaffDialog({ initial, rota, onClose }: { initial: Partial<Staff>; rota
             <VisualElement as={Input} visualId="components-setup-parts-tsx-Input-612-12" value={s.phoneNotes} onChange={e => setS({ ...s, phoneNotes: e.target.value })} />
           </F></VisualScope>
           <VisualScope visualId="components-setup-parts-tsx-F-614-10"><F label="Emergency contact">
-            <VisualElement as={Input} visualId="components-setup-parts-tsx-Input-615-12"
+            <VisualElement as={Input} aria-label="Name & phone" visualId="components-setup-parts-tsx-Input-615-12"
               value={s.emergencyContact}
               onChange={e => setS({ ...s, emergencyContact: e.target.value })}
               placeholder="Name & phone"
@@ -690,7 +690,7 @@ function StaffDialog({ initial, rota, onClose }: { initial: Partial<Staff>; rota
                   aria-pressed={active}
                   onClick={() => toggleSkill(sk)}
                   className={cn(
-                    'rounded-full border px-3 py-1 text-xs transition-colors',
+                    'min-h-11 rounded-full border px-3 py-1 text-xs transition-colors sm:min-h-0',
                     active
                       ? 'border-primary bg-primary text-primary-foreground'
                       : 'border-border bg-card text-muted-foreground hover:text-foreground',
@@ -713,7 +713,7 @@ function StaffDialog({ initial, rota, onClose }: { initial: Partial<Staff>; rota
                 <VisualElement as="div" visualId="components-setup-parts-tsx-div-712-16" visualInstance={w} key={w}>
                   <VisualElement as="div" visualId="components-setup-parts-tsx-div-713-18" className="text-center text-xs text-muted-foreground">{w}</VisualElement>
                   <Select value={s[k][i] || '_'} onValueChange={v => setPat(k, i, v)}>
-                    <SelectTrigger className="h-9 px-1 text-xs">
+                    <SelectTrigger className="h-9 px-1 text-xs" aria-label={`${k === 'patternA' ? 'Weekly pattern A' : 'Weekly pattern B'} ${w}`}>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -749,10 +749,15 @@ function StaffDialog({ initial, rota, onClose }: { initial: Partial<Staff>; rota
 }
 
 function F({ label, children }: { label: string; children: React.ReactNode }) {
+  // The label is visual only; give the control the same name for assistive tech.
+  const child =
+    isValidElement(children) && !(children.props as { 'aria-label'?: string })['aria-label']
+      ? cloneElement(children as React.ReactElement<{ 'aria-label'?: string }>, { 'aria-label': label })
+      : children;
   return (
     <VisualElement as="div" visualId="components-setup-parts-tsx-div-752-4" className="space-y-1">
       <VisualElement as={Label} visualId="components-setup-parts-tsx-Label-753-6" className="text-xs">{label}</VisualElement>
-      {children}
+      {child}
     </VisualElement>
   );
 }
@@ -799,7 +804,7 @@ function LeaveLedger({ staff, rota }: { staff: Staff; rota: Rota }) {
               aria-label="Adjustment date"
             />
             <Select value={type} onValueChange={v => setType(v as typeof type)}>
-              <SelectTrigger className="h-9 rounded-lg text-xs">
+              <SelectTrigger className="h-9 rounded-lg text-xs" aria-label="Adjustment type">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -821,7 +826,7 @@ function LeaveLedger({ staff, rota }: { staff: Staff; rota: Rota }) {
               title="Positive to add days, negative to deduct"
             />
           </VisualElement>
-          <VisualElement as={Input} visualId="components-setup-parts-tsx-Input-823-10"
+          <VisualElement as={Input} aria-label="Note (why)" visualId="components-setup-parts-tsx-Input-823-10"
             placeholder="Note (why)"
             value={note}
             onChange={e => setNote(e.target.value)}
@@ -922,7 +927,7 @@ export function CodesTab({ rota }: { rota: Rota }) {
                 aria-pressed={typeFilter === k}
                 onClick={() => setTypeFilter(k)}
                 className={cn(
-                  'rounded-full px-3 py-1 text-xs font-normal transition-colors',
+                  'min-h-11 rounded-full px-3 py-1 text-xs font-normal transition-colors sm:min-h-0',
                   typeFilter === k ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
                 )}
               >
@@ -1025,10 +1030,10 @@ function CodeDialog({ initial, count, onClose }: { initial: Partial<ShiftCode>; 
         </DialogHeader>
         <VisualElement as="div" visualId="components-setup-parts-tsx-div-1025-8" className="grid grid-cols-2 gap-3 text-xs">
           <VisualScope visualId="components-setup-parts-tsx-F-1026-10"><F label="Code">
-            <VisualElement as={Input} visualId="components-setup-parts-tsx-Input-1027-12" value={c.code} onChange={e => setC({ ...c, code: e.target.value })} placeholder="07:00-18:00" />
+            <VisualElement as={Input} aria-label="07:00-18:00" visualId="components-setup-parts-tsx-Input-1027-12" value={c.code} onChange={e => setC({ ...c, code: e.target.value })} placeholder="07:00-18:00" />
           </F></VisualScope>
           <VisualScope visualId="components-setup-parts-tsx-F-1029-10"><F label="Label">
-            <VisualElement as={Input} visualId="components-setup-parts-tsx-Input-1030-12"
+            <VisualElement as={Input} aria-label="Opening / Mid / Closing" visualId="components-setup-parts-tsx-Input-1030-12"
               value={c.label}
               onChange={e => setC({ ...c, label: e.target.value })}
               placeholder="Opening / Mid / Closing"
@@ -1069,7 +1074,7 @@ function CodeDialog({ initial, count, onClose }: { initial: Partial<ShiftCode>; 
               value={c.kind || (c.isWorkingShift ? 'Working' : 'Off')}
               onValueChange={v => setC({ ...c, kind: v as CodeKind, isWorkingShift: v === 'Working' })}
             >
-              <SelectTrigger className="h-9 rounded-full text-sm font-normal">
+              <SelectTrigger className="h-9 rounded-full text-sm font-normal" aria-label="Kind">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

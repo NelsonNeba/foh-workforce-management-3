@@ -117,13 +117,14 @@ function RulesTab({ rota }: { rota: Rota }) {
     () => saveSettings({ data: { values: Object.fromEntries(Object.entries(v).map(([k, x]) => [k, Number(x)])) } }),
     'Rules saved',
   );
-  const field = (k: string) => (
+  const field = (k: string, label?: string) => (
     <VisualElement as={Input} visualId="routes--app-setup-tsx-Input-120-4"
       type="number"
       step="0.5"
       value={v[k]}
       onChange={e => setV({ ...v, [k]: e.target.value })}
       className="h-9 w-24 rounded-full text-center font-mono"
+      aria-label={label ?? k}
     />
   );
   return (
@@ -132,7 +133,7 @@ function RulesTab({ rota }: { rota: Rota }) {
         {RULES.map(([k, label]) => (
           <VisualElement as="div" visualId="routes--app-setup-tsx-div-132-10" visualInstance={k} key={k} className="flex items-center justify-between gap-3 rounded-lg border border-border p-3.5">
             <VisualElement as={Label} visualId="routes--app-setup-tsx-Label-133-12" className="text-sm font-normal">{label}</VisualElement>
-            {field(k)}
+            {field(k, label)}
           </VisualElement>
         ))}
         <VisualElement as="div" visualId="routes--app-setup-tsx-div-137-8" className="flex items-center justify-between gap-3 rounded-lg border border-border p-3.5 sm:col-span-2">
@@ -142,7 +143,7 @@ function RulesTab({ rota }: { rota: Rota }) {
               Decides when "today" turns over - for the server and for every browser.
             </VisualElement>
           </VisualElement>
-          <VisualElement as={Input} visualId="routes--app-setup-tsx-Input-144-10"
+          <VisualElement as={Input} aria-label="Venue UTC offset (hours, Dubai = 4)" visualId="routes--app-setup-tsx-Input-144-10"
             type="number"
             step="0.5"
             min={-12}
@@ -182,8 +183,8 @@ function RulesTab({ rota }: { rota: Rota }) {
             {COVER.map(c => (
               <VisualElement as="tr" visualId="routes--app-setup-tsx-tr-182-14" visualInstance={c} key={c}>
                 <VisualElement as="td" visualId="routes--app-setup-tsx-td-183-16" className="py-1.5 pr-6 font-semibold">{c === 'Total' ? 'Total (all departments)' : c}</VisualElement>
-                <VisualElement as="td" visualId="routes--app-setup-tsx-td-184-16" className="px-2">{field(`cover.${c}.weekday`)}</VisualElement>
-                <VisualElement as="td" visualId="routes--app-setup-tsx-td-185-16" className="px-2">{field(`cover.${c}.weekend`)}</VisualElement>
+                <VisualElement as="td" visualId="routes--app-setup-tsx-td-184-16" className="px-2">{field(`cover.${c}.weekday`, `${c} weekday cover`)}</VisualElement>
+                <VisualElement as="td" visualId="routes--app-setup-tsx-td-185-16" className="px-2">{field(`cover.${c}.weekend`, `${c} weekend cover`)}</VisualElement>
               </VisualElement>
             ))}
           </VisualElement>
@@ -233,7 +234,7 @@ function AccessTab() {
         the login email on their staff profile).
       </VisualElement>
       <VisualElement as="div" visualId="routes--app-setup-tsx-div-234-6" className="mb-5 flex flex-wrap gap-2.5">
-        <VisualElement as={Input} visualId="routes--app-setup-tsx-Input-235-8"
+        <VisualElement as={Input} aria-label="manager@example.com" visualId="routes--app-setup-tsx-Input-235-8"
           placeholder="manager@example.com"
           value={email}
           onChange={e => setEmail(e.target.value)}

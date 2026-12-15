@@ -84,7 +84,7 @@ function OnboardingPage() {
             </Tabs>
             <VisualElement as="div" visualId="routes--app-onboarding-tsx-div-84-12" className="relative">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-              <VisualElement as={Input} visualId="routes--app-onboarding-tsx-Input-86-14" value={q} onChange={e => setQ(e.target.value)} placeholder="Search staff" className="pl-9" />
+              <VisualElement as={Input} aria-label="Search staff" visualId="routes--app-onboarding-tsx-Input-86-14" value={q} onChange={e => setQ(e.target.value)} placeholder="Search staff" className="pl-9" />
             </VisualElement>
             {people.length === 0 && (
               <VisualElement as="p" visualId="routes--app-onboarding-tsx-p-89-14" className="px-1 py-6 text-center text-sm text-muted-foreground">
@@ -113,7 +113,7 @@ function PersonRow({ person, done, total, active, onClick }: { person: Person; d
   const d = daysIn(person);
   return (
     <VisualElement as="li" visualId="routes--app-onboarding-tsx-li-114-4">
-      <VisualElement as="button" visualId="routes--app-onboarding-tsx-button-115-6" type="button" onClick={onClick} className={cn('w-full rounded-lg px-3 py-2 text-left transition-colors', active ? 'bg-primary/10 text-primary' : 'hover:bg-muted')}>
+      <VisualElement as="button" visualId="routes--app-onboarding-tsx-button-115-6" type="button" onClick={onClick} className={cn('min-h-11 w-full rounded-lg px-3 py-2 text-left transition-colors', active ? 'bg-primary/10 text-primary' : 'hover:bg-muted')}>
         <VisualElement as="div" visualId="routes--app-onboarding-tsx-div-116-8" className="flex items-center justify-between gap-2">
           <VisualElement as="span" visualId="routes--app-onboarding-tsx-span-117-10" className="min-w-0 truncate text-sm font-semibold">{person.name}</VisualElement>
           <VisualElement as="span" visualId="routes--app-onboarding-tsx-span-118-10" className="shrink-0 text-xs opacity-80">{done}/{total}</VisualElement>

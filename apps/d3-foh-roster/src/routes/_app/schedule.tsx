@@ -1521,7 +1521,7 @@ function ScheduleBody({
                             isToday
                               ? 'font-semibold text-primary-foreground/80'
                               : isWeekend(d)
-                                ? 'text-neutral-500 dark:text-neutral-400'
+                                ? 'text-neutral-600 dark:text-neutral-400'
                                 : 'text-muted-foreground',
                           )}
                         >
@@ -1575,7 +1575,7 @@ function ScheduleBody({
                         onClick={() => setPanel(`date:${d}`)}
                         title={`${shortDate(d)} - ${b.onDuty} on duty, ${b.target} needed${b.tooFewManagers ? ', no manager' : ''}`}
                         className={cn(
-                          'flex h-[22px] w-full items-center justify-center rounded-md font-mono text-[10px] tabular-nums leading-none',
+                          'flex h-[22px] min-h-11 w-full items-center justify-center rounded-md font-mono text-[10px] tabular-nums leading-none sm:min-h-0',
                           b.tooFewManagers
                             ? 'bg-destructive/10 font-semibold text-destructive'
                             : b.belowTarget
@@ -2236,7 +2236,7 @@ function DeptRows({
             type="button"
             onClick={onToggle}
             aria-expanded={!collapsed}
-            className="sticky left-0 flex w-full items-center gap-1 px-2.5 py-1 text-left text-xs font-semibold uppercase tracking-widest text-muted-foreground hover:text-foreground"
+            className="sticky left-0 flex min-h-11 w-full items-center gap-1 px-2.5 py-1 text-left text-xs font-semibold uppercase tracking-widest sm:min-h-0 text-muted-foreground hover:text-foreground"
           >
             <ChevronDown className={cn('h-3 w-3 shrink-0 transition-transform', collapsed && '-rotate-90')} />
             {dept} ({staff.length})
@@ -2626,7 +2626,7 @@ function CopyWeekDialog({
             <VisualElement as="div" visualId="routes--app-schedule-tsx-div-2625-12" className="space-y-1">
               <VisualElement as={Label} visualId="routes--app-schedule-tsx-Label-2626-14" className="text-xs font-semibold">Copy from (Source week)</VisualElement>
               <Select value={sourceWeek} onValueChange={setSourceWeek}>
-                <SelectTrigger className="h-9 rounded-full text-xs">
+                <SelectTrigger aria-label="Copy from (Source week)" className="h-9 rounded-full text-xs">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -2642,7 +2642,7 @@ function CopyWeekDialog({
             <VisualElement as="div" visualId="routes--app-schedule-tsx-div-2641-12" className="space-y-1">
               <VisualElement as={Label} visualId="routes--app-schedule-tsx-Label-2642-14" className="text-xs font-semibold">Paste into (Target week)</VisualElement>
               <Select value={targetWeek} onValueChange={setTargetWeek}>
-                <SelectTrigger className="h-9 rounded-full text-xs">
+                <SelectTrigger aria-label="Paste into (Target week)" className="h-9 rounded-full text-xs">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

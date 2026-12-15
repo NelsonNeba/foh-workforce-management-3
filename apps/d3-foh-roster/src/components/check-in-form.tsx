@@ -131,7 +131,7 @@ export function CheckInForm({
                       </VisualElement>
                       <VisualElement as="div" visualId="components-check-in-form-tsx-div-131-22">
                         <VisualElement as="div" visualId="components-check-in-form-tsx-div-132-24" className="mb-1 text-xs font-semibold text-muted-foreground">{meLabel}</VisualElement>
-                        <VisualElement as={Textarea} visualId="components-check-in-form-tsx-Textarea-133-24"
+                        <VisualElement as={Textarea} aria-label="No answer yet" visualId="components-check-in-form-tsx-Textarea-133-24"
                           rows={2}
                           defaultValue={myComment}
                           disabled={!editable}

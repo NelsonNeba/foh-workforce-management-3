@@ -451,7 +451,7 @@ function Editor({ ym }: { ym: string }) {
               <VisualElement as="details" visualId="routes--app-auto-schedule-tsx-details-450-14">
                 <VisualElement as="summary" visualId="routes--app-auto-schedule-tsx-summary-451-16">Missing patterns · {draft.noPattern.length}</VisualElement>
                 {draft.noPattern.map(s => (
-                  <Link key={s.id} className="block py-3 text-primary" to="/setup" search={{ person: s.id }}>
+                  <Link key={s.id} className="block min-h-11 py-3 text-primary" to="/setup" search={{ person: s.id }}>
                     {s.name} · Edit in Setup →
                   </Link>
                 ))}
@@ -467,7 +467,7 @@ function Editor({ ym }: { ym: string }) {
               <VisualElement as="details" visualId="routes--app-auto-schedule-tsx-details-466-14">
                 <VisualElement as="summary" visualId="routes--app-auto-schedule-tsx-summary-467-16">Skipped weeks · {draft.rosteredWeeks.length}</VisualElement>
                 {draft.rosteredWeeks.map(w => (
-                  <Link key={w} className="block py-3 text-primary" to="/schedule" search={{ view: 'week', week: w }}>
+                  <Link key={w} className="block min-h-11 py-3 text-primary" to="/schedule" search={{ view: 'week', week: w }}>
                     {w} →
                   </Link>
                 ))}

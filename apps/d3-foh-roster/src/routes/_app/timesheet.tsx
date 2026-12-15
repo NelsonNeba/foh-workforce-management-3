@@ -47,7 +47,7 @@ function TimesheetPage() {
         actions={
           <>
             <Select value={s.id} onValueChange={v => navigate({ to: '.', search: { month: search.month, staff: v } })}>
-              <SelectTrigger className="h-9 w-48 rounded-full text-xs font-normal">
+              <SelectTrigger className="h-9 w-48 rounded-full text-xs font-normal" aria-label="Staff member">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

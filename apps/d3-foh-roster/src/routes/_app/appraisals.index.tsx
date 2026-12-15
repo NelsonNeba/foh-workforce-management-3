@@ -137,7 +137,7 @@ function AppraisalsPage() {
           {checkIns.isPending ? 'Checking…' : 'Open due check-ins'}
         </VisualElement>
         <Select value={pick} onValueChange={setPick}>
-          <SelectTrigger className="w-40">
+          <SelectTrigger aria-label="Check-in for…" className="w-40">
             <SelectValue placeholder="Check-in for…" />
           </SelectTrigger>
           <SelectContent>

@@ -322,7 +322,7 @@ function Layout() {
           <div className="border-t border-white/10 px-4 py-3">
             <div className="truncate text-xs text-white/70">{me.email}</div>
             <SignOutButton className="mt-1.5 flex h-9 w-full items-center gap-2 rounded-full bg-white/10 px-3.5 text-xs font-semibold text-sidebar-primary hover:bg-white/15" />
-            <div className="mt-2 text-[10px] uppercase tracking-widest text-white/35">Build {BUILD}</div>
+            <div className="mt-2 text-[10px] uppercase tracking-widest text-white/55">Build {BUILD}</div>
           </div>
         </SheetContent>
       </Sheet>

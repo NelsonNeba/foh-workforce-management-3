@@ -142,7 +142,7 @@ function PhPage() {
       <VisualElement as="div" visualId="routes--app-ph-tsx-div-141-6" className="mb-5 flex flex-wrap items-center gap-2.5 rounded-lg border border-border bg-card p-3" data-foh-element="filters" style={{ order: visualBlocks.indexOf('filters') }}>
         <VisualScope visualId="routes--app-ph-tsx-DeptGroupTabs-142-8"><DeptGroupTabs value={filter} onChange={v => setSearch({ filter: v === 'All' ? undefined : v })} /></VisualScope>
         <Select value={statusFilter} onValueChange={v => setSearch({ status: v === 'All' ? undefined : v })}>
-          <SelectTrigger className="h-9 w-44 rounded-full text-sm font-normal">
+          <SelectTrigger className="h-9 w-44 rounded-full text-sm font-normal" aria-label="Status filter">
             <SelectValue placeholder="All statuses" />
           </SelectTrigger>
           <SelectContent>
@@ -252,7 +252,7 @@ function PhPage() {
           <VisualElement as="h2" visualId="routes--app-ph-tsx-h2-251-10" className="text-sm font-semibold">PH log (b/f, adjustments, lieu taken)</VisualElement>
           <VisualElement as="div" visualId="routes--app-ph-tsx-div-252-10" className="flex flex-wrap items-center gap-2">
             <Select value={logStaff} onValueChange={v => setSearch({ logStaff: v === 'All' ? undefined : v })}>
-              <SelectTrigger className="h-9 w-44 rounded-full text-xs">
+              <SelectTrigger aria-label="PH log (b/f, adjustments, lieu taken)" className="h-9 w-44 rounded-full text-xs">
                 <SelectValue placeholder="All staff" />
               </SelectTrigger>
               <SelectContent>
@@ -265,7 +265,7 @@ function PhPage() {
               </SelectContent>
             </Select>
             <Select value={logType} onValueChange={v => setSearch({ logType: v === 'All' ? undefined : v })}>
-              <SelectTrigger className="h-9 w-40 rounded-full text-xs">
+              <SelectTrigger aria-label="PH log (b/f, adjustments, lieu taken)" className="h-9 w-40 rounded-full text-xs">
                 <SelectValue placeholder="All types" />
               </SelectTrigger>
               <SelectContent>
@@ -373,7 +373,7 @@ function HolidayCalendar({ rota }: { rota: Rota }) {
         ))}
       </VisualElement>
       <VisualElement as="div" visualId="routes--app-ph-tsx-div-374-6" className="flex flex-wrap gap-2.5">
-        <VisualElement as={Input} visualId="routes--app-ph-tsx-Input-375-8"
+        <VisualElement as={Input} aria-label="Holiday name" visualId="routes--app-ph-tsx-Input-375-8"
           placeholder="Holiday name"
           value={name}
           onChange={e => setName(e.target.value)}
@@ -521,7 +521,7 @@ function LieuDialog({ rota, onClose }: { rota: Rota; onClose: () => void }) {
           <VisualElement as="div" visualId="routes--app-ph-tsx-div-520-10" className="space-y-1.5">
             <VisualElement as={Label} visualId="routes--app-ph-tsx-Label-521-12">Staff member</VisualElement>
             <Select value={v.staffId} onValueChange={x => setV({ ...v, staffId: x })}>
-              <SelectTrigger>
+              <SelectTrigger aria-label="Staff member">
                 <SelectValue placeholder="Choose…" />
               </SelectTrigger>
               <SelectContent>
@@ -537,7 +537,7 @@ function LieuDialog({ rota, onClose }: { rota: Rota; onClose: () => void }) {
             <VisualElement as="div" visualId="routes--app-ph-tsx-div-536-12" className="space-y-1.5">
               <VisualElement as={Label} visualId="routes--app-ph-tsx-Label-537-14">Type</VisualElement>
               <Select value={v.type} onValueChange={x => setV({ ...v, type: x as typeof v.type })}>
-                <SelectTrigger>
+                <SelectTrigger aria-label="Type">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -560,7 +560,7 @@ function LieuDialog({ rota, onClose }: { rota: Rota; onClose: () => void }) {
             </VisualElement>
             <VisualElement as="div" visualId="routes--app-ph-tsx-div-560-12" className="space-y-1.5">
               <VisualElement as={Label} visualId="routes--app-ph-tsx-Label-561-14">Days</VisualElement>
-              <VisualElement as={Input} visualId="routes--app-ph-tsx-Input-562-14" type="number" step="0.5" value={v.amount} onChange={e => setV({ ...v, amount: e.target.value })} />
+              <VisualElement as={Input} aria-label="Days" visualId="routes--app-ph-tsx-Input-562-14" type="number" step="0.5" value={v.amount} onChange={e => setV({ ...v, amount: e.target.value })} />
             </VisualElement>
           </VisualElement>
           {v.type !== 'PH adjustment' && amount < 0 && (
@@ -568,7 +568,7 @@ function LieuDialog({ rota, onClose }: { rota: Rota; onClose: () => void }) {
           )}
           <VisualElement as="div" visualId="routes--app-ph-tsx-div-568-10" className="space-y-1.5">
             <VisualElement as={Label} visualId="routes--app-ph-tsx-Label-569-12">Note</VisualElement>
-            <VisualElement as={Input} visualId="routes--app-ph-tsx-Input-570-12" value={v.note} onChange={e => setV({ ...v, note: e.target.value })} />
+            <VisualElement as={Input} aria-label="Note" visualId="routes--app-ph-tsx-Input-570-12" value={v.note} onChange={e => setV({ ...v, note: e.target.value })} />
           </VisualElement>
         </VisualElement>
         <DialogFooter>

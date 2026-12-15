@@ -117,7 +117,7 @@ export function MyReviews() {
                     ? 'Six questions, not a form: how is it going, what is hard, what do you need, how is the rota, anything to raise, anything you want to learn.'
                     : 'What went well, what was hard, and what you want to work on. Your manager reads this before writing theirs.'}
                 </VisualElement>
-                <VisualElement as={Textarea} visualId="components-my-reviews-tsx-Textarea-119-16"
+                <VisualElement as={Textarea} aria-label="In your own words" visualId="components-my-reviews-tsx-Textarea-119-16"
                   id={`self-${review.id}`}
                   rows={5}
                   value={value}
@@ -129,7 +129,7 @@ export function MyReviews() {
                   One per line. The form says objectives are set jointly, so what you write here is what your manager reviews
                   with you - nothing is agreed until you both sign it off.
                 </VisualElement>
-                <VisualElement as={Textarea} visualId="components-my-reviews-tsx-Textarea-131-16"
+                <VisualElement as={Textarea} aria-label="e.g. be signed off on bar by March" visualId="components-my-reviews-tsx-Textarea-131-16"
                   id={`obj-${review.id}`}
                   rows={3}
                   value={objectives[review.id] ?? ''}
@@ -198,7 +198,7 @@ export function MyReviews() {
                 {review.status === 'Discussed' ? (
                   <VisualElement as="div" visualId="components-my-reviews-tsx-div-198-18" className="space-y-2 border-t border-border pt-3">
                     <VisualElement as={Label} visualId="components-my-reviews-tsx-Label-199-20" htmlFor={`ack-${review.id}`}>Anything to add? (optional)</VisualElement>
-                    <VisualElement as={Textarea} visualId="components-my-reviews-tsx-Textarea-200-20"
+                    <VisualElement as={Textarea} aria-label="Your note is kept with the review" visualId="components-my-reviews-tsx-Textarea-200-20"
                       id={`ack-${review.id}`}
                       rows={2}
                       value={note[review.id] ?? ''}

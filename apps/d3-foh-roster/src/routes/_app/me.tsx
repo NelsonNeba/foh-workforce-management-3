@@ -465,7 +465,7 @@ function MePage() {
                       aria-pressed={swapFilter === k}
                       onClick={() => setSwapFilter(k)}
                       className={cn(
-                        'rounded-full px-2.5 py-0.5 text-xs font-normal transition-colors',
+                        'min-h-11 rounded-full px-2.5 py-0.5 text-xs font-normal transition-colors sm:min-h-0',
                         swapFilter === k
                           ? 'bg-primary text-primary-foreground'
                           : 'text-muted-foreground hover:text-foreground',
@@ -789,7 +789,7 @@ function LeaveDialog({
                 setToDate(leaveEndDate(t, fromDate, defaultLeaveDays(t, daysCount)));
               }}
             >
-              <SelectTrigger className="h-9 rounded-full text-xs">
+              <SelectTrigger aria-label="Leave type" className="h-9 rounded-full text-xs">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -840,7 +840,7 @@ function LeaveDialog({
           )}
           <VisualElement as="div" visualId="routes--app-me-tsx-div-840-10" className="space-y-1">
             <VisualElement as={Label} visualId="routes--app-me-tsx-Label-841-12" className="text-xs">Reason / notes (optional)</VisualElement>
-            <VisualElement as={Input} visualId="routes--app-me-tsx-Input-842-12"
+            <VisualElement as={Input} aria-label="e.g. Family trip, planned holiday" visualId="routes--app-me-tsx-Input-842-12"
               value={reason}
               maxLength={300}
               placeholder="e.g. Family trip, planned holiday"
@@ -1058,7 +1058,7 @@ function SwapDialog({
 
             <VisualElement as="div" visualId="routes--app-me-tsx-div-1058-12" className="space-y-1">
               <VisualElement as={Label} visualId="routes--app-me-tsx-Label-1059-14" className="text-xs">Note (optional)</VisualElement>
-              <VisualElement as={Input} visualId="routes--app-me-tsx-Input-1060-14"
+              <VisualElement as={Input} aria-label="e.g. Family commitment, can cover next week" visualId="routes--app-me-tsx-Input-1060-14"
                 value={note}
                 maxLength={200}
                 placeholder="e.g. Family commitment, can cover next week"
@@ -1106,7 +1106,7 @@ function DayOffDialog({ onClose }: { onClose: () => void }) {
           {!valid && <VisualElement as="p" visualId="routes--app-me-tsx-p-1105-21" className="text-xs text-destructive">Pick today or a future date.</VisualElement>}
           <VisualElement as="div" visualId="routes--app-me-tsx-div-1106-10" className="space-y-1">
             <VisualElement as={Label} visualId="routes--app-me-tsx-Label-1107-12" className="text-xs">Reason (optional)</VisualElement>
-            <VisualElement as={Input} visualId="routes--app-me-tsx-Input-1108-12" value={reason} maxLength={200} onChange={e => setReason(e.target.value)} />
+            <VisualElement as={Input} aria-label="Reason (optional)" visualId="routes--app-me-tsx-Input-1108-12" value={reason} maxLength={200} onChange={e => setReason(e.target.value)} />
           </VisualElement>
         </VisualElement>
         <DialogFooter>
@@ -1187,7 +1187,7 @@ function SickDialog({ onClose }: { onClose: () => void }) {
           </VisualElement>
           <VisualElement as="div" visualId="routes--app-me-tsx-div-1187-10" className="space-y-1">
             <VisualElement as={Label} visualId="routes--app-me-tsx-Label-1188-12" className="text-xs">Note (optional - no medical details)</VisualElement>
-            <VisualElement as={Input} visualId="routes--app-me-tsx-Input-1189-12" value={note} maxLength={300} onChange={e => setNote(e.target.value)} />
+            <VisualElement as={Input} aria-label="Note (optional - no medical details)" visualId="routes--app-me-tsx-Input-1189-12" value={note} maxLength={300} onChange={e => setNote(e.target.value)} />
           </VisualElement>
         </VisualElement>
         <DialogFooter>
