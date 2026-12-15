@@ -191,7 +191,7 @@ export function PageHeader({
     <div data-foh-element={element} style={style} className="mb-3 flex flex-col gap-1.5 sm:mb-5 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-3">
       <div className="flex min-w-0 items-center gap-2 sm:flex-wrap sm:items-end sm:gap-x-3 sm:gap-y-2">
         <div className="min-w-0 flex-1 sm:flex-none">
-          <h1 className="truncate text-[15px] font-semibold leading-tight tracking-[-0.014em] text-foreground sm:whitespace-normal sm:text-[22px] sm:leading-[1.15] sm:tracking-[-0.022em] lg:text-[26px]">
+          <h1 data-foh-element="page-title" className="truncate text-[15px] font-semibold leading-tight tracking-[-0.014em] text-foreground sm:whitespace-normal sm:text-[22px] sm:leading-[1.15] sm:tracking-[-0.022em] lg:text-[26px]">
             {title}
           </h1>
           {subtitle && (

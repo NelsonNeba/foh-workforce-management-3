@@ -40,6 +40,7 @@ import { cn } from '@project/components/lib/utils';
 import { meQuery, visualLayoutQuery } from '../lib/queries';
 import type { VisualScreen } from '../lib/visual-layout.functions';
 import { DEFAULT_NAV, elementCss as makeElementCss, type NavId, type NavConfig } from '../lib/visual-design';
+import { useVisualCanvas } from '../lib/use-visual-canvas';
 import { clearIdentityCache, writeIdentityCache } from '../lib/identity-cache';
 import { setVenueOffset } from '../lib/rota';
 import { VENUE_NAME } from '../lib/types';
@@ -193,11 +194,14 @@ function Layout() {
   const visualScreen: VisualScreen = path.startsWith('/daily') ? 'day-board' : path.startsWith('/weekly') ? 'weekly-roster' : path.startsWith('/sick') ? 'absence-log' : path.startsWith('/leave-plan') ? 'leave-plan' : path.startsWith('/ph') ? 'ph-ledger' : path.startsWith('/timesheet') ? 'timesheet' : path.startsWith('/onboarding') ? 'onboarding' : path.startsWith('/appraisals') ? 'appraisals' : path.startsWith('/analytics') ? 'insights' : path.startsWith('/setup') ? 'setup' : path.startsWith('/auto-schedule') ? 'auto-schedule' : path.startsWith('/schedule') ? 'schedule' : 'my-shifts';
   const visualPrefs = useQuery({ ...visualLayoutQuery(visualScreen), enabled: me.isAdmin });
   const navPrefs = useQuery({ ...visualLayoutQuery('navigation'), enabled: me.isAdmin });
-  const navConfig: NavConfig = navPrefs.data?.navigation ?? DEFAULT_NAV;
+  const canvas = useVisualCanvas(visualScreen, typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('visualBuilderCanvas') === '1');
+  const effectiveVisual = canvas.page ?? visualPrefs.data;
+  const effectiveNav = canvas.navigation ?? navPrefs.data;
+  const navConfig: NavConfig = effectiveNav?.navigation ?? DEFAULT_NAV;
   const navTitle = (id: NavId, fallback: string) => navConfig.labels[id] || fallback;
   const navOrder = (id: NavId) => navConfig.order.indexOf(id) < 0 ? 99 : navConfig.order.indexOf(id);
-  const elementCss = makeElementCss(visualPrefs.data);
-  const navCss = (navPrefs.data?.configured ? '[data-foh-nav]{background-color:'+(navConfig.background??'transparent')+'}[data-foh-nav] a{border-radius:'+(navConfig.style==='plain'?'4px':'999px')+';min-height:'+(navConfig.density==='compact'?'32px':'40px')+';'+(navConfig.color?'color:'+navConfig.color+'!important;':'')+'}[data-foh-nav] a[aria-current=page]{box-shadow:inset 0 0 0 1px currentColor;}' : '');
+  const elementCss = makeElementCss(effectiveVisual) + canvas.css;
+  const navCss = (effectiveNav?.configured ? '[data-foh-nav]{background-color:'+(navConfig.background??'transparent')+'}[data-foh-nav] a{border-radius:'+(navConfig.style==='plain'?'4px':'999px')+';min-height:'+(navConfig.density==='compact'?'32px':'40px')+';'+(navConfig.color?'color:'+navConfig.color+'!important;':'')+'}[data-foh-nav] a[aria-current=page]{box-shadow:inset 0 0 0 1px currentColor;}' : '');
   const meView = useRouterState({ select: s => String((s.location.search as Record<string, unknown>)?.view ?? 'month') });
   // The schedule opens locked; say so in the chrome rather than only beside the date bar.
   const reviewParam = useRouterState({ select: s => String((s.location.search as Record<string, unknown>)?.review ?? '') });
@@ -216,6 +220,7 @@ function Layout() {
     setMobileOpen(false);
   }, [path]);
 
+
   const configuredItems = ALL_ITEMS.map(item => { const id=NAV_ID_BY_PATH[item.to];return {...item,id,label:navTitle(id,item.label),icon:ICONS[navConfig.icons?.[id]??DEFAULT_ICONS[id]]??item.icon}; });
   const currentItem = configuredItems.find(item => path.startsWith(item.to));
   const CurrentIcon = currentItem?.icon ?? LayoutGrid;
@@ -230,7 +235,7 @@ function Layout() {
 
   const renderNavLinks = (isCollapsed: boolean, onSelect?: () => void) => {
     const groups = me.isAdmin
-      ? navPrefs.data?.configured
+      ? effectiveNav?.configured
         ? [{label:'Navigation',items:configuredItems.filter(item=>!navConfig.hidden.includes(item.id)).sort((a,b)=>navOrder(a.id)-navOrder(b.id))}]
         : [...ADMIN_GROUPS,{label:'Self-Service',items:[ALL_ITEMS[ALL_ITEMS.length-1]]}]
       : [{label:'Self-Service',items:mobileQuickTabs}];
@@ -240,7 +245,7 @@ function Layout() {
         const active=path.startsWith(item.to)&&(!item.view||meView===item.view);
         const Icon=item.icon;
         return <Link key={item.to+('view' in item?item.view??'':'')} to={item.to} search={(item.view?{view:item.view}:{}) as never} onClick={onSelect}
-          aria-current={active?'page':undefined} title={isCollapsed?item.label:undefined}
+          aria-current={active?'page':undefined} data-foh-nav-id={item.id} title={isCollapsed?item.label:undefined}
           className={cn('group relative flex h-9 items-center rounded-full text-xs font-normal transition-colors',isCollapsed?'justify-center px-0':'gap-2.5 px-3',active?'bg-white/[0.12] font-semibold text-white':'text-white/75 hover:bg-white/[0.07] hover:text-white')}>
           <Icon className={cn('h-4 w-4 shrink-0',active?'text-sidebar-primary':'text-white/60')} style={{color:navConfig.color}}/>
           {isCollapsed?<span className="sr-only">{item.label}</span>:<span className="truncate">{item.label}</span>}
@@ -251,7 +256,7 @@ function Layout() {
   };
 
   return (
-    <div className="foh-design flex min-h-screen flex-col bg-background lg:flex-row" style={{'--primary':visualPrefs.data?.settings.primary} as React.CSSProperties}>
+    <div className="foh-design flex min-h-screen flex-col bg-background lg:flex-row" style={{'--primary':effectiveVisual?.settings.primary ?? visualPrefs.data?.settings.primary} as React.CSSProperties}>
       <style>{navCss+elementCss}</style>
 
       {/* Mobile / Tablet bar (< lg): one row, 56px - the same height as the tab bar below it. */}
@@ -393,7 +398,7 @@ function Layout() {
       </aside>
 
       {/* Main Content Area */}
-      <main id="foh-page" className="min-w-0 w-full flex-1 px-3.5 pb-28 pt-4 sm:px-5 md:p-6 lg:pb-8 print:p-0" style={{ maxWidth: visualPrefs.data?.settings.width === 'compact' ? '56rem' : visualPrefs.data?.settings.width === 'standard' ? '80rem' : undefined, marginInline: visualPrefs.data?.settings.width !== 'wide' ? 'auto' : undefined, '--primary': visualPrefs.data?.settings.primary ?? undefined } as React.CSSProperties}>
+      <main id="foh-page" className="min-w-0 w-full flex-1 px-3.5 pb-28 pt-4 sm:px-5 md:p-6 lg:pb-8 print:p-0" style={{ maxWidth: effectiveVisual?.settings.width === 'compact' ? '56rem' : effectiveVisual?.settings.width === 'standard' ? '80rem' : undefined, marginInline: effectiveVisual?.settings.width !== 'wide' ? 'auto' : undefined, '--primary': effectiveVisual?.settings.primary ?? undefined } as React.CSSProperties}>
         {!online && (
           <div
             role="status"
@@ -420,6 +425,7 @@ function Layout() {
               to={tab.to}
               search={(tab.view ? { view: tab.view } : {}) as never}
               aria-current={active ? 'page' : undefined}
+              data-foh-nav-id={NAV_ID_BY_PATH[tab.to]}
               className={cn(
                 'flex min-h-[44px] flex-1 basis-0 flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1 text-[11px] leading-none transition-colors',
                 // Colour alone is not a signal: the current tab carries a pill as well as the accent.
