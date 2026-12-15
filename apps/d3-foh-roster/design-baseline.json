@@ -1,0 +1,50 @@
+{
+  "tool": "mobile-design-review",
+  "version": 1,
+  "date": "2026-12-15",
+  "designScore": "A-",
+  "slopScore": "A",
+  "categories": {
+    "navigation": "A",
+    "screenAnatomy": "B+",
+    "typography": "B+",
+    "colorAndTheming": "B+",
+    "surfacesAndGrouping": "A",
+    "states": "B+",
+    "interactionAndMotion": "A",
+    "formsAndInput": "B+",
+    "performanceSignals": "A",
+    "copyAndContent": "A"
+  },
+  "findings": [
+    {
+      "id": "FINDING-001",
+      "impact": "medium",
+      "category": "colorAndTheming",
+      "summary": "Browser theme color disagreed with the black chrome and blue application accent.",
+      "status": "fixed"
+    },
+    {
+      "id": "FINDING-002",
+      "impact": "medium",
+      "category": "states",
+      "summary": "No explicit offline state or confirmed safe retry behavior is present.",
+      "status": "open"
+    },
+    {
+      "id": "FINDING-003",
+      "impact": "medium",
+      "category": "screenAnatomy",
+      "summary": "Dense 11–12px data layouts need iOS and Android font scaling and readability checks.",
+      "status": "open"
+    }
+  ],
+  "unverified": [
+    "All authenticated app screens; the app preview redirects to sign-in",
+    "iOS Safari and installed PWA behavior",
+    "Android Chrome and installed PWA behavior",
+    "keyboard and date input handling",
+    "scroll performance and horizontal table interaction",
+    "large font settings and edge-to-edge safe areas"
+  ]
+}
