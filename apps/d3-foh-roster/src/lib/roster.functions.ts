@@ -13,6 +13,7 @@ import {
   findStaffByEmail,
   isAdmin,
   loadCodes,
+  loadDayBoardData,
   loadEntries,
   loadHolidayEntries,
   loadHolidays,
@@ -126,6 +127,20 @@ export const getRosterData = signedInFn({
       throw new ZiteError('BAD_REQUEST', 'Request at most 400 days at a time.');
     }
     return loadRosterData(data.from, data.to);
+  });
+
+export const getDayBoardData = signedInFn({
+  method: 'GET',
+  description: 'Loads the Day Board roster and approval queue',
+})
+  .validator(z.object({ from: iso, to: iso }))
+  .handler(async ({ data, context }) => {
+    await requireAdmin(context.user);
+    if (data.to < data.from) throw new ZiteError('BAD_REQUEST', 'The end date is before the start date.');
+    if (countDaysInclusive(data.from, data.to) > 400) {
+      throw new ZiteError('BAD_REQUEST', 'Request at most 400 days at a time.');
+    }
+    return loadDayBoardData(data.from, data.to);
   });
 
 export const getScheduleData = signedInFn({

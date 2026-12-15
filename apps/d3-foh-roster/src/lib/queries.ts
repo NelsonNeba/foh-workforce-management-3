@@ -2,7 +2,7 @@ import { queryOptions, useMutation, useQuery, useQueryClient, useSuspenseQuery }
 import { useEffect } from 'react';
 import { useMemo } from 'react';
 import { toast } from 'sonner';
-import { getAutomationHealth, getMe, getRosterData, getScheduleData } from './roster.functions';
+import { getAutomationHealth, getDayBoardData, getMe, getRosterData, getScheduleData } from './roster.functions';
 import { readScheduleCache, writeScheduleCache } from './schedule-cache';
 import { readIdentityCache } from './identity-cache';
 import { addDays, monthEnd, monthStart, Rota } from './rota';
@@ -42,6 +42,16 @@ export const monthRange = (ym: string) => ({ from: addDays(monthStart(ym), -14),
 export const monthQuery = (ym: string) => {
   const r = monthRange(ym);
   return rosterQuery(r.from, r.to);
+};
+
+export const dayBoardQuery = (ym: string) => {
+  const r = monthRange(ym);
+  return queryOptions({
+    queryKey: ['day-board', r.from, r.to],
+    queryFn: () => getDayBoardData({ data: { from: r.from, to: r.to } }),
+    staleTime: 60_000,
+    refetchOnWindowFocus: false,
+  });
 };
 
 export type SchedulePayload = Awaited<ReturnType<typeof getScheduleData>>;
@@ -112,6 +122,12 @@ export function useMonthRota(ym: string) {
   return { data, rota };
 }
 
+export function useDayBoardRota(ym: string) {
+  const { data } = useSuspenseQuery(dayBoardQuery(ym));
+  const rota = useMemo(() => new Rota(data), [data]);
+  return { data, rota };
+}
+
 /** Mutation that refreshes roster, portal and swap queries, toasts on error, and hands the
  *  result to an optional `after` hook so callers can warn about side effects. */
 export function useRosterMutation<T, R = unknown>(
@@ -124,6 +140,7 @@ export function useRosterMutation<T, R = unknown>(
     mutationFn: fn,
     onSuccess: async (result, vars) => {
       await qc.invalidateQueries({ queryKey: ['roster'] });
+      await qc.invalidateQueries({ queryKey: ['day-board'] });
       await qc.invalidateQueries({ queryKey: ['portal'] });
       await qc.invalidateQueries({ queryKey: ['swaps'] });
       await qc.invalidateQueries({ queryKey: ['leave-plan'] });

@@ -690,6 +690,22 @@ export async function loadRosterData(from: string, to: string): Promise<RosterDa
   };
 }
 
+/** The Day Board needs the roster grid and approval queue, not the absence/pay reports. */
+export async function loadDayBoardData(from: string, to: string): Promise<RosterData> {
+  const [staff, codes, settings, entries, holidays, leaveRequests] = await Promise.all([
+    loadStaff(),
+    loadCodes(),
+    loadSettings(),
+    loadEntries(from, to),
+    loadHolidays(),
+    loadLeaveRequests(),
+  ]);
+  return {
+    staff, codes, settings, entries, holidays, leaveRequests,
+    holidayEntries: [], sick: [], lieu: [], swaps: [], leaveAdjustments: [], leavePlan: [],
+  };
+}
+
 export type RosterChangeRow = {
   id: string;
   staffId: string;

@@ -1,10 +1,16 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useMemo, useState } from 'react';
+import { format } from 'date-fns';
 import { z } from 'zod';
 import { Button } from '@project/components/ui/button';
+import { DatePicker } from '@project/components/ui/date-picker';
 import { Popover, PopoverContent, PopoverTrigger } from '@project/components/ui/popover';
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
+  AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+} from '@project/components/ui/alert-dialog';
 import { DayNav, GroupTabs, PageHeader, PageSkeleton, SectionFilter, Segmented, Stat } from '../../components/bits';
-import { monthQuery, useMonthRota, useRosterMutation } from '../../lib/queries';
+import { dayBoardQuery, useDayBoardRota, useRosterMutation } from '../../lib/queries';
 import {
   HOURS,
   awayOn,
@@ -35,7 +41,7 @@ export const Route = createFileRoute('/_app/daily')({
     section: z.enum(['Opening', 'Closing']).optional(),
   }),
   loaderDeps: ({ search }) => ({ ym: (search.date ?? todayIso()).slice(0, 7) }),
-  loader: ({ context, deps }) => context.queryClient.ensureQueryData(monthQuery(deps.ym)),
+  loader: ({ context, deps }) => context.queryClient.ensureQueryData(dayBoardQuery(deps.ym)),
   head: () => ({ meta: [{ title: 'Day Board · D3 FOH' }] }),
   pendingComponent: PageSkeleton,
   component: DailyPage,
@@ -71,11 +77,11 @@ function DailyPage() {
   const date = search.date ?? todayIso();
   const group = search.group ?? 'All';
   const section = search.section;
-  const { rota } = useMonthRota(date.slice(0, 7));
+  const { rota } = useDayBoardRota(date.slice(0, 7));
   // Approving a day-off from the inbox writes the same entry the grid would.
   const decideOff = useRosterMutation(
     (v: { staffId: string; date: string; code: string }) =>
-      saveEntries({ data: { entries: [{ staffId: v.staffId, date: v.date, code: v.code, note: '' }] } }),
+      saveEntries({ data: { entries: [{ staffId: v.staffId, date: v.date, code: v.code }] } }),
     'Day off updated',
   ).mutate;
 
@@ -92,6 +98,8 @@ function DailyPage() {
     [rota, group, section, date],
   );
   const day = useMemo(() => rota.day(date, group), [rota, date, group]);
+  // Summary and coverage are scoped to the team filter; the section filter only narrows the staff list.
+  const groupStaff = useMemo(() => rota.staff.filter(s => groupMatches(s, group)), [rota, group]);
   const sectioned = useMemo(() => sectionedDepartments(rota.staff, rota, [date], DEPARTMENTS), [rota, date]);
 
   const notes = useMemo(() => new Map(rota.data.entries.map(e => [`${e.staffId}|${e.date}`, e.note])), [rota]);
@@ -109,11 +117,11 @@ function DailyPage() {
   // Hours the day actually costs, so the board answers "what am I paying for this?" as well as "who".
   const totalHours = useMemo(
     () =>
-      staff.reduce((n, s) => {
+      groupStaff.reduce((n, s) => {
         const c = rota.get(s.id, date);
         return n + (rota.works(s.id, date) ? rota.paid(c) : 0);
       }, 0),
-    [staff, rota, date],
+    [groupStaff, rota, date],
   );
 
   const [tab, setTab] = useState<'board' | 'stations' | 'cash'>('board');
@@ -123,7 +131,7 @@ function DailyPage() {
   const maySeeCash = !!me?.isAdmin;
   const isToday = date === todayIso();
   const nowHour = venueHour();
-  const onNow = isToday ? staff.filter(s => rota.covers(s.id, date, nowHour)).length : null;
+  const onNow = isToday ? groupStaff.filter(s => rota.covers(s.id, date, nowHour)).length : null;
 
   // A zero hour *between* the first and last worked hour is a hole somebody can be moved to fill.
   // Zeros outside that span are just the quiet ends of the day and are not a problem.
@@ -146,15 +154,25 @@ function DailyPage() {
         subtitle={`${shortDate(date)} · ${day.onDuty} of ${day.target} on duty · ${Math.round(totalHours)}h`}
         nav={<DayNav date={date} onChange={d => setSearch({ date: d })} />}
         actions={
-          !isToday && (
-            <Button
-              variant="ghost"
-              className="h-9 rounded-full px-3 text-xs text-primary hover:bg-primary/5 hover:text-primary"
-              onClick={() => setSearch({ date: todayIso() })}
-            >
-              Today
-            </Button>
-          )
+          <>
+            <div className="w-[10.5rem]">
+              <DatePicker
+                value={new Date(`${date}T12:00:00`)}
+                onChange={d => d && setSearch({ date: format(d, 'yyyy-MM-dd') })}
+                placeholder="Jump to date"
+                className="h-9 rounded-full bg-card text-xs"
+              />
+            </div>
+            {!isToday && (
+              <Button
+                variant="ghost"
+                className="h-9 rounded-full px-3 text-xs text-primary hover:bg-primary/5 hover:text-primary"
+                onClick={() => setSearch({ date: todayIso() })}
+              >
+                Today
+              </Button>
+            )}
+          </>
         }
       />
 
@@ -189,11 +207,16 @@ function DailyPage() {
 
       <div className="mb-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
         <Stat label="On duty" value={day.onDuty} hint={`target ${day.target}`} />
-        <Stat label="Gap" value={day.gap} hint={day.gap < 0 ? 'short' : 'over'} tone={day.gap < 0 ? 'bad' : undefined} />
         <Stat
-          label="Managers"
+          label="Gap"
+          value={day.gap}
+          hint={day.gap < 0 ? 'short' : day.gap === 0 ? 'on target' : 'over'}
+          tone={day.gap < 0 ? 'bad' : day.gap === 0 ? 'good' : undefined}
+        />
+        <Stat
+          label="Managers + PIC"
           value={day.managersAndPics}
-          hint={modHint(day.mod)}
+          hint={`MOD: ${modHint(day.mod)}`}
           tone={day.tooFewManagers ? 'bad' : undefined}
         />
         <Stat label="Hours" value={Math.round(totalHours)} hint="scheduled" />
@@ -202,9 +225,15 @@ function DailyPage() {
       <Coverage hourly={day.hourly} holes={holes} nowHour={isToday ? nowHour : null} onNow={onNow} />
 
 
-      <div className="mb-3 flex flex-wrap gap-2">
-        <GroupTabs value={group} onChange={(g: GroupFilter) => setSearch({ group: g })} />
-        <SectionFilter value={section ?? 'All'} onChange={v => setSearch({ section: v === 'All' ? undefined : v })} />
+      <div className="mb-3 flex flex-wrap items-center gap-2">
+        <div className="flex items-center gap-1.5">
+          <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Team</span>
+          <GroupTabs value={group} onChange={(g: GroupFilter) => setSearch({ group: g })} />
+        </div>
+        <div className="flex items-center gap-1.5">
+          <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Staff rows</span>
+          <SectionFilter value={section ?? 'All'} onChange={v => setSearch({ section: v === 'All' ? undefined : v })} />
+        </div>
       </div>
 
       <div className="space-y-3">
@@ -308,14 +337,21 @@ function DayRow({
 }: {
   staff: Staff;
   date: string;
-  rota: ReturnType<typeof useMonthRota>['rota'];
+  rota: ReturnType<typeof useDayBoardRota>['rota'];
   note?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const [ruleConfirm, setRuleConfirm] = useState<{ code: string; issues: string[] } | null>(null);
   const save = useRosterMutation(
-    (code: string) => saveEntries({ data: { entries: [{ staffId: staff.id, date, code, note: '' }] } }),
+    (code: string) => saveEntries({ data: { entries: [{ staffId: staff.id, date, code }] } }),
     'Shift updated',
   );
+  const chooseShift = (nextCode: string) => {
+    const issues = rota.previewIssues(staff, date, nextCode);
+    setOpen(false);
+    if (issues.length) setRuleConfirm({ code: nextCode, issues });
+    else save.mutate(nextCode);
+  };
   const code = rota.get(staff.id, date);
   const c = rota.codes.get(code);
   const working = rota.works(staff.id, date);
@@ -376,6 +412,7 @@ function DayRow({
             <button
               type="button"
               aria-label={`${staff.name} on ${shortDate(date)}: ${code || 'unassigned'}. Change shift`}
+              disabled={save.isPending}
               className="flex h-9 min-w-[84px] shrink-0 items-center justify-center rounded-md px-2.5 font-mono text-[11px] font-semibold text-neutral-900"
               style={{ backgroundColor: code ? (c?.colorHex ?? 'hsl(var(--unassigned))') : undefined }}
             >
@@ -388,10 +425,8 @@ function DayRow({
               {rota.data.codes.map(sc => (
                 <button
                   key={sc.id}
-                  onClick={() => {
-                    save.mutate(sc.code);
-                    setOpen(false);
-                  }}
+                  onClick={() => chooseShift(sc.code)}
+                  disabled={save.isPending}
                   className={cn(
                     'rounded-lg px-2 py-1.5 text-left font-mono text-xs text-neutral-900',
                     sc.code === code && 'ring-2 ring-primary',
@@ -402,10 +437,8 @@ function DayRow({
                 </button>
               ))}
               <button
-                onClick={() => {
-                  save.mutate('');
-                  setOpen(false);
-                }}
+                onClick={() => chooseShift('')}
+                disabled={save.isPending}
                 className="rounded-lg border border-border px-2 py-1.5 text-left text-xs"
               >
                 Clear
@@ -414,6 +447,31 @@ function DayRow({
           </PopoverContent>
         </Popover>
       </div>
+      <AlertDialog open={!!ruleConfirm} onOpenChange={open => !open && setRuleConfirm(null)}>
+        <AlertDialogContent className="rounded-lg">
+          <AlertDialogHeader>
+            <AlertDialogTitle>Roster rule warning</AlertDialogTitle>
+            <AlertDialogDescription>
+              Check these warnings before changing {staff.name}'s shift on {shortDate(date)}.
+            </AlertDialogDescription>
+            <ul className="list-disc space-y-1 pl-5 text-sm text-warning">
+              {ruleConfirm?.issues.map(issue => <li key={issue}>{issue}</li>)}
+            </ul>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel className="h-10 rounded-full">Go back</AlertDialogCancel>
+            <AlertDialogAction
+              className="h-10 rounded-full"
+              onClick={() => {
+                if (ruleConfirm) save.mutate(ruleConfirm.code);
+                setRuleConfirm(null);
+              }}
+            >
+              Save anyway
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </li>
   );
 }

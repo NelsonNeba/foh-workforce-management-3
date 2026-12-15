@@ -366,7 +366,7 @@ export class Rota {
       byDept,
       byLabel,
       managers: managers.length,
-      managersAndPics: managers.length + pics.length,
+      managersAndPics: new Set([...managers, ...pics].map(s => s.id)).size,
       mod: allManagers.map(s => s.name),
       target,
       gap: on.length - target,
@@ -399,7 +399,8 @@ export class Rota {
     // A shift that runs past midnight already satisfies this: times() rolls its end past
     // 1440, so the 23:00 hour is covered. The old overnight branch was unreachable with
     // HOURS = 05..23 and has been removed.
-    return !!t && t.start <= slot && t.end >= slot + 60;
+    // Any overlap counts as coverage: a 09:30–10:30 shift covers both hourly bins it touches.
+    return !!t && t.start < slot + 60 && t.end > slot;
   }
 
   lieu(staffId: string) {
