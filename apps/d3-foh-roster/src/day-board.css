@@ -40,6 +40,9 @@
   position: relative;
   flex: 1;
   text-align: center;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
   font-weight: 600;
   min-height: 44px;
   display: grid;
@@ -122,17 +125,35 @@
   padding: 2px 2px 4px;
   scrollbar-width: thin;
 }
+/* ScheduleHealth's count chip: tone-coloured number, muted label, tabular figures. */
 .day-alert-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   min-height: 44px;
   min-width: 44px;
   white-space: nowrap;
   flex-shrink: 0;
-  padding: 0 10px;
-  border-radius: 10px;
-  background: hsl(var(--warning-subtle));
-  color: hsl(var(--warning));
-  border: 1px solid hsl(var(--warning-border));
-  font-size: 14px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.day-alert-chip strong {
+  font-weight: 600;
+}
+.day-alert-chip .day-chip-label {
+  color: hsl(var(--muted-foreground));
+}
+.day-alert-chip.day-alert-clear {
+  background: hsl(var(--success-subtle));
+  border-color: hsl(var(--success-border));
+  color: hsl(var(--success));
+}
+.day-alert-chip.day-alert-clear .day-chip-label {
+  color: hsl(var(--success));
 }
 .day-alert-popover {
   max-width: calc(100vw - 28px);
@@ -165,17 +186,21 @@
   border-left: 1px solid hsl(var(--border));
 }
 .day-stats .day-stat-item > span {
-  font-size: 12px;
   display: block;
   color: hsl(var(--muted-foreground));
   line-height: 1.3;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 .day-stats strong {
-  font-size: 22px;
   display: block;
+  margin-top: 1px;
+  font-family: var(--font-mono);
+  font-size: 20px;
   font-variant-numeric: tabular-nums;
   line-height: 1.3;
-  margin-top: 1px;
 }
 .day-summary-detail summary {
   min-height: 44px;
@@ -233,20 +258,27 @@
   background: hsl(var(--card));
   overflow: hidden;
 }
+/* Schedule's department band: muted strip, tracked uppercase label, rotating chevron. */
 .day-team-card > header {
+  padding: 0;
+  background: hsl(var(--muted));
+}
+.day-section-toggle {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 10px 12px;
-  gap: 8px;
-  background: hsl(var(--muted) / 0.3);
+  gap: 6px;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  text-align: left;
+  color: hsl(var(--muted-foreground));
+  font-variant-numeric: tabular-nums;
 }
 .day-team-card h2 {
   font-weight: 600;
-  font-size: 14px;
-}
-.day-team-card > header > span {
-  font-size: 12px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
   color: hsl(var(--muted-foreground));
 }
 .day-team-card > ul > .day-person {
@@ -254,6 +286,9 @@
 }
 .day-person {
   scroll-margin-top: 90px;
+}
+.day-person:hover {
+  background: hsl(var(--muted) / 0.3);
 }
 .day-name {
   min-height: 44px;
@@ -269,10 +304,15 @@
 .day-name > span {
   overflow-wrap: anywhere;
 }
-.day-name small {
-  font-size: 11px;
+/* Schedule's superscript role badge. */
+.day-name .day-role {
+  margin-left: 2px;
+  font-size: 7px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
   color: hsl(var(--primary));
-  font-weight: 600;
 }
 .day-row-warning {
   color: hsl(var(--warning));
@@ -292,6 +332,9 @@
   overflow-wrap: anywhere;
   white-space: normal;
   line-height: 1.3;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
 }
 .day-muted {
   color: hsl(var(--muted-foreground));
@@ -324,9 +367,18 @@
 .day-coverage-summary::-webkit-details-marker {
   display: none;
 }
+.day-coverage-summary strong {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
 .day-coverage-summary .day-muted {
   display: block;
   margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
 }
 .day-coverage[open] .day-coverage-summary {
   border-bottom: 1px solid hsl(var(--border));
@@ -385,8 +437,10 @@
 }
 .day-chart-readout {
   display: block;
-  font-size: 14px;
   margin-bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
 }
 .day-footnote {
   font-size: 14px;

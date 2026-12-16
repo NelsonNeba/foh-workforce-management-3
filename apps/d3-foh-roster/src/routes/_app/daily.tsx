@@ -23,7 +23,12 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@project/components/ui/dropdown-menu';
-import { ChevronLeft, ChevronRight, MoreHorizontal } from 'lucide-react';
+import {
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  MoreHorizontal,
+} from 'lucide-react';
 import { PageSkeleton, RouteError } from '../../components/bits';
 import {
   dailyVisualLayoutQuery,
@@ -80,6 +85,10 @@ export const Route = createFileRoute('/_app/daily')({
   errorComponent: RouteError,
   component: DailyPage,
 });
+/** Schedule formatting: compact shift text drops whole minutes but keeps real ones. */
+const shortTime = (min: number) => hhmm(min).replace(':00', '');
+const shiftText = (t: { start: number; end: number }) =>
+  shortTime(t.start) + '-' + shortTime(t.end) + (t.end > 1440 ? ' +1' : '');
 const hhmm = (min: number) =>
   String(Math.floor(min / 60) % 24).padStart(2, '0') +
   ':' +
@@ -123,6 +132,11 @@ function DailyPage() {
       : rawOrder;
   const order = (key: string) => ({ order: blockOrder.indexOf(key) });
   const [tab, setTab] = useState<'board' | 'stations' | 'cash'>('board');
+  const [collapsed, setCollapsed] = useState<string[]>([]);
+  const toggleSection = (key: string) =>
+    setCollapsed((v) =>
+      v.includes(key) ? v.filter((k) => k !== key) : [...v, key],
+    );
   const [target, setTarget] = useState<string | null>(null);
   const [attentionOpen, setAttentionOpen] = useState<string | null>(null);
   const [summaryOpen, setSummaryOpen] = useState(false);
@@ -207,11 +221,31 @@ function DailyPage() {
   ).length;
   const alerts = useMemo(() => {
     const categories = [
-      { label: 'Away', people: [] as Staff[] },
-      { label: 'Unassigned', people: [] as Staff[] },
-      { label: 'Rest warning', people: [] as Staff[] },
-      { label: 'Weekly cap', people: [] as Staff[] },
-      { label: 'Consecutive days', people: [] as Staff[] },
+      {
+        label: 'Away',
+        people: [] as Staff[],
+        tone: 'text-warning dark:text-warning',
+      },
+      {
+        label: 'Unassigned',
+        people: [] as Staff[],
+        tone: 'text-warning dark:text-warning',
+      },
+      {
+        label: 'Rest warning',
+        people: [] as Staff[],
+        tone: 'text-destructive',
+      },
+      {
+        label: 'Weekly cap',
+        people: [] as Staff[],
+        tone: 'text-warning dark:text-warning',
+      },
+      {
+        label: 'Consecutive days',
+        people: [] as Staff[],
+        tone: 'text-violet-700 dark:text-violet-400',
+      },
     ];
     for (const s of groupStaff) {
       const f = rota.flags(s, date);
@@ -341,17 +375,7 @@ function DailyPage() {
             visualLabel="Needs attention"
             className="day-attention"
           >
-            <span
-              className={
-                alerts.length || day.tooFewManagers || day.belowTarget
-                  ? 'sr-only'
-                  : 'day-attention-label'
-              }
-            >
-              {alerts.length || day.tooFewManagers || day.belowTarget
-                ? 'Needs attention'
-                : 'No staffing warnings'}
-            </span>
+            <span className="sr-only">Needs attention</span>
             <div className="day-attention-chips">
               {alerts.map((c) => (
                 <Popover
@@ -362,8 +386,12 @@ function DailyPage() {
                   }
                 >
                   <PopoverTrigger asChild>
-                    <button type="button" className="day-alert-chip">
-                      {c.people.length} · {c.label}
+                    <button
+                      type="button"
+                      className={cn('day-alert-chip', c.tone)}
+                    >
+                      <strong>{c.people.length}</strong>
+                      <span className="day-chip-label">{c.label}</span>
                     </button>
                   </PopoverTrigger>
                   <PopoverContent
@@ -392,22 +420,30 @@ function DailyPage() {
                   </PopoverContent>
                 </Popover>
               ))}
+              {!alerts.length && !day.tooFewManagers && !day.belowTarget && (
+                <span className="day-alert-chip day-alert-clear">
+                  <strong>✓</strong>
+                  <span className="day-chip-label">No staffing warnings</span>
+                </span>
+              )}
               {day.tooFewManagers && (
                 <button
                   type="button"
-                  className="day-alert-chip"
+                  className="day-alert-chip text-destructive"
                   onClick={reviewLeadership}
                 >
-                  Manager cover · review
+                  <strong>!</strong>
+                  <span className="day-chip-label">Manager cover · review</span>
                 </button>
               )}
               {day.belowTarget && (
                 <button
                   type="button"
-                  className="day-alert-chip"
+                  className="day-alert-chip text-destructive"
                   onClick={reviewLeadership}
                 >
-                  {day.target - day.onDuty} below daily target
+                  <strong>{day.target - day.onDuty}</strong>
+                  <span className="day-chip-label">below daily target</span>
                 </button>
               )}
             </div>
@@ -544,18 +580,29 @@ function DailyPage() {
               className="day-team-card"
             >
               <header>
-                <VisualElement
-                  as="h2"
-                  visualId="routes--app-daily-tsx-h2-249-14"
+                <button
+                  type="button"
+                  className="day-section-toggle"
+                  aria-expanded={!collapsed.includes(seg.key)}
+                  onClick={() => toggleSection(seg.key)}
                 >
-                  {seg.label}
-                </VisualElement>
-                <span>
-                  {seg.staff.filter((s) => rota.works(s.id, date)).length}{' '}
-                  scheduled
-                </span>
+                  <ChevronDown
+                    className={cn(
+                      'h-3 w-3 shrink-0 transition-transform',
+                      collapsed.includes(seg.key) && '-rotate-90',
+                    )}
+                  />
+                  <VisualElement
+                    as="h2"
+                    visualId="routes--app-daily-tsx-h2-249-14"
+                    className="day-section-title"
+                  >
+                    {seg.label} (
+                    {seg.staff.filter((s) => rota.works(s.id, date)).length})
+                  </VisualElement>
+                </button>
               </header>
-              <ul>
+              <ul hidden={collapsed.includes(seg.key)}>
                 {seg.staff.map((s) => (
                   <VisualScope
                     visualId="routes--app-daily-tsx-DayRow-256-16"
@@ -693,9 +740,7 @@ function DayRow({
         : f.missing
           ? 'Unassigned'
           : 'Not rostered';
-  const shiftLabel = t
-    ? hhmm(t.start) + '–' + hhmm(t.end) + (t.end > 1440 ? ' +1' : '')
-    : code || (away ? 'Away' : 'Set shift');
+  const shiftLabel = t ? shiftText(t) : code || (away ? 'Away' : 'Set shift');
 
   return (
     <VisualElement
@@ -731,8 +776,10 @@ function DayRow({
                 }
               >
                 <span>{staff.name}</span>
-                {staff.isManager && <small>MGR</small>}
-                {!staff.isManager && staff.isPic && <small>PIC</small>}
+                {staff.isManager && <small className="day-role">MGR</small>}
+                {!staff.isManager && staff.isPic && (
+                  <small className="day-role">PIC</small>
+                )}
               </VisualElement>
             </PopoverTrigger>
             <PopoverContent
