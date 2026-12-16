@@ -215,6 +215,17 @@
 }
 
 @layer utilities {
+  /* Day Board shift chip: sized from the Schedule's global grid settings (visual builder ->
+     Global settings), with a 44px floor on touch pointers so the tap target survives a 22px cell. */
+  .day-chip {
+    height: var(--schedule-cell-height, 22px);
+    min-width: var(--schedule-day-width, 56px);
+  }
+  @media (pointer: coarse) {
+    .day-chip {
+      height: max(var(--schedule-cell-height, 22px), 44px);
+    }
+  }
   /* iOS home indicator: fixed bottom chrome has to clear it or the last 34px are untappable. */
   .pb-safe {
     padding-bottom: env(safe-area-inset-bottom, 0px);

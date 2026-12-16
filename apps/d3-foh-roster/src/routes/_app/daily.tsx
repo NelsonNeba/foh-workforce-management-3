@@ -152,7 +152,7 @@ function DailyPage() {
   const holidayName = rota.holidayName(date);
 
   return (
-    <VisualElement as="div" visualId="routes--app-daily-tsx-div-154-4" className="mx-auto max-w-2xl">
+    <VisualElement as="div" visualId="routes--app-daily-tsx-div-154-4" className="day-board mx-auto max-w-2xl">
       <VisualScope visualId="routes--app-daily-tsx-PageHeader-155-6"><PageHeader
         title="Day Board"
         subtitle={`${shortDate(date)} · ${day.onDuty} of ${day.target} on duty · ${Math.round(totalHours)}h`}
@@ -164,13 +164,13 @@ function DailyPage() {
                 value={new Date(`${date}T12:00:00`)}
                 onChange={d => d && setSearch({ date: format(d, 'yyyy-MM-dd') })}
                 placeholder="Jump to date"
-                className="h-9 rounded-full bg-card text-xs"
+                className="h-9 rounded-full bg-card text-[0.857em]"
               />
             </VisualElement>
             {!isToday && (
               <VisualElement as={Button} visualId="routes--app-daily-tsx-Button-170-14"
                 variant="ghost"
-                className="h-9 rounded-full px-3 text-xs text-primary hover:bg-primary/5 hover:text-primary"
+                className="h-9 rounded-full px-3 text-[0.857em] text-primary hover:bg-primary/5 hover:text-primary"
                 onClick={() => setSearch({ date: todayIso() })}
               >
                 Today
@@ -194,7 +194,7 @@ function DailyPage() {
 
       <VisualElement as="div" visualId="routes--app-daily-tsx-div-194-6" className={tab === 'board' ? 'flex flex-col' : 'hidden'}>
       {holidayName && (
-        <VisualElement as="div" visualId="routes--app-daily-tsx-div-196-8" className="mb-3 rounded-lg border border-warning-border/70 bg-warning-subtle px-3 py-2 text-xs text-warning">
+        <VisualElement as="div" visualId="routes--app-daily-tsx-div-196-8" className="mb-[var(--global-section-gap,16px)] rounded-lg border border-warning-border/70 bg-warning-subtle px-3 py-2 text-[0.857em] leading-[1.33] text-warning">
           Public holiday · {holidayName}
         </VisualElement>
       )}
@@ -210,7 +210,7 @@ function DailyPage() {
         /></VisualScope>
       </VisualElement>
 
-      <VisualElement as="div" visualId="routes--app-daily-tsx-div-212-6" className="mb-3 grid grid-cols-2 gap-2 sm:grid-cols-4" data-foh-element="stats" style={{ order: blockOrder.indexOf('stats') }}>
+      <VisualElement as="div" visualId="routes--app-daily-tsx-div-212-6" className="mb-[var(--global-section-gap,16px)] grid grid-cols-2 gap-2 sm:grid-cols-4" data-foh-element="stats" style={{ order: blockOrder.indexOf('stats') }}>
         <VisualScope visualId="routes--app-daily-tsx-Stat-213-8"><Stat label="On duty" value={day.onDuty} hint={`target ${day.target}`} /></VisualScope>
         <VisualScope visualId="routes--app-daily-tsx-Stat-214-8"><Stat
           label="Gap"
@@ -232,23 +232,23 @@ function DailyPage() {
       </VisualElement>
 
 
-      <VisualElement as="div" visualId="routes--app-daily-tsx-div-234-6" className="mb-3 flex flex-wrap items-center gap-2" data-foh-element="filters" style={{ order: blockOrder.indexOf('filters') }}>
+      <VisualElement as="div" visualId="routes--app-daily-tsx-div-234-6" className="mb-[var(--global-section-gap,16px)] flex flex-wrap items-center gap-2" data-foh-element="filters" style={{ order: blockOrder.indexOf('filters') }}>
         <VisualElement as="div" visualId="routes--app-daily-tsx-div-235-8" className="flex items-center gap-1.5">
-          <VisualElement as="span" visualId="routes--app-daily-tsx-span-236-10" className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Team</VisualElement>
+          <VisualElement as="span" visualId="routes--app-daily-tsx-span-236-10" className="text-[0.714em] font-semibold uppercase tracking-wider text-muted-foreground">Team</VisualElement>
           <VisualScope visualId="routes--app-daily-tsx-GroupTabs-237-10"><GroupTabs value={group} onChange={(g: GroupFilter) => setSearch({ group: g })} /></VisualScope>
         </VisualElement>
         <VisualElement as="div" visualId="routes--app-daily-tsx-div-239-8" className="flex items-center gap-1.5">
-          <VisualElement as="span" visualId="routes--app-daily-tsx-span-240-10" className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Staff rows</VisualElement>
+          <VisualElement as="span" visualId="routes--app-daily-tsx-span-240-10" className="text-[0.714em] font-semibold uppercase tracking-wider text-muted-foreground">Staff rows</VisualElement>
           <VisualScope visualId="routes--app-daily-tsx-SectionFilter-241-10"><SectionFilter value={section ?? 'All'} onChange={v => setSearch({ section: v === 'All' ? undefined : v })} /></VisualScope>
         </VisualElement>
       </VisualElement>
 
-      <VisualElement as="div" visualId="routes--app-daily-tsx-div-245-6" className="space-y-3" data-foh-element="staff" style={{ order: blockOrder.indexOf('staff') }}>
+      <VisualElement as="div" visualId="routes--app-daily-tsx-div-245-6" className="space-y-[var(--global-section-gap,16px)]" data-foh-element="staff" style={{ order: blockOrder.indexOf('staff') }}>
         {byDept.map(({ key, dep, rows, on }) => (
           <VisualElement as="section" visualId="routes--app-daily-tsx-section-247-10" visualInstance={key} key={key} className="overflow-hidden rounded-lg border border-border bg-card">
-            <VisualElement as="header" visualId="routes--app-daily-tsx-header-248-12" className="flex items-center justify-between border-b border-border px-3 py-2">
-              <VisualElement as="h2" visualId="routes--app-daily-tsx-h2-249-14" className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">{dep}</VisualElement>
-              <VisualElement as="span" visualId="routes--app-daily-tsx-span-250-14" className="font-mono text-xs text-muted-foreground">
+            <VisualElement as="header" visualId="routes--app-daily-tsx-header-248-12" className="flex items-center justify-between border-b border-border px-[calc(0.75rem*var(--global-space-factor,1))] py-[calc(0.5rem*var(--global-space-factor,1))]">
+              <VisualElement as="h2" visualId="routes--app-daily-tsx-h2-249-14" className="text-[0.857em] font-semibold uppercase tracking-widest text-muted-foreground">{dep}</VisualElement>
+              <VisualElement as="span" visualId="routes--app-daily-tsx-span-250-14" className="font-mono text-[0.857em] text-muted-foreground">
                 {on}/{rows.length}
               </VisualElement>
             </VisualElement>
@@ -260,13 +260,13 @@ function DailyPage() {
           </VisualElement>
         ))}
         {byDept.length === 0 && (
-          <VisualElement as="p" visualId="routes--app-daily-tsx-p-262-10" className="rounded-lg border border-border bg-card py-8 text-center text-xs text-muted-foreground">
+          <VisualElement as="p" visualId="routes--app-daily-tsx-p-262-10" className="rounded-lg border border-border bg-card py-8 text-center text-[0.857em] text-muted-foreground">
             Nobody matches these filters on {shortDate(date)}.
           </VisualElement>
         )}
       </VisualElement>
 
-      <VisualElement as="p" visualId="routes--app-daily-tsx-p-268-6" className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[11px] leading-relaxed text-muted-foreground" data-foh-element="legend" style={{ order: blockOrder.indexOf('legend') }}>
+      <VisualElement as="p" visualId="routes--app-daily-tsx-p-268-6" className="mt-[var(--global-section-gap,16px)] flex flex-wrap gap-x-3 gap-y-1 text-[0.786em] leading-relaxed text-muted-foreground" data-foh-element="legend" style={{ order: blockOrder.indexOf('legend') }}>
         <VisualElement as="span" visualId="routes--app-daily-tsx-span-269-8">
           <VisualElement as="strong" visualId="routes--app-daily-tsx-strong-270-10" className="text-danger">!</VisualElement> rest under {rota.settings.minRestHours}h
         </VisualElement>
@@ -299,10 +299,10 @@ function Coverage({
 }) {
   const max = Math.max(1, ...hourly);
   return (
-    <VisualElement as="div" visualId="routes--app-daily-tsx-div-301-4" className="mb-3 rounded-lg border border-border bg-card px-3 py-2.5">
+    <VisualElement as="div" visualId="routes--app-daily-tsx-div-301-4" className="mb-[var(--global-section-gap,16px)] rounded-lg border border-border bg-card px-3 py-2.5">
       <VisualElement as="div" visualId="routes--app-daily-tsx-div-302-6" className="mb-1.5 flex items-baseline justify-between">
-        <VisualElement as="span" visualId="routes--app-daily-tsx-span-303-8" className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">Coverage</VisualElement>
-        <VisualElement as="span" visualId="routes--app-daily-tsx-span-304-8" className="text-[11px] text-muted-foreground">{onNow !== null ? `${onNow} on now · ` : ''}05:00 – 23:00</VisualElement>
+        <VisualElement as="span" visualId="routes--app-daily-tsx-span-303-8" className="text-[0.786em] font-semibold uppercase tracking-widest text-muted-foreground">Coverage</VisualElement>
+        <VisualElement as="span" visualId="routes--app-daily-tsx-span-304-8" className="text-[0.786em] text-muted-foreground">{onNow !== null ? `${onNow} on now · ` : ''}05:00 – 23:00</VisualElement>
       </VisualElement>
       <VisualElement as="div" visualId="routes--app-daily-tsx-div-306-6" className="flex h-10 items-end gap-[2px]">
         {hourly.map((n, i) => {
@@ -322,13 +322,13 @@ function Coverage({
           );
         })}
       </VisualElement>
-      <VisualElement as="div" visualId="routes--app-daily-tsx-div-324-6" className="mt-1 flex justify-between text-[10px] tabular-nums text-muted-foreground">
+      <VisualElement as="div" visualId="routes--app-daily-tsx-div-324-6" className="mt-1 flex justify-between text-[0.714em] tabular-nums text-muted-foreground">
         {[5, 9, 13, 17, 21, 23].map(h => (
           <VisualElement as="span" visualId="routes--app-daily-tsx-span-326-10" visualInstance={h} key={h}>{String(h).padStart(2, '0')}</VisualElement>
         ))}
       </VisualElement>
       {holes.length > 0 && (
-        <VisualElement as="p" role="alert" visualId="routes--app-daily-tsx-p-330-8" className="mt-1.5 text-[11px] text-destructive">
+        <VisualElement as="p" role="alert" visualId="routes--app-daily-tsx-p-330-8" className="mt-1.5 text-[0.786em] text-destructive">
           Nobody on at {holes.map(h => `${String(h).padStart(2, '0')}:00`).join(', ')} - the day has a gap.
         </VisualElement>
       )}
@@ -389,29 +389,29 @@ function DayRow({
           : 'Not rostered';
 
   return (
-    <VisualElement as="li" visualId="routes--app-daily-tsx-li-391-4" className="px-3 py-2">
+    <VisualElement as="li" visualId="routes--app-daily-tsx-li-391-4" className="px-[calc(0.75rem*var(--global-space-factor,1))] py-[calc(0.5rem*var(--global-space-factor,1))]">
       <VisualElement as="div" visualId="routes--app-daily-tsx-div-392-6" className="flex items-start gap-2">
         <VisualElement as="div" visualId="routes--app-daily-tsx-div-393-8" className="min-w-0 flex-1">
-          <VisualElement as="div" visualId="routes--app-daily-tsx-div-394-10" className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+          <VisualElement as="div" visualId="routes--app-daily-tsx-div-394-10" className="flex items-center gap-1.5 text-[1em] leading-[1.4] font-semibold text-foreground">
             <VisualElement as="span" visualId="routes--app-daily-tsx-span-395-12" className="truncate">{staff.name}</VisualElement>
-            {staff.isManager && <VisualElement as="span" visualId="routes--app-daily-tsx-span-396-32" className="text-xs font-semibold text-primary">MGR</VisualElement>}
-            {!staff.isManager && staff.isPic && <VisualElement as="span" visualId="routes--app-daily-tsx-span-397-48" className="text-xs font-semibold text-primary">PIC</VisualElement>}
+            {staff.isManager && <VisualElement as="span" visualId="routes--app-daily-tsx-span-396-32" className="text-[0.857em] font-semibold text-primary">MGR</VisualElement>}
+            {!staff.isManager && staff.isPic && <VisualElement as="span" visualId="routes--app-daily-tsx-span-397-48" className="text-[0.857em] font-semibold text-primary">PIC</VisualElement>}
             {marks.map(m => (
-              <VisualElement as="span" visualId="routes--app-daily-tsx-span-399-14" visualInstance={m.glyph} key={m.glyph} title={m.title} className={cn('text-xs font-bold', m.tone)}>
+              <VisualElement as="span" visualId="routes--app-daily-tsx-span-399-14" visualInstance={m.glyph} key={m.glyph} title={m.title} className={cn('text-[0.857em] font-bold', m.tone)}>
                 {m.glyph}
               </VisualElement>
             ))}
           </VisualElement>
           <VisualElement as="div" visualId="routes--app-daily-tsx-div-404-10"
             className={cn(
-              'text-xs tracking-[-0.014em]',
+              'text-[0.857em] leading-[1.33] tracking-[-0.014em]',
               working ? 'text-muted-foreground' : away ? 'text-destructive/80' : 'text-muted-foreground',
               f.missing && !code && 'text-warning',
             )}
           >
             {detail}
           </VisualElement>
-          {note && <VisualElement as="div" visualId="routes--app-daily-tsx-div-413-19" className="mt-0.5 truncate text-[11px] italic text-muted-foreground">{note}</VisualElement>}
+          {note && <VisualElement as="div" visualId="routes--app-daily-tsx-div-413-19" className="mt-0.5 truncate text-[0.786em] italic text-muted-foreground">{note}</VisualElement>}
         </VisualElement>
 
         <Popover open={open} onOpenChange={setOpen}>
@@ -420,14 +420,14 @@ function DayRow({
               type="button"
               aria-label={`${staff.name} on ${shortDate(date)}: ${code || 'unassigned'}. Change shift`}
               disabled={save.isPending}
-              className="flex h-9 min-w-[84px] shrink-0 items-center justify-center rounded-md px-2.5 font-mono text-[11px] font-semibold text-neutral-900"
+              className="day-chip flex shrink-0 items-center justify-center rounded-md px-2.5 font-mono text-[0.786em] font-semibold text-neutral-900"
               style={{ backgroundColor: code ? (c?.colorHex ?? 'hsl(var(--unassigned))') : undefined }}
             >
               {code || (away ? '—' : 'Set')}
             </VisualElement>
           </PopoverTrigger>
           <PopoverContent className="w-60 rounded-lg border-border p-2" align="end">
-            <VisualElement as="div" visualId="routes--app-daily-tsx-div-429-12" className="mb-1.5 px-1 text-xs text-muted-foreground">Tap a shift to assign it.</VisualElement>
+            <VisualElement as="div" visualId="routes--app-daily-tsx-div-429-12" className="mb-1.5 px-1 text-[0.857em] text-muted-foreground">Tap a shift to assign it.</VisualElement>
             <VisualElement as="div" visualId="routes--app-daily-tsx-div-430-12" className="grid grid-cols-2 gap-1">
               {rota.data.codes.map(sc => (
                 <VisualElement as="button" visualId="routes--app-daily-tsx-button-432-16" visualInstance={sc.id}
@@ -435,7 +435,7 @@ function DayRow({
                   onClick={() => chooseShift(sc.code)}
                   disabled={save.isPending}
                   className={cn(
-                    'rounded-lg px-2 py-1.5 text-left font-mono text-xs text-neutral-900 active:opacity-70',
+                    'rounded-lg px-2 py-1.5 text-left font-mono text-[0.857em] text-neutral-900 active:opacity-70',
                     sc.code === code && 'ring-2 ring-primary',
                   )}
                   style={{ backgroundColor: sc.colorHex }}
@@ -446,7 +446,7 @@ function DayRow({
               <VisualElement as="button" visualId="routes--app-daily-tsx-button-445-14"
                 onClick={() => chooseShift('')}
                 disabled={save.isPending}
-                className="rounded-lg border border-border px-2 py-1.5 text-left text-xs active:opacity-70"
+                className="rounded-lg border border-border px-2 py-1.5 text-left text-[0.857em] active:opacity-70"
               >
                 Clear
               </VisualElement>
@@ -461,7 +461,7 @@ function DayRow({
             <AlertDialogDescription>
               Check these warnings before changing {staff.name}'s shift on {shortDate(date)}.
             </AlertDialogDescription>
-            <VisualElement as="ul" visualId="routes--app-daily-tsx-ul-463-12" className="list-disc space-y-1 pl-5 text-sm text-warning">
+            <VisualElement as="ul" visualId="routes--app-daily-tsx-ul-463-12" className="list-disc space-y-1 pl-5 text-[1em] leading-[1.4] text-warning">
               {ruleConfirm?.issues.map(issue => <VisualElement as="li" visualId="routes--app-daily-tsx-li-464-48" visualInstance={issue} key={issue}>{issue}</VisualElement>)}
             </VisualElement>
           </AlertDialogHeader>
