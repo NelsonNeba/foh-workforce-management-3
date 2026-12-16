@@ -1,6 +1,6 @@
 import { z } from 'zod';
 export const SCREEN_BLOCKS = {
- 'day-board':['approvals','stats','filters','staff','coverage','legend'],
+ 'day-board':['approvals','stats','coverage','filters','staff','legend'],
  'weekly-roster':['toolbar','roster'], 'absence-log':['summary','year','alerts','filters','episodes'],
  'leave-plan':['calendar','guidance'], 'ph-ledger':['summary','holidays','filters','balances','ledger'],
  timesheet:['employee','timesheet','totals'], onboarding:['staff','checklist'], appraisals:['summary','cycle','reviews'],
