@@ -57,9 +57,9 @@ export function useVisualCanvas(screen: VisualScreen, enabled: boolean) {
 
   useEffect(() => {
     if (!connected || !active?.editMode) return;
-    const sendSelection = (kind: 'navigation' | 'element', id: string) => {
+    const sendSelection = (kind: 'navigation' | 'element', id: string, rect?: { x: number; y: number; width: number; height: number }) => {
       const current = connection.current;
-      if (current) window.parent.postMessage({ type: 'foh-canvas-select', session: current.session, kind, id, screen }, current.origin);
+      if (current) window.parent.postMessage({ type: 'foh-canvas-select', session: current.session, kind, id, screen, rect }, current.origin);
     };
     let hovered: HTMLElement | null = null;
     const resolve = (target: EventTarget | null) => {
@@ -94,7 +94,7 @@ export function useVisualCanvas(screen: VisualScreen, enabled: boolean) {
       event.preventDefault();
       event.stopPropagation();
       event.stopImmediatePropagation();
-      if (match) sendSelection(match.kind, match.id);
+      if (match) { const r = match.element.getBoundingClientRect(); sendSelection(match.kind, match.id, { x: r.x, y: r.y, width: r.width, height: r.height }); }
     };
     const blockSubmit = (event: Event) => { event.preventDefault(); event.stopImmediatePropagation(); };
     document.addEventListener('mousemove', hover, true);

@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),esbuild=require('esbuild');
+const dir=path.join(process.cwd(),'node_modules/.cache/foh-builder');fs.mkdirSync(dir,{recursive:true});
+esbuild.buildSync({entryPoints:['apps/foh-visual-builder/src/lib/design-extras.ts'],outfile:path.join(dir,'extras.cjs'),bundle:true,platform:'node',format:'cjs'});
+const {parseExtras,extrasSchema,DEFAULT_EXTRAS,newId}=require(path.join(dir,'extras.cjs'));
+assert.deepEqual(parseExtras(null),DEFAULT_EXTRAS);
+assert.deepEqual(parseExtras('{broken'),DEFAULT_EXTRAS);
+const value={...structuredClone(DEFAULT_EXTRAS),colorStyles:[{id:'a',name:'Brand',color:'#1766a4'}],textStyles:[{id:'b',name:'Body',fontSize:14,fontWeight:'400',color:'#111827'}],components:[{id:'c',name:'Card',kind:'card',style:{fontSize:14}}],comments:[{id:'d',screen:'day-board',elementId:'x',x:.5,y:.5,body:'Check this',author:'Designer',createdAt:'2026-01-01',resolved:false}],hierarchy:{approvals:['a']}};
+assert.deepEqual(parseExtras(JSON.stringify(value)),value);
+assert.equal(extrasSchema.safeParse({...value,comments:[{...value.comments[0],x:2}]}).success,false);
+assert.equal(extrasSchema.safeParse({...value,colorStyles:[{id:'x',name:'bad',color:'red'}]}).success,false);
+assert.match(newId(),/^[a-z0-9-]+$/);
+console.log('PASS: extras defaults, malformed JSON, round-trip, bounds validation, hex validation, ids');
