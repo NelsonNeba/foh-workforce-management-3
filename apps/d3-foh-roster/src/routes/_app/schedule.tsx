@@ -1,6 +1,6 @@
 import { VisualElement, VisualScope } from '../../components/visual-content';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { z } from 'zod';
@@ -60,7 +60,7 @@ import {
   Segmented,
 } from '../../components/bits';
 import type { DeptGroupFilter } from '../../lib/types';
-import { monthRange, scheduleQuery, useRosterMutation, useScheduleData, type SchedulePayload } from '../../lib/queries';
+import { monthRange, scheduleQuery, useRosterMutation, useScheduleData, visualLayoutQuery, type SchedulePayload } from '../../lib/queries';
 import {
   absenceOn,
   addDays,
@@ -222,6 +222,9 @@ function ScheduleBody({
   const issuesOnly = search.issuesOnly ?? false;
 
   const qc = useQueryClient();
+  const { data: visualLayout } = useQuery(visualLayoutQuery('schedule'));
+  const blockOrder = visualLayout?.blocks ?? ['controls', 'health', 'grid'];
+  const gridSize = visualLayout?.elements?.grid?.size ?? 'standard';
   const [overrides, setOverrides] = useState<Entry[]>([]);
   const rota = useMemo(() => new Rota(data, overrides), [data, overrides]);
   // Callbacks read the current grid through this ref, so their identity stays stable and the memoised cells
@@ -1060,8 +1063,10 @@ function ScheduleBody({
 
   // Every day column is the same fixed width, so every pill is the same size. Auto layout let the TODAY
   // header and the widest cell in a column stretch it, which is why some pills looked longer than others.
-  const dayW = codeFormat === 'short' ? (compact ? 42 : 56) : compact ? 64 : 94;
-  const nameW = compact ? 80 : 124;
+  const sizeMul = gridSize === 'compact' ? 0.85 : gridSize === 'large' ? 1.2 : 1;
+  const dayW = Math.round((codeFormat === 'short' ? (compact ? 42 : 56) : compact ? 64 : 94) * sizeMul);
+  const nameW = Math.round((compact ? 80 : 124) * sizeMul);
+  const cellH = gridSize === 'compact' ? 20 : gridSize === 'large' ? 28 : 22;
   const dayCol = compact ? 'px-0.5 py-0.5' : 'px-1 py-1';
 
   return (
@@ -1344,6 +1349,8 @@ function ScheduleBody({
         </VisualElement>
       )}
 
+      <div className="flex flex-col">
+      <div data-foh-element="controls" style={{ order: blockOrder.indexOf('controls') }}>
       <VisualScope visualId="routes--app-schedule-tsx-FilterRow-1346-6"><FilterRow
         compact={compact}
         filter={filter}
@@ -1448,8 +1455,9 @@ function ScheduleBody({
           </VisualElement>
         </VisualElement>
       )}
+      </div>
 
-      <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1451-6" className="mb-2 flex flex-col gap-1.5">
+      <VisualElement as="div" data-foh-element="health" style={{ order: blockOrder.indexOf('health') }} visualId="routes--app-schedule-tsx-div-1451-6" className="mb-2 flex flex-col gap-1.5">
         <VisualScope visualId="routes--app-schedule-tsx-ScheduleHealth-1452-8"><ScheduleHealth
           checks={checks}
           active={checkFilter}
@@ -1475,7 +1483,7 @@ function ScheduleBody({
       {/* The day header is a second table pinned to the page, mirroring the body's horizontal scroll.
           One table cannot do it: `sticky` inside a horizontal `overflow-auto` box can only stick to that
           box, and that box never scrolls vertically, so the header had nothing to hold on to. */}
-      <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1477-6"
+      <VisualElement as="div" data-foh-element="grid" style={{ order: blockOrder.indexOf('grid') }} visualId="routes--app-schedule-tsx-div-1477-6"
         className={cn(
           'rounded-lg border border-border bg-card',
           full && 'fixed inset-0 z-[45] overflow-auto rounded-none bg-background p-2',
@@ -1483,7 +1491,7 @@ function ScheduleBody({
       >
         <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1483-8" className={cn('sticky z-30 will-change-transform', full ? 'top-0' : 'top-14 lg:top-0')} aria-hidden="true">
           <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1484-10" ref={headScrollRef} className="overflow-hidden rounded-t-lg border-b border-border bg-card">
-            <VisualElement as="table" visualId="routes--app-schedule-tsx-table-1485-12" className="table-fixed border-collapse text-xs" style={{ width: nameW + days.length * dayW }}>
+            <VisualElement as="table" data-foh-grid visualId="routes--app-schedule-tsx-table-1485-12" className="table-fixed border-collapse text-xs" style={{ width: nameW + days.length * dayW }}>
               <VisualElement as="colgroup" visualId="routes--app-schedule-tsx-colgroup-1486-14">
                 <VisualElement as="col" visualId="routes--app-schedule-tsx-col-1487-16" style={{ width: nameW }} />
                 {days.map(d => (
@@ -1544,7 +1552,7 @@ function ScheduleBody({
           </VisualElement>
         </VisualElement>
         <VisualElement as="div" visualId="routes--app-schedule-tsx-div-1545-8" ref={tableScrollRef} onScroll={syncHeadScroll} className="overflow-x-auto rounded-b-lg">
-          <VisualElement as="table" visualId="routes--app-schedule-tsx-table-1546-10" className="table-fixed border-collapse text-xs" style={{ width: nameW + days.length * dayW }}>
+          <VisualElement as="table" data-foh-grid visualId="routes--app-schedule-tsx-table-1546-10" className="table-fixed border-collapse text-xs" style={{ width: nameW + days.length * dayW }}>
             <VisualElement as="colgroup" visualId="routes--app-schedule-tsx-colgroup-1547-12">
               <VisualElement as="col" visualId="routes--app-schedule-tsx-col-1548-14" style={{ width: nameW }} />
               {days.map(d => (
@@ -1570,12 +1578,13 @@ function ScheduleBody({
                   const b = rota.brief(d);
                   return (
                     <VisualElement as="td" visualId="routes--app-schedule-tsx-td-1571-20" visualInstance={d} key={d} className="border-b border-border p-0.5">
-                      <VisualElement as="button" visualId="routes--app-schedule-tsx-button-1572-22"
+                      <VisualElement as="button" data-foh-cell visualId="routes--app-schedule-tsx-button-1572-22"
                         type="button"
+                        style={{ height: cellH }}
                         onClick={() => setPanel(`date:${d}`)}
                         title={`${shortDate(d)} - ${b.onDuty} on duty, ${b.target} needed${b.tooFewManagers ? ', no manager' : ''}`}
                         className={cn(
-                          'flex h-[22px] w-full items-center justify-center rounded-md font-mono text-[10px] tabular-nums leading-none active:opacity-70',
+                          'flex w-full items-center justify-center rounded-md font-mono text-[10px] tabular-nums leading-none active:opacity-70',
                           b.tooFewManagers
                             ? 'bg-destructive/10 font-semibold text-destructive'
                             : b.belowTarget
@@ -1693,6 +1702,7 @@ function ScheduleBody({
           </VisualElement>
         </VisualElement>
       )}
+      </div>
 
       <VisualScope visualId="routes--app-schedule-tsx-CoverGaps-1696-6"><CoverGaps rota={rota} days={days} onFill={setCode} /></VisualScope>
 

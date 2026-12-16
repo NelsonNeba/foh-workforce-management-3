@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Monitor, RotateCw, Smartphone, Tablet } from 'lucide-react';
 import { cn } from '@project/components/lib/utils';
-import { NAV_IDS, editableElements, type VisualLayout, type VisualScreen } from '../lib/visual-design';
+import { NAV_IDS, editableElements, type VisualLayout, type VisualScreen, type VisualSettings } from '../lib/visual-design';
+const WIDTH:Record<VisualSettings['width'],number>={compact:896,standard:1280,wide:1280};
 
 import type { PageContent,ElementSelection } from '../lib/page-content';
 import { DEFAULT_GLOBAL_SETTINGS,type GlobalSettings } from '../lib/global-settings';
@@ -73,7 +74,7 @@ export function LiveCanvas({ screen, layout, selected, pageContent, globalSettin
       </div>
     </div>
     <div className="overflow-auto rounded-xl border border-slate-300 bg-[#dce2e8] p-3 md:p-5">
-      <div className="mx-auto overflow-hidden border border-slate-400 bg-white shadow-2xl" style={{width:DEVICES[device],height:760,borderRadius:device==='phone'?28:12,background:globalSettings.pageBackground}}>
+      <div className="mx-auto overflow-hidden border border-slate-400 bg-white shadow-2xl" style={{width:Math.min(DEVICES[device],WIDTH[layout.settings.width]),height:760,borderRadius:device==='phone'?28:12,background:globalSettings.pageBackground}}>
         <iframe ref={frame} title="D3 FOH live canvas" src={src} onLoad={hello} referrerPolicy="strict-origin-when-cross-origin" className="block h-full w-full border-0 bg-white"/>
       </div>
     </div>
