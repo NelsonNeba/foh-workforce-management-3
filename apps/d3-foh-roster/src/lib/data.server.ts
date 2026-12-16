@@ -696,7 +696,7 @@ export async function loadDayBoardData(from: string, to: string): Promise<Roster
     loadStaff(),
     loadCodes(),
     loadSettings(),
-    loadEntries(from, to),
+    loadEntries(addDays(from, -14), to),
     loadHolidays(),
     loadLeaveRequests(),
   ]);
