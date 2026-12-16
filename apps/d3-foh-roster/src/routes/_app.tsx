@@ -42,7 +42,8 @@ import type { VisualScreen } from '../lib/visual-layout.functions';
 import { DEFAULT_NAV, elementCss as makeElementCss, type NavId, type NavConfig } from '../lib/visual-design';
 import { useVisualCanvas } from '../lib/use-visual-canvas';
 import { VisualContentProvider } from '../components/visual-content';
-import { getPageContent } from '../lib/page-content.functions';
+import { getGlobalSettings,getPageContent } from '../lib/page-content.functions';
+import { DEFAULT_GLOBAL_SETTINGS,type GlobalSettings } from '../lib/global-settings';
 import type { PageContent } from '../lib/page-content';
 const EMPTY_CONTENT:PageContent={};
 import { clearIdentityCache, writeIdentityCache } from '../lib/identity-cache';
@@ -198,6 +199,7 @@ function Layout() {
   const visualScreen: VisualScreen = path.startsWith('/daily') ? 'day-board' : path.startsWith('/weekly') ? 'weekly-roster' : path.startsWith('/sick') ? 'absence-log' : path.startsWith('/leave-plan') ? 'leave-plan' : path.startsWith('/ph') ? 'ph-ledger' : path.startsWith('/timesheet') ? 'timesheet' : path.startsWith('/onboarding') ? 'onboarding' : path.startsWith('/appraisals') ? 'appraisals' : path.startsWith('/analytics') ? 'insights' : path.startsWith('/setup') ? 'setup' : path.startsWith('/auto-schedule') ? 'auto-schedule' : path.startsWith('/schedule') ? 'schedule' : 'my-shifts';
   const visualPrefs = useQuery({ ...visualLayoutQuery(visualScreen), enabled: me.isAdmin });
   const navPrefs = useQuery({ ...visualLayoutQuery('navigation'), enabled: me.isAdmin });
+  const globalPrefs=useQuery({queryKey:['global-settings'],queryFn:()=>getGlobalSettings(),staleTime:30000});
   const pageContent=useQuery({queryKey:['page-content',visualScreen],queryFn:()=>getPageContent({data:{screen:visualScreen}}),staleTime:30000});
   const canvas = useVisualCanvas(visualScreen, typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('visualBuilderCanvas') === '1');
   const effectiveVisual = canvas.page ?? visualPrefs.data;
@@ -261,7 +263,7 @@ function Layout() {
   };
 
   return (
-    <div className="foh-design flex min-h-screen flex-col bg-background lg:flex-row" style={{'--primary':effectiveVisual?.settings.primary ?? visualPrefs.data?.settings.primary} as React.CSSProperties}>
+    <div className="foh-design flex min-h-screen flex-col bg-background lg:flex-row" >
       <style>{navCss+elementCss}</style>
 
       {/* Mobile / Tablet bar (< lg): one row, 56px - the same height as the tab bar below it. */}
@@ -403,7 +405,7 @@ function Layout() {
       </aside>
 
       {/* Main Content Area */}
-      <main id="foh-page" className="min-w-0 w-full flex-1 px-3.5 pb-28 pt-4 sm:px-5 md:p-6 lg:pb-8 print:p-0" style={{ maxWidth: effectiveVisual?.settings.width === 'compact' ? '56rem' : effectiveVisual?.settings.width === 'standard' ? '80rem' : undefined, marginInline: effectiveVisual?.settings.width !== 'wide' ? 'auto' : undefined, '--primary': effectiveVisual?.settings.primary ?? undefined } as React.CSSProperties}>
+      <main id="foh-page" className="min-w-0 w-full flex-1 px-3.5 pb-28 pt-4 sm:px-5 md:p-6 lg:pb-8 print:p-0" style={{ maxWidth: effectiveVisual?.settings.width === 'compact' ? '56rem' : effectiveVisual?.settings.width === 'standard' ? '80rem' : undefined, marginInline: effectiveVisual?.settings.width !== 'wide' ? 'auto' : undefined } as React.CSSProperties}>
         {!online && (
           <div
             role="status"
@@ -412,7 +414,7 @@ function Layout() {
             You're offline - showing the last loaded roster.
           </div>
         )}
-        <VisualContentProvider screen={visualScreen} saved={pageContent.data??EMPTY_CONTENT}><Outlet /></VisualContentProvider>
+        <VisualContentProvider screen={visualScreen} saved={pageContent.data??EMPTY_CONTENT} savedGlobal={globalPrefs.data??DEFAULT_GLOBAL_SETTINGS}><Outlet /></VisualContentProvider>
       </main>
 
       {/* Mobile Bottom Tab Bar (< lg) - always present, so the pb-28 above is always used. */}

@@ -4,6 +4,7 @@ import { cn } from '@project/components/lib/utils';
 import { NAV_IDS, editableElements, type VisualLayout, type VisualScreen } from '../lib/visual-design';
 
 import type { PageContent,ElementSelection } from '../lib/page-content';
+import { DEFAULT_GLOBAL_SETTINGS,type GlobalSettings } from '../lib/global-settings';
 const APP_ORIGIN = 'https://emg2lpskct.zite.so';
 export const SCREEN_ROUTES: Record<VisualScreen, string> = {
   'day-board':'/daily',schedule:'/schedule','weekly-roster':'/weekly','auto-schedule':'/auto-schedule',
@@ -13,8 +14,8 @@ export const SCREEN_ROUTES: Record<VisualScreen, string> = {
 const DEVICES = {phone:375,tablet:768,desktop:1280} as const;
 export type Selection = { screen: VisualScreen; id: string; kind: 'element' | 'navigation' | 'inner'; label?: string; tag?: string; selection?:ElementSelection };
 
-type Props = { screen:VisualScreen; layout:VisualLayout; selected:string; pageContent:PageContent; dirty:boolean; title:string; onSelect:(selection:Selection)=>void };
-export function LiveCanvas({ screen, layout, selected, pageContent, dirty, title, onSelect }: Props) {
+type Props = { screen:VisualScreen; layout:VisualLayout; selected:string; pageContent:PageContent; globalSettings:GlobalSettings; dirty:boolean; title:string; onSelect:(selection:Selection)=>void };
+export function LiveCanvas({ screen, layout, selected, pageContent, globalSettings, dirty, title, onSelect }: Props) {
   const [device,setDevice]=useState<keyof typeof DEVICES>('phone');
   const [editMode,setEditMode]=useState(true);
   const [status,setStatus]=useState<'connecting'|'ready'|'waiting'>('connecting');
@@ -26,11 +27,11 @@ export function LiveCanvas({ screen, layout, selected, pageContent, dirty, title
   // Selecting navigation keeps the currently displayed page and scroll position.
   const previewScreen=screen==='navigation'?lastPage.current:screen;
   const src=APP_ORIGIN+SCREEN_ROUTES[previewScreen]+'?visualBuilderCanvas=1&canvasRevision='+revision;
-  const current=useRef({screen,layout,selected,pageContent,editMode,onSelect});
-  current.current={screen,layout,selected,pageContent,editMode,onSelect};
+  const current=useRef({screen,layout,selected,pageContent,globalSettings,editMode,onSelect});
+  current.current={screen,layout,selected,pageContent,globalSettings,editMode,onSelect};
   const sendDraft=()=>{
     const value=current.current;
-    frame.current?.contentWindow?.postMessage({type:'foh-canvas-draft',session,screen:value.screen,layout:value.layout,selected:value.selected,editMode:value.editMode,pageContent:value.pageContent},APP_ORIGIN);
+    frame.current?.contentWindow?.postMessage({type:'foh-canvas-draft',session,screen:value.screen,layout:value.layout,selected:value.selected,editMode:value.editMode,pageContent:value.pageContent,globalSettings:value.globalSettings},APP_ORIGIN);
   };
   const hello=()=>frame.current?.contentWindow?.postMessage({type:'foh-canvas-hello',session},APP_ORIGIN);
 
@@ -59,7 +60,7 @@ export function LiveCanvas({ screen, layout, selected, pageContent, dirty, title
     const timer=window.setInterval(()=>{hello();if(++attempts>=20){setStatus(value=>value==='ready'?value:'waiting');window.clearInterval(timer);}},1000);
     return()=>window.clearInterval(timer);
   },[src]);
-  useEffect(()=>{if(status==='ready')sendDraft();},[screen,layout,selected,pageContent,editMode,status]);
+  useEffect(()=>{if(status==='ready')sendDraft();},[screen,layout,selected,pageContent,globalSettings,editMode,status]);
 
   return <section className="order-1 min-w-0 rounded-2xl border bg-[#e9edf2] p-3 md:p-5 xl:order-2">
     <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -72,7 +73,7 @@ export function LiveCanvas({ screen, layout, selected, pageContent, dirty, title
       </div>
     </div>
     <div className="overflow-auto rounded-xl border border-slate-300 bg-[#dce2e8] p-3 md:p-5">
-      <div className="mx-auto overflow-hidden border border-slate-400 bg-white shadow-2xl" style={{width:DEVICES[device],height:760,borderRadius:device==='phone'?28:12}}>
+      <div className="mx-auto overflow-hidden border border-slate-400 bg-white shadow-2xl" style={{width:DEVICES[device],height:760,borderRadius:device==='phone'?28:12,background:globalSettings.pageBackground}}>
         <iframe ref={frame} title="D3 FOH live canvas" src={src} onLoad={hello} referrerPolicy="strict-origin-when-cross-origin" className="block h-full w-full border-0 bg-white"/>
       </div>
     </div>
