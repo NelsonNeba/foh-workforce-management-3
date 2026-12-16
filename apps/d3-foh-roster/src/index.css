@@ -39,8 +39,8 @@
     --destructive: 356.3033 90.5579% 45%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 16% 56%;
-    --input: 220 16% 56%;
+    --border: 220 16% 89%;
+    --input: 0 0% 100%;
     --ring: 203.8863 88.2845% 38%;
 
     --chart-1: 203.8863 88.2845% 53.1373%;
@@ -124,8 +124,8 @@
     --destructive: 0 84% 67%;
     --destructive-foreground: 0 63% 10%;
 
-    --border: 0 0% 42%;
-    --input: 0 0% 42%;
+    --border: 0 0% 25.098%;
+    --input: 0 0% 25.098%;
     --ring: 217.2193 91.2195% 59.8039%;
 
     --chart-1: 213.1169 93.9024% 67.8431%;
@@ -274,12 +274,12 @@ body:has(.auth-card) {
 .auth-card {
   --card: 48.6 46.8% 84.5%; /* #EAE3C5 */
   --card-foreground: 30 14% 11%;
-  --border: 42 24% 45%; /* darker than this card, or the hairline disappears */
+  --border: 42 24% 73%; /* darker than this card, or the hairline disappears */
   --muted-foreground: 30 8% 36%; /* 5.11:1 on the card */
 }
 
 /* Fields sit on a tinted card, so they keep a white fill and their own border. */
 .auth-card input {
   --card: 0 0% 100%;
-  --border: 42 24% 53%;
+  --border: 42 24% 78%;
 }
