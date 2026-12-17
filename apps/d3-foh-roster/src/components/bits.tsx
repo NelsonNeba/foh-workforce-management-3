@@ -215,11 +215,11 @@ export function PageHeader({
 /** Day stepper for the day-scoped pages - the same pill as MonthNav, so time nav reads once. */
 export function DayNav({ date, onChange }: { date: string; onChange: (d: string) => void }) {
   return (
-    <VisualElement as="div" visualId="components-bits-tsx-div-217-4" className="flex h-11 items-center rounded-full border border-border bg-card px-0.5 sm:h-9">
+    <VisualElement as="div" visualId="components-bits-tsx-div-217-4" className="flex h-12 items-center rounded-full border border-border bg-card px-0.5 sm:h-9">
       <VisualElement as={Button} visualId="components-bits-tsx-Button-218-6"
         variant="ghost"
         size="icon"
-        className="h-10 w-10 rounded-full sm:h-9 sm:w-9"
+        className="h-11 w-11 rounded-full sm:h-9 sm:w-9"
         onClick={() => onChange(addDays(date, -1))}
         aria-label="Previous day"
       >
@@ -229,7 +229,7 @@ export function DayNav({ date, onChange }: { date: string; onChange: (d: string)
       <VisualElement as={Button} visualId="components-bits-tsx-Button-228-6"
         variant="ghost"
         size="icon"
-        className="h-10 w-10 rounded-full sm:h-9 sm:w-9"
+        className="h-11 w-11 rounded-full sm:h-9 sm:w-9"
         onClick={() => onChange(addDays(date, 1))}
         aria-label="Next day"
       >
@@ -241,11 +241,11 @@ export function DayNav({ date, onChange }: { date: string; onChange: (d: string)
 
 export function MonthNav({ ym, onChange, full }: { ym: string; onChange: (ym: string) => void; full?: boolean }) {
   return (
-    <VisualElement as="div" visualId="components-bits-tsx-div-243-4" className={cn('flex h-11 items-center rounded-full border border-border bg-card px-0.5 sm:h-9', full && 'w-full')}>
+    <VisualElement as="div" visualId="components-bits-tsx-div-243-4" className={cn('flex h-12 items-center rounded-full border border-border bg-card px-0.5 sm:h-9', full && 'w-full')}>
       <VisualElement as={Button} visualId="components-bits-tsx-Button-244-6"
         variant="ghost"
         size="icon"
-        className="h-10 w-10 rounded-full sm:h-9 sm:w-9"
+        className="h-11 w-11 rounded-full sm:h-9 sm:w-9"
         onClick={() => onChange(shiftYm(ym, -1))}
         aria-label="Previous month"
       >
@@ -262,7 +262,7 @@ export function MonthNav({ ym, onChange, full }: { ym: string; onChange: (ym: st
       <VisualElement as={Button} visualId="components-bits-tsx-Button-261-6"
         variant="ghost"
         size="icon"
-        className="h-10 w-10 rounded-full sm:h-9 sm:w-9"
+        className="h-11 w-11 rounded-full sm:h-9 sm:w-9"
         onClick={() => onChange(shiftYm(ym, 1))}
         aria-label="Next month"
       >
@@ -299,7 +299,7 @@ export function Segmented<T extends string>({
   return (
     <VisualElement as="div" visualId="components-bits-tsx-div-299-4"
       className={cn(
-        'no-scrollbar flex h-11 max-w-full shrink-0 items-center overflow-x-auto rounded-full border border-border bg-card p-0.5 sm:h-9',
+        'no-scrollbar flex h-12 max-w-full shrink-0 items-center overflow-x-auto rounded-full border border-border bg-card p-0.5 sm:h-9',
         gap && 'gap-0.5',
       )}
     >
@@ -310,7 +310,7 @@ export function Segmented<T extends string>({
           aria-pressed={value === o.value}
           onClick={() => onChange(o.value)}
           className={cn(
-            'h-10 whitespace-nowrap rounded-full px-2 text-[11px] font-normal tracking-[-0.014em] transition-colors sm:h-8 sm:px-3 sm:text-xs',
+            'h-11 whitespace-nowrap rounded-full px-2 text-[11px] font-normal tracking-[-0.014em] transition-colors sm:h-8 sm:px-3 sm:text-xs',
             value === o.value ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
           )}
         >
@@ -466,7 +466,7 @@ export function Stat({
       >
         {value}
       </VisualElement>
-      {hint && <VisualElement as="div" visualId="components-bits-tsx-div-467-15" className="mt-0.5 text-xs tracking-[-0.014em] text-muted-foreground">{hint}</VisualElement>}
+      {hint && <VisualElement as="div" visualId="components-bits-tsx-div-467-15" className="mt-0.5 truncate text-xs tracking-[-0.014em] text-muted-foreground">{hint}</VisualElement>}
     </VisualElement>
   );
 }
@@ -559,7 +559,7 @@ export function SectionFilter({
     <VisualElement as="div" visualId="components-bits-tsx-div-557-4"
       role="group"
       aria-label="Filter by part of day"
-      className="flex h-11 shrink-0 items-center rounded-full border border-border bg-card p-0.5 sm:h-9"
+      className="flex h-12 shrink-0 items-center rounded-full border border-border bg-card p-0.5 sm:h-9"
     >
       {options.map(o => (
         <VisualElement as="button" visualId="components-bits-tsx-button-563-8" visualInstance={o}
@@ -568,7 +568,7 @@ export function SectionFilter({
           aria-pressed={value === o}
           onClick={() => onChange(o)}
           className={cn(
-            'h-10 whitespace-nowrap rounded-full px-2 text-[11px] tracking-[-0.014em] transition-colors sm:h-8 sm:px-3 sm:text-xs',
+            'h-11 whitespace-nowrap rounded-full px-2 text-[11px] tracking-[-0.014em] transition-colors sm:h-8 sm:px-3 sm:text-xs',
             value === o
               ? 'bg-primary font-normal text-primary-foreground'
               : 'font-normal text-muted-foreground hover:text-foreground',

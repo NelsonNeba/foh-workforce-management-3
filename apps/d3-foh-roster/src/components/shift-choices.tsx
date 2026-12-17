@@ -69,7 +69,7 @@ export function ShiftChoices({
         title={[c.code, c.hours > 0 ? `${c.hours}h` : '', ...c.notes].filter(Boolean).join(' · ')}
         className={cn(
           // The same chip as a schedule cell: h-30/11px below 1024, h-24/12px above it, mono, leading-none.
-          'relative flex h-[30px] items-center justify-center overflow-hidden whitespace-nowrap rounded-md border px-0.5',
+          'shift-choice relative flex h-[30px] items-center justify-center overflow-hidden whitespace-nowrap rounded-md border px-0.5',
           'text-center font-mono text-[11px] leading-none transition-colors lg:h-[24px] lg:px-1 lg:text-xs',
           isCurrent ? 'border-primary bg-primary/10 font-semibold ring-1 ring-primary' : 'border-border hover:bg-muted',
         )}

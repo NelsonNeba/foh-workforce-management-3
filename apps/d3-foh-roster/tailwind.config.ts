@@ -48,6 +48,7 @@ const tailwindConfig: Config = {
           subtle: 'hsl(var(--danger-subtle))',
           border: 'hsl(var(--danger-border))',
         },
+        run: 'hsl(var(--run))',
         muted: {
           DEFAULT: 'hsl(var(--muted))',
           foreground: 'hsl(var(--muted-foreground))',

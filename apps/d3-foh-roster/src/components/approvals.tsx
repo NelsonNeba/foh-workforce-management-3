@@ -52,7 +52,7 @@ function ApproveLeaveButton({ leaveId, pending, onApprove }: { leaveId: string; 
       <AlertDialogTrigger asChild>
         <VisualElement as={Button} visualId="components-approvals-tsx-Button-52-8"
           size="sm"
-          className="h-11 sm:h-9 rounded-full px-3 text-xs font-normal"
+          className="h-11 sm:h-9 rounded-full px-3 text-[0.857em] font-normal"
           disabled={pending}
           title={pending ? 'Saving decision…' : 'Approve this leave request'}
         >
@@ -72,7 +72,7 @@ function ApproveLeaveButton({ leaveId, pending, onApprove }: { leaveId: string; 
                     .join(' · ')}.`}
           </AlertDialogDescription>
           {overlaps.length > 0 && (
-            <VisualElement as="p" visualId="components-approvals-tsx-p-74-12" className="text-xs text-warning">
+            <VisualElement as="p" visualId="components-approvals-tsx-p-74-12" className="text-[0.857em] text-warning">
               Also off in this group:{' '}
               {overlaps
                 .map(o => `${o.name} (${shortDate(o.from)} – ${shortDate(o.to)}, ${o.status.toLowerCase()})`)
@@ -80,7 +80,7 @@ function ApproveLeaveButton({ leaveId, pending, onApprove }: { leaveId: string; 
             </VisualElement>
           )}
           {data && data.phDays > 0 && (
-            <VisualElement as="p" visualId="components-approvals-tsx-p-82-12" className="text-xs text-muted-foreground">
+            <VisualElement as="p" visualId="components-approvals-tsx-p-82-12" className="text-[0.857em] text-muted-foreground">
               {data.charged}d charged - {data.phDays} public holiday{data.phDays === 1 ? '' : 's'} fall inside these dates.
             </VisualElement>
           )}
@@ -160,7 +160,7 @@ export function UnifiedApprovals({
   if (totalCount === 0) {
     if (!showEmpty) return null;
     return (
-      <VisualElement as="div" visualId="components-approvals-tsx-div-162-6" className="mb-3.5 flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-2 text-xs text-muted-foreground">
+      <VisualElement as="div" visualId="components-approvals-tsx-div-162-6" className="mb-[var(--global-section-gap,16px)] flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-2 text-[0.857em] text-muted-foreground">
         <Inbox className="h-3.5 w-3.5" />
         <VisualElement as="span" visualId="components-approvals-tsx-span-164-8">No requests waiting</VisualElement>
       </VisualElement>
@@ -172,16 +172,16 @@ export function UnifiedApprovals({
   const showLeaves = kindFilter === 'all' || kindFilter === 'leave';
 
   return (
-    <VisualElement as="div" visualId="components-approvals-tsx-div-174-4" className="mb-3.5 rounded-lg border border-border bg-card p-3">
+    <VisualElement as="div" visualId="components-approvals-tsx-div-174-4" className="mb-[var(--global-section-gap,16px)] rounded-lg border border-border bg-card p-3">
       <VisualElement as="div" visualId="components-approvals-tsx-div-175-6" className="flex flex-wrap items-center justify-between gap-2">
         <VisualElement as="button" visualId="components-approvals-tsx-button-176-8"
           type="button"
           onClick={() => setExpanded(e => !e)}
-          className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-foreground"
+          className="flex items-center gap-1.5 text-[0.857em] font-semibold uppercase tracking-wider text-foreground"
         >
           <Inbox className="h-3.5 w-3.5 text-primary" />
           <VisualElement as="span" visualId="components-approvals-tsx-span-182-10">Requests awaiting approval ({totalCount})</VisualElement>
-          <VisualElement as="span" visualId="components-approvals-tsx-span-183-10" className="text-xs font-semibold text-primary">{expanded ? '▴' : '▾'}</VisualElement>
+          <VisualElement as="span" visualId="components-approvals-tsx-span-183-10" className="text-[0.857em] font-semibold text-primary">{expanded ? '▴' : '▾'}</VisualElement>
         </VisualElement>
 
         {expanded && (
@@ -200,7 +200,7 @@ export function UnifiedApprovals({
                 aria-pressed={kindFilter === k}
                 onClick={() => setKindFilter(k)}
                 className={cn(
-                  'rounded-full px-2.5 py-0.5 text-xs font-normal transition-colors active:opacity-70',
+                  'rounded-full px-2.5 py-0.5 text-[0.857em] font-normal transition-colors active:opacity-70',
                   kindFilter === k ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
                 )}
               >
@@ -219,14 +219,14 @@ export function UnifiedApprovals({
               return (
                 <VisualElement as="div" visualId="components-approvals-tsx-div-219-16" visualInstance={lr.id}
                   key={lr.id}
-                  className="flex flex-col justify-between gap-1.5 rounded-lg border border-border bg-background/60 p-2.5 text-xs"
+                  className="flex flex-col justify-between gap-1.5 rounded-lg border border-border bg-background/60 p-2.5 text-[0.857em]"
                 >
                   <VisualElement as="div" visualId="components-approvals-tsx-div-223-18">
                     <VisualElement as="div" visualId="components-approvals-tsx-div-224-20" className="flex items-center justify-between gap-2">
-                      <VisualElement as="span" visualId="components-approvals-tsx-span-225-22" className="inline-flex items-center gap-1 rounded-full bg-success-subtle px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-success">
+                      <VisualElement as="span" visualId="components-approvals-tsx-span-225-22" className="inline-flex items-center gap-1 rounded-full bg-success-subtle px-2 py-0.5 text-[0.857em] font-semibold uppercase tracking-wide text-success">
                         <Palmtree className="h-3 w-3" /> {lr.leaveType}
                       </VisualElement>
-                      <VisualElement as="span" visualId="components-approvals-tsx-span-228-22" className="text-xs text-muted-foreground">{st?.department ?? ''}</VisualElement>
+                      <VisualElement as="span" visualId="components-approvals-tsx-span-228-22" className="text-[0.857em] text-muted-foreground">{st?.department ?? ''}</VisualElement>
                     </VisualElement>
                     <VisualElement as="div" visualId="components-approvals-tsx-div-230-20" className="mt-1.5 font-semibold text-foreground">
                       {st?.name ?? 'Staff'} · {lr.totalDays}d ({shortDate(lr.fromDate)} → {shortDate(lr.toDate)})
@@ -237,7 +237,7 @@ export function UnifiedApprovals({
                     <VisualElement as={Button} visualId="components-approvals-tsx-Button-236-20"
                       size="sm"
                       variant="outline"
-                      className="h-11 sm:h-9 rounded-full border-destructive px-2.5 text-xs font-normal text-destructive hover:bg-destructive/5"
+                      className="h-11 sm:h-9 rounded-full border-destructive px-2.5 text-[0.857em] font-normal text-destructive hover:bg-destructive/5"
                       disabled={decideLeave.isPending}
                       title={decideLeave.isPending ? 'Saving decision…' : 'Decline this leave request'}
                       onClick={() => decideLeave.mutate({ leaveId: lr.id, decision: 'Declined' })}
@@ -258,19 +258,19 @@ export function UnifiedApprovals({
             swaps.map(sw => (
               <VisualElement as="div" visualId="components-approvals-tsx-div-258-14" visualInstance={sw.id}
                 key={sw.id}
-                className="flex flex-col justify-between gap-1.5 rounded-lg border border-border bg-background/60 p-2.5 text-xs"
+                className="flex flex-col justify-between gap-1.5 rounded-lg border border-border bg-background/60 p-2.5 text-[0.857em]"
               >
                 <VisualElement as="div" visualId="components-approvals-tsx-div-262-16">
                   <VisualElement as="div" visualId="components-approvals-tsx-div-263-18" className="flex items-center justify-between gap-2">
-                    <VisualElement as="span" visualId="components-approvals-tsx-span-264-20" className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-primary">
+                    <VisualElement as="span" visualId="components-approvals-tsx-span-264-20" className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-[0.857em] font-semibold uppercase tracking-wide text-primary">
                       <ArrowLeftRight className="h-3 w-3" /> {sw.type}
                     </VisualElement>
-                    <VisualElement as="span" visualId="components-approvals-tsx-span-267-20" className="text-xs text-muted-foreground">{sw.requesterDept}</VisualElement>
+                    <VisualElement as="span" visualId="components-approvals-tsx-span-267-20" className="text-[0.857em] text-muted-foreground">{sw.requesterDept}</VisualElement>
                   </VisualElement>
                   <VisualElement as="div" visualId="components-approvals-tsx-div-269-18" className="mt-1.5 font-semibold text-foreground">{sw.summary}</VisualElement>
                   {sw.note && <VisualElement as="div" visualId="components-approvals-tsx-div-270-30" className="mt-0.5 italic text-muted-foreground">"{sw.note}"</VisualElement>}
                   {sw.issues.length > 0 && (
-                    <VisualElement as="div" visualId="components-approvals-tsx-div-272-20" className="mt-1 rounded-lg bg-danger-subtle px-2 py-0.5 text-xs font-semibold text-destructive">
+                    <VisualElement as="div" visualId="components-approvals-tsx-div-272-20" className="mt-1 rounded-lg bg-danger-subtle px-2 py-0.5 text-[0.857em] font-semibold text-destructive">
                       Rule warning: {sw.issues.join(' · ')}
                     </VisualElement>
                   )}
@@ -279,7 +279,7 @@ export function UnifiedApprovals({
                   <VisualElement as={Button} visualId="components-approvals-tsx-Button-278-18"
                     size="sm"
                     variant="outline"
-                    className="h-11 sm:h-9 rounded-full border-destructive px-2.5 text-xs font-normal text-destructive hover:bg-destructive/5"
+                    className="h-11 sm:h-9 rounded-full border-destructive px-2.5 text-[0.857em] font-normal text-destructive hover:bg-destructive/5"
                     disabled={decideSwap.isPending}
                     title={decideSwap.isPending ? 'Saving decision…' : 'Decline this swap'}
                     onClick={() => decideSwap.mutate({ swapId: sw.id, decision: 'Declined' })}
@@ -288,7 +288,7 @@ export function UnifiedApprovals({
                   </VisualElement>
                   <VisualElement as={Button} visualId="components-approvals-tsx-Button-288-18"
                     size="sm"
-                    className="h-11 sm:h-9 rounded-full px-3 text-xs font-normal"
+                    className="h-11 sm:h-9 rounded-full px-3 text-[0.857em] font-normal"
                     disabled={decideSwap.isPending}
                     title={decideSwap.isPending ? 'Saving decision…' : 'Approve this swap'}
                     onClick={() => decideSwap.mutate({ swapId: sw.id, decision: 'Approved' })}
@@ -303,20 +303,20 @@ export function UnifiedApprovals({
             dayOffs.map(({ staff: s, date: d, priorCode, cleanNote }) => (
               <VisualElement as="div" visualId="components-approvals-tsx-div-303-14" visualInstance={`${s.id}|${d}`}
                 key={`${s.id}|${d}`}
-                className="flex flex-col justify-between gap-1.5 rounded-lg border border-border bg-background/60 p-2.5 text-xs"
+                className="flex flex-col justify-between gap-1.5 rounded-lg border border-border bg-background/60 p-2.5 text-[0.857em]"
               >
                 <VisualElement as="div" visualId="components-approvals-tsx-div-307-16">
                   <VisualElement as="div" visualId="components-approvals-tsx-div-308-18" className="flex items-center justify-between gap-2">
-                    <VisualElement as="span" visualId="components-approvals-tsx-span-309-20" className="inline-flex items-center gap-1 rounded-full bg-warning-subtle px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-warning">
+                    <VisualElement as="span" visualId="components-approvals-tsx-span-309-20" className="inline-flex items-center gap-1 rounded-full bg-warning-subtle px-2 py-0.5 text-[0.857em] font-semibold uppercase tracking-wide text-warning">
                       <CalendarOff className="h-3 w-3" /> Day Off
                     </VisualElement>
-                    <VisualElement as="span" visualId="components-approvals-tsx-span-312-20" className="text-xs text-muted-foreground">{s.department}</VisualElement>
+                    <VisualElement as="span" visualId="components-approvals-tsx-span-312-20" className="text-[0.857em] text-muted-foreground">{s.department}</VisualElement>
                   </VisualElement>
                   <VisualElement as="div" visualId="components-approvals-tsx-div-314-18" className="mt-1.5 flex items-center gap-2">
                     <VisualElement as="span" visualId="components-approvals-tsx-span-315-20" className="font-semibold text-foreground">{s.name}</VisualElement>
                     <VisualElement as="span" visualId="components-approvals-tsx-span-316-20" className="text-muted-foreground">· {shortDate(d)}</VisualElement>
                     {priorCode && (
-                      <VisualElement as="span" visualId="components-approvals-tsx-span-318-22" className="rounded-full bg-muted px-2 py-0.5 font-mono text-xs">was {priorCode}</VisualElement>
+                      <VisualElement as="span" visualId="components-approvals-tsx-span-318-22" className="rounded-full bg-muted px-2 py-0.5 font-mono text-[0.857em]">was {priorCode}</VisualElement>
                     )}
                   </VisualElement>
                   {cleanNote && <VisualElement as="div" visualId="components-approvals-tsx-div-321-32" className="mt-0.5 truncate italic text-muted-foreground">{cleanNote}</VisualElement>}
@@ -325,7 +325,7 @@ export function UnifiedApprovals({
                   <VisualElement as={Button} visualId="components-approvals-tsx-Button-324-18"
                     size="sm"
                     variant="outline"
-                    className="h-11 sm:h-9 rounded-full border-destructive px-2.5 text-xs font-normal text-destructive hover:bg-destructive/5"
+                    className="h-11 sm:h-9 rounded-full border-destructive px-2.5 text-[0.857em] font-normal text-destructive hover:bg-destructive/5"
                     onClick={() => onDecideOff(s.id, d, priorCode)}
                     title={priorCode ? `Decline (restore ${priorCode})` : 'Decline (clear)'}
                   >
@@ -333,7 +333,7 @@ export function UnifiedApprovals({
                   </VisualElement>
                   <VisualElement as={Button} visualId="components-approvals-tsx-Button-333-18"
                     size="sm"
-                    className="h-11 sm:h-9 rounded-full px-3 text-xs font-normal"
+                    className="h-11 sm:h-9 rounded-full px-3 text-[0.857em] font-normal"
                     onClick={() => onDecideOff(s.id, d, 'Off')}
                     title="Approve (set Off)"
                   >

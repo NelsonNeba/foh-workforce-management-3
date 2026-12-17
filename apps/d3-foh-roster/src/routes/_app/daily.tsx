@@ -3,8 +3,11 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useMemo, useState } from 'react';
 import { format } from 'date-fns';
 import { z } from 'zod';
+import { CalendarDays } from 'lucide-react';
+import { toast } from 'sonner';
 import { Button } from '@project/components/ui/button';
-import { DatePicker } from '@project/components/ui/date-picker';
+import { Calendar } from '@project/components/ui/calendar';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@project/components/ui/sheet';
 import { Popover, PopoverContent, PopoverTrigger } from '@project/components/ui/popover';
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
@@ -27,6 +30,7 @@ import {
 } from '../../lib/rota';
 import { saveEntries } from '../../lib/roster.functions';
 import { UnifiedApprovals } from '../../components/approvals';
+import { ShiftChoices } from '../../components/shift-choices';
 import { StationBoard } from '../../components/station-board';
 import { PettyCashPanel } from '../../components/petty-cash-panel';
 import { meQuery } from '../../lib/queries';
@@ -129,6 +133,7 @@ function DailyPage() {
   );
 
   const [tab, setTab] = useState<'board' | 'stations' | 'cash'>('board');
+  const [dateOpen, setDateOpen] = useState(false);
   // Money is managers' business: the tab only exists for them, and every petty cash function checks again
   // server-side, because a hidden tab is not a permission.
   const { data: me } = useQuery(meQuery);
@@ -152,35 +157,58 @@ function DailyPage() {
   const holidayName = rota.holidayName(date);
 
   return (
-    <VisualElement as="div" visualId="routes--app-daily-tsx-div-154-4" className="day-board mx-auto max-w-2xl">
+    <VisualElement as="div" visualId="routes--app-daily-tsx-div-154-4" className="day-board mx-auto">
       <VisualScope visualId="routes--app-daily-tsx-PageHeader-155-6"><PageHeader
         title="Day Board"
         subtitle={`${shortDate(date)} · ${day.onDuty} of ${day.target} on duty · ${Math.round(totalHours)}h`}
         nav={<VisualScope visualId="routes--app-daily-tsx-DayNav-158-13"><DayNav date={date} onChange={d => setSearch({ date: d })} /></VisualScope>}
         actions={
-          <>
-            <VisualElement as="div" visualId="routes--app-daily-tsx-div-161-12" className="w-[10.5rem]">
-              <DatePicker
-                value={new Date(`${date}T12:00:00`)}
-                onChange={d => d && setSearch({ date: format(d, 'yyyy-MM-dd') })}
-                placeholder="Jump to date"
-                className="h-9 rounded-full bg-card text-[0.857em]"
-              />
-            </VisualElement>
-            {!isToday && (
+          <Sheet open={dateOpen} onOpenChange={setDateOpen}>
+            <SheetTrigger asChild>
               <VisualElement as={Button} visualId="routes--app-daily-tsx-Button-170-14"
-                variant="ghost"
-                className="h-9 rounded-full px-3 text-[0.857em] text-primary hover:bg-primary/5 hover:text-primary"
-                onClick={() => setSearch({ date: todayIso() })}
+                variant="outline"
+                aria-label="Jump to a date"
+                title="Jump to a date"
+                className={cn(
+                  'h-11 w-11 rounded-full px-0 transition-colors sm:h-9 sm:w-9',
+                  isToday ? 'border-primary bg-primary text-primary-foreground' : 'border-border text-muted-foreground',
+                )}
               >
-                Today
+                <CalendarDays className="h-4 w-4" />
               </VisualElement>
-            )}
-          </>
+            </SheetTrigger>
+            <SheetContent side="bottom" className="rounded-t-2xl pb-safe">
+              <SheetHeader className="text-left">
+                <SheetTitle className="text-sm font-semibold">Jump to a date</SheetTitle>
+              </SheetHeader>
+              <div className="flex justify-center">
+                <Calendar
+                  mode="single"
+                  selected={new Date(`${date}T12:00:00`)}
+                  defaultMonth={new Date(`${date}T12:00:00`)}
+                  onSelect={d => {
+                    if (!d) return;
+                    setSearch({ date: format(d, 'yyyy-MM-dd') });
+                    setDateOpen(false);
+                  }}
+                />
+              </div>
+              <Button
+                variant="ghost"
+                className="h-11 w-full rounded-full text-xs font-normal text-primary"
+                onClick={() => {
+                  setSearch({ date: todayIso() });
+                  setDateOpen(false);
+                }}
+              >
+                Jump to today
+              </Button>
+            </SheetContent>
+          </Sheet>
         }
       /></VisualScope>
 
-      <VisualElement as="div" visualId="routes--app-daily-tsx-div-182-6" className="mb-3 max-w-full">
+      <VisualElement as="div" visualId="routes--app-daily-tsx-div-182-6" className="mb-[var(--global-section-gap,16px)] max-w-full">
         <VisualScope visualId="routes--app-daily-tsx-Segmented-183-8"><Segmented<'board' | 'stations' | 'cash'>
           options={[
             { value: 'board', label: 'Board' },
@@ -260,13 +288,22 @@ function DailyPage() {
           </VisualElement>
         ))}
         {byDept.length === 0 && (
-          <VisualElement as="p" visualId="routes--app-daily-tsx-p-262-10" className="rounded-lg border border-border bg-card py-8 text-center text-[0.857em] text-muted-foreground">
-            Nobody matches these filters on {shortDate(date)}.
+          <VisualElement as="div" visualId="routes--app-daily-tsx-p-262-10" className="rounded-lg border border-border bg-card py-8 text-center text-[0.857em] text-muted-foreground">
+            <p>Nobody matches these filters on {shortDate(date)}.</p>
+            {(group !== 'All' || section) && (
+              <Button
+                variant="ghost"
+                className="mt-2 h-11 rounded-full px-3 text-[0.857em] text-primary sm:h-9"
+                onClick={() => setSearch({ group: undefined, section: undefined })}
+              >
+                Reset filters
+              </Button>
+            )}
           </VisualElement>
         )}
       </VisualElement>
 
-      <VisualElement as="p" visualId="routes--app-daily-tsx-p-268-6" className="mt-[var(--global-section-gap,16px)] flex flex-wrap gap-x-3 gap-y-1 text-[0.786em] leading-relaxed text-muted-foreground" data-foh-element="legend" style={{ order: blockOrder.indexOf('legend') }}>
+      <VisualElement as="p" visualId="routes--app-daily-tsx-p-268-6" className="mt-[var(--global-section-gap,16px)] flex flex-wrap gap-x-3 gap-y-1 text-[0.857em] leading-relaxed text-muted-foreground" data-foh-element="legend" style={{ order: blockOrder.indexOf('legend') }}>
         <VisualElement as="span" visualId="routes--app-daily-tsx-span-269-8">
           <VisualElement as="strong" visualId="routes--app-daily-tsx-strong-270-10" className="text-danger">!</VisualElement> rest under {rota.settings.minRestHours}h
         </VisualElement>
@@ -274,7 +311,7 @@ function DailyPage() {
           <VisualElement as="strong" visualId="routes--app-daily-tsx-strong-273-10" className="text-danger">▲</VisualElement> over the weekly cap
         </VisualElement>
         <VisualElement as="span" visualId="routes--app-daily-tsx-span-275-8">
-          <VisualElement as="strong" visualId="routes--app-daily-tsx-strong-276-10" className="text-violet-700 dark:text-violet-400">→</VisualElement> {rota.settings.maxConsecutiveDays + 1}th day in a row
+          <VisualElement as="strong" visualId="routes--app-daily-tsx-strong-276-10" className="text-run">→</VisualElement> {rota.settings.maxConsecutiveDays + 1}th day in a row
         </VisualElement>
       </VisualElement>
       </VisualElement>
@@ -298,23 +335,36 @@ function Coverage({
   onNow: number | null;
 }) {
   const max = Math.max(1, ...hourly);
+  const first = HOURS[0];
+  const last = HOURS[HOURS.length - 1];
+  const holeSet = new Set(holes);
+  const peak = hourly.indexOf(max);
+  const hh = (h: number) => `${String(h).padStart(2, '0')}:00`;
+  const summary = [
+    `Hourly cover ${hh(first)} to ${hh(last)}`,
+    `peak ${max} on at ${hh(HOURS[peak])}`,
+    holes.length > 0 ? `nobody on at ${holes.map(hh).join(', ')}` : 'no gaps',
+    onNow !== null ? `${onNow} on now` : '',
+  ].filter(Boolean).join('; ');
+  // Labels sit on the hours they name: every fourth bar, plus the last one.
+  const axis = HOURS.filter((_, i) => i % 4 === 0);
   return (
     <VisualElement as="div" visualId="routes--app-daily-tsx-div-301-4" className="mb-[var(--global-section-gap,16px)] rounded-lg border border-border bg-card px-3 py-2.5">
       <VisualElement as="div" visualId="routes--app-daily-tsx-div-302-6" className="mb-1.5 flex items-baseline justify-between">
-        <VisualElement as="span" visualId="routes--app-daily-tsx-span-303-8" className="text-[0.786em] font-semibold uppercase tracking-widest text-muted-foreground">Coverage</VisualElement>
-        <VisualElement as="span" visualId="routes--app-daily-tsx-span-304-8" className="text-[0.786em] text-muted-foreground">{onNow !== null ? `${onNow} on now · ` : ''}05:00 – 23:00</VisualElement>
+        <VisualElement as="span" visualId="routes--app-daily-tsx-span-303-8" className="text-[0.857em] font-semibold uppercase tracking-widest text-muted-foreground">Coverage</VisualElement>
+        <VisualElement as="span" visualId="routes--app-daily-tsx-span-304-8" className="text-[0.857em] text-muted-foreground">{onNow !== null ? `${onNow} on now · ` : ''}{hh(first)} - {hh(last)}</VisualElement>
       </VisualElement>
-      <VisualElement as="div" visualId="routes--app-daily-tsx-div-306-6" className="flex h-10 items-end gap-[2px]">
+      <VisualElement as="div" visualId="routes--app-daily-tsx-div-306-6" role="img" aria-label={summary} className="flex h-10 items-end gap-[2px]">
         {hourly.map((n, i) => {
           const h = HOURS[i];
           const isNow = nowHour === h;
           return (
             <VisualElement as="div" visualId="routes--app-daily-tsx-div-311-12" visualInstance={h}
               key={h}
-              title={`${String(h).padStart(2, '0')}:00 - ${n} on`}
+              title={`${hh(h)} - ${n} on`}
               className={cn(
                 'flex-1 rounded-t-[2px]',
-                n === 0 ? 'bg-destructive/35' : 'bg-primary/55',
+                n === 0 ? (holeSet.has(h) ? 'bg-destructive/45' : 'bg-muted') : 'bg-primary/55',
                 isNow && 'bg-primary',
               )}
               style={{ height: `${Math.max(6, (n / max) * 100)}%` }}
@@ -322,14 +372,15 @@ function Coverage({
           );
         })}
       </VisualElement>
-      <VisualElement as="div" visualId="routes--app-daily-tsx-div-324-6" className="mt-1 flex justify-between text-[0.714em] tabular-nums text-muted-foreground">
-        {[5, 9, 13, 17, 21, 23].map(h => (
-          <VisualElement as="span" visualId="routes--app-daily-tsx-span-326-10" visualInstance={h} key={h}>{String(h).padStart(2, '0')}</VisualElement>
+      <VisualElement as="div" visualId="routes--app-daily-tsx-div-324-6" className="mt-1 grid text-[0.714em] tabular-nums text-muted-foreground" style={{ gridTemplateColumns: `repeat(${hourly.length}, minmax(0, 1fr))` }}>
+        {axis.map(h => (
+          <VisualElement as="span" visualId="routes--app-daily-tsx-span-326-10" visualInstance={h} key={h} style={{ gridColumnStart: h - first + 1 }}>{String(h).padStart(2, '0')}</VisualElement>
         ))}
+        <VisualElement as="span" visualId="routes--app-daily-tsx-span-326-10" visualInstance={last} style={{ gridColumnStart: hourly.length, justifySelf: 'end' }}>{String(last).padStart(2, '0')}</VisualElement>
       </VisualElement>
       {holes.length > 0 && (
-        <VisualElement as="p" role="alert" visualId="routes--app-daily-tsx-p-330-8" className="mt-1.5 text-[0.786em] text-destructive">
-          Nobody on at {holes.map(h => `${String(h).padStart(2, '0')}:00`).join(', ')} - the day has a gap.
+        <VisualElement as="p" role="alert" visualId="routes--app-daily-tsx-p-330-8" className="mt-1.5 text-[0.857em] text-destructive">
+          Nobody on at {holes.map(hh).join(', ')} - the day has a gap.
         </VisualElement>
       )}
     </VisualElement>
@@ -350,14 +401,24 @@ function DayRow({
   const [open, setOpen] = useState(false);
   const [ruleConfirm, setRuleConfirm] = useState<{ code: string; issues: string[] } | null>(null);
   const save = useRosterMutation(
-    (code: string) => saveEntries({ data: { entries: [{ staffId: staff.id, date, code }] } }),
-    'Shift updated',
+    (v: { code: string; prev?: string; undo?: boolean }) =>
+      saveEntries({ data: { entries: [{ staffId: staff.id, date, code: v.code }] } }),
+    undefined,
+    (_result, v) => {
+      if (v.undo) {
+        toast.success('Shift restored');
+        return;
+      }
+      toast.success('Shift updated', {
+        action: { label: 'Undo', onClick: () => save.mutate({ code: v.prev ?? '', prev: v.code, undo: true }) },
+      });
+    },
   );
   const chooseShift = (nextCode: string) => {
     const issues = rota.previewIssues(staff, date, nextCode);
     setOpen(false);
     if (issues.length) setRuleConfirm({ code: nextCode, issues });
-    else save.mutate(nextCode);
+    else save.mutate({ code: nextCode, prev: code });
   };
   const code = rota.get(staff.id, date);
   const c = rota.codes.get(code);
@@ -372,13 +433,13 @@ function DayRow({
       title: `Only ${Math.round(f.rest ?? 0)}h of rest since the last shift`,
     },
     f.overCap && { glyph: '▲', tone: 'text-danger', title: 'Over the weekly cap' },
-    f.longRun && { glyph: '→', tone: 'text-violet-700 dark:text-violet-400', title: `${f.run} days in a row` },
+    f.longRun && { glyph: '→', tone: 'text-run', title: `${f.run} days in a row` },
   ].filter(Boolean) as { glyph: string; tone: string; title: string }[];
 
   // One line that answers "when are they in?" - the thing the old board left out entirely.
   const detail = working
     ? t
-      ? `${hhmm(t.start)} – ${hhmm(t.end)} · ${rota.paid(code)}h${c?.breakMinutes ? ` · ${c.breakMinutes}m break` : ''}`
+      ? `${hhmm(t.start)} - ${hhmm(t.end)} · ${rota.paid(code)}h${c?.breakMinutes ? ` · ${c.breakMinutes}m break` : ''}`
       : `${rota.paid(code)}h`
     : away
       ? (AWAY_LABEL[away] ?? away)
@@ -405,13 +466,13 @@ function DayRow({
           <VisualElement as="div" visualId="routes--app-daily-tsx-div-404-10"
             className={cn(
               'text-[0.857em] leading-[1.33] tracking-[-0.014em]',
-              working ? 'text-muted-foreground' : away ? 'text-destructive/80' : 'text-muted-foreground',
+              working ? 'text-muted-foreground' : away ? 'text-destructive' : 'text-muted-foreground',
               f.missing && !code && 'text-warning',
             )}
           >
             {detail}
           </VisualElement>
-          {note && <VisualElement as="div" visualId="routes--app-daily-tsx-div-413-19" className="mt-0.5 truncate text-[0.786em] italic text-muted-foreground">{note}</VisualElement>}
+          {note && <VisualElement as="div" visualId="routes--app-daily-tsx-div-413-19" className="mt-0.5 truncate text-[0.857em] italic text-muted-foreground">{note}</VisualElement>}
         </VisualElement>
 
         <Popover open={open} onOpenChange={setOpen}>
@@ -420,37 +481,14 @@ function DayRow({
               type="button"
               aria-label={`${staff.name} on ${shortDate(date)}: ${code || 'unassigned'}. Change shift`}
               disabled={save.isPending}
-              className="day-chip flex shrink-0 items-center justify-center rounded-md px-2.5 font-mono text-[0.786em] font-semibold text-neutral-900"
+              className="day-chip flex shrink-0 items-center justify-center rounded-md px-2.5 font-mono text-[0.857em] font-semibold text-neutral-900"
               style={{ backgroundColor: code ? (c?.colorHex ?? 'hsl(var(--unassigned))') : undefined }}
             >
               {code || (away ? '—' : 'Set')}
             </VisualElement>
           </PopoverTrigger>
-          <PopoverContent className="w-60 rounded-lg border-border p-2" align="end">
-            <VisualElement as="div" visualId="routes--app-daily-tsx-div-429-12" className="mb-1.5 px-1 text-[0.857em] text-muted-foreground">Tap a shift to assign it.</VisualElement>
-            <VisualElement as="div" visualId="routes--app-daily-tsx-div-430-12" className="grid grid-cols-2 gap-1">
-              {rota.data.codes.map(sc => (
-                <VisualElement as="button" visualId="routes--app-daily-tsx-button-432-16" visualInstance={sc.id}
-                  key={sc.id}
-                  onClick={() => chooseShift(sc.code)}
-                  disabled={save.isPending}
-                  className={cn(
-                    'rounded-lg px-2 py-1.5 text-left font-mono text-[0.857em] text-neutral-900 active:opacity-70',
-                    sc.code === code && 'ring-2 ring-primary',
-                  )}
-                  style={{ backgroundColor: sc.colorHex }}
-                >
-                  {sc.code}
-                </VisualElement>
-              ))}
-              <VisualElement as="button" visualId="routes--app-daily-tsx-button-445-14"
-                onClick={() => chooseShift('')}
-                disabled={save.isPending}
-                className="rounded-lg border border-border px-2 py-1.5 text-left text-[0.857em] active:opacity-70"
-              >
-                Clear
-              </VisualElement>
-            </VisualElement>
+          <PopoverContent className="w-[min(17rem,calc(100vw-1rem))] rounded-lg border-border p-2" align="end" sideOffset={4} collisionPadding={8}>
+            <ShiftChoices rota={rota} staff={staff} date={date} onSet={next => chooseShift(next)} />
           </PopoverContent>
         </Popover>
       </VisualElement>
@@ -466,11 +504,11 @@ function DayRow({
             </VisualElement>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel className="h-10 rounded-full">Go back</AlertDialogCancel>
+            <AlertDialogCancel className="h-11 rounded-full sm:h-9">Go back</AlertDialogCancel>
             <AlertDialogAction
-              className="h-10 rounded-full"
+              className="h-11 rounded-full sm:h-9"
               onClick={() => {
-                if (ruleConfirm) save.mutate(ruleConfirm.code);
+                if (ruleConfirm) save.mutate({ code: ruleConfirm.code, prev: code });
                 setRuleConfirm(null);
               }}
             >

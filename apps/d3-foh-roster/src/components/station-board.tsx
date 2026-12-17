@@ -92,10 +92,10 @@ export function StationBoard({ rota, date }: { rota: Rota; date: string }) {
     });
   };
   return (
-    <VisualElement as="div" visualId="components-station-board-tsx-div-94-4" className="rounded-xl border border-border bg-card">
+    <VisualElement as="div" visualId="components-station-board-tsx-div-94-4" className="rounded-lg border border-border bg-card">
       <VisualElement as="div" visualId="components-station-board-tsx-div-95-6" className="flex items-center justify-between gap-2 border-b border-border px-3 py-2">
-        <VisualElement as="span" visualId="components-station-board-tsx-span-96-8" className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">Stations</VisualElement>
-        <VisualElement as={Button} visualId="components-station-board-tsx-Button-97-8" variant="outline" size="sm" className="h-7 px-2 text-[11px]" onClick={() => { setText(''); setPlan(null); setPasteOpen(true); }}>
+        <VisualElement as="span" visualId="components-station-board-tsx-span-96-8" className="text-[0.857em] font-semibold uppercase tracking-widest text-muted-foreground">Stations</VisualElement>
+        <VisualElement as={Button} visualId="components-station-board-tsx-Button-97-8" variant="outline" size="sm" className="h-11 sm:h-9 px-2 text-[0.857em]" onClick={() => { setText(''); setPlan(null); setPasteOpen(true); }}>
           Paste sections
         </VisualElement>
       </VisualElement>
@@ -105,11 +105,11 @@ export function StationBoard({ rota, date }: { rota: Rota; date: string }) {
           const free = onDuty.filter(s => !held.some(h => h.staffId === s.id));
           return (
             <VisualElement as="li" visualId="components-station-board-tsx-li-106-12" visualInstance={station} key={station} className="flex items-center gap-2 px-3 py-1.5">
-              <VisualElement as="span" visualId="components-station-board-tsx-span-107-14" className="w-24 shrink-0 truncate text-[11px] font-semibold">{station}</VisualElement>
+              <VisualElement as="span" visualId="components-station-board-tsx-span-107-14" className="w-24 shrink-0 truncate text-[0.857em] font-semibold">{station}</VisualElement>
               <VisualElement as="span" visualId="components-station-board-tsx-span-108-14" className="flex min-w-0 flex-1 flex-wrap items-center gap-1">
-                {held.length === 0 && <VisualElement as="span" visualId="components-station-board-tsx-span-109-38" className="text-[11px] text-muted-foreground">nobody</VisualElement>}
+                {held.length === 0 && <VisualElement as="span" visualId="components-station-board-tsx-span-109-38" className="text-[0.857em] text-muted-foreground">nobody</VisualElement>}
                 {held.map(h => (
-                  <VisualElement as="span" visualId="components-station-board-tsx-span-111-18" visualInstance={h.staffId} key={h.staffId} className="inline-flex items-center gap-1 rounded-md border border-border bg-muted px-1.5 py-0.5 text-[11px]">
+                  <VisualElement as="span" visualId="components-station-board-tsx-span-111-18" visualInstance={h.staffId} key={h.staffId} className="inline-flex items-center gap-1 rounded-md border border-border bg-muted px-1.5 py-0.5 text-[0.857em]">
                     {nameOf(h.staffId)}
                     <VisualElement as="button" visualId="components-station-board-tsx-button-113-20" type="button" onClick={() => save.mutate(withoutHolder(rows, station, h.staffId))} aria-label={'Remove ' + nameOf(h.staffId) + ' from ' + station} className="text-muted-foreground hover:text-foreground">x</VisualElement>
                   </VisualElement>
@@ -118,11 +118,11 @@ export function StationBoard({ rota, date }: { rota: Rota; date: string }) {
               {free.length > 0 && (
                 <Popover>
                   <PopoverTrigger asChild>
-                    <VisualElement as="button" visualId="components-station-board-tsx-button-120-20" type="button" aria-label={'Add someone to ' + station} className="shrink-0 rounded-md border border-dashed border-border px-1.5 py-0.5 text-[11px] text-muted-foreground hover:bg-muted active:bg-muted">+</VisualElement>
+                    <VisualElement as="button" visualId="components-station-board-tsx-button-120-20" type="button" aria-label={'Add someone to ' + station} className="shrink-0 rounded-md border border-dashed border-border px-1.5 py-0.5 text-[0.857em] text-muted-foreground hover:bg-muted active:bg-muted">+</VisualElement>
                   </PopoverTrigger>
                   <PopoverContent className="max-h-64 w-48 overflow-auto p-1" align="end">
                     {free.map(s => (
-                      <VisualElement as="button" visualId="components-station-board-tsx-button-124-22" visualInstance={s.id} key={s.id} type="button" onClick={() => save.mutate(withHolder(rows, station, s.id))} className="flex w-full items-center gap-1 rounded px-1.5 py-1 text-left text-[11px] hover:bg-muted active:bg-muted">
+                      <VisualElement as="button" visualId="components-station-board-tsx-button-124-22" visualInstance={s.id} key={s.id} type="button" onClick={() => save.mutate(withHolder(rows, station, s.id))} className="flex w-full items-center gap-1 rounded px-1.5 py-1 text-left text-[0.857em] hover:bg-muted active:bg-muted">
                         {s.name}
                       </VisualElement>
                     ))}
@@ -135,19 +135,19 @@ export function StationBoard({ rota, date }: { rota: Rota; date: string }) {
       </VisualElement>
       <VisualElement as="div" visualId="components-station-board-tsx-div-135-6" className="border-t border-border p-2">
         <VisualElement as="div" visualId="components-station-board-tsx-div-136-8" className="mb-1 flex flex-wrap items-center justify-between gap-2">
-          <VisualElement as="span" visualId="components-station-board-tsx-span-137-10" className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">Message</VisualElement>
+          <VisualElement as="span" visualId="components-station-board-tsx-span-137-10" className="text-[0.857em] font-semibold uppercase tracking-widest text-muted-foreground">Message</VisualElement>
           <VisualElement as="div" visualId="components-station-board-tsx-div-138-10" className="flex items-center gap-1">
-            <VisualElement as={Button} visualId="components-station-board-tsx-Button-139-12" variant="ghost" size="sm" className="h-7 px-2 text-[11px]" onClick={() => setDraft(null)}>
+            <VisualElement as={Button} visualId="components-station-board-tsx-Button-139-12" variant="ghost" size="sm" className="h-11 sm:h-9 px-2 text-[0.857em]" onClick={() => setDraft(null)}>
               Regenerate
             </VisualElement>
-            <VisualElement as={Button} visualId="components-station-board-tsx-Button-142-12" variant="outline" size="sm" className="h-7 px-2 text-[11px]" onClick={copyMessage}>
+            <VisualElement as={Button} visualId="components-station-board-tsx-Button-142-12" variant="outline" size="sm" className="h-11 sm:h-9 px-2 text-[0.857em]" onClick={copyMessage}>
               Copy
             </VisualElement>
-            <VisualElement as={Button} visualId="components-station-board-tsx-Button-145-12" variant="outline" size="sm" className="h-7 px-2 text-[11px]" onClick={downloadMessage}>
+            <VisualElement as={Button} visualId="components-station-board-tsx-Button-145-12" variant="outline" size="sm" className="h-11 sm:h-9 px-2 text-[0.857em]" onClick={downloadMessage}>
               Download
             </VisualElement>
             {canShare && (
-              <VisualElement as={Button} visualId="components-station-board-tsx-Button-149-14" variant="outline" size="sm" className="h-7 px-2 text-[11px]" onClick={shareMessage}>
+              <VisualElement as={Button} visualId="components-station-board-tsx-Button-149-14" variant="outline" size="sm" className="h-11 sm:h-9 px-2 text-[0.857em]" onClick={shareMessage}>
                 Share
               </VisualElement>
             )}
@@ -158,7 +158,7 @@ export function StationBoard({ rota, date }: { rota: Rota; date: string }) {
           onChange={e => setDraft(e.target.value)}
           rows={7}
           aria-label="Sections message"
-          className="w-full resize-y rounded-md border border-border bg-background p-2 font-mono text-[11px]"
+          className="w-full resize-y rounded-md border border-border bg-background p-2 font-mono text-[0.857em]"
         />
       </VisualElement>
       <Dialog open={pasteOpen} onOpenChange={setPasteOpen}>
@@ -169,7 +169,7 @@ export function StationBoard({ rota, date }: { rota: Rota; date: string }) {
             onChange={e => setText(e.target.value)}
             rows={8}
             placeholder="SECTIONS TODAY"
-            className="mt-2 w-full resize-y rounded-md border border-border bg-background p-2 font-mono text-[11px]"
+            className="mt-2 w-full resize-y rounded-md border border-border bg-background p-2 font-mono text-[0.857em]"
           />
           <VisualElement as="div" visualId="components-station-board-tsx-div-173-10" className="mt-2 flex items-center justify-between gap-2">
             <VisualElement as={Button} visualId="components-station-board-tsx-Button-174-12" variant="outline" size="sm" onClick={readPaste} disabled={!text.trim()}>
@@ -180,7 +180,7 @@ export function StationBoard({ rota, date }: { rota: Rota; date: string }) {
             </VisualElement>
           </VisualElement>
           {plan && (
-            <VisualElement as="div" visualId="components-station-board-tsx-div-182-12" className="mt-2 space-y-1 text-[11px]">
+            <VisualElement as="div" visualId="components-station-board-tsx-div-182-12" className="mt-2 space-y-1 text-[0.857em]">
               {plan.lines.map(line => (
                 <VisualElement as="div" visualId="components-station-board-tsx-div-184-16" visualInstance={line.station} key={line.station}>
                   <VisualElement as="span" visualId="components-station-board-tsx-span-185-18" className="font-semibold">{line.station}</VisualElement>{' '}

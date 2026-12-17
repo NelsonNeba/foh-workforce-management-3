@@ -166,6 +166,9 @@
     --danger: 343 80% 42%;
     --danger-subtle: 356 100% 97%;
     --danger-border: 353 96% 90%;
+
+    /* Long-run marker (the "Nth day in a row" glyph). Violet is a third status beside warning/danger. */
+    --run: 263 70% 50%;
     /* Literal colours that used to live in components. */
     --ink: 240 4.3% 11.8%;
     --ink-muted: 240 3.6% 15.7%;
@@ -181,6 +184,7 @@
     --danger: 351 95% 71%;
     --danger-subtle: 345 40% 16%;
     --danger-border: 345 45% 34%;
+    --run: 255 92% 76%;
   }
   button {
     @apply active:scale-95 transition-transform duration-150;
@@ -220,6 +224,12 @@
   .day-chip {
     height: var(--schedule-cell-height, 22px);
     min-width: var(--schedule-day-width, 56px);
+  }
+  /* The shared shift picker's chips: 44px on touch pointers, the Schedule's compact 30px otherwise. */
+  @media (pointer: coarse) and (max-width: 1023px) {
+    .shift-choice {
+      height: 44px;
+    }
   }
   @media (pointer: coarse) {
     .day-chip {
