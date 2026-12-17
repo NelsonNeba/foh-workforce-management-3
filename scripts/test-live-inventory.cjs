@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),esbuild=require('esbuild');
+const dir=path.join(process.cwd(),'node_modules/.cache/foh-builder');fs.mkdirSync(dir,{recursive:true});
+esbuild.buildSync({entryPoints:['apps/d3-foh-roster/src/lib/element-content-css.ts'],outfile:path.join(dir,'element-css.cjs'),bundle:true,platform:'node',format:'cjs'});
+const {elementContentCss}=require(path.join(dir,'element-css.cjs'));
+const css=elementContentCss('dom-a1b2',{width:320,height:180,paddingLeft:16,paddingRight:16,marginTop:8,marginBottom:8,gap:12,opacity:.8,borderColor:'#123456',borderWidth:2,lineHeight:1.5,letterSpacing:.5,display:'flex',direction:'row',justify:'space-between',itemsAlign:'center',x:10,y:20,rotation:45,fill:'#abcdef',visible:true,background:'#ffffff',color:'#111111',fontSize:16,fontWeight:'600'});
+assert.match(css,/\[data-v-id="dom-a1b2"\]/);
+for(const rule of ['width:320px!important','padding-left:16px!important','margin-top:8px!important','gap:12px!important','opacity:0.8!important','border-color:#123456!important','border-width:2px!important','line-height:1.5!important','letter-spacing:0.5px!important','display:flex!important','flex-direction:row!important','justify-content:space-between!important','align-items:center!important','transform:translate(10px,20px) rotate(45deg)!important','fill:#abcdef!important'])assert(css.includes(rule),rule);
+assert.match(elementContentCss('x',{visible:false,display:'flex'}),/display:none!important/);
+esbuild.buildSync({entryPoints:['apps/foh-visual-builder/src/lib/page-content.ts'],outfile:path.join(dir,'page-content.cjs'),bundle:true,platform:'node',format:'cjs'});
+const {elementContentSchema}=require(path.join(dir,'page-content.cjs'));
+assert.equal(elementContentSchema.safeParse({width:320,opacity:.5,x:-10,rotation:45,display:'grid',direction:'column',justify:'center',itemsAlign:'stretch',fill:'#abcdef',borderColor:'#123456',lineHeight:1.4,letterSpacing:1,gap:8,marginTop:-4,visible:false,locked:true}).success,true);
+assert.equal(elementContentSchema.safeParse({opacity:2}).success,false);
+assert.equal(elementContentSchema.safeParse({display:'inline'}).success,false);
+esbuild.buildSync({stdin:{contents:'export * from "./apps/foh-visual-builder/src/components/element-inspector";',resolveDir:process.cwd(),loader:'tsx'},outfile:path.join(dir,'inspector.cjs'),bundle:true,platform:'node',format:'cjs',jsx:'automatic',external:['react','react/jsx-runtime','react-dom'],alias:{'@project/components':path.resolve('packages/components')}});
+const React=require('react'),{renderToStaticMarkup}=require('react-dom/server'),m=require(path.join(dir,'inspector.cjs')),h=React.createElement;
+const html=renderToStaticMarkup(h(m.ElementInspector,{selection:{screen:'day-board',id:'dom-x',blockId:'dom',kind:'text',label:'Some text',tag:'div',defaults:{text:'Hello',fontSize:14},parents:[],canAdd:false},block:{version:1,elements:{'dom-x':{width:320,x:10,y:20,rotation:45}},items:{}},disabled:false,status:'Saved',onChange:()=>{},onSelect:()=>{},onRetry:()=>{}}));
+for(const label of ['Width (px)','X offset','Y offset','Rotation','Opacity (0-1)','Border width','Display','Fill (SVG)'])assert(html.includes(label),label);
+console.log('PASS: live inventory CSS overrides, schema validation, universal element inspector fields');
